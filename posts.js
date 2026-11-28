@@ -37,6 +37,81 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "blog",
+    slug: "least-privilege-for-ai-agents",
+    title: "Give an AI agent the smallest job you can, and keep the last click for a person",
+    date: "2026-11-28",
+    tag: "AI Security",
+    summary: "Least privilege is one of the oldest rules in security, and it is the first one I apply to any AI agent: give it only the access it needs, and keep a person on the step that cannot be undone.",
+    body: [
+      "Least privilege is one of the oldest rules in security. NIST defines it as limiting the access of users, or of processes acting for them, to the minimum needed for their assigned tasks. An AI agent is exactly that kind of process. It acts for you, and it can only do damage with the access you gave it.",
+      { "h": "What goes wrong when an agent has too much" },
+      "OWASP's 2025 list of risks for large language model applications calls this Excessive Agency: damaging actions taken in response to unexpected, ambiguous or manipulated output from a model. It names three causes. The agent has functions it does not need, it has permissions it does not need, or it is allowed to take high-impact actions without anyone checking them. None of these needs a clever attacker. A model that misreads one instruction is enough.",
+      { "h": "How I apply it in my own setups" },
+      "When I set up an automated job search, I decided the agent would never submit an application by itself. It finds jobs and drafts a tailored CV and cover letter for each one, but the final submit stays with me, because the job platforms' terms do not allow automated submission.",
+      "Winston, the assistant I run on my own Mac, works the same way. When its General agent wants to start a project, it proposes it and I approve it before anything is handed to the other agents, and each step is written to a log that is only ever added to. This website follows the rule too. The weekly news digest publishes on its own, but my personal posts, including this one, go live only after I approve them.",
+      { "h": "Three questions for any agent in your business" },
+      {
+        "fig": "img/least-privilege-agent-limits.svg", "size": [760, 280],
+        "mob": "img/least-privilege-agent-limits-mobile.svg", "msize": [360, 560],
+        "alt": "An AI agent inside a fenced area, linked to three limits: only the tools it needs, only the access it needs, and a person who makes the last click.",
+        "cap": "Three limits for any AI agent"
+      },
+      "If you use an AI tool that can act, not just answer, ask three questions. What can it do that it does not need to? Turn those features off. What can it reach that it does not need to? A tool that only reads your calendar should not be able to change it, and OWASP gives a read-only database account as an example of the same idea. Which of its actions cannot be undone, such as paying money, emailing customers or deleting files? Put a person on those steps. OWASP recommends exactly that, a human approving high-impact actions before they happen, and notes that logging and rate limits can reduce the damage but do not prevent it.",
+      "This is also why the SME IT Onboarding & Offboarding Checklist includes a role-based access matrix. Writing down who needs which access is the same exercise whether the new user is a staff member or an AI tool."
+    ],
+    sources: [
+      { "title": "OWASP Gen AI Security Project: LLM06:2025 Excessive Agency", "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { "title": "NIST CSRC Glossary: least privilege", "url": "https://csrc.nist.gov/Glossary/term/least_privilege" }
+    ],
+    tr: {
+      vi: {
+        title: "Giao cho AI agent phần việc nhỏ nhất có thể, và để cú bấm cuối cùng cho con người",
+        tag: "Bảo mật AI",
+        summary: "Quyền tối thiểu là một trong những quy tắc lâu đời nhất của bảo mật, và là quy tắc đầu tiên tôi áp dụng cho mọi AI agent: chỉ cấp đúng quyền nó cần, và để một người đứng ở bước không thể quay lại.",
+        body: [
+          "Quyền tối thiểu (least privilege) là một trong những quy tắc lâu đời nhất của bảo mật. NIST định nghĩa nó là giới hạn quyền truy cập của người dùng, hoặc của các tiến trình hành động thay họ, ở mức tối thiểu cần cho công việc được giao. Một AI agent chính là loại tiến trình đó. Nó hành động thay bạn, và nó chỉ gây hại được bằng những quyền bạn đã cấp cho nó.",
+          { "h": "Chuyện gì xảy ra khi agent có quá nhiều quyền" },
+          "Danh sách rủi ro năm 2025 của OWASP cho các ứng dụng dùng mô hình ngôn ngữ lớn gọi đây là Excessive Agency (quyền tự quyết quá mức): những hành động gây hại được thực hiện dựa trên đầu ra bất ngờ, mơ hồ hoặc bị thao túng của mô hình. OWASP nêu ba nguyên nhân. Agent có những chức năng nó không cần, có những quyền nó không cần, hoặc được phép làm những việc có tác động lớn mà không ai kiểm tra. Không cái nào cần tới một kẻ tấn công tinh vi. Chỉ cần mô hình hiểu sai một chỉ dẫn là đủ.",
+          { "h": "Tôi áp dụng nó thế nào trong các hệ thống của mình" },
+          "Khi dựng hệ thống tìm việc tự động, tôi quyết định agent sẽ không bao giờ tự nộp đơn. Nó tìm việc và soạn sẵn CV cùng thư xin việc riêng cho từng vị trí, nhưng bước nộp cuối cùng vẫn do tôi làm, vì điều khoản của các nền tảng tuyển dụng không cho phép nộp đơn tự động.",
+          "Winston, trợ lý tôi chạy trên máy Mac của mình, cũng làm theo cách đó. Khi agent General muốn bắt đầu một dự án, nó đề xuất và tôi duyệt trước khi bất cứ việc gì được giao cho các agent khác, và mỗi bước được ghi vào một nhật ký chỉ được thêm vào, không bao giờ sửa hay xóa. Website này cũng theo quy tắc đó. Bản tin tuần tự đăng, nhưng các bài viết cá nhân của tôi, kể cả bài này, chỉ lên trang sau khi tôi duyệt.",
+          { "h": "Ba câu hỏi cho bất kỳ agent nào trong doanh nghiệp của bạn" },
+          {
+            "fig": "img/least-privilege-agent-limits-vi.svg", "size": [760, 280],
+            "mob": "img/least-privilege-agent-limits-mobile-vi.svg", "msize": [360, 560],
+            "alt": "Một AI agent đứng trong vùng có rào, nối với ba giới hạn: chỉ công cụ nó cần, chỉ quyền nó cần, và một người bấm nút cuối cùng.",
+            "cap": "Ba giới hạn cho mọi AI agent"
+          },
+          "Nếu bạn dùng một công cụ AI có thể hành động chứ không chỉ trả lời, hãy hỏi ba câu. Nó làm được những gì mà nó không cần làm? Hãy tắt các tính năng đó. Nó truy cập được những gì mà nó không cần truy cập? Một công cụ chỉ đọc lịch của bạn thì không nên sửa được lịch, và OWASP lấy ví dụ một tài khoản cơ sở dữ liệu chỉ có quyền đọc cho cùng ý đó. Hành động nào của nó không thể quay lại, như trả tiền, gửi email cho khách hàng hay xóa file? Hãy đặt một người ở những bước đó. OWASP khuyến nghị đúng như vậy, một người duyệt các hành động có tác động lớn trước khi chúng xảy ra, và lưu ý rằng ghi nhật ký và giới hạn tần suất có thể giảm thiệt hại nhưng không ngăn được nó.",
+          "Đây cũng là lý do SME IT Onboarding & Offboarding Checklist có một bảng phân quyền theo vai trò. Ghi ra ai cần quyền gì là cùng một bài tập, dù người dùng mới là một nhân viên hay một công cụ AI."
+        ]
+      },
+      es: {
+        title: "Dale a un agente de IA la tarea más pequeña posible y deja el último clic a una persona",
+        tag: "Seguridad de IA",
+        summary: "El mínimo privilegio es una de las reglas más antiguas de la seguridad, y es la primera que aplico a cualquier agente de IA: darle solo el acceso que necesita y dejar a una persona en el paso que no se puede deshacer.",
+        body: [
+          "El mínimo privilegio es una de las reglas más antiguas de la seguridad. NIST lo define como limitar el acceso de los usuarios, o de los procesos que actúan en su nombre, al mínimo necesario para las tareas asignadas. Un agente de IA es justamente ese tipo de proceso. Actúa en tu nombre y solo puede causar daño con el acceso que tú le diste.",
+          { "h": "Qué sale mal cuando un agente tiene demasiado" },
+          "La lista de riesgos de 2025 de OWASP para aplicaciones de modelos de lenguaje grandes llama a esto Excessive Agency (agencia excesiva): acciones dañinas que se ejecutan como respuesta a una salida inesperada, ambigua o manipulada de un modelo. Nombra tres causas. El agente tiene funciones que no necesita, tiene permisos que no necesita o se le permite realizar acciones de alto impacto sin que nadie las revise. Ninguna de ellas requiere un atacante astuto. Basta con que un modelo malinterprete una instrucción.",
+          { "h": "Cómo lo aplico en mis propios sistemas" },
+          "Cuando armé una búsqueda de empleo automatizada, decidí que el agente nunca enviaría una solicitud por su cuenta. Busca empleos y prepara un CV y una carta de presentación adaptados a cada uno, pero el envío final queda en mis manos, porque los términos de las plataformas de empleo no permiten el envío automatizado.",
+          "Winston, el asistente que ejecuto en mi propia Mac, funciona igual. Cuando su agente General quiere empezar un proyecto, lo propone y yo lo apruebo antes de que se entregue nada a los otros agentes, y cada paso se registra en un log al que solo se le agregan entradas. Este sitio web también sigue la regla. El resumen semanal de noticias se publica solo, pero mis publicaciones personales, incluida esta, solo salen después de que yo las apruebo.",
+          { "h": "Tres preguntas para cualquier agente en tu negocio" },
+          {
+            "fig": "img/least-privilege-agent-limits-es.svg", "size": [760, 280],
+            "mob": "img/least-privilege-agent-limits-mobile-es.svg", "msize": [360, 560],
+            "alt": "Un agente de IA dentro de un área cercada, unido a tres límites: solo las herramientas que necesita, solo el acceso que necesita y una persona que da el último clic.",
+            "cap": "Tres límites para cualquier agente de IA"
+          },
+          "Si usas una herramienta de IA que puede actuar, no solo responder, hazte tres preguntas. ¿Qué puede hacer que no necesita hacer? Desactiva esas funciones. ¿A qué puede llegar que no necesita? Una herramienta que solo lee tu calendario no debería poder cambiarlo, y OWASP pone como ejemplo de la misma idea una cuenta de base de datos de solo lectura. ¿Cuáles de sus acciones no se pueden deshacer, como pagar dinero, enviar correos a clientes o borrar archivos? Pon a una persona en esos pasos. OWASP recomienda exactamente eso, que una persona apruebe las acciones de alto impacto antes de que ocurran, y señala que los registros y los límites de frecuencia pueden reducir el daño pero no lo evitan.",
+          "Por eso también el SME IT Onboarding & Offboarding Checklist incluye una matriz de accesos por rol. Anotar quién necesita qué acceso es el mismo ejercicio, ya sea que el nuevo usuario sea un empleado o una herramienta de IA."
+        ]
+      }
+    }
+  },
+  {
     type: "news",
     slug: "news-2026-11-28",
     title: "AI & ICT security news: week ending 28 Nov 2026",
