@@ -37,6 +37,114 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "news",
+    slug: "news-2026-11-28",
+    title: "AI & ICT security news: week ending 28 Nov 2026",
+    date: "2026-11-28",
+    tag: "Weekly digest",
+    summary: "Mitel MiCollab flaws listed as exploited, old and new holes in supermarket refrigeration controllers, and AI agents that turned a new flaw into a root shell.",
+    body: [
+      "Three stories this week. Two come from a batch of 10 flaws that CISA added to its list of exploited vulnerabilities on 25 November. The third shows AI agents finding a new flaw and using it with very little help from a person.",
+      { "h": "Mitel MiCollab: a conferencing flaw rated 10 out of 10 is now listed as exploited" },
+      {
+        "fig": "img/news-2026-11-28-1-conferencing-flaw.svg", "size": [760, 300],
+        "alt": "A video call screen, a stack of servers and a warning triangle joined by dashed lines"
+      },
+      "On 16 November, Mitel published an advisory for five flaws in the Audio, Web and Video Conferencing component of MiCollab 10.3 (10.3.0.18) and earlier. The worst, CVE-2026-133323, is a command injection flaw that Mitel scores 10.0 out of 10, and Mitel's rating says an attacker does not need to log in to use it. Mitel also says that using the flaws together can make the impact much worse. On 25 November, CISA added all five to its list of known exploited vulnerabilities. Mitel's advisory does not mention exploitation, and according to Cyber Security News and IT-Connect, CISA has not said who is behind the attacks.",
+      "Mitel's fix is to move to release 10.3.0.18 and apply the patch in knowledge base article KB000129195, or to upgrade to a later release. If you cannot patch straight away, Mitel's workaround is to restrict external access to the conferencing component. US federal agencies must fix most of this batch by 28 November, a deadline that binds only them. If you use MiCollab, directly or through a phone or IT provider, ask which version you run, whether KB000129195 is applied, and whether the conferencing component can be reached from the internet.",
+      { "h": "Supermarket refrigeration controllers: old Danfoss flaws now listed as exploited, new ones still unpatched" },
+      {
+        "fig": "img/news-2026-11-28-2-fridge-controller.svg", "size": [760, 300],
+        "alt": "A cloud, a control box with an open padlock and a fridge joined by dashed lines"
+      },
+      "The same CISA update on 25 November added three older flaws in Danfoss AK-SM 800A controllers, which run a store's fridges and freezers. According to IT-Connect, two of them, CVE-2023-25914 and CVE-2023-25915, need the attacker to be logged in and were fixed in 2023. The third, CVE-2025-41450, lets an attacker get past the login. SOCRadar reports that firmware 5.3.2 already includes the fixes for older flaws such as CVE-2025-41450. IT-Connect also reports that the older AK-SM 800 and AK-SC 355 models are end of life and will not get a patch.",
+      "Separately, researchers at Midnight Blue disclosed six new flaws in the AK-SM800A in mid-November. SOCRadar reports that all six can be reached before any login, and The Hacker News says five of them sit in web request handlers that need no login. Both report that the six have no CVE numbers and no fix yet, and that firmware 5.4.0 is not confirmed as fixed. Attackers have been tampering with internet-exposed refrigeration controllers in Europe since 11 October, and The Hacker News reports unwanted defrost cycles and destroyed stock, but neither source links those attacks to the six new flaws. Danfoss advises that the controllers should not be reachable directly from the internet, whatever the firmware version. If your shop, cafe or kitchen has refrigeration with remote monitoring, ask your refrigeration service company whether the controller can be reached from the internet, including through a 4G or 5G modem, and ask them to move remote access behind a VPN.",
+      { "h": "AI agents found a new flaw in a research server and turned it into a root shell" },
+      {
+        "fig": "img/news-2026-11-28-3-ai-agent-server.svg", "size": [760, 300],
+        "alt": "A computer chip, a large bug and a stack of servers joined by dashed lines"
+      },
+      "On 20 November, Amazon Threat Intelligence reported that an operator it links, with moderate confidence, to China used autonomous agents built on Cairn, an open-source agent framework, against university servers in a campaign that began on 8 September. The operator gave the agents a list of targets and the goal of getting shell access. The agents found a path traversal flaw in MONAI Label, an open-source server for labelling medical images, and went from mapping its API to writing arbitrary files on the server in about 11 minutes. In a later session they planted a reverse shell and got root access. The flaw is now CVE-2026-133968, rated 9.8, and affects MONAI Label 0.8.5 and earlier. Authentication is off by default, so anyone who could reach such a server could use the flaw.",
+      "The agents did not win every time. The Cloud Security Alliance and BreachNews both report that they spent about 16 hours on a Redis server and more than six hours trying passwords against a GPU server at other universities, without success. For a small business, the takeaway is that a tool left on the internet with its default settings is exactly what this kind of automated search is set up to find. Make a list of every tool or server your business exposes to the internet, including test and side projects, check that each one requires a login, and take off the internet anything that does not need to be there.",
+      { "h": "What this means for my products" },
+      "All three stories come back to two questions: what can be reached from the internet, and who looks after it. The SME Vendor Risk Assessment Matrix lets you list up to 30 suppliers, score the risk and send each one a vendor security questionnaire, so the questions about MiCollab and refrigeration controllers can go to your phone, IT and refrigeration providers in writing. The SME Security Incident Response Runbook gives you first steps for common incidents such as a compromised account or ransomware, plus a contact list to fill in before you need it."
+    ],
+    sources: [
+      { "title": "Mitel Product Security Advisory MISA-2026-0012: MiCollab Multiple Vulnerabilities", "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012" },
+      { "title": "Cyber Security News: CISA Adds 10 Flaws from Danfoss, HPE, Mitel MiCollab, and Vates Xen to Exploited Catalog", "url": "https://cybersecuritynews.com/cisa-adds-10-flaws-to-kev/" },
+      { "title": "IT-Connect: CISA flags 10 exploited flaws in Danfoss, Mitel, Juniper and Xen Orchestra", "url": "https://www.it-connect.tech/cisa-flags-10-exploited-flaws-in-danfoss-mitel-juniper-and-xen-orchestra/" },
+      { "title": "The Hacker News: Six unpatched Danfoss refrigeration controller flaws", "url": "https://thehackernews.com/2026/11/six-unpatched-danfoss-refrigeration.html" },
+      { "title": "SOCRadar: Danfoss AK-SM800A flaws and controller takeover", "url": "https://socradar.io/blog/danfoss-ak-sm800a-flaw-takeover/" },
+      { "title": "Cloud Security Alliance: MONAI Label Zero-Day: AI Agents Exploit Medical Imaging Research Servers", "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-monai-label-agent-discovered-zero-day-2026/" },
+      { "title": "BreachNews: Cairn AI Agents Found a MONAI Label Zero-Day, Amazon Says", "url": "https://breachnews.com/research/cairn-ai-agents-monai-label-zero-day-amazon/" },
+      { "title": "Notebookcheck: Cairn AI agents took over server via zero-day flagged by CISA", "url": "https://www.notebookcheck.net/Cairn-AI-agents-took-over-server-via-zero-day-flagged-by-CISA.1458774.0.html" }
+    ],
+    tr: {
+      vi: {
+        title: "Bản tin AI & an ninh ICT: tuần kết thúc ngày 28/11/2026",
+        tag: "Bản tin tuần",
+        summary: "Các lỗ hổng Mitel MiCollab bị xếp vào danh sách đang bị khai thác, lỗ hổng cũ và mới trong bộ điều khiển tủ lạnh siêu thị, và các AI agent biến một lỗ hổng mới thành quyền root.",
+        body: [
+          "Tuần này có ba tin. Hai tin đến từ một đợt 10 lỗ hổng mà CISA thêm vào danh sách các lỗ hổng đang bị khai thác ngày 25/11. Tin thứ ba cho thấy các AI agent tự tìm ra một lỗ hổng mới và dùng nó mà gần như không cần con người giúp.",
+          { "h": "Mitel MiCollab: một lỗ hổng hội nghị trực tuyến được chấm 10 trên 10 nay bị xếp vào danh sách đang bị khai thác" },
+          {
+            "fig": "img/news-2026-11-28-1-conferencing-flaw.svg", "size": [760, 300],
+            "alt": "Một màn hình cuộc gọi video, một chồng máy chủ và một tam giác cảnh báo nối với nhau bằng các nét đứt"
+          },
+          "Ngày 16/11, Mitel công bố thông báo bảo mật cho năm lỗ hổng trong thành phần Audio, Web and Video Conferencing của MiCollab 10.3 (10.3.0.18) trở về trước. Lỗ hổng nặng nhất, CVE-2026-133323, là lỗi chèn lệnh mà Mitel chấm 10,0 trên 10, và theo cách chấm của Mitel thì kẻ tấn công không cần đăng nhập để dùng nó. Mitel cũng nói việc dùng kết hợp các lỗ hổng có thể làm tác hại tăng lên nhiều. Ngày 25/11, CISA thêm cả năm lỗ hổng vào danh sách các lỗ hổng đã biết là đang bị khai thác. Thông báo của Mitel không nhắc tới việc bị khai thác, và theo Cyber Security News và IT-Connect, CISA chưa nói ai đứng sau các vụ tấn công.",
+          "Cách khắc phục của Mitel là lên bản phát hành 10.3.0.18 và cài bản vá trong bài hướng dẫn KB000129195, hoặc nâng cấp lên bản phát hành mới hơn. Nếu chưa vá ngay được, cách xử lý tạm thời của Mitel là hạn chế truy cập từ bên ngoài vào thành phần hội nghị trực tuyến. Các cơ quan liên bang Mỹ phải xử lý phần lớn đợt này trước ngày 28/11, một hạn chót chỉ ràng buộc họ. Nếu bạn dùng MiCollab, tự quản lý hoặc qua nhà cung cấp điện thoại hay IT, hãy hỏi bạn đang chạy phiên bản nào, đã cài KB000129195 chưa, và thành phần hội nghị trực tuyến có truy cập được từ internet không.",
+          { "h": "Bộ điều khiển tủ lạnh siêu thị: lỗ hổng Danfoss cũ nay bị xếp vào danh sách đang bị khai thác, lỗ hổng mới vẫn chưa có bản vá" },
+          {
+            "fig": "img/news-2026-11-28-2-fridge-controller.svg", "size": [760, 300],
+            "alt": "Một đám mây, một hộp điều khiển có ổ khóa đang mở và một tủ lạnh nối với nhau bằng các nét đứt"
+          },
+          "Cũng trong đợt cập nhật ngày 25/11, CISA thêm ba lỗ hổng cũ trong bộ điều khiển Danfoss AK-SM 800A, thiết bị điều khiển tủ lạnh và tủ đông của cửa hàng. Theo IT-Connect, hai trong số đó, CVE-2023-25914 và CVE-2023-25915, đòi hỏi kẻ tấn công phải đăng nhập và đã được vá từ năm 2023. Lỗ hổng thứ ba, CVE-2025-41450, cho phép kẻ tấn công vượt qua bước đăng nhập. SOCRadar cho biết firmware 5.3.2 đã có các bản sửa cho những lỗ hổng cũ như CVE-2025-41450. IT-Connect cũng cho biết các dòng cũ hơn là AK-SM 800 và AK-SC 355 đã hết vòng đời và sẽ không có bản vá.",
+          "Riêng rẽ với chuyện đó, các nhà nghiên cứu ở Midnight Blue công bố sáu lỗ hổng mới trong AK-SM800A vào giữa tháng 11. SOCRadar cho biết cả sáu đều có thể bị tiếp cận trước khi đăng nhập, còn The Hacker News nói năm trong số đó nằm ở các bộ xử lý yêu cầu web không cần đăng nhập. Cả hai đều cho biết sáu lỗ hổng này chưa có mã CVE và chưa có bản vá, và firmware 5.4.0 chưa được xác nhận là đã sửa. Kẻ tấn công đã can thiệp vào các bộ điều khiển tủ lạnh lộ ra internet ở châu Âu từ ngày 11/10, và The Hacker News ghi nhận các chu kỳ xả đá ngoài ý muốn và hàng hóa bị hỏng, nhưng không nguồn nào gắn các vụ tấn công đó với sáu lỗ hổng mới. Danfoss khuyên không để bộ điều khiển truy cập trực tiếp được từ internet, dù firmware là phiên bản nào. Nếu cửa hàng, quán cà phê hay bếp của bạn có hệ thống lạnh được giám sát từ xa, hãy hỏi công ty bảo trì hệ thống lạnh xem bộ điều khiển có truy cập được từ internet không, kể cả qua modem 4G hoặc 5G, và đề nghị họ chuyển việc truy cập từ xa vào sau VPN.",
+          { "h": "Các AI agent tìm ra một lỗ hổng mới trong máy chủ nghiên cứu và biến nó thành quyền root" },
+          {
+            "fig": "img/news-2026-11-28-3-ai-agent-server.svg", "size": [760, 300],
+            "alt": "Một con chip máy tính, một con bọ lớn và một chồng máy chủ nối với nhau bằng các nét đứt"
+          },
+          "Ngày 20/11, Amazon Threat Intelligence cho biết một đối tượng mà họ gắn với Trung Quốc, ở mức tin cậy trung bình, đã dùng các agent tự hành xây trên Cairn, một framework agent mã nguồn mở, nhắm vào máy chủ của các trường đại học trong một chiến dịch bắt đầu ngày 8/9. Đối tượng này đưa cho các agent một danh sách mục tiêu và mục tiêu là lấy được quyền truy cập shell. Các agent tìm ra một lỗi path traversal trong MONAI Label, một máy chủ mã nguồn mở dùng để gắn nhãn ảnh y khoa, và đi từ việc dò API của nó tới việc ghi file tùy ý lên máy chủ trong khoảng 11 phút. Ở một phiên sau, chúng cài một reverse shell và lấy được quyền root. Lỗ hổng này nay là CVE-2026-133968, được chấm 9,8, và ảnh hưởng tới MONAI Label 0.8.5 trở về trước. Xác thực bị tắt theo mặc định, nên bất kỳ ai truy cập được một máy chủ như vậy đều có thể dùng lỗ hổng.",
+          "Các agent không phải lần nào cũng thắng. Cloud Security Alliance và BreachNews đều cho biết chúng mất khoảng 16 giờ với một máy chủ Redis và hơn sáu giờ thử mật khẩu vào một máy chủ GPU ở các trường đại học khác mà không thành công. Với doanh nghiệp nhỏ, điều rút ra là một công cụ để trên internet với thiết lập mặc định chính là thứ mà kiểu dò tìm tự động này được dựng ra để tìm. Hãy lập danh sách mọi công cụ hoặc máy chủ mà doanh nghiệp của bạn để lộ ra internet, kể cả các dự án thử nghiệm và dự án phụ, kiểm tra xem cái nào cũng đòi đăng nhập, và gỡ khỏi internet những gì không cần ở đó.",
+          { "h": "Điều này có nghĩa gì với các sản phẩm của tôi" },
+          "Cả ba tin đều quay về hai câu hỏi: cái gì truy cập được từ internet, và ai chịu trách nhiệm trông coi nó. SME Vendor Risk Assessment Matrix cho bạn liệt kê tới 30 nhà cung cấp, chấm điểm rủi ro và gửi cho từng bên một bảng câu hỏi bảo mật nhà cung cấp, để các câu hỏi về MiCollab và bộ điều khiển tủ lạnh có thể gửi bằng văn bản cho các nhà cung cấp điện thoại, IT và hệ thống lạnh của bạn. SME Security Incident Response Runbook cho bạn các bước đầu tiên với những sự cố thường gặp như tài khoản bị xâm phạm hoặc ransomware, kèm danh sách liên hệ để điền trước khi cần."
+        ]
+      },
+      es: {
+        title: "Noticias de IA y seguridad TIC: semana que termina el 28 de nov de 2026",
+        tag: "Resumen semanal",
+        summary: "Fallas de Mitel MiCollab incluidas como explotadas, fallas antiguas y nuevas en controladores de refrigeración de supermercados, y agentes de IA que convirtieron una falla nueva en acceso root.",
+        body: [
+          "Esta semana hay tres noticias. Dos vienen de un lote de 10 fallas que CISA añadió a su lista de vulnerabilidades explotadas el 25 de noviembre. La tercera muestra a agentes de IA que encuentran una falla nueva y la usan casi sin ayuda de una persona.",
+          { "h": "Mitel MiCollab: una falla de conferencias calificada con 10 sobre 10 ya figura como explotada" },
+          {
+            "fig": "img/news-2026-11-28-1-conferencing-flaw.svg", "size": [760, 300],
+            "alt": "Una pantalla de videollamada, una pila de servidores y un triángulo de advertencia unidos por líneas discontinuas"
+          },
+          "El 16 de noviembre, Mitel publicó un aviso sobre cinco fallas en el componente Audio, Web and Video Conferencing de MiCollab 10.3 (10.3.0.18) y versiones anteriores. La más grave, CVE-2026-133323, es una falla de inyección de comandos que Mitel califica con 10,0 sobre 10, y según la calificación de Mitel el atacante no necesita iniciar sesión para usarla. Mitel también dice que usar las fallas en conjunto puede aumentar mucho el impacto. El 25 de noviembre, CISA añadió las cinco a su lista de vulnerabilidades conocidas como explotadas. El aviso de Mitel no menciona explotación y, según Cyber Security News e IT-Connect, CISA no ha dicho quién está detrás de los ataques.",
+          "La corrección de Mitel consiste en pasar a la versión 10.3.0.18 y aplicar el parche del artículo de la base de conocimiento KB000129195, o actualizar a una versión posterior. Si no puedes aplicar el parche de inmediato, la solución alternativa de Mitel es restringir el acceso externo al componente de conferencias. Las agencias federales de EE. UU. deben corregir la mayor parte de este lote antes del 28 de noviembre, un plazo que solo las obliga a ellas. Si usas MiCollab, por tu cuenta o a través de un proveedor de telefonía o de TI, pregunta qué versión tienes, si KB000129195 está aplicado y si se puede llegar al componente de conferencias desde internet.",
+          { "h": "Controladores de refrigeración de supermercados: fallas antiguas de Danfoss ya figuran como explotadas y las nuevas siguen sin parche" },
+          {
+            "fig": "img/news-2026-11-28-2-fridge-controller.svg", "size": [760, 300],
+            "alt": "Una nube, una caja de control con un candado abierto y un refrigerador unidos por líneas discontinuas"
+          },
+          "La misma actualización de CISA del 25 de noviembre añadió tres fallas antiguas en los controladores Danfoss AK-SM 800A, que manejan los refrigeradores y congeladores de una tienda. Según IT-Connect, dos de ellas, CVE-2023-25914 y CVE-2023-25915, requieren que el atacante haya iniciado sesión y se corrigieron en 2023. La tercera, CVE-2025-41450, permite al atacante saltarse el inicio de sesión. SOCRadar informa que el firmware 5.3.2 ya incluye las correcciones de fallas antiguas como CVE-2025-41450. IT-Connect también informa que los modelos más antiguos AK-SM 800 y AK-SC 355 están al final de su vida útil y no recibirán parche.",
+          "Por otro lado, investigadores de Midnight Blue revelaron seis fallas nuevas en el AK-SM800A a mediados de noviembre. SOCRadar informa que las seis se pueden alcanzar antes de cualquier inicio de sesión, y The Hacker News dice que cinco de ellas están en manejadores de solicitudes web que no requieren inicio de sesión. Ambos informan que las seis no tienen números CVE ni corrección todavía, y que no está confirmado que el firmware 5.4.0 las corrija. Desde el 11 de octubre, atacantes han manipulado controladores de refrigeración expuestos a internet en Europa, y The Hacker News informa de ciclos de descongelación no deseados y mercancía destruida, pero ninguna de las dos fuentes vincula esos ataques con las seis fallas nuevas. Danfoss aconseja que los controladores no sean accesibles directamente desde internet, sea cual sea la versión del firmware. Si tu tienda, cafetería o cocina tiene refrigeración con monitoreo remoto, pregunta a tu empresa de mantenimiento de refrigeración si se puede llegar al controlador desde internet, incluso a través de un módem 4G o 5G, y pídele que ponga el acceso remoto detrás de una VPN.",
+          { "h": "Agentes de IA encontraron una falla nueva en un servidor de investigación y la convirtieron en acceso root" },
+          {
+            "fig": "img/news-2026-11-28-3-ai-agent-server.svg", "size": [760, 300],
+            "alt": "Un chip de computadora, un insecto grande y una pila de servidores unidos por líneas discontinuas"
+          },
+          "El 20 de noviembre, Amazon Threat Intelligence informó que un operador al que vincula con China, con confianza moderada, usó agentes autónomos construidos sobre Cairn, un framework de agentes de código abierto, contra servidores universitarios en una campaña que empezó el 8 de septiembre. El operador dio a los agentes una lista de objetivos y la meta de conseguir acceso a una shell. Los agentes encontraron una falla de path traversal en MONAI Label, un servidor de código abierto para etiquetar imágenes médicas, y pasaron de mapear su API a escribir archivos arbitrarios en el servidor en unos 11 minutos. En una sesión posterior instalaron una reverse shell y obtuvieron acceso root. La falla es ahora CVE-2026-133968, tiene una calificación de 9,8 y afecta a MONAI Label 0.8.5 y versiones anteriores. La autenticación está desactivada por defecto, así que cualquiera que pudiera llegar a un servidor así podía usar la falla.",
+          "Los agentes no ganaron siempre. La Cloud Security Alliance y BreachNews informan que pasaron unas 16 horas con un servidor Redis y más de seis horas probando contraseñas contra un servidor GPU en otras universidades, sin éxito. Para una pequeña empresa, la conclusión es que una herramienta dejada en internet con su configuración por defecto es justo lo que este tipo de búsqueda automática está preparado para encontrar. Haz una lista de cada herramienta o servidor que tu empresa expone a internet, incluidos los proyectos de prueba y secundarios, comprueba que cada uno exija iniciar sesión y saca de internet todo lo que no necesite estar ahí.",
+          { "h": "Qué significa esto para mis productos" },
+          "Las tres noticias vuelven a dos preguntas: qué se puede alcanzar desde internet y quién se encarga de ello. La SME Vendor Risk Assessment Matrix te permite listar hasta 30 proveedores, puntuar el riesgo y enviar a cada uno un cuestionario de seguridad, de modo que las preguntas sobre MiCollab y los controladores de refrigeración puedan llegar por escrito a tus proveedores de telefonía, de TI y de refrigeración. El SME Security Incident Response Runbook te da los primeros pasos ante incidentes comunes como una cuenta comprometida o un ransomware, además de una lista de contactos para completar antes de necesitarla."
+        ]
+      }
+    }
+  },
+  {
     type: "blog",
     slug: "before-you-pay-the-urgent-invoice",
     title: "Before you pay that urgent invoice: three signs and one phone call",
