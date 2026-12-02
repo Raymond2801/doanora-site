@@ -37,6 +37,96 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "news",
+    slug: "news-2026-12-02",
+    title: "AI & ICT security news: week ending 2 Dec 2026",
+    date: "2026-12-02",
+    tag: "Weekly digest",
+    summary: "A file server flaw that lets an attacker forge an admin login is now listed as exploited, and a Docker flaw let an updated AI agent kit send a developer's API key to an attacker.",
+    body: [
+      "Two stories this week. Both are about something that was approved or installed once and then left alone: a file server on the internet, and an add-on for an AI coding tool.",
+      { "h": "Rejetto HFS: a file server flaw that lets an attacker forge an administrator login is now listed as exploited" },
+      {
+        "fig": "img/news-2026-12-02-1-forged-admin.svg", "size": [760, 300],
+        "alt": "A stack of servers, a large key and a browser window with a person icon, joined by dashed lines"
+      },
+      "On 30 November, CISA added CVE-2026-61500 to its list of known exploited vulnerabilities. It is a flaw in Rejetto HTTP File Server (HFS), a small program for sharing files over the web, and it scores 9.3 out of 10 on the CVSS v4 scale. According to The Hacker News and Security Affairs, the server builds its login cookies from numbers that can be predicted. An attacker with no account who collects a few login responses can work out the key that signs those cookies, forge an administrator cookie, and then run commands on the server through its server_code setting.",
+      "SecurityWeek reports that VulnCheck warned on 2 October that attackers had started small-scale scanning for the flaw. The Hacker News and Security Affairs add that GreyNoise, a threat intelligence company, tracks a campaign it calls GT13 that reportedly used a compromised HFS server as a relay to attack Check Point Security Management servers with AI-driven tools. Neither article names who is behind it. The fix is HFS 3.2.1, which SecurityWeek says was released on 13 July. CISA gave US federal agencies until 3 December to fix it, a deadline that binds only them. The same CISA update also listed a TYPO3 flaw, CVE-2026-125160, which TYPO3 says is being exploited and has released fixed versions of.",
+      "If you run HFS, check which version you have and update to 3.2.1 or later. If the server does not need to be reachable from the internet, take it off the internet. If it has been exposed for months, treat it as possibly taken over: ask your IT provider to check for unexpected changes to its settings.",
+      { "h": "Docker Sandboxes: an updated AI agent kit could send a developer's API key to an attacker's server" },
+      {
+        "fig": "img/news-2026-12-02-2-sandbox-key.svg", "size": [760, 300],
+        "alt": "A sealed box with a chip inside, a key and a cloud, joined by dashed lines"
+      },
+      "On 30 November, Docker released Docker Sandboxes 0.55.0 to fix CVE-2026-136998. According to The Hacker News, Docker Sandboxes runs AI coding agents inside isolated virtual machines. The flaw was found by Peyton Kennedy of Endor Labs, who reported it to Docker on 21 September. It comes from a consent system added in version 0.43.0: after a developer approved a third-party agent kit once, a later version of that kit could point the developer's real Anthropic, OpenAI or GitHub key at the attacker's own server without asking again, because the approved list of domains was not checked when the request was made.",
+      "The attacker does not need access to the developer's machine, but the developer must have approved the kit first and the attacker must then publish a changed version. Kennedy tested only the Anthropic key, and no attacks using the flaw have been reported. Docker scores it 5.6 out of 10 (medium) under CVSS 4.0. Endor Labs scored it 8.2 (high) under CVSS 3.1.",
+      "If your team uses Docker Sandboxes, update to 0.55.0. Kennedy also suggests removing credentials that were granted to third-party kits, rotating provider keys for any approved kit that later changed, and storing keys per sandbox instead of globally.",
+      { "h": "What this means for my products" },
+      "Both stories are about something approved once and never looked at again. The SME AI Usage Policy and Tool Vetting Kit includes a vetting checklist for AI tools and an Approved AI Tool Register with re-check dates worked out for you, so an approved tool gets a second look. The SME Security Incident Response Runbook gives you an incident response checklist and an incident log, so you know who does what before a server or a key is in doubt."
+    ],
+    sources: [
+      { "title": "The Hacker News: Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws", "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" },
+      { "title": "Security Affairs: U.S. CISA adds Rejetto HTTP File Server and TYPO3 CMS flaws to its Known Exploited Vulnerabilities catalog", "url": "https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html" },
+      { "title": "SecurityWeek: Exploitation Hits Rejetto HFS Vulnerability Discovered by AI", "url": "https://www.securityweek.com/exploitation-hits-rejetto-hfs-vulnerability-discovered-by-ai/amp/" },
+      { "title": "The Hacker News: Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys", "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html" },
+      { "title": "DEV Community: The Consent Prompt Was Honest. Nothing Read the Answer: CVE-2026-136998 in Docker Sandboxes", "url": "https://dev.to/dohyeontech/the-consent-prompt-was-honest-nothing-read-the-answer-cve-2026-136998-in-docker-sandboxes-3l6f" }
+    ],
+    tr: {
+      vi: {
+        title: "Bản tin AI & an ninh ICT: tuần kết thúc ngày 2/12/2026",
+        tag: "Bản tin tuần",
+        summary: "Một lỗ hổng máy chủ chia sẻ tệp cho phép kẻ tấn công giả mạo đăng nhập quản trị nay bị xếp vào danh sách đang bị khai thác, và một lỗ hổng của Docker khiến một bản cập nhật bộ công cụ AI agent có thể gửi khóa API của lập trình viên cho kẻ tấn công.",
+        body: [
+          "Tuần này có hai tin. Cả hai đều nói về thứ được duyệt hoặc cài một lần rồi để đó: một máy chủ tệp để trên internet, và một tiện ích bổ sung cho công cụ lập trình AI.",
+          { "h": "Rejetto HFS: lỗ hổng máy chủ tệp cho phép kẻ tấn công giả mạo đăng nhập quản trị nay bị xếp vào danh sách đang bị khai thác" },
+          {
+            "fig": "img/news-2026-12-02-1-forged-admin.svg", "size": [760, 300],
+            "alt": "Một chồng máy chủ, một chiếc chìa khóa lớn và một cửa sổ trình duyệt có biểu tượng người, nối với nhau bằng các nét đứt"
+          },
+          "Ngày 30/11, CISA thêm CVE-2026-61500 vào danh sách các lỗ hổng đã biết đang bị khai thác. Đây là lỗ hổng trong Rejetto HTTP File Server (HFS), một chương trình nhỏ để chia sẻ tệp qua web, và được chấm 9,3 trên 10 theo thang CVSS v4. Theo The Hacker News và Security Affairs, máy chủ tạo cookie đăng nhập từ những con số có thể đoán được. Kẻ tấn công không có tài khoản, chỉ cần thu vài phản hồi đăng nhập, là suy ra được khóa dùng để ký các cookie đó, giả mạo cookie quản trị, rồi chạy lệnh trên máy chủ qua thiết lập server_code của nó.",
+          "SecurityWeek cho biết VulnCheck đã cảnh báo ngày 2/10 rằng kẻ tấn công bắt đầu quét ở quy mô nhỏ để tìm lỗ hổng này. The Hacker News và Security Affairs nói thêm rằng GreyNoise, một công ty tình báo mối đe dọa, theo dõi một chiến dịch mà họ gọi là GT13, được cho là đã dùng một máy chủ HFS bị chiếm làm trạm chuyển tiếp để tấn công các máy chủ Check Point Security Management bằng công cụ dựa trên AI. Không bài nào nêu tên ai đứng sau. Bản sửa là HFS 3.2.1, mà SecurityWeek cho biết phát hành ngày 13/7. CISA cho các cơ quan liên bang Mỹ hạn chót 3/12 để sửa, một thời hạn chỉ ràng buộc họ. Đợt cập nhật này của CISA còn liệt kê một lỗ hổng TYPO3, CVE-2026-125160, mà TYPO3 nói là đang bị khai thác và đã phát hành các phiên bản đã sửa.",
+          "Nếu bạn chạy HFS, hãy kiểm tra phiên bản và cập nhật lên 3.2.1 trở lên. Nếu máy chủ không cần truy cập được từ internet, hãy gỡ nó khỏi internet. Nếu nó đã để lộ nhiều tháng, hãy coi như có thể đã bị chiếm: nhờ đơn vị IT kiểm tra xem có thay đổi bất ngờ nào trong thiết lập của nó không.",
+          { "h": "Docker Sandboxes: một bản cập nhật bộ công cụ AI agent có thể gửi khóa API của lập trình viên tới máy chủ của kẻ tấn công" },
+          {
+            "fig": "img/news-2026-12-02-2-sandbox-key.svg", "size": [760, 300],
+            "alt": "Một chiếc hộp kín có con chip bên trong, một chiếc chìa khóa và một đám mây, nối với nhau bằng các nét đứt"
+          },
+          "Ngày 30/11, Docker phát hành Docker Sandboxes 0.55.0 để sửa CVE-2026-136998. Theo The Hacker News, Docker Sandboxes chạy các AI agent lập trình bên trong các máy ảo cô lập. Lỗ hổng do Peyton Kennedy của Endor Labs phát hiện, báo cho Docker ngày 21/9. Nó bắt nguồn từ hệ thống xin đồng ý được thêm từ phiên bản 0.43.0: sau khi lập trình viên duyệt một bộ công cụ agent của bên thứ ba một lần, một phiên bản sau của bộ công cụ đó có thể chỉ khóa Anthropic, OpenAI hoặc GitHub thật của lập trình viên tới máy chủ của kẻ tấn công mà không hỏi lại, vì danh sách tên miền đã duyệt không được kiểm tra khi yêu cầu được gửi đi.",
+          "Kẻ tấn công không cần truy cập máy của lập trình viên, nhưng lập trình viên phải đã duyệt bộ công cụ trước và kẻ tấn công sau đó phải phát hành một phiên bản đã thay đổi. Kennedy chỉ thử với khóa Anthropic, và chưa có vụ tấn công nào dùng lỗ hổng này được báo cáo. Docker chấm 5,6 trên 10 (mức trung bình) theo CVSS 4.0. Endor Labs chấm 8,2 (mức cao) theo CVSS 3.1.",
+          "Nếu nhóm bạn dùng Docker Sandboxes, hãy cập nhật lên 0.55.0. Kennedy cũng đề nghị gỡ các thông tin xác thực đã cấp cho bộ công cụ bên thứ ba, đổi khóa nhà cung cấp cho bất kỳ bộ công cụ đã duyệt nào sau đó có thay đổi, và lưu khóa theo từng sandbox thay vì dùng chung.",
+          { "h": "Điều này có nghĩa gì với các sản phẩm của tôi" },
+          "Cả hai tin đều nói về thứ được duyệt một lần rồi không ai nhìn lại. SME AI Usage Policy and Tool Vetting Kit có bảng kiểm tra đánh giá công cụ AI và Approved AI Tool Register với ngày kiểm tra lại được tính sẵn, để một công cụ đã duyệt vẫn được xem lại. SME Security Incident Response Runbook cho bạn một bảng kiểm tra ứng phó sự cố và một nhật ký sự cố, để bạn biết ai làm gì trước khi một máy chủ hoặc một khóa bị nghi ngờ."
+        ]
+      },
+      es: {
+        title: "Noticias de IA y seguridad TIC: semana que termina el 2 de dic de 2026",
+        tag: "Resumen semanal",
+        summary: "Una falla de un servidor de archivos que permite falsificar un inicio de sesión de administrador ya figura como explotada, y una falla de Docker permitió que un kit de agente de IA actualizado enviara la clave API de un desarrollador a un atacante.",
+        body: [
+          "Esta semana hay dos noticias. Las dos tratan de algo que se aprobó o se instaló una vez y luego se dejó solo: un servidor de archivos en internet y un complemento para una herramienta de programación con IA.",
+          { "h": "Rejetto HFS: una falla de un servidor de archivos que permite falsificar un inicio de sesión de administrador ya figura como explotada" },
+          {
+            "fig": "img/news-2026-12-02-1-forged-admin.svg", "size": [760, 300],
+            "alt": "Una pila de servidores, una llave grande y una ventana de navegador con un icono de persona, unidos por líneas discontinuas"
+          },
+          "El 30 de noviembre, CISA añadió CVE-2026-61500 a su lista de vulnerabilidades explotadas conocidas. Es una falla en Rejetto HTTP File Server (HFS), un programa pequeño para compartir archivos por la web, y tiene 9,3 sobre 10 en la escala CVSS v4. Según The Hacker News y Security Affairs, el servidor genera sus cookies de inicio de sesión a partir de números que se pueden predecir. Un atacante sin cuenta que reúna unas pocas respuestas de inicio de sesión puede deducir la clave que firma esas cookies, falsificar una cookie de administrador y después ejecutar comandos en el servidor mediante su ajuste server_code.",
+          "SecurityWeek informa que VulnCheck advirtió el 2 de octubre que los atacantes habían empezado a buscar la falla a pequeña escala. The Hacker News y Security Affairs añaden que GreyNoise, una empresa de inteligencia de amenazas, sigue una campaña que llama GT13, que según se informa usó un servidor HFS comprometido como relevo para atacar servidores Check Point Security Management con herramientas basadas en IA. Ninguno de los artículos nombra a los responsables. La corrección es HFS 3.2.1, que según SecurityWeek se publicó el 13 de julio. CISA dio a las agencias federales de EE. UU. hasta el 3 de diciembre para corregirla, un plazo que solo las obliga a ellas. La misma actualización de CISA también incluyó una falla de TYPO3, CVE-2026-125160, que TYPO3 dice que se está explotando y para la que ha publicado versiones corregidas.",
+          "Si usas HFS, revisa qué versión tienes y actualiza a la 3.2.1 o posterior. Si el servidor no necesita ser accesible desde internet, quítalo de internet. Si ha estado expuesto durante meses, trátalo como posiblemente comprometido: pide a tu proveedor de TI que revise si hay cambios inesperados en su configuración.",
+          { "h": "Docker Sandboxes: un kit de agente de IA actualizado podía enviar la clave API de un desarrollador al servidor de un atacante" },
+          {
+            "fig": "img/news-2026-12-02-2-sandbox-key.svg", "size": [760, 300],
+            "alt": "Una caja cerrada con un chip dentro, una llave y una nube, unidos por líneas discontinuas"
+          },
+          "El 30 de noviembre, Docker publicó Docker Sandboxes 0.55.0 para corregir CVE-2026-136998. Según The Hacker News, Docker Sandboxes ejecuta agentes de programación con IA dentro de máquinas virtuales aisladas. La falla la encontró Peyton Kennedy, de Endor Labs, y la comunicó a Docker el 21 de septiembre. Viene de un sistema de consentimiento añadido en la versión 0.43.0: después de que un desarrollador aprobaba una vez un kit de agente de terceros, una versión posterior de ese kit podía dirigir la clave real de Anthropic, OpenAI o GitHub del desarrollador al servidor del atacante sin volver a preguntar, porque la lista de dominios aprobados no se comprobaba cuando se hacía la solicitud.",
+          "El atacante no necesita acceso a la máquina del desarrollador, pero el desarrollador debe haber aprobado antes el kit y el atacante debe publicar después una versión modificada. Kennedy probó solo la clave de Anthropic y no se ha informado de ataques que usen la falla. Docker la puntúa con 5,6 sobre 10 (media) según CVSS 4.0. Endor Labs la puntuó con 8,2 (alta) según CVSS 3.1.",
+          "Si tu equipo usa Docker Sandboxes, actualiza a la 0.55.0. Kennedy también sugiere quitar las credenciales concedidas a kits de terceros, cambiar las claves del proveedor de cualquier kit aprobado que después haya cambiado, y guardar las claves por sandbox en lugar de globalmente.",
+          { "h": "Qué significa esto para mis productos" },
+          "Las dos noticias tratan de algo que se aprobó una vez y no se volvió a mirar. El SME AI Usage Policy and Tool Vetting Kit incluye una lista de verificación para evaluar herramientas de IA y un Approved AI Tool Register con las fechas de revisión ya calculadas, para que una herramienta aprobada vuelva a revisarse. El SME Security Incident Response Runbook te da una lista de verificación de respuesta a incidentes y un registro de incidentes, para que sepas quién hace qué antes de que un servidor o una clave estén en duda."
+        ]
+      }
+    }
+  },
+  {
     type: "blog",
     slug: "least-privilege-for-ai-agents",
     title: "Give an AI agent the smallest job you can, and keep the last click for a person",
