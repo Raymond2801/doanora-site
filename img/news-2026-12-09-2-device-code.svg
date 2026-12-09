@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+<rect x="60" y="45" width="130" height="215" rx="22" fill="#f6f1ea" stroke="#241208" stroke-width="6"/>
+<circle cx="90" cy="130" r="10" fill="#28616c"/><circle cx="125" cy="130" r="10" fill="#28616c"/><circle cx="160" cy="130" r="10" fill="#28616c"/>
+<rect x="85" y="175" width="80" height="34" rx="12" fill="#7fbb9e" stroke="#28616c" stroke-width="4"/>
+<line x1="210" y1="150" x2="285" y2="150" stroke="#857261" stroke-width="6" stroke-dasharray="8 8"/>
+<circle cx="345" cy="150" r="42" fill="#c06c47" fill-opacity="0.3" stroke="#c06c47" stroke-width="10"/>
+<path d="M387 150 L480 150 M450 150 L450 180 M478 150 L478 188" fill="none" stroke="#c06c47" stroke-width="10" stroke-linecap="round"/>
+<line x1="500" y1="150" x2="550" y2="150" stroke="#857261" stroke-width="6" stroke-dasharray="8 8"/>
+<rect x="580" y="85" width="120" height="90" rx="12" fill="#b7410e" fill-opacity="0.3" stroke="#b7410e" stroke-width="8"/>
+<path d="M562 200 L718 200" stroke="#b7410e" stroke-width="10" stroke-linecap="round"/>
+<path d="M640 108 L640 152 M618 130 L662 130" stroke="#b7410e" stroke-width="10" stroke-linecap="round"/>
+</svg>

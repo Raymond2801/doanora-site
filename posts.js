@@ -37,6 +37,115 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "news",
+    slug: "news-2026-12-09",
+    title: "AI & ICT security news: week ending 9 Dec 2026",
+    date: "2026-12-09",
+    tag: "Weekly digest",
+    summary: "A top-severity TeamViewer flaw that needs an update now, a Microsoft 365 sign-in code scam that survives a password reset, and an exploited Exchange Server flaw with a stopgap instead of a patch.",
+    body: [
+      "Three stories to act on this week. A popular remote support tool needs updating, a phishing campaign uses a real Microsoft sign-in page against its victims, and businesses that run their own Exchange mail server have a flaw to contain.",
+      { "h": "TeamViewer: update now to close a flaw rated 10 out of 10" },
+      {
+        "fig": "img/news-2026-12-09-1-remote-desktop.svg", "size": [760, 300],
+        "alt": "A computer screen with a pointer, a warning triangle and a shield with a tick"
+      },
+      "On 7 December TeamViewer released updates for a chain of flaws tracked as CVE-2026-125690, with a severity score of 10.0, the highest possible. It could let an attacker run code on a device over the network, and according to Bitdefender it needs no login and no action from the user. It affects the TeamViewer Remote, Tensor and ONE clients. TeamViewer says DEX, Frontline and Engage are not affected, and that it has no indication the flaw has been exploited. The security firm watchTowr says it reproduced the flaw and that some preconditions exist for targeted attacks, without saying what they are.",
+      "For Windows, macOS and Linux, the fixed version is 15.84.7. Mobile apps and older releases have their own fixed builds. TeamViewer has also limited unpatched devices so they accept connections only from partners that have connected before, and says this does not replace the update. List every computer that has TeamViewer, including the portable and QuickSupport copies someone ran once for help, then update them or remove the ones you no longer need. If you cannot update a device yet, stop the TeamViewer application and service on it.",
+      { "h": "Microsoft 365: a code scam that keeps working after you reset the password" },
+      {
+        "fig": "img/news-2026-12-09-2-device-code.svg", "size": [760, 300],
+        "alt": "A phone showing an approve button, a key and a new laptop with a plus sign"
+      },
+      "Huntress, as reported by Help Net Security, found that in November a phishing campaign registered 468 attacker-controlled devices in the Microsoft work accounts of 305 organisations. It abuses device code sign-in, a real Microsoft method meant for things like smart TVs and printers. One lure posed as a non-disclosure agreement protected by Adobe. The victim typed a code into a genuine Microsoft page and approved it, which handed the attacker access to the account.",
+      "The attacker then added their own device to the company's Microsoft directory (Entra ID). That device keeps its access even after the password is reset. Tell staff never to enter a sign-in code that arrived in an email, document or message from someone else. Ask whoever manages your Microsoft 365 to look for devices nobody recognises, especially names starting with MH- followed by 16 letters and numbers. For an affected account, delete the device, end all sign-in sessions and reset the credentials. Limit who can register devices, and if your plan includes Entra ID P1 or higher, block device code sign-in where you do not need it.",
+      { "h": "Exchange Server: an email flaw is being exploited and the fix is still to come" },
+      {
+        "fig": "img/news-2026-12-09-3-webmail-server.svg", "size": [760, 300],
+        "alt": "An envelope, a browser window with code brackets and a stack of servers"
+      },
+      "Microsoft has warned that attackers are exploiting CVE-2026-145693 in Exchange Server installed on a company's own equipment, and CISA has added it to its list of exploited flaws. An attacker sends a crafted email, and if the user opens it in Outlook Web Access and certain conditions are met, a script can run in the browser and read or send mail as that user. Exchange Online, the Microsoft 365 version, is not affected. Exchange Server Subscription Edition is affected, and so are Exchange 2016 and 2019, which are out of support and which Microsoft says should be considered permanently vulnerable.",
+      "SecurityWeek and IT-Connect report that the December updates did not include a fix. The stopgap is the same mitigation Microsoft issued for an earlier flaw, CVE-2026-42897. The Exchange Emergency Mitigation Service applies it automatically on Subscription Edition servers that have the service switched on and the June 2026 update or later, and Microsoft's mitigation tool can apply it by hand. It does not protect people who use Internet Explorer or Edge in IE mode. If you run your own Exchange server, ask your IT provider this week to confirm in writing that the mitigation is active, and check Microsoft's advisory for a patch.",
+      { "h": "What this means for my products" },
+      "The SME Security Incident Response Runbook includes first steps for a compromised account and for phishing, plus an incident log. The SME Security Awareness Poster Pack has 12 plain-English posters, including phishing, multi-factor authentication and software updates. If you want to check where your patching and sign-in protection stand, the SME Essential Eight Quick-Start Kit has a self-assessment workbook and a 90-day plan to close the gaps."
+    ],
+    sources: [
+      { "title": "Help Net Security: TeamViewer fixes critical vulnerability chain, update quickly (CVE-2026-125690)", "url": "https://www.helpnetsecurity.com/2026/12/08/teamviewer-fixes-critical-vulnerability-chain-update-quickly-cve-2026-125690/" },
+      { "title": "Bitdefender: Critical Remote Code Execution Chain in TeamViewer Clients", "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-critical-rce-chain-in-teamviewer-clients-cve-2026-125690" },
+      { "title": "The Hacker News: TeamViewer Warns of Critical CVSS 10.0 Flaw", "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" },
+      { "title": "Help Net Security: Hackers plant rogue devices in Microsoft Entra ID across 305 organizations", "url": "https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/" },
+      { "title": "eSecurity Planet: Microsoft 365 Device Code Phishing Campaign Hits 305 Organizations", "url": "https://www.esecurityplanet.com/threats/news-microsoft-365-device-code-phishing-305-organizations/" },
+      { "title": "IT Pro: Microsoft 365 device-code phishing campaign hits hundreds of organizations", "url": "https://itpro.com/cyber-resilience/phishing/microsoft-365-device-code-phishing-campaign-hits-hundreds-of-organizations" },
+      { "title": "Help Net Security: Exchange Server OWA zero-day exploited via crafted emails (CVE-2026-145693)", "url": "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/" },
+      { "title": "SecurityWeek: Microsoft's December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day", "url": "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/" },
+      { "title": "IT-Connect: December 2026 Patch Tuesday, Exchange zero-day still unpatched", "url": "https://www.it-connect.tech/december-2026-patch-tuesday-1327-flaws-fixed-but-exchanges-zero-day-is-still-unpatched/" }
+    ],
+    tr: {
+      vi: {
+        title: "Tin AI và an ninh ICT: tuần kết thúc ngày 9/12/2026",
+        tag: "Bản tin tuần",
+        summary: "Một lỗ hổng TeamViewer ở mức nghiêm trọng cao nhất cần cập nhật ngay, chiêu lừa nhập mã đăng nhập Microsoft 365 vẫn còn tác dụng sau khi đổi mật khẩu, và một lỗ hổng Exchange Server đang bị khai thác mà mới chỉ có biện pháp tạm.",
+        body: [
+          "Ba tin cần hành động trong tuần này. Một công cụ hỗ trợ từ xa phổ biến cần được cập nhật, một chiến dịch lừa đảo dùng chính trang đăng nhập thật của Microsoft để hại nạn nhân, và các doanh nghiệp tự chạy máy chủ thư Exchange có một lỗ hổng phải chặn.",
+          { "h": "TeamViewer: cập nhật ngay để vá lỗ hổng được chấm 10 trên 10" },
+          {
+            "fig": "img/news-2026-12-09-1-remote-desktop.svg", "size": [760, 300],
+            "alt": "Màn hình máy tính có con trỏ, một tam giác cảnh báo và một chiếc khiên có dấu tích"
+          },
+          "Ngày 7/12, TeamViewer phát hành bản cập nhật cho một chuỗi lỗ hổng mang mã CVE-2026-125690, điểm nghiêm trọng 10.0, mức cao nhất. Nó có thể cho kẻ tấn công chạy mã trên thiết bị qua mạng, và theo Bitdefender thì không cần đăng nhập, cũng không cần người dùng làm gì. Lỗ hổng ảnh hưởng tới các ứng dụng TeamViewer Remote, Tensor và ONE. TeamViewer cho biết DEX, Frontline và Engage không bị ảnh hưởng, và họ không có dấu hiệu nào cho thấy lỗ hổng đã bị khai thác. Công ty bảo mật watchTowr nói họ đã tái hiện được lỗ hổng và có một số điều kiện tiên quyết cho tấn công có chủ đích, nhưng không nói đó là gì.",
+          "Trên Windows, macOS và Linux, phiên bản đã vá là 15.84.7. Ứng dụng di động và các bản cũ có bản vá riêng. TeamViewer cũng đã giới hạn các thiết bị chưa vá để chúng chỉ nhận kết nối từ những đối tác từng kết nối trước đó, và nói rằng việc này không thay thế được cập nhật. Bạn hãy liệt kê mọi máy có TeamViewer, kể cả bản portable và QuickSupport ai đó từng chạy một lần để được hỗ trợ, rồi cập nhật, hoặc gỡ những bản không còn cần. Nếu chưa cập nhật được một thiết bị, hãy tắt ứng dụng và dịch vụ TeamViewer trên máy đó.",
+          { "h": "Microsoft 365: chiêu lừa nhập mã vẫn còn tác dụng sau khi bạn đổi mật khẩu" },
+          {
+            "fig": "img/news-2026-12-09-2-device-code.svg", "size": [760, 300],
+            "alt": "Điện thoại có nút chấp thuận, một chiếc chìa khóa và một máy tính xách tay mới có dấu cộng"
+          },
+          "Theo Huntress, được Help Net Security đưa tin, trong tháng 11 một chiến dịch lừa đảo đã đăng ký 468 thiết bị do kẻ tấn công kiểm soát vào tài khoản công việc Microsoft của 305 tổ chức. Nó lợi dụng kiểu đăng nhập bằng mã thiết bị (device code), một phương thức thật của Microsoft dành cho những thứ như TV thông minh và máy in. Một mồi nhử giả làm thỏa thuận bảo mật được Adobe bảo vệ. Nạn nhân gõ một mã vào trang Microsoft thật và chấp thuận, thế là trao cho kẻ tấn công quyền vào tài khoản.",
+          "Sau đó kẻ tấn công thêm thiết bị của chính chúng vào danh bạ Microsoft của công ty (Entra ID). Thiết bị đó vẫn giữ quyền truy cập kể cả sau khi mật khẩu đã được đặt lại. Hãy dặn nhân viên không bao giờ nhập mã đăng nhập được gửi tới qua email, tài liệu hay tin nhắn của người khác. Nhờ người quản lý Microsoft 365 của bạn tìm các thiết bị không ai nhận ra, nhất là tên bắt đầu bằng MH- theo sau là 16 chữ cái và chữ số. Với tài khoản bị ảnh hưởng, hãy xóa thiết bị, đóng mọi phiên đăng nhập và đặt lại thông tin xác thực. Giới hạn ai được đăng ký thiết bị, và nếu gói của bạn có Entra ID P1 trở lên, hãy chặn đăng nhập bằng mã thiết bị ở nơi không cần.",
+          { "h": "Exchange Server: một lỗ hổng qua email đang bị khai thác, bản vá vẫn chưa có" },
+          {
+            "fig": "img/news-2026-12-09-3-webmail-server.svg", "size": [760, 300],
+            "alt": "Một phong bì, một cửa sổ trình duyệt có ký hiệu mã và một chồng máy chủ"
+          },
+          "Microsoft cảnh báo kẻ tấn công đang khai thác CVE-2026-145693 trên Exchange Server cài ở máy chủ riêng của doanh nghiệp, và CISA đã đưa nó vào danh sách lỗ hổng đang bị khai thác. Kẻ tấn công gửi một email được dựng sẵn, nếu người dùng mở nó trong Outlook Web Access và một số điều kiện được đáp ứng, một đoạn mã có thể chạy trong trình duyệt để đọc hoặc gửi thư dưới danh nghĩa người đó. Exchange Online, bản trong Microsoft 365, không bị ảnh hưởng. Exchange Server Subscription Edition bị ảnh hưởng, Exchange 2016 và 2019 cũng vậy, hai bản này đã hết hỗ trợ và Microsoft nói nên coi là dễ bị tấn công vĩnh viễn.",
+          "SecurityWeek và IT-Connect đưa tin rằng các bản cập nhật tháng 12 chưa có bản sửa. Biện pháp tạm là đúng biện pháp giảm thiểu Microsoft từng đưa ra cho một lỗ hổng trước đó, CVE-2026-42897. Dịch vụ Exchange Emergency Mitigation Service tự áp dụng nó trên máy chủ Subscription Edition đã bật dịch vụ này và có bản cập nhật tháng 6/2026 trở lên, còn công cụ giảm thiểu của Microsoft cho phép áp dụng bằng tay. Nó không bảo vệ người dùng Internet Explorer hoặc Edge ở chế độ IE. Nếu bạn tự chạy máy chủ Exchange, ngay trong tuần này hãy yêu cầu đơn vị IT xác nhận bằng văn bản rằng biện pháp này đang hoạt động, và theo dõi thông báo của Microsoft để chờ bản vá.",
+          { "h": "Điều này liên quan gì đến sản phẩm của tôi" },
+          "SME Security Incident Response Runbook có các bước đầu tiên cho trường hợp tài khoản bị chiếm và lừa đảo, cùng một sổ ghi sự cố. SME Security Awareness Poster Pack có 12 áp phích viết dễ hiểu, trong đó có lừa đảo, xác thực nhiều lớp và cập nhật phần mềm. Nếu bạn muốn biết việc vá lỗi và bảo vệ đăng nhập của mình đang ở đâu, SME Essential Eight Quick-Start Kit có bảng tự đánh giá và kế hoạch 90 ngày để lấp các khoảng trống."
+        ]
+      },
+      es: {
+        title: "Noticias de IA y seguridad TIC: semana hasta el 9 de diciembre de 2026",
+        tag: "Resumen semanal",
+        summary: "Un fallo de TeamViewer de máxima gravedad que exige actualizar ya, una estafa con códigos de inicio de sesión de Microsoft 365 que sobrevive al cambio de contraseña, y un fallo explotado en Exchange Server con una medida provisional en lugar de un parche.",
+        body: [
+          "Tres noticias que piden actuar esta semana. Una herramienta popular de soporte remoto necesita actualizarse, una campaña de phishing usa una página real de inicio de sesión de Microsoft contra sus víctimas, y las empresas que gestionan su propio servidor de correo Exchange tienen un fallo que contener.",
+          { "h": "TeamViewer: actualiza ya para cerrar un fallo calificado con 10 sobre 10" },
+          {
+            "fig": "img/news-2026-12-09-1-remote-desktop.svg", "size": [760, 300],
+            "alt": "Una pantalla de ordenador con un puntero, un triángulo de advertencia y un escudo con una marca de verificación"
+          },
+          "El 7 de diciembre TeamViewer publicó actualizaciones para una cadena de fallos identificada como CVE-2026-125690, con una puntuación de gravedad de 10.0, la más alta posible. Podría permitir a un atacante ejecutar código en un dispositivo a través de la red y, según Bitdefender, no requiere iniciar sesión ni ninguna acción del usuario. Afecta a los clientes TeamViewer Remote, Tensor y ONE. TeamViewer dice que DEX, Frontline y Engage no están afectados, y que no tiene indicios de que el fallo se haya explotado. La firma de seguridad watchTowr afirma que reprodujo el fallo y que existen algunas condiciones previas para ataques dirigidos, sin decir cuáles son.",
+          "Para Windows, macOS y Linux, la versión corregida es la 15.84.7. Las aplicaciones móviles y las versiones antiguas tienen sus propias compilaciones corregidas. TeamViewer también ha limitado los dispositivos sin parche para que solo acepten conexiones de interlocutores que ya se habían conectado antes, y dice que esto no sustituye a la actualización. Haz una lista de todos los equipos que tienen TeamViewer, incluidas las copias portátiles y de QuickSupport que alguien ejecutó una vez para recibir ayuda, y actualízalos o elimina las que ya no necesites. Si aún no puedes actualizar un dispositivo, detén la aplicación y el servicio de TeamViewer en él.",
+          { "h": "Microsoft 365: una estafa con códigos que sigue funcionando después de cambiar la contraseña" },
+          {
+            "fig": "img/news-2026-12-09-2-device-code.svg", "size": [760, 300],
+            "alt": "Un teléfono con un botón para aprobar, una llave y un portátil nuevo con un signo más"
+          },
+          "Huntress, según informó Help Net Security, descubrió que en noviembre una campaña de phishing registró 468 dispositivos controlados por atacantes en las cuentas de trabajo de Microsoft de 305 organizaciones. Abusa del inicio de sesión con código de dispositivo, un método real de Microsoft pensado para cosas como televisores inteligentes e impresoras. Uno de los señuelos se hacía pasar por un acuerdo de confidencialidad protegido por Adobe. La víctima escribía un código en una página auténtica de Microsoft y lo aprobaba, con lo que entregaba al atacante el acceso a la cuenta.",
+          "Después el atacante añadía su propio dispositivo al directorio de Microsoft de la empresa (Entra ID). Ese dispositivo conserva el acceso incluso después de restablecer la contraseña. Indica a tu personal que nunca introduzca un código de inicio de sesión que haya llegado en un correo, documento o mensaje de otra persona. Pide a quien gestione tu Microsoft 365 que busque dispositivos que nadie reconozca, sobre todo nombres que empiecen por MH- seguidos de 16 letras y números. En una cuenta afectada, elimina el dispositivo, cierra todas las sesiones y restablece las credenciales. Limita quién puede registrar dispositivos y, si tu plan incluye Entra ID P1 o superior, bloquea el inicio de sesión con código de dispositivo donde no lo necesites.",
+          { "h": "Exchange Server: se está explotando un fallo por correo y la corrección aún no llega" },
+          {
+            "fig": "img/news-2026-12-09-3-webmail-server.svg", "size": [760, 300],
+            "alt": "Un sobre, una ventana de navegador con símbolos de código y una pila de servidores"
+          },
+          "Microsoft ha advertido que los atacantes están explotando CVE-2026-145693 en Exchange Server instalado en equipos propios de las empresas, y CISA lo ha añadido a su lista de fallos explotados. Un atacante envía un correo manipulado y, si el usuario lo abre en Outlook Web Access y se cumplen ciertas condiciones, un script puede ejecutarse en el navegador y leer o enviar correo como ese usuario. Exchange Online, la versión de Microsoft 365, no está afectado. Exchange Server Subscription Edition sí lo está, igual que Exchange 2016 y 2019, que ya no tienen soporte y que, según Microsoft, deben considerarse vulnerables de forma permanente.",
+          "SecurityWeek e IT-Connect informan de que las actualizaciones de diciembre no incluyeron una corrección. La medida provisional es la misma mitigación que Microsoft publicó para un fallo anterior, CVE-2026-42897. El servicio Exchange Emergency Mitigation Service la aplica automáticamente en los servidores Subscription Edition que tengan el servicio activado y la actualización de junio de 2026 o posterior, y la herramienta de mitigación de Microsoft permite aplicarla a mano. No protege a quienes usan Internet Explorer o Edge en modo IE. Si gestionas tu propio servidor Exchange, pide esta semana a tu proveedor de TI que confirme por escrito que la mitigación está activa, y revisa el aviso de Microsoft para saber cuándo hay parche.",
+          { "h": "Qué significa esto para mis productos" },
+          "SME Security Incident Response Runbook incluye los primeros pasos ante una cuenta comprometida y ante el phishing, además de un registro de incidentes. SME Security Awareness Poster Pack tiene 12 carteles en lenguaje sencillo, entre ellos phishing, autenticación multifactor y actualizaciones de software. Si quieres comprobar en qué punto están tus parches y la protección de los inicios de sesión, SME Essential Eight Quick-Start Kit tiene un libro de autoevaluación y un plan de 90 días para cerrar las brechas."
+        ]
+      }
+    }
+  },
+  {
     type: "blog",
     slug: "essential-eight-start-at-level-one",
     title: "The Essential Eight has levels, and a small business only needs to start at one",
