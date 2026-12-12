@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does AI learn? | Wonder | Raymond Doan</title>
+<meta name="description" content="AI isn&#x27;t given ready-made rules: it looks at lots of examples with answers, makes a guess, measures how wrong it was, then nudges millions of tiny “knobs” inside itself, again and again, until it gets even new examples right.">
+<link rel="canonical" href="https://doanora.com/kids/en/tech/how-does-ai-learn.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/cong-nghe/ai-hoc-nhu-the-nao.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/tech/how-does-ai-learn.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 8-16, warm and direct
+   IDEA a page of doanora.com/kids/: the site's own header, palette and type, rounder and larger
+   PICTURE watercolour classroom with an empty chalkboard and a table of cat and dog picture cards;
+   five chalk scenes: rules vs examples, pixels as numbers, a network of knobs, guess-measure-adjust, new and unseen animals;
+   the lab trains a real one-neuron classifier (logistic regression) on cats and dogs
+   COLOUR cream #f6f1ea ground, brown ink #241208, terracotta #b7410e accent, teal #28616c, mint #7fbb9e, chalk #f4f1e8
+   TYPE Hanken Grotesk + IBM Plex Sans, IBM Plex Mono for numbers
+   LAYOUT laptop: title and answer across the top, scene 62% left, step card right; phone: stacked, scene first */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab svg{border-radius:14px}
+.read{grid-template-columns:repeat(4,minmax(0,1fr))}
+.read strong{font-size:clamp(20px,2vw,26px)}
+@media(max-width:1100px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lab svg{max-width:none}}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px}
+.replay{top:auto;bottom:12px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+
+.chalk{fill:#f4f1e8;font-family:'Hanken Grotesk',sans-serif;font-weight:700}
+.chk{stroke:#f4f1e8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lab .plot{cursor:crosshair}
+.knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.knobs div{background:var(--surface);border-radius:14px;padding:8px;text-align:center;font-size:14px;color:var(--muted)}
+.knobs svg{width:56px;height:56px;display:block;margin:0 auto 2px}
+.knobs b{display:block;font:500 15px 'IBM Plex Mono',monospace;color:var(--fg)}
+.lab .row .btn{font-size:16px;min-height:48px;padding:0 16px}
+.addrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:15px;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub" data-i="sub">AI systems · Security</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html" data-i="nStart">Start</a>
+      <a href="../../../products.html" data-i="nProd">Products</a>
+      <a href="../../../blog.html" data-i="nBlog">Blog</a>
+      <a href="../../../arcade.html" data-i="nArc">Arcade</a>
+      <a href="../index.html" aria-current="page" data-i="nKids">Wonder</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">EN</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></a>
+    <a href="../nature/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Nature</span></a>
+    <a href="../body/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Body</span></a>
+    <a href="../space/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Space</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tech</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i="nKids">Wonder</a> › <a href="index.html" data-i="kTech">Tech</a> › <span data-i="title">How does AI learn?</span></div>
+  <div class="top">
+    <div>
+      <h1 data-i="title">How does AI learn?</h1>
+      <div class="meta"><span class="chip" data-i="age">Ages 8–16</span><span class="chip" data-i="time">7 min read</span><span class="chip" data-i="kTech">Tech</span></div>
+      <div class="lvl"><small data-i="lvlL">Reading level</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true" data-i="lvB">Basic 8–11</button><button type="button" data-lv="a" aria-pressed="false" data-i="lvA">Advanced 12–16</button></div></div>
+    </div>
+    <p class="ans"><b data-i="ansL">The one-line answer</b><span data-i="ans">AI isn&#x27;t given ready-made rules: it looks at lots of examples with answers, makes a guess, measures how wrong it was, then nudges millions of tiny “knobs” inside itself, again and again, until it gets even new examples right.</span></p>
+  </div>
+
+  <section class="stage" aria-label="How does AI learn?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Chalkboard animation: a machine learns to tell cat photos from dog photos">
+
+        <defs>
+          <symbol id="icat" viewBox="0 0 60 60"><path d="M13 28 L16 7 L28 18 Z M47 28 L44 7 L32 18 Z" fill="currentColor"/><circle cx="30" cy="35" r="18" fill="currentColor"/><path d="M17 15 L19 10 L24 17Z M43 15 L41 10 L36 17Z" fill="#e7a3a0"/><circle cx="23" cy="32" r="2.8" fill="#241208"/><circle cx="37" cy="32" r="2.8" fill="#241208"/><path d="M27.5 39 h5 l-2.5 3z" fill="#d9776b"/><path d="M8 38 L21 40 M8 44 L21 42 M52 38 L39 40 M52 44 L39 42" stroke="#241208" stroke-width="1" stroke-opacity=".6"/></symbol>
+          <symbol id="idog" viewBox="0 0 60 60"><ellipse cx="13" cy="31" rx="7" ry="14" fill="#7a4a2c"/><ellipse cx="47" cy="31" rx="7" ry="14" fill="#7a4a2c"/><circle cx="30" cy="30" r="17" fill="currentColor"/><ellipse cx="30" cy="42" rx="11" ry="8" fill="#f3e6d4"/><ellipse cx="30" cy="38" rx="4.5" ry="3.2" fill="#241208"/><circle cx="23" cy="27" r="2.8" fill="#241208"/><circle cx="37" cy="27" r="2.8" fill="#241208"/><path d="M30 41 v4 M26 46 q4 3 8 0" stroke="#241208" stroke-width="1.4" fill="none"/></symbol>
+          <symbol id="ifox" viewBox="0 0 60 60"><path d="M11 28 L13 3 L27 17 Z M49 28 L47 3 L33 17 Z" fill="currentColor"/><path d="M8 24 Q30 10 52 24 L30 56 Z" fill="currentColor"/><path d="M16 30 Q24 34 30 33 Q36 34 44 30 L30 56Z" fill="#fff8ee"/><circle cx="23" cy="28" r="2.6" fill="#241208"/><circle cx="37" cy="28" r="2.6" fill="#241208"/><circle cx="30" cy="53" r="2.8" fill="#241208"/></symbol>
+
+          <filter id="chalkF"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+        </defs>
+        <image href="../../assets/img/ai-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+        <g filter="url(#chalkF)">
+        <g class="sg g1">
+          <text class="chalk" x="282" y="56" font-size="18" data-i="a1L">Way 1: write rules</text>
+          <text class="chalk" x="496" y="56" font-size="18" data-i="a1R">Way 2: learn from examples</text>
+          <line class="chk" x1="480" y1="40" x2="480" y2="196" stroke-width="2" stroke-dasharray="4 6"/>
+          <g id="a1rules"></g>
+        </g>
+        <g class="sg g2">
+          <g id="a2pix"></g>
+          <use href="#icat" id="a2icon" x="282" y="36" width="140" height="140" color="#e8a25a"/>
+          <path class="chk" d="M432 106 h14 m-6 -6 l6 6 l-6 6" stroke-width="2.5"/>
+          <g id="a2num" class="mono" font-size="10.5" fill="#f4f1e8"></g>
+          <rect id="a2hi1" width="14" height="14" fill="none" stroke="#ffd77a" stroke-width="2.5"/>
+          <rect id="a2hi2" width="24" height="14" rx="3" fill="none" stroke="#ffd77a" stroke-width="2"/>
+          <text class="chalk" x="282" y="198" font-size="16" data-i="a2L">Picture = grid of numbers</text>
+        </g>
+        <g class="sg g3">
+          <g id="a3edges"></g>
+          <g id="a3sig"></g>
+          <g id="a3nodes"></g>
+          <rect x="268" y="94" width="40" height="46" rx="5" fill="#fffaf6"/>
+          <use href="#icat" x="270" y="98" width="36" height="36" color="#e8a25a"/>
+          <text class="chalk" x="330" y="34" font-size="14" text-anchor="middle" data-i="a3in">In</text>
+          <text class="chalk" x="470" y="34" font-size="14" text-anchor="middle" data-i="a3hid">Hidden layer</text>
+          <text class="chalk" x="610" y="34" font-size="14" text-anchor="middle" data-i="a3out">Out</text>
+          <text class="chalk" x="634" y="95" font-size="16" data-i="cat">cat</text>
+          <text class="chalk" x="634" y="155" font-size="16" data-i="dog">dog</text>
+          <g id="a3dials"></g>
+          <text class="chalk" x="400" y="204" font-size="13" text-anchor="middle" fill-opacity=".85" data-i="knob">knob</text>
+        </g>
+        <g class="sg g4">
+          <rect x="282" y="40" width="50" height="60" rx="6" fill="#fffaf6"/>
+          <use href="#icat" x="285" y="46" width="44" height="44" color="#e8a25a"/>
+          <text class="chalk" x="345" y="62" font-size="14" data-i="cat">cat</text>
+          <text class="chalk" x="345" y="92" font-size="14" data-i="dog">dog</text>
+          <rect class="chk" x="384" y="50" width="82" height="16" rx="4" stroke-width="1.5"/>
+          <rect class="chk" x="384" y="80" width="82" height="16" rx="4" stroke-width="1.5"/>
+          <rect id="a4bc" x="384" y="50" width="0" height="16" rx="4" fill="#e8a25a"/>
+          <rect id="a4bd" x="384" y="80" width="0" height="16" rx="4" fill="#7fbb9e"/>
+          <text id="a4pc" class="chalk mono" x="472" y="63" font-size="12"></text>
+          <text id="a4pd" class="chalk mono" x="472" y="93" font-size="12"></text>
+          <text class="chalk" x="282" y="128" font-size="15" data-i="a4ans">Answer: cat</text>
+          <text id="a4v" x="440" y="130" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="26"></text>
+          <text id="a4ep" class="chalk" x="282" y="196" font-size="14"></text>
+          <g id="a4dials"></g>
+          <text class="chalk" x="506" y="52" font-size="15" data-i="a4loss">How wrong</text>
+          <path class="chk" d="M506 62 V186 H700" stroke-width="2"/>
+          <path id="a4curve" class="chk" d="" stroke="#ffd77a" stroke-width="3"/>
+          <circle id="a4dot" r="5" fill="#ffd77a"/>
+        </g>
+        <g class="sg g5">
+          <g id="a5c1"><rect x="0" y="0" width="50" height="60" rx="6" fill="#fffaf6"/><use href="#icat" x="3" y="6" width="44" height="44" color="#3a3430"/></g>
+          <g id="a5c2"><rect x="0" y="0" width="50" height="60" rx="6" fill="#fffaf6"/><use href="#ifox" x="3" y="6" width="44" height="44" color="#e0702e"/></g>
+          <g id="a5n1" opacity="0"><path class="chk" d="M344 70 h22 m-6 -6 l6 6 l-6 6 M414 70 h22 m-6 -6 l6 6 l-6 6" stroke-width="2.5"/><circle class="chk" cx="380" cy="60" r="5" stroke-width="2"/><circle class="chk" cx="380" cy="80" r="5" stroke-width="2"/><circle class="chk" cx="402" cy="70" r="5" stroke-width="2"/><path class="chk" d="M385 60 L397 70 M385 80 L397 70" stroke-width="1.5"/></g>
+          <g id="a5n2" opacity="0"><path class="chk" d="M344 150 h22 m-6 -6 l6 6 l-6 6 M414 150 h22 m-6 -6 l6 6 l-6 6" stroke-width="2.5"/><circle class="chk" cx="380" cy="140" r="5" stroke-width="2"/><circle class="chk" cx="380" cy="160" r="5" stroke-width="2"/><circle class="chk" cx="402" cy="150" r="5" stroke-width="2"/><path class="chk" d="M385 140 L397 150 M385 160 L397 150" stroke-width="1.5"/></g>
+          <text id="a5o1" class="chalk" x="446" y="77" font-size="20" opacity="0"></text>
+          <text id="a5o2" class="chalk" x="446" y="157" font-size="20" opacity="0"></text>
+          <text id="a5l1" class="chalk" x="282" y="38" font-size="12" fill-opacity=".85" data-i="a5new" opacity="0">never seen</text>
+          <text id="a5w" x="282" y="200" font-family="Hanken Grotesk,sans-serif" font-weight="700" font-size="15" fill="#ffd77a" data-i="a5warn" opacity="0">Never learned about foxes, but still guesses confidently!</text>
+        </g>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button" data-i="replay">Replay</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b data-i="factL">Did you know?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button" data-i="prev">Back</button><button class="btn" id="next" type="button" data-i="next">Next</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2 data-i="labH">Try it: teach a machine cats from dogs</h2>
+      <p data-i="labP">Each dot is an animal: weight across, snout length up. This machine has only three knobs, so it can only draw a straight line. Press Learn and it guesses, measures how wrong it is, and adjusts its own knobs. The orange area is where it thinks “cat”, the teal area “dog”. Watch the short-snouted dog: it is the tricky one.</p>
+      <details>
+        <summary data-i="homeH">Or play the “machine learning” game with friends</summary>
+        <ol class="how"><li data-i="h1">One friend is the “machine” and isn&#x27;t told the rule. Another friend makes up a secret rule, like “even numbers are YES”.</li><li data-i="h2">Read out examples with answers: “14: YES”, “7: NO”, “30: YES”…</li><li data-i="h3">After a few, the “machine” guesses before hearing the answer. A wrong guess means changing how it thinks.</li><li data-i="h4">Try numbers it has never heard. Then play again with only lopsided examples, like only small numbers, and see how the “machine” gets fooled.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Chart of weight and snout length for cats and dogs, with the machine&#x27;s dividing line" id="psvg">
+        <defs>
+          <symbol id="icat" viewBox="0 0 60 60"><path d="M13 28 L16 7 L28 18 Z M47 28 L44 7 L32 18 Z" fill="currentColor"/><circle cx="30" cy="35" r="18" fill="currentColor"/><path d="M17 15 L19 10 L24 17Z M43 15 L41 10 L36 17Z" fill="#e7a3a0"/><circle cx="23" cy="32" r="2.8" fill="#241208"/><circle cx="37" cy="32" r="2.8" fill="#241208"/><path d="M27.5 39 h5 l-2.5 3z" fill="#d9776b"/><path d="M8 38 L21 40 M8 44 L21 42 M52 38 L39 40 M52 44 L39 42" stroke="#241208" stroke-width="1" stroke-opacity=".6"/></symbol>
+          <symbol id="idog" viewBox="0 0 60 60"><ellipse cx="13" cy="31" rx="7" ry="14" fill="#7a4a2c"/><ellipse cx="47" cy="31" rx="7" ry="14" fill="#7a4a2c"/><circle cx="30" cy="30" r="17" fill="currentColor"/><ellipse cx="30" cy="42" rx="11" ry="8" fill="#f3e6d4"/><ellipse cx="30" cy="38" rx="4.5" ry="3.2" fill="#241208"/><circle cx="23" cy="27" r="2.8" fill="#241208"/><circle cx="37" cy="27" r="2.8" fill="#241208"/><path d="M30 41 v4 M26 46 q4 3 8 0" stroke="#241208" stroke-width="1.4" fill="none"/></symbol>
+          <symbol id="ifox" viewBox="0 0 60 60"><path d="M11 28 L13 3 L27 17 Z M49 28 L47 3 L33 17 Z" fill="currentColor"/><path d="M8 24 Q30 10 52 24 L30 56 Z" fill="currentColor"/><path d="M16 30 Q24 34 30 33 Q36 34 44 30 L30 56Z" fill="#fff8ee"/><circle cx="23" cy="28" r="2.6" fill="#241208"/><circle cx="37" cy="28" r="2.6" fill="#241208"/><circle cx="30" cy="53" r="2.8" fill="#241208"/></symbol>
+<clipPath id="plotC"><rect x="56" y="16" width="568" height="240"/></clipPath></defs>
+        <rect width="640" height="300" fill="#fffaf6"/>
+        <g id="pbg" clip-path="url(#plotC)"></g>
+        <line id="pline" clip-path="url(#plotC)" stroke="#241208" stroke-width="3" stroke-dasharray="8 6"/>
+        <g id="paxes" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#6b5847"></g>
+        <text x="340" y="292" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="700" font-size="14" fill="#241208" data-i="axX">Weight (kg)</text>
+        <text transform="translate(16 136) rotate(-90)" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="700" font-size="14" fill="#241208" data-i="axY">Snout (cm)</text>
+        <g id="ppts"></g>
+        <rect class="plot" x="56" y="16" width="568" height="240" fill="transparent" id="phit"/>
+      </svg>
+      <div>
+        <div class="read">
+          <div><small data-i="rE">Rounds</small><strong id="re">0</strong></div>
+          <div><small data-i="rA">Correct</small><strong id="ra">–</strong></div>
+          <div><small data-i="rL">How wrong</small><strong id="rl">–</strong></div>
+          <div><small data-i="rN">Examples</small><strong id="rn">–</strong></div>
+        </div>
+        <div class="knobs" id="knobs"></div>
+        <div class="row"><button class="btn" id="learn" type="button" data-i="learn">Learn 1 round</button><button class="btn ghost" id="auto" type="button">Keep learning</button></div>
+        <div class="row" style="margin-top:10px"><button class="btn ghost" id="rand" type="button" data-i="reset">Random knobs</button><button class="btn ghost" id="test" type="button" data-i="test">Try a new animal</button></div>
+        <div class="addrow"><span data-i="addL">Click the chart to add an example:</span><div class="seg" role="group" id="addk"><button type="button" data-k="1" aria-pressed="true" data-i="cat">cat</button><button type="button" data-k="0" aria-pressed="false" data-i="dog">dog</button></div></div>
+        <p class="state" id="state"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2 data-i="quizH">Quick quiz</h2>
+    <p data-i="quizP">No scores. If you miss, read the hint and try again.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2 data-i="parH">For parents and teachers</h2>
+    <div class="cols">
+      <div class="box"><h3 data-i="p1H">A bit deeper</h3><p data-i="p1">This article describes supervised learning with neural networks. Each round the model predicts, a loss function measures the error, backpropagation works out the gradient of the loss for every weight, and gradient descent moves each weight a small step. The Try it lab is a single neuron (logistic regression) with two features and a bias, running for real in the browser; because it can only draw a straight line it can&#x27;t separate every animal, which is why real networks have many layers. Language models such as chatbots are pre-trained by predicting the next piece of text over huge amounts of writing, then fine-tuned with human feedback. They don&#x27;t look facts up like a dictionary, so they can “make up” answers that sound convincing.</p></div>
+      <div class="box"><h3 data-i="p2H">Questions to ask</h3><ul><li data-i="q1">If an AI only ever saw golden-haired dogs, what might it say about a black dog? Why?</li><li data-i="q2">How is memorising answers different from understanding a pattern? Do people ever do the same?</li><li data-i="q3">When a chatbot sounds very sure, how could we check whether it is right?</li></ul></div>
+      <div class="box"><h3 data-i="p3H">Related</h3><div class="rel"><a href="how-does-the-internet-send-a-message.html"><span data-i="r1">How does the internet send a message?</span><small data-i="r1n">read now</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn" href="how-does-the-internet-send-a-message.html" data-i="nextA">Previous: How does the internet send a message?</a>
+  <a class="btn ghost" href="../index.html" data-i="homeA">Back to Wonder home</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html" data-i="nStart">Start</a><a href="../../../products.html" data-i="nProd">Products</a><a href="../../../blog.html" data-i="nBlog">Blog</a><a href="../../../arcade.html" data-i="nArc">Arcade</a><a href="../index.html" data-i="nKids">Wonder</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"vi":{"sub":"Hệ thống AI · Bảo mật","nStart":"Trang chủ","nProd":"Sản phẩm","nBlog":"Blog","nArc":"Giải trí","nKids":"Thắc mắc","kHome":"Trang chủ","kTech":"Công nghệ","age":"8–16 tuổi","lvlL":"Mức đọc","lvB":"Cơ bản 8–11","lvA":"Nâng cao 12–16","ansL":"Trả lời một câu","replay":"Phát lại","factL":"Bạn có biết?","prev":"Lùi","next":"Tiếp","step":"Cảnh","quizH":"Đố vui","quizP":"Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.","parH":"Cho bố mẹ và thầy cô","p1H":"Nói kỹ hơn","p2H":"Câu hỏi để hỏi con","p3H":"Bài liên quan","soon":"sắp có","r1n":"đọc ngay","homeA":"Về trang chủ Thắc mắc","ok":"Chính xác!","sib":"internet-dua-tin-nhan-di-the-nao.html","title":"AI học như thế nào?","time":"7 phút đọc","ans":"AI không học bằng luật viết sẵn: nó xem rất nhiều ví dụ có đáp án, đoán thử, đo xem sai bao nhiêu, rồi tự chỉnh nhẹ hàng triệu “núm vặn” bên trong, lặp lại cho tới khi đoán đúng cả những ví dụ chưa từng thấy.","sceneAria":"Hình động trên bảng đen: máy học phân biệt ảnh mèo và chó","a1L":"Cách 1: viết luật","a1R":"Cách 2: học từ ví dụ","rules":["Tai nhọn → mèo?","Có ria → mèo?","Nhỏ con → mèo?"],"nope":"Chó cũng vậy!","cat":"mèo","dog":"chó","fox":"cáo","a2L":"Ảnh = lưới con số","a3in":"Vào","a3hid":"Lớp ẩn","a3out":"Ra","knob":"núm vặn","a4ans":"Đáp án: mèo","a4ep":"Lần học {e}","a4loss":"Mức sai","a5new":"chưa từng thấy","a5warn":"Chưa từng học về cáo, nhưng vẫn đoán rất tự tin!","labH":"Thử tự làm: dạy máy phân biệt mèo và chó","labP":"Mỗi chấm là một con vật: cân nặng theo chiều ngang, độ dài mõm theo chiều dọc. Máy này chỉ có ba núm vặn nên chỉ vẽ được một đường thẳng. Bấm Học để nó đoán, đo độ sai rồi tự chỉnh núm. Vùng cam là nơi máy nghĩ là mèo, vùng xanh là chó. Để ý chú chó mõm ngắn: đó là ví dụ khó.","homeH":"Hoặc chơi trò “máy học” cùng bạn bè","h1":"Một bạn làm “máy” và không được biết luật. Bạn kia nghĩ ra một luật bí mật, ví dụ “số chẵn là CÓ”.","h2":"Đọc từng ví dụ kèm đáp án: “14: CÓ”, “7: KHÔNG”, “30: CÓ”…","h3":"Sau vài ví dụ, “máy” đoán trước rồi mới nghe đáp án. Đoán sai thì sửa lại cách nghĩ.","h4":"Thử với số mới chưa đọc lần nào. Rồi chơi lại nhưng chỉ đưa ví dụ lệch, như toàn số nhỏ, và xem “máy” nhầm ra sao.","labAria":"Biểu đồ cân nặng và độ dài mõm của mèo và chó, với đường phân chia của máy","axX":"Cân nặng (kg)","axY":"Mõm (cm)","rE":"Lượt học","rA":"Đoán đúng","rL":"Mức sai","rN":"Ví dụ","k1":"Cân nặng","k2":"Mõm","k3":"Gốc","learn":"Học 1 lượt","auto":"Tự học","stop":"Dừng","reset":"Vặn núm ngẫu nhiên","test":"Thử con vật mới","addL":"Bấm vào biểu đồ để thêm ví dụ:","sStart":"Núm vặn đang ở vị trí ngẫu nhiên nên máy đoán bừa: đúng {a} trên {n}. Bấm Học!","sLearn":"Lượt {e}: đúng {a} trên {n}, mức sai {l}.","sBest":" Một đường thẳng không tách được hết: thử thêm ví dụ hoặc nghĩ xem máy cần thêm gì.","sNew":"Con vật mới: nặng {w} kg, mõm {s} cm. Máy đoán: {lab} ({p}% chắc chắn). Nó chưa từng thấy con này.","sAdd":"Đã thêm một {lab}. Học tiếp để máy chỉnh theo ví dụ mới.","p1":"Bài này mô tả học có giám sát với mạng nơ-ron. Mỗi lượt, mô hình dự đoán, hàm mất mát đo độ sai, lan truyền ngược tính đạo hàm của mất mát theo từng trọng số, và hạ dốc cập nhật trọng số một bước nhỏ. Phần Thử tự làm là một nơ-ron duy nhất (hồi quy logistic) với hai đặc trưng và một hệ số tự do, chạy thật trong trình duyệt; vì chỉ vẽ được đường thẳng, nó không tách hết được mọi con vật, đó là lý do mạng thật có nhiều lớp. Mô hình ngôn ngữ như chatbot được huấn luyện trước bằng cách đoán phần chữ tiếp theo trên lượng văn bản rất lớn, rồi tinh chỉnh với phản hồi của con người. Chúng không tra cứu sự thật như từ điển, nên có thể “bịa” câu trả lời nghe rất thuyết phục.","q1":"Nếu chỉ cho AI xem ảnh chó lông vàng, nó sẽ đoán gì khi gặp chó lông đen? Vì sao?","q2":"Học thuộc lòng đáp án khác với hiểu quy luật thế nào? Con người có khi nào cũng vậy không?","q3":"Khi chatbot trả lời rất tự tin, mình nên kiểm tra lại bằng cách nào?","r1":"Internet đưa tin nhắn đi thế nào?","nextA":"Bài trước: Internet đưa tin nhắn đi thế nào?","steps":[["Hai cách dạy máy","Thử viết luật để máy nhận ra con mèo: “tai nhọn là mèo”? Nhưng nhiều con chó cũng tai nhọn! Luật nào cũng có ngoại lệ. Vì vậy người ta cho máy xem hàng nghìn ảnh đã ghi sẵn “mèo” hay “chó” để nó tự tìm ra quy luật.","Luật viết tay kiểu “nếu… thì…” dễ gãy khi gặp thế giới thật đầy ngoại lệ. Học máy làm ngược lại: ta đưa dữ liệu kèm nhãn đúng, máy tự tìm một hàm số biến ảnh thành nhãn. Cách này gọi là học có giám sát.","Bộ ảnh ImageNet, từng dùng để huấn luyện rất nhiều AI nhận diện ảnh, có hơn 14 triệu ảnh do người thật gắn nhãn."],["Ảnh chỉ là những con số","Máy không nhìn như mắt bạn. Với máy, ảnh là một lưới ô vuông nhỏ gọi là điểm ảnh, mỗi ô là một con số cho biết độ sáng: ô sáng số lớn, ô tối số nhỏ.","Mỗi điểm ảnh màu có 3 số (đỏ, lục, lam) từ 0 đến 255. Một ảnh 224 × 224 điểm, cỡ hay dùng khi huấn luyện, là 150.528 con số. AI chỉ làm phép tính trên những con số đó.","Âm thanh, chữ viết, nước đi cờ vua cũng đều được đổi thành số trước khi AI học."],["Mạng nơ-ron và những núm vặn","Các con số đi qua nhiều lớp “nút” nối với nhau. Mỗi đường nối có một núm vặn quyết định đường đó mạnh hay yếu. Lúc đầu các núm được vặn ngẫu nhiên, nên máy đoán bừa.","Mỗi nút nhân đầu vào với trọng số (núm vặn), cộng lại, rồi cho qua một hàm phi tuyến. Xếp nhiều lớp như vậy thành mạng nơ-ron sâu. Các trọng số gọi chung là tham số; mô hình ngôn ngữ lớn có tới hàng tỷ tham số.","Tên “nơ-ron” mượn từ tế bào thần kinh trong não, nhưng nút trong máy đơn giản hơn tế bào thật rất nhiều."],["Đoán, đo độ sai, chỉnh núm","Máy xem ảnh mèo và đoán “chó”. Sai rồi! Máy đo xem sai bao nhiêu, rồi vặn mỗi núm một chút theo hướng giúp lần sau sai ít hơn. Rồi làm lại với ảnh khác, hàng triệu lần.","Độ sai được đo bằng hàm mất mát (loss). Thuật toán lan truyền ngược (backpropagation) tính xem mỗi trọng số góp bao nhiêu vào độ sai, rồi hạ dốc (gradient descent) dịch mỗi trọng số một bước nhỏ theo hướng làm giảm độ sai. Bước nhỏ quá thì học chậm, lớn quá thì nhảy lung tung.","Không ai vặn núm bằng tay: máy tự tính hướng vặn cho mọi núm cùng lúc. Đó là lý do huấn luyện AI cần máy tính rất mạnh."],["Thử với điều chưa từng thấy","Học xong, AI nhận ra cả những con mèo nó chưa gặp bao giờ. Nhưng nó chỉ giỏi điều đã học: cho xem con cáo, nó vẫn tự tin đoán “chó”. Nếu ví dụ toàn mèo trắng, nó có thể nhầm mèo đen.","Người ta luôn giữ riêng một phần dữ liệu để kiểm tra xem AI hiểu quy luật hay chỉ học thuộc lòng (quá khớp). Chatbot cũng học theo cách này, với nhiệm vụ đoán chữ tiếp theo trên lượng văn bản khổng lồ, rồi được con người dạy thêm. Vì vậy nó có thể trả lời sai mà giọng vẫn rất chắc chắn.","Dữ liệu lệch thì AI lệch theo. Khi dùng AI, hãy kiểm tra lại điều quan trọng ở một nguồn đáng tin."]],"quiz":[["AI nhận diện ảnh học cách phân biệt mèo và chó bằng cách nào?",["Người lập trình viết sẵn mọi luật","Xem thật nhiều ảnh có đáp án và tự chỉnh núm sau mỗi lần sai","Tra từ điển trên Internet"],1,"Nó học từ ví dụ có nhãn, sai đâu chỉnh đó.","Gợi ý: xem lại cảnh 1 và cảnh 4."],["Với máy, một bức ảnh là gì?",["Một lưới con số","Một bức tranh giống như ta thấy","Một đoạn chữ mô tả ảnh"],0,"Mỗi điểm ảnh là các con số độ sáng và màu.","Gợi ý: phóng thật to một bức ảnh thì thấy gì?"],["AI chỉ được học ảnh mèo và chó. Cho nó xem ảnh con cáo thì sao?",["Nó nói “Tôi không biết”","Nó vẫn đoán là mèo hoặc chó, có khi rất tự tin","Nó tự học thêm về cáo"],1,"AI chỉ chọn trong những gì đã học, nên có thể sai mà vẫn chắc chắn.","Gợi ý: xem lại cảnh 5."]]},"en":{"sub":"AI systems · Security","nStart":"Start","nProd":"Products","nBlog":"Blog","nArc":"Arcade","nKids":"Wonder","kHome":"Home","kTech":"Tech","age":"Ages 8–16","lvlL":"Reading level","lvB":"Basic 8–11","lvA":"Advanced 12–16","ansL":"The one-line answer","replay":"Replay","factL":"Did you know?","prev":"Back","next":"Next","step":"Scene","quizH":"Quick quiz","quizP":"No scores. If you miss, read the hint and try again.","parH":"For parents and teachers","p1H":"A bit deeper","p2H":"Questions to ask","p3H":"Related","soon":"coming soon","r1n":"read now","homeA":"Back to Wonder home","ok":"Correct!","sib":"how-does-the-internet-send-a-message.html","title":"How does AI learn?","time":"7 min read","ans":"AI isn't given ready-made rules: it looks at lots of examples with answers, makes a guess, measures how wrong it was, then nudges millions of tiny “knobs” inside itself, again and again, until it gets even new examples right.","sceneAria":"Chalkboard animation: a machine learns to tell cat photos from dog photos","a1L":"Way 1: write rules","a1R":"Way 2: learn from examples","rules":["Pointy ears → cat?","Whiskers → cat?","Small → cat?"],"nope":"Dogs too!","cat":"cat","dog":"dog","fox":"fox","a2L":"Picture = grid of numbers","a3in":"In","a3hid":"Hidden layer","a3out":"Out","knob":"knob","a4ans":"Answer: cat","a4ep":"Round {e}","a4loss":"How wrong","a5new":"never seen","a5warn":"Never learned about foxes, but still guesses confidently!","labH":"Try it: teach a machine cats from dogs","labP":"Each dot is an animal: weight across, snout length up. This machine has only three knobs, so it can only draw a straight line. Press Learn and it guesses, measures how wrong it is, and adjusts its own knobs. The orange area is where it thinks “cat”, the teal area “dog”. Watch the short-snouted dog: it is the tricky one.","homeH":"Or play the “machine learning” game with friends","h1":"One friend is the “machine” and isn't told the rule. Another friend makes up a secret rule, like “even numbers are YES”.","h2":"Read out examples with answers: “14: YES”, “7: NO”, “30: YES”…","h3":"After a few, the “machine” guesses before hearing the answer. A wrong guess means changing how it thinks.","h4":"Try numbers it has never heard. Then play again with only lopsided examples, like only small numbers, and see how the “machine” gets fooled.","labAria":"Chart of weight and snout length for cats and dogs, with the machine's dividing line","axX":"Weight (kg)","axY":"Snout (cm)","rE":"Rounds","rA":"Correct","rL":"How wrong","rN":"Examples","k1":"Weight","k2":"Snout","k3":"Bias","learn":"Learn 1 round","auto":"Keep learning","stop":"Stop","reset":"Random knobs","test":"Try a new animal","addL":"Click the chart to add an example:","sStart":"The knobs are set at random, so the machine is guessing: {a} of {n} right. Press Learn!","sLearn":"Round {e}: {a} of {n} right, how wrong {l}.","sBest":" A straight line can't split them all: add examples, or think about what else the machine would need.","sNew":"New animal: {w} kg, snout {s} cm. The machine says: {lab} ({p}% sure). It has never seen this one.","sAdd":"Added a {lab}. Keep learning so the machine adjusts to it.","p1":"This article describes supervised learning with neural networks. Each round the model predicts, a loss function measures the error, backpropagation works out the gradient of the loss for every weight, and gradient descent moves each weight a small step. The Try it lab is a single neuron (logistic regression) with two features and a bias, running for real in the browser; because it can only draw a straight line it can't separate every animal, which is why real networks have many layers. Language models such as chatbots are pre-trained by predicting the next piece of text over huge amounts of writing, then fine-tuned with human feedback. They don't look facts up like a dictionary, so they can “make up” answers that sound convincing.","q1":"If an AI only ever saw golden-haired dogs, what might it say about a black dog? Why?","q2":"How is memorising answers different from understanding a pattern? Do people ever do the same?","q3":"When a chatbot sounds very sure, how could we check whether it is right?","r1":"How does the internet send a message?","nextA":"Previous: How does the internet send a message?","steps":[["Two ways to teach a machine","Try writing rules so a machine can spot a cat: “pointy ears means cat”? But plenty of dogs have pointy ears! Every rule has exceptions. So instead we show the machine thousands of photos already labelled “cat” or “dog” and let it find the pattern itself.","Hand-written “if… then…” rules break in a real world full of exceptions. Machine learning flips it around: we give data with correct labels and the machine finds a function that turns pictures into labels. This is called supervised learning.","ImageNet, a photo collection used to train many image-recognition AIs, has more than 14 million pictures labelled by real people."],["A picture is just numbers","A machine doesn't see like your eyes do. To a machine, a picture is a grid of tiny squares called pixels, and each square is a number for how bright it is: bright squares have big numbers, dark squares small ones.","Each colour pixel has 3 numbers (red, green, blue) from 0 to 255. A 224 × 224 image, a common size for training, is 150,528 numbers. The AI only ever does maths on those numbers.","Sounds, words and chess moves are also turned into numbers before an AI learns from them."],["A neural network full of knobs","The numbers flow through layers of connected “nodes”. Each connection has a knob that makes it stronger or weaker. At first the knobs are set at random, so the machine just guesses.","Each node multiplies its inputs by weights (the knobs), adds them up and passes the result through a non-linear function. Stack many layers and you get a deep neural network. The weights are called parameters; large language models have billions of them.","“Neuron” is borrowed from the nerve cells in your brain, but a node in a machine is far simpler than a real cell."],["Guess, measure, adjust","The machine looks at a cat photo and guesses “dog”. Wrong! It measures how wrong it was, then turns every knob a tiny bit in the direction that would make it less wrong next time. Then again with another photo, millions of times.","The error is measured with a loss function. Backpropagation works out how much each weight contributed to the error, and gradient descent moves every weight a small step in the direction that lowers it. Steps that are too small learn slowly; too big and it jumps around.","Nobody turns the knobs by hand: the machine works out the direction for every knob at once. That is why training AI needs very powerful computers."],["Testing on something new","After learning, the AI can recognise cats it has never met. But it is only good at what it learned: show it a fox and it still confidently says “dog”. If all its examples were white cats, it might get a black cat wrong.","People always keep some data aside for testing, to check whether the AI learned the pattern or just memorised the answers (overfitting). Chatbots learn the same way, by predicting the next piece of text across huge amounts of writing, then being taught more by people. That is why they can be wrong while sounding completely sure.","Lopsided data makes a lopsided AI. When you use AI, double-check anything important with a source you trust."]],"quiz":[["How does an image AI learn to tell cats from dogs?",["A programmer writes every rule","It sees lots of labelled photos and adjusts its knobs after each mistake","It looks the answer up online"],1,"It learns from labelled examples and fixes its mistakes.","Hint: look at scenes 1 and 4 again."],["To a machine, what is a photo?",["A grid of numbers","A picture, just like we see it","A sentence describing the picture"],0,"Each pixel is a set of numbers for brightness and colour.","Hint: what do you see if you zoom right into a photo?"],["An AI only learned cats and dogs. What happens if you show it a fox?",["It says “I don't know”","It still picks cat or dog, sometimes very confidently","It teaches itself about foxes"],1,"It can only choose from what it learned, so it can be wrong and sure at once.","Hint: look at scene 5 again."]]}};
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let L="en",LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const clamp=(x,a,b)=>x<a?a:x>b?b:x;
+const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const along=(pts,k)=>{k=clamp(k,0,1);let tot=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d}let r=k*tot;for(let i=0;i<seg.length;i++){if(r<=seg[i]||i===seg.length-1){const q=seg[i]?clamp(r/seg[i],0,1):0;return [lerp(pts[i][0],pts[i+1][0],q),lerp(pts[i][1],pts[i+1][1],q)]}r-=seg[i]}return pts[pts.length-1]};
+const fx=v=>(+v).toFixed(1);
+
+const FINAL={1:5.5,2:5,3:2,4:16,5:6};
+const G={};
+const CHALK="#f4f1e8";
+const card=(parent,kind,color)=>{const g=el("g",{},parent);el("rect",{x:0,y:0,width:40,height:46,rx:5,fill:"#fffaf6"},g);el("use",{href:"#i"+kind,x:3,y:3,width:34,height:34,color},g);const t=el("text",{x:20,y:43,"text-anchor":"middle","font-family":"IBM Plex Sans,sans-serif","font-size":8.5,fill:"#241208"},g);t.textContent=T[L][kind];return g};
+const dial=(parent,x,y,r)=>{const g=el("g",{transform:`translate(${x} ${y})`},parent);el("circle",{r,fill:"#2f4a3e",stroke:CHALK,"stroke-width":2},g);const n=el("line",{x1:0,y1:0,x2:0,y2:-(r-3),stroke:"#ffd77a","stroke-width":2.5,"stroke-linecap":"round"},g);return n};
+const PIX=["0100000010","0110000110","0111111110","1111111111","11E1111E11","1111111111","1111NN1111","0111111110","0011111100","0000000000"];
+const pv=(c,i,j)=>c==="0"?34:c==="E"?18:c==="N"?120:200+((i*7+j*13)%40);
+function SCENE_INIT(){
+  const g=T[L];
+  /* 1 */
+  const r1=$("a1rules");r1.innerHTML="";G.rules=g.rules.map((txt,i)=>{const e=el("g",{},r1);const t=el("text",{class:"chalk",x:284,y:92+i*36,"font-size":16},e);t.textContent=txt;const len=Math.min(180,txt.length*8.6);const s=el("line",{class:"chk",x1:282,y1:86+i*36,x2:286+len,y2:86+i*36,stroke:"#e58a72","stroke-width":3},e);return {e,s,len}});
+  G.nope=el("text",{class:"chalk",x:284,y:196,"font-size":14,fill:"#e58a72"},r1);G.nope.textContent=g.nope;
+  G.cards=[];const kinds=["cat","dog","cat","dog","dog","cat","cat","dog"];
+  kinds.forEach((k,i)=>{const c=card(r1,k,k==="cat"?(i%3?"#e8a25a":"#9a9088"):(i%2?"#c98a52":"#e9d6b8"));G.cards.push({c,from:[250+i*50,300+(i%3)*18],to:[496+(i%4)*48,72+Math.floor(i/4)*60],d:1+i*.28})});
+  /* 2 */
+  const px=$("a2pix");px.innerHTML="";const nm=$("a2num");nm.innerHTML="";G.numRows=[];
+  PIX.forEach((row,i)=>{const gr=el("g",{},nm);[...row].forEach((c,j)=>{const v=pv(c,i,j);el("rect",{x:282+j*14,y:36+i*14,width:14,height:14,fill:`rgb(${v},${Math.round(v*.93)},${Math.round(v*.85)})`},px);const t=el("text",{x:456+j*24,y:47+i*14},gr);t.textContent=v});G.numRows.push(gr)});
+  /* 3 */
+  const IN=[60,100,140,180].map(y=>[330,y]),HID=[45,82,120,158,195].map(y=>[470,y]),OUT=[[610,90],[610,150]];
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const E=[];IN.forEach(a=>HID.forEach(b=>E.push([a,b])));HID.forEach(a=>OUT.forEach(b=>E.push([a,b])));
+  const ed=$("a3edges");ed.innerHTML="";E.forEach(([a,b])=>{const w=.5+rnd()*3;el("line",{class:"chk",x1:a[0],y1:a[1],x2:b[0],y2:b[1],"stroke-width":w.toFixed(1),"stroke-opacity":(.25+w/5).toFixed(2)},ed)});
+  const nd=$("a3nodes");nd.innerHTML="";[...IN,...HID,...OUT].forEach(p=>el("circle",{cx:p[0],cy:p[1],r:10,fill:"#2f4a3e",stroke:CHALK,"stroke-width":2.5},nd));
+  el("path",{class:"chk",d:"M308 117 L318 117",stroke:CHALK,"stroke-width":2.5},nd);
+  const sg=$("a3sig");sg.innerHTML="";G.sig=Array.from({length:18},(_,i)=>({e:el("circle",{r:4,fill:"#ffd77a"},sg),edge:E[Math.floor(rnd()*E.length)],d:rnd()*1.6}));
+  const dl=$("a3dials");dl.innerHTML="";G.d3=[[400,70],[400,170],[540,120]].map(p=>dial(dl,p[0],p[1],9));
+  /* 4 */
+  const d4=$("a4dials");d4.innerHTML="";G.d4=[0,1,2].map(i=>dial(d4,400+i*30,190,10));
+  /* 5 */
+}
+const curveP=e=>[506+e*9.5,186-(.06+.88*Math.exp(-e/3.2))*118];
+function SCENE_TICK(n,t){
+  const g=T[L];
+  if(n===1){
+    G.rules.forEach((r,i)=>{r.e.setAttribute("opacity",fx(ease((t-.3-i*.6)/.4)));const k=ease((t-1.9-i*.5)/.4);r.s.setAttribute("x2",fx(282+(r.len+4)*k));r.s.setAttribute("opacity",k>0?1:0)});
+    G.nope.setAttribute("opacity",fx(ease((t-3.4)/.4)));
+    G.cards.forEach(c=>{const k=ease((t-c.d)/1);const x=lerp(c.from[0],c.to[0],k),y=lerp(c.from[1],c.to[1],k)-Math.sin(Math.PI*k)*40;c.c.setAttribute("transform",`translate(${fx(x)} ${fx(y)}) rotate(${fx((1-k)*(c.d*40%24-12))} 20 23)`);c.c.setAttribute("opacity",t<c.d?0:1)});
+  }else if(n===2){
+    const k=ease((t-.8)/.8);$("a2icon").setAttribute("opacity",fx(1-k));$("a2pix").setAttribute("opacity",fx(k));
+    G.numRows.forEach((r,i)=>r.setAttribute("opacity",fx(ease((t-1.6-i*.14)/.3))));
+    const on=t>3.2;const c=Math.floor((t-3.2)/.6)%100,i=(3+c*3)%10,j=(2+c*7)%10;
+    $("a2hi1").setAttribute("opacity",on?1:0);$("a2hi2").setAttribute("opacity",on?1:0);
+    $("a2hi1").setAttribute("x",282+j*14);$("a2hi1").setAttribute("y",36+i*14);$("a2hi2").setAttribute("x",452+j*24);$("a2hi2").setAttribute("y",36+i*14);
+  }else if(n===3){
+    G.sig.forEach(s=>{const k=((t+s.d)%1.6)/1.6;const [a,b]=s.edge;s.e.setAttribute("cx",fx(lerp(a[0],b[0],k)));s.e.setAttribute("cy",fx(lerp(a[1],b[1],k)));s.e.setAttribute("opacity",fx(Math.sin(Math.PI*k)))});
+    G.d3.forEach((d,i)=>d.setAttribute("transform",`rotate(${fx(Math.sin(t*1.3+i*2)*70)})`));
+  }else if(n===4){
+    const e=Math.min(12,Math.floor(t/1.2)),f=ease((t-e*1.2)/.6);
+    const pc=e2=>1-.7*Math.exp(-e2/2.6);const p=lerp(e?pc(e-1):pc(0),pc(e),e?f:1);
+    $("a4bc").setAttribute("width",fx(82*p));$("a4bd").setAttribute("width",fx(82*(1-p)));
+    $("a4pc").textContent=Math.round(p*100)+"%";$("a4pd").textContent=Math.round((1-p)*100)+"%";
+    const ok=p>.5;const v=$("a4v");v.textContent=ok?"✓":"✗";v.setAttribute("fill",ok?"#9fe0b8":"#f08a72");
+    $("a4ep").textContent=g.a4ep.replace("{e}",e+1);
+    G.d4.forEach((d,i)=>d.setAttribute("transform",`rotate(${fx((i-1)*50+e*(i===1?-9:7)+Math.sin(t*6)*(1-f)*12)})`));
+    const ec=e+f;let dd="";for(let x=0;x<=ec+1e-6;x+=.25){const q=curveP(Math.min(x,ec));dd+=(dd?"L":"M")+fx(q[0])+" "+fx(q[1])}
+    $("a4curve").setAttribute("d",dd);const q=curveP(ec);$("a4dot").setAttribute("cx",fx(q[0]));$("a4dot").setAttribute("cy",fx(q[1]));
+  }else if(n===5){
+    const k1=ease(t/.9),k2=ease((t-2.6)/.9);
+    $("a5c1").setAttribute("transform",`translate(${fx(lerp(330,282,k1))} ${fx(lerp(300,42,k1))})`);
+    $("a5c2").setAttribute("transform",`translate(${fx(lerp(560,282,k2))} ${fx(lerp(300,122,k2))})`);
+    $("a5c2").setAttribute("opacity",t<2.6?0:1);
+    $("a5l1").setAttribute("opacity",fx(ease((t-.9)/.4)));
+    $("a5n1").setAttribute("opacity",fx(ease((t-1)/.4)));$("a5n2").setAttribute("opacity",fx(ease((t-3.6)/.4)));
+    const o1=$("a5o1"),o2=$("a5o2");o1.textContent=`${g.cat} 94% ✓`;o2.textContent=`${g.dog} 71% ?!`;
+    o1.setAttribute("opacity",fx(ease((t-1.5)/.4)));o2.setAttribute("opacity",fx(ease((t-4.1)/.4)));
+    $("a5w").setAttribute("opacity",fx(ease((t-4.8)/.5)));
+  }
+}
+
+/* lab: one neuron, p(cat) = sigmoid(w1*weight + w2*snout + b), trained by full-batch gradient descent */
+const X0=56,X1=624,Y0=256,Y1=16,LMAX=Math.log2(40)-1,SMAX=12;
+/* weight runs on a doubling scale (2, 4, 8, 16, 32 kg) so small cats and big dogs both fit */
+const lw=w=>Math.log2(w)-1;
+const sx=w=>X0+(X1-X0)*lw(w)/LMAX,sy=s=>Y0-(Y0-Y1)*s/SMAX;
+const BASE=[[3.5,2,1],[4,2.5,1],[4.5,1.8,1],[5,2.2,1],[3,1.5,1],[5.5,2.8,1],[6,2.4,1],[4.2,3,1],[3.8,2.2,1],[6.5,2.6,1],
+  [30,9,0],[25,8,0],[12,6,0],[8,5,0],[20,7.5,0],[35,10,0],[15,6.5,0],[10,4,0],[28,11,0],[18,5.5,0],[6,4.2,0],[8,1.6,0]];
+let D=[],W=[0,0,0],EP=0,run=0,addK=1,probe=null;
+const sig=z=>1/(1+Math.exp(-z));
+const f1=w=>lw(w),f2=s=>s/3;
+const P=(w,s)=>sig(W[0]*f1(w)+W[1]*f2(s)+W[2]);
+function stats(){let a=0,l=0;for(const d of D){const p=P(d[0],d[1]);if((p>.5)===(d[2]===1))a++;l-=d[2]?Math.log(p+1e-9):Math.log(1-p+1e-9)}return {a,l:l/D.length}}
+function epoch(){const lr=.8;let g0=0,g1=0,g2=0;for(const d of D){const e=P(d[0],d[1])-d[2];g0+=e*f1(d[0]);g1+=e*f2(d[1]);g2+=e}const n=D.length;W[0]-=lr*g0/n;W[1]-=lr*g1/n;W[2]-=lr*g2/n;EP++}
+function randomize(){W=[(Math.random()*2-1)*1.5,(Math.random()*2-1)*1.5,(Math.random()*2-1)*1.5];EP=0;probe=null}
+function draw(msg){
+  const g=T[L];
+  let bg="";const cw=568/40,ch=240/20;
+  for(let i=0;i<40;i++)for(let j=0;j<20;j++){const w=2**(1+(i+.5)/40*LMAX),s=SMAX-(j+.5)/20*SMAX,p=P(w,s);const c=p>.5?`rgba(232,162,90,${fx((p-.5)*1.1)})`:`rgba(127,187,158,${fx((.5-p)*1.1)})`;bg+=`<rect x="${fx(X0+i*cw)}" y="${fx(Y1+j*ch)}" width="${fx(cw+.6)}" height="${fx(ch+.6)}" fill="${c}"/>`}
+  $("pbg").innerHTML=bg;
+  /* boundary: w1*f1(w)+w2*f2(s)+b=0 */
+  const ln=$("pline");const a=W[0],b=W[1]/3,c=W[2];const ux=u=>X0+(X1-X0)*u/LMAX;
+  if(Math.abs(b)>1e-6){const ys=u=>-(a*u+c)/b;ln.setAttribute("x1",fx(ux(-1)));ln.setAttribute("y1",fx(sy(ys(-1))));ln.setAttribute("x2",fx(ux(LMAX+1)));ln.setAttribute("y2",fx(sy(ys(LMAX+1))))}
+  else if(Math.abs(a)>1e-6){const u=-c/a;ln.setAttribute("x1",fx(ux(u)));ln.setAttribute("y1",0);ln.setAttribute("x2",fx(ux(u)));ln.setAttribute("y2",300)}
+  let ax="";for(const w of [2,4,8,16,32])ax+=`<text x="${sx(w)}" y="272" text-anchor="middle">${w}</text><line x1="${sx(w)}" y1="${Y0}" x2="${sx(w)}" y2="${Y0+4}" stroke="#6b5847"/>`;
+  for(let s=0;s<=12;s+=4)ax+=`<text x="48" y="${sy(s)+4}" text-anchor="end">${s}</text>`;
+  ax+=`<path d="M${X0} ${Y1} V${Y0} H${X1}" fill="none" stroke="#6b5847"/>`;
+  $("paxes").innerHTML=ax;
+  let pts="";for(const d of D){const p=P(d[0],d[1]),ok=(p>.5)===(d[2]===1);const x=sx(d[0]),y=sy(d[1]);
+    pts+=`<use href="#i${d[2]?"cat":"dog"}" x="${fx(x-10)}" y="${fx(y-10)}" width="20" height="20" color="${d[2]?"#d9862f":"#3f8f84"}"/>`;
+    if(!ok)pts+=`<circle cx="${fx(x)}" cy="${fx(y)}" r="13" fill="none" stroke="#b7410e" stroke-width="2.5" stroke-dasharray="4 3"/>`}
+  if(probe){const x=sx(probe[0]),y=sy(probe[1]);pts+=`<circle cx="${fx(x)}" cy="${fx(y)}" r="15" fill="#241208"/><text x="${fx(x)}" y="${fx(y+6)}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="17" fill="#fffaf6">?</text>`}
+  $("ppts").innerHTML=pts;
+  const st=stats();
+  $("re").textContent=EP;$("ra").textContent=`${st.a}/${D.length}`;$("rl").textContent=num(st.l.toFixed(2));$("rn").textContent=D.length;
+  const K=[g.k1,g.k2,g.k3];
+  $("knobs").innerHTML=W.map((w,i)=>{const ang=clamp(w,-12,12)/12*135;return `<div><svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="24" fill="#fffaf6" stroke="#241208" stroke-opacity=".3" stroke-width="2"/><path d="M-17 17 A24 24 0 1 1 17 17" fill="none" stroke="#e6d9c5" stroke-width="4"/><line x1="0" y1="0" x2="0" y2="-18" stroke="#b7410e" stroke-width="4" stroke-linecap="round" transform="rotate(${fx(ang)})"/><circle r="4" fill="#241208"/></svg>${K[i]}<b>${num(w.toFixed(2))}</b></div>`}).join("");
+  $("state").textContent=msg!==undefined?msg:EP===0?g.sStart.replace("{a}",st.a).replace("{n}",D.length):g.sLearn.replace("{e}",EP).replace("{a}",st.a).replace("{n}",D.length).replace("{l}",num(st.l.toFixed(2)))+(EP>60&&st.a<D.length?g.sBest:"");
+}
+const num=v=>L==="vi"?String(v).replace(".",","):String(v);
+function setAuto(on){if(on&&!run){run=setInterval(()=>{epoch();draw();if(EP>=600)setAuto(false)},70)}else if(!on&&run){clearInterval(run);run=0}$("auto").textContent=run?T[L].stop:T[L].auto}
+function LAB_INIT(){if(!D.length){D=BASE.map(d=>d.slice());randomize()}setAuto(!!run);draw()}
+$("learn").onclick=()=>{probe=null;epoch();draw()};
+$("auto").onclick=()=>{probe=null;setAuto(!run)};
+$("rand").onclick=()=>{setAuto(false);D=BASE.map(d=>d.slice());randomize();draw()};
+$("test").onclick=()=>{const cat=Math.random()<.5;const w=cat?2.5+Math.random()*4.5:5+Math.random()*30,s=cat?1.4+Math.random()*1.8:clamp(2.5+w*.22+(Math.random()-.5)*2.5,2,11.5);probe=[+w.toFixed(1),+s.toFixed(1)];const p=P(probe[0],probe[1]),g=T[L];draw(g.sNew.replace("{w}",num(probe[0])).replace("{s}",num(probe[1])).replace("{lab}",p>.5?g.cat:g.dog).replace("{p}",Math.round(Math.max(p,1-p)*100)))};
+$("addk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;addK=+b.dataset.k;for(const x of $("addk").children)x.setAttribute("aria-pressed",x===b)});
+$("phit").addEventListener("click",e=>{const r=$("psvg").getBoundingClientRect();const vx=(e.clientX-r.left)/r.width*640,vy=(e.clientY-r.top)/r.height*300;const w=2**(1+clamp((vx-X0)/(X1-X0),0,1)*LMAX),s=clamp((Y0-vy)/(Y0-Y1)*SMAX,0,SMAX);D.push([+w.toFixed(1),+s.toFixed(1),addK]);probe=null;draw(T[L].sAdd.replace("{lab}",addK?T[L].cat:T[L].dog))});
+
+let t0=performance.now();
+function tick(now){const t=RM?(FINAL[s]||20):(now-t0)/1000;try{SCENE_TICK(s,t)}catch(e){}if(!RM)requestAnimationFrame(tick)}
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join('');
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;t0=performance.now();
+  const st=T[L].steps[s-1];
+  $("num").textContent=`${T[L].step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T[L].step} ${i}: ${T[L].steps[i-1][0]}`)}
+  if(RM)requestAnimationFrame(tick);
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=()=>{t0=performance.now();if(RM)requestAnimationFrame(tick)};
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+
+function quiz(){
+  $("quiz").innerHTML=T[L].quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join('')}<p class="fb" id="fb${i}"></p></div>`).join('');
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T[L].quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T[L].ok} ${q[3]}`:q[4]});
+
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  for(const el of document.querySelectorAll("[data-i]")){const v=T[l][el.dataset.i];if(typeof v==="string")el.textContent=v}
+  $("lbtn").setAttribute("aria-label",l==="vi"?"Ngôn ngữ: Tiếng Việt":"Language: English");
+  for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===l);
+  for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+  dots.setAttribute("aria-label",T[l].step);
+  SCENE_INIT();show(s);quiz();LAB_INIT();
+}
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign("../../vi/cong-nghe/ai-hoc-nhu-the-nao.html");else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+setLang(L);
+if(!RM)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
