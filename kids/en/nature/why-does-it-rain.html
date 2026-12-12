@@ -6,8 +6,9 @@
 <title>Why does it rain? | Wonder | Raymond Doan</title>
 <meta name="description" content="Water evaporates, cools high up into cloud droplets, and falls when the droplets merge and get too heavy.">
 <link rel="canonical" href="https://doanora.com/kids/en/nature/why-does-it-rain.html">
-<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/why-does-it-rain.html">
 <link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/vi-sao-troi-mua.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/why-does-it-rain.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/naturaleza/por-que-llueve.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -198,6 +199,7 @@ ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
       <ul class="lmenu" id="lmenu" hidden>
         <li><button type="button" lang="en" data-lang="en">English</button></li>
         <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
       </ul>
     </div>
   </div>
@@ -340,7 +342,7 @@ ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
     <div class="cols">
       <div class="box"><h3 data-i="p1H">A bit deeper</h3><p data-i="p1">Clouds form when air is pushed up: by sun-warmed ground, by wind meeting mountains, or by warm air sliding over cold air. In clouds below 0 °C, ice crystals grow faster than droplets and melt into rain as they fall through warmer air. Water vapour stays in the atmosphere for about 9 days on average.</p></div>
       <div class="box"><h3 data-i="p2H">Questions to ask</h3><ul><li data-i="q1">Why does the bathroom mirror fog up after a hot shower?</li><li data-i="q2">Where might the water you drank today have been before?</li><li data-i="q3">Why do windward mountain slopes get more rain?</li></ul></div>
-      <div class="box"><h3 data-i="p3H">Related</h3><div class="rel"><a href="how-do-rainbows-form.html"><span data-i="r1">How do rainbows form?</span><small data-i="r1n">read now</small></a><span class="later"><span data-i="r2">Why do we need sleep?</span><small data-i="soon">coming soon</small></span></div></div>
+      <div class="box"><h3 data-i="p3H">Related</h3><div class="rel"><a href="how-do-rainbows-form.html"><span data-i="r1">How do rainbows form?</span><small data-i="r1n">read now</small></a><a href="../body/why-do-we-need-sleep.html"><span data-i="r2">Why do we need sleep?</span><small data-i="r1n">read now</small></a></div></div>
     </div>
   </div>
 </section>
@@ -448,7 +450,7 @@ function setLang(l){
 }
 const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
 $("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
-$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign("../../vi/thien-nhien/vi-sao-troi-mua.html");else closeMenu()});
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi":"../../vi/thien-nhien/vi-sao-troi-mua.html","en":"why-does-it-rain.html","es":"../../es/naturaleza/por-que-llueve.html"}[b.dataset.lang]);else closeMenu()});
 document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
 setLang(L);
 }

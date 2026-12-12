@@ -7,22 +7,23 @@
 <link rel="canonical" href="https://doanora.com/kids/en/">
 <link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/">
 <link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/">
 <link rel="alternate" hreflang="x-default" href="https://doanora.com/kids/en/">
 <script>
 /* Opens the Wonder home (/kids/) in the visitor's language: ?lang= first, then the site's saved choice
-   (rd-lang), then the browser language. Vietnamese goes to /kids/vi/, everything else to /kids/en/. */
+   (rd-lang), then the browser language. Vietnamese goes to /kids/vi/, Spanish to /kids/es/, everything else to /kids/en/. */
 (function () {
   var l = '';
   var m = /(?:^|[?&])lang=([a-z]{2})/i.exec(location.search);
   if (m) l = m[1].toLowerCase();
   if (!l) { try { l = localStorage.getItem('rd-lang') || ''; } catch (e) {} }
   if (!l) l = String(navigator.language || '').slice(0, 2).toLowerCase();
-  location.replace((l === 'vi' ? 'vi' : 'en') + '/index.html');
+  location.replace((l === 'vi' || l === 'es' ? l : 'en') + '/index.html');
 })();
 </script>
 <style>body{font:18px/1.6 system-ui,sans-serif;background:#f6f1ea;color:#241208;padding:2rem}a{color:#b7410e}</style>
 </head>
 <body>
-<p><a href="vi/index.html">Ti&#7871;ng Vi&#7879;t</a> · <a href="en/index.html">English</a></p>
+<p><a href="vi/index.html">Ti&#7871;ng Vi&#7879;t</a> · <a href="en/index.html">English</a> · <a href="es/index.html">Espa&ntilde;ol</a></p>
 </body>
 </html>

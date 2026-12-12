@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://doanora.com/kids/vi/thien-nhien/vi-sao-troi-mua.html">
 <link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/vi-sao-troi-mua.html">
 <link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/why-does-it-rain.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/naturaleza/por-que-llueve.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -198,6 +199,7 @@ ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
       <ul class="lmenu" id="lmenu" hidden>
         <li><button type="button" lang="en" data-lang="en">English</button></li>
         <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
       </ul>
     </div>
   </div>
@@ -340,7 +342,7 @@ ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
     <div class="cols">
       <div class="box"><h3 data-i="p1H">Nói kỹ hơn</h3><p data-i="p1">Mây hình thành khi không khí bị đẩy lên: do nắng làm mặt đất nóng, do gió gặp núi, hoặc khi khí nóng trượt lên khí lạnh. Ở mây lạnh dưới 0 °C, tinh thể băng lớn nhanh hơn giọt nước rồi tan thành mưa khi rơi qua lớp khí ấm. Hơi nước chỉ ở trong khí quyển trung bình khoảng 9 ngày.</p></div>
       <div class="box"><h3 data-i="p2H">Câu hỏi để hỏi con</h3><ul><li data-i="q1">Vì sao gương nhà tắm bị mờ sau khi tắm nước nóng?</li><li data-i="q2">Nước con uống hôm nay có thể từng ở đâu?</li><li data-i="q3">Vì sao sườn núi đón gió thường mưa nhiều hơn?</li></ul></div>
-      <div class="box"><h3 data-i="p3H">Bài liên quan</h3><div class="rel"><a href="cau-vong-hinh-thanh.html"><span data-i="r1">Cầu vồng hình thành thế nào?</span><small data-i="r1n">đọc ngay</small></a><span class="later"><span data-i="r2">Vì sao phải ngủ?</span><small data-i="soon">sắp có</small></span></div></div>
+      <div class="box"><h3 data-i="p3H">Bài liên quan</h3><div class="rel"><a href="cau-vong-hinh-thanh.html"><span data-i="r1">Cầu vồng hình thành thế nào?</span><small data-i="r1n">đọc ngay</small></a><a href="../co-the/vi-sao-phai-ngu.html"><span data-i="r2">Vì sao phải ngủ?</span><small data-i="r1n">đọc ngay</small></a></div></div>
     </div>
   </div>
 </section>
@@ -448,7 +450,7 @@ function setLang(l){
 }
 const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
 $("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
-$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign("../../en/nature/why-does-it-rain.html");else closeMenu()});
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi":"vi-sao-troi-mua.html","en":"../../en/nature/why-does-it-rain.html","es":"../../es/naturaleza/por-que-llueve.html"}[b.dataset.lang]);else closeMenu()});
 document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
 setLang(L);
 }

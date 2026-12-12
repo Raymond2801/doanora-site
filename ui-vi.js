@@ -28,7 +28,7 @@ window.I18N_UI.vi = {
   "arcade.kids.lede": "Game học tập và bài giải thích bằng hình cho trẻ em tuổi đi học, miễn phí ngay trên trình duyệt.",
   "arcade.why.h": "Giải thích cho trẻ em",
   "arcade.tag.explain": "Giải thích",
-  "arcade.why.desc": "Bài giải thích bằng hình động cho bạn nhỏ tò mò từ 8 đến 16 tuổi, có tiếng Việt và tiếng Anh. Bắt đầu với chuyện mưa hình thành ra sao, rồi thử phòng thí nghiệm và đố vui.",
+  "arcade.why.desc": "Bài giải thích bằng hình động cho bạn nhỏ tò mò từ 8 đến 16 tuổi, có tiếng Việt, tiếng Anh và tiếng Tây Ban Nha. Bắt đầu với chuyện mưa hình thành ra sao, rồi thử phòng thí nghiệm và đố vui.",
   "arcade.why.go": "Mở trang Thắc mắc →",
   "arcade.lede": "Những game nhỏ để nghỉ giải lao giữa tin tức và sản phẩm. Chạy ngay trên trình duyệt, miễn phí, không cần cài đặt.",
   "arcade.phish.desc": "Mười tin nhắn: an toàn hay lừa đảo? Một game nhẹ nhàng để tập nhận ra chiêu lừa, có lời giải thích ngắn sau mỗi câu trả lời. Không bấm giờ, không bị trừ mạng.",
