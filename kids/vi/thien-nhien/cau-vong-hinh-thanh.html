@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cầu vồng hình thành thế nào? | Thắc mắc | Raymond Doan</title>
+<meta name="description" content="Ánh nắng trắng đi vào giọt mưa, bị bẻ cong, tách thành nhiều màu, dội lại ở mặt sau giọt rồi đi ra mắt bạn, mỗi màu ở một góc hơi khác.">
+<link rel="canonical" href="https://doanora.com/kids/vi/thien-nhien/cau-vong-hinh-thanh.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/cau-vong-hinh-thanh.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/how-do-rainbows-form.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 8-16, warm and direct
+   IDEA a page of doanora.com/kids/: the site's own header, palette and type, rounder and larger
+   PICTURE watercolour countryside after rain; five scenes from white light to the bow, plus a sun-height lab
+   COLOUR cream #f6f1ea ground, brown ink #241208, terracotta #b7410e accent, teal #28616c, mint #7fbb9e
+   TYPE Hanken Grotesk + IBM Plex Sans
+   LAYOUT laptop: title and answer across the top, scene 62% left, step card right; phone: stacked, scene first */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab svg{border-radius:14px}
+.read{grid-template-columns:repeat(4,minmax(0,1fr))}
+.read strong{font-size:clamp(20px,2vw,26px)}
+@media(max-width:1100px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lab svg{max-width:none}}
+/* scene */
+.warm{transition:opacity 1.2s;opacity:.55}
+#scene[data-s="1"] .warm{opacity:.9}
+#scene[data-s="5"] .warm{opacity:.75}
+.beams{opacity:0;transition:opacity 1.2s}
+#scene[data-s="1"] .beams,#scene[data-s="2"] .beams{opacity:1}
+.beams path{animation:pulse 4s ease-in-out infinite alternate}
+.dim{opacity:0;transition:opacity 1.2s}
+#scene[data-s="2"] .dim,#scene[data-s="3"] .dim,#scene[data-s="4"] .dim{opacity:1}
+.veil,.rain{opacity:0;transition:opacity .9s}
+#scene[data-s="2"] .veil,#scene[data-s="2"] .rain,#scene[data-s="3"] .rain,#scene[data-s="4"] .rain{opacity:1}
+#scene[data-s="3"] .veil,#scene[data-s="4"] .veil{opacity:.6}
+#scene[data-s="5"] .rain{opacity:.45}
+#scene[data-s="5"] .veil{opacity:.35}
+.rain line{animation:fall 1s linear infinite}
+.bow{opacity:0;transition:opacity 1s}
+#scene[data-s="5"] .bow{opacity:.68}
+#scene[data-s="5"] .bow path{animation:draw 2.6s ease-out both}
+.spark{opacity:0;transition:opacity .8s}
+#scene[data-s="5"] .spark{opacity:1}
+.spark circle{animation:tw 1.6s ease-in-out infinite alternate}
+.drift{animation:drift 40s linear infinite alternate}
+.birds{animation:fly 30s linear infinite}
+.mg{opacity:0;transition:opacity .6s}
+#scene[data-s="1"] .m1,#scene[data-s="3"] .m3,#scene[data-s="4"] .m4{opacity:1}
+#scene[data-s="1"] .m1 .ray,#scene[data-s="3"] .m3 .ray,#scene[data-s="4"] .m4 .ray{animation:draw 1.6s ease-out both}
+#scene[data-s="1"] .m1 .ray.late,#scene[data-s="3"] .m3 .ray.late{animation-delay:1s}
+#scene[data-s="4"] .m4 .ray.late{animation-delay:1.4s}
+.m4 .ang{opacity:0}
+#scene[data-s="4"] .m4 .ang{animation:fadein .6s 3s both}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px}
+.lb{opacity:0;transition:opacity .6s;font:700 21px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px}
+#scene[data-s="2"] .l2,#scene[data-s="5"] .l5{opacity:1}
+.you{opacity:0;transition:opacity .6s}
+#scene[data-s="2"] .you,#scene[data-s="5"] .you{opacity:1}
+.you .arr{animation:nudge 1.4s ease-in-out infinite alternate}
+#scene.re *{animation:none!important}
+@keyframes pulse{from{opacity:.25}to{opacity:.7}}
+@keyframes drift{to{transform:translateX(60px)}}
+@keyframes fly{from{transform:translateX(-120px)}to{transform:translateX(920px)}}
+@keyframes tw{from{opacity:.1}to{opacity:1}}
+@keyframes fall{from{transform:translate(3px,-20px)}to{transform:translate(-10px,150px)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes nudge{from{transform:translate(0,0)}to{transform:translate(-6px,6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.m4 .ang{opacity:1}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub" data-i="sub">Hệ thống AI · Bảo mật</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html" data-i="nStart">Trang chủ</a>
+      <a href="../../../products.html" data-i="nProd">Sản phẩm</a>
+      <a href="../../../blog.html" data-i="nBlog">Blog</a>
+      <a href="../../../arcade.html" data-i="nArc">Giải trí</a>
+      <a href="../index.html" aria-current="page" data-i="nKids">Thắc mắc</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">VI</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span data-i="kHome">Trang chủ</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span data-i="kNat">Thiên nhiên</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i="nKids">Thắc mắc</a> › <a href="index.html" data-i="kNat">Thiên nhiên</a> › <span data-i="title">Cầu vồng hình thành thế nào?</span></div>
+  <div class="top">
+    <div>
+      <h1 data-i="title">Cầu vồng hình thành thế nào?</h1>
+      <div class="meta"><span class="chip" data-i="age">8–16 tuổi</span><span class="chip" data-i="time">6 phút đọc</span><span class="chip" data-i="kNat">Thiên nhiên</span></div>
+      <div class="lvl"><small data-i="lvlL">Mức đọc</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true" data-i="lvB">Cơ bản 8–11</button><button type="button" data-lv="a" aria-pressed="false" data-i="lvA">Nâng cao 12–16</button></div></div>
+    </div>
+    <p class="ans"><b data-i="ansL">Trả lời một câu</b><span data-i="ans">Ánh nắng trắng đi vào giọt mưa, bị bẻ cong, tách thành nhiều màu, dội lại ở mặt sau giọt rồi đi ra mắt bạn, mỗi màu ở một góc hơi khác.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Rainbow">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Rainbow animation">
+        <defs>
+          <linearGradient id="warmG" x1="0" y1="1" x2=".6" y2="0"><stop offset="0" stop-color="#ffd38a" stop-opacity=".55"/><stop offset=".55" stop-color="#ffe7b8" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="beamG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff6dc" stop-opacity=".0"/><stop offset=".3" stop-color="#fff6dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient>
+          <linearGradient id="veilG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f5d68" stop-opacity=".5"/><stop offset="1" stop-color="#4f5d68" stop-opacity="0"/></linearGradient>
+          <linearGradient id="dimG" x1="1" y1="0" x2="0" y2=".6"><stop offset="0" stop-color="#2c3a48" stop-opacity=".42"/><stop offset="1" stop-color="#2c3a48" stop-opacity="0"/></linearGradient>
+          <linearGradient id="bowFade" x1="0" y1="60" x2="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+          <mask id="bowMask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="450"><rect width="800" height="450" fill="url(#bowFade)"/></mask>
+          <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+          <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter>
+          <clipPath id="lens"><circle r="70"/></clipPath>
+          <radialGradient id="dropG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f3fbfc"/><stop offset=".7" stop-color="#bfe0e6"/><stop offset="1" stop-color="#8fc3cc"/></radialGradient>
+        </defs>
+        <image href="../../assets/img/cau-vong-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+        <rect class="warm" width="800" height="450" fill="url(#warmG)"/>
+        <g class="beams"><path d="M-40 470 L520 60 L560 110 Z" fill="url(#beamG)"/><path d="M60 470 L640 120 L660 170 Z" fill="url(#beamG)" style="animation-delay:1.3s"/><path d="M-60 380 L420 40 L440 70 Z" fill="url(#beamG)" style="animation-delay:2.4s"/></g>
+        <rect class="dim" width="800" height="450" fill="url(#dimG)"/>
+        <g class="birds" fill="none" stroke="#241208" stroke-width="2" stroke-linecap="round" opacity=".45"><path d="M0 70 q5 -6 10 0 q5 -6 10 0"/><path d="M26 84 q4 -5 8 0 q4 -5 8 0"/></g>
+        <path class="veil" d="M480 120 L800 110 L800 300 L460 290Z" fill="url(#veilG)" filter="url(#blur)"/>
+        <g class="rain" id="rain" stroke="#eef6f8" stroke-width="1.6" stroke-linecap="round" opacity=".9"></g>
+        <g class="bow" id="bow" fill="none" mask="url(#bowMask)" filter="url(#soft)"></g>
+        <g class="spark" id="spark" fill="#fffdf3"></g>
+        <g class="mg m1" transform="translate(220 140)">
+          <line x1="-50" y1="50" x2="-88" y2="88" stroke="#241208" stroke-width="13" stroke-linecap="round"/>
+          <circle r="70" fill="#2e3c46"/>
+          <g clip-path="url(#lens)" id="mz1"></g>
+          <circle r="70" fill="none" stroke="#241208" stroke-width="6"/>
+          <text class="cap" y="98" text-anchor="middle" data-i="l1">Ánh sáng trắng = nhiều màu</text>
+        </g>
+        <g class="mg m3" transform="translate(300 150)">
+          <line x1="50" y1="-50" x2="88" y2="-88" stroke="#241208" stroke-width="13" stroke-linecap="round"/>
+          <circle r="70" fill="#2e3c46"/>
+          <g clip-path="url(#lens)" id="mz3"></g>
+          <circle r="70" fill="none" stroke="#241208" stroke-width="6"/>
+          <text class="cap" y="98" text-anchor="middle" data-i="l3">Ánh sáng bị bẻ cong và tách màu</text>
+        </g>
+        <g class="mg m4" transform="translate(300 150)">
+          <line x1="50" y1="-50" x2="88" y2="-88" stroke="#241208" stroke-width="13" stroke-linecap="round"/>
+          <circle r="70" fill="#2e3c46"/>
+          <g clip-path="url(#lens)" id="mz4"></g>
+          <circle r="70" fill="none" stroke="#241208" stroke-width="6"/>
+          <text class="cap" y="98" text-anchor="middle" data-i="l4">Dội lại mặt sau, ra ở góc 42°</text>
+        </g>
+        <g class="you" transform="translate(70 380)">
+          <g class="arr" fill="none" stroke="#b7410e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 -10 L-22 22 M-22 2 L-22 22 L-2 22"/></g>
+          <circle cx="-34" cy="34" r="14" fill="#ffd77a" stroke="#b7410e" stroke-width="3"/>
+          <text class="cap" x="20" y="14" data-i="you">Mặt Trời ở sau lưng bạn</text>
+        </g>
+        <text class="lb l2" x="520" y="96" data-i="l2">Màn mưa ở phía trước</text>
+        <text class="lb l5" x="300" y="420" data-i="l5">Mỗi giọt mưa gửi một màu tới mắt bạn</text>
+      </svg>
+      <button class="replay" id="replay" type="button" data-i="replay">Phát lại</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b data-i="factL">Bạn có biết?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button" data-i="prev">Lùi</button><button class="btn" id="next" type="button" data-i="next">Tiếp</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+  <div class="wrap sec">
+    <div>
+      <h2 data-i="labH">Thử tự làm: đổi độ cao Mặt Trời</h2>
+      <p data-i="labP">Bạn đứng quay lưng về phía Mặt Trời, nhìn về màn mưa. Cầu vồng luôn là một vòng tròn 42° quanh điểm đối diện Mặt Trời, tức là điểm nằm ở bóng đầu bạn. Mặt Trời càng lên cao, điểm đó càng chìm xuống và cầu vồng càng thấp. Kéo thanh trượt để tìm lúc cầu vồng biến mất.</p>
+      <details>
+        <summary data-i="homeH">Hoặc làm cầu vồng ở nhà</summary>
+        <ol class="how"><li data-i="h1">Chọn một buổi sáng hoặc chiều có nắng, khi bóng của bạn dài hơn người bạn.</li><li data-i="h2">Đứng quay lưng về phía Mặt Trời, cầm vòi tưới để chế độ phun sương.</li><li data-i="h3">Phun lên cao, trước mặt bạn, hơi chếch xuống dưới bóng đầu.</li><li data-i="h4">Nhìn kỹ: cầu vồng nhỏ hiện ra, đỏ ở ngoài, tím ở trong. Bước sang một bên, nó đi theo bạn!</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Rainbow and sun height" id="labsvg">
+        <defs>
+          <linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7486"/><stop offset="1" stop-color="#a9b9c2"/></linearGradient>
+          <clipPath id="above"><rect width="320" height="168"/></clipPath>
+        </defs>
+        <image href="../../assets/img/cau-vong-nen.jpg" x="-250" y="0" width="756" height="425" preserveAspectRatio="none"/>
+        <rect width="320" height="200" fill="#2c3a48" fill-opacity=".12"/>
+        <g clip-path="url(#above)" fill="none" id="lbow"></g>
+        <g id="lme" fill="#241208"><circle cx="160" cy="176" r="4"/><rect x="157" y="180" width="6" height="12" rx="3"/></g>
+      </svg>
+      <div>
+        <div class="read">
+          <div><small data-i="rS">Mặt Trời cao</small><strong id="rs">20°</strong></div>
+          <div><small data-i="rP">Đỉnh cầu vồng</small><strong id="rp">22°</strong></div>
+          <div><small data-i="rQ">Cầu vồng phụ</small><strong id="rq">–</strong></div>
+          <div><small data-i="rL">Bóng của bạn</small><strong id="rl">3,8 m</strong></div>
+        </div>
+        <label for="sun" class="note" data-i="slide">Kéo để đổi độ cao Mặt Trời (sau lưng bạn)</label>
+        <input type="range" id="sun" min="0" max="60" step="1" value="20">
+        <p class="state" id="state"></p>
+        <div class="seg" role="group" id="seg"><button type="button" data-two="0" aria-pressed="true" data-i="one">Một cầu vồng</button><button type="button" data-two="1" aria-pressed="false" data-i="two">Thêm cầu vồng phụ</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2 data-i="quizH">Đố vui</h2>
+    <p data-i="quizP">Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2 data-i="parH">Cho bố mẹ và thầy cô</h2>
+    <div class="cols">
+      <div class="box"><h3 data-i="p1H">Nói kỹ hơn</h3><p data-i="p1">Ánh sáng đi chậm hơn trong nước nên bị khúc xạ khi vào và ra khỏi giọt. Chiết suất của nước hơi khác với mỗi màu (tán sắc), nên tím bị bẻ nhiều hơn đỏ. Sau một lần phản xạ bên trong, rất nhiều tia dồn về quanh góc lệch nhỏ nhất, khoảng 138°, tức 42° so với điểm đối Mặt Trời: đỏ khoảng 42°, tím khoảng 40°. Cầu vồng phụ do hai lần phản xạ, ở khoảng 51° với màu đảo ngược; dải trời tối hơn giữa hai cầu vồng gọi là dải Alexander. Hình minh họa giọt nước phóng đại độ tách màu cho dễ thấy.</p></div>
+      <div class="box"><h3 data-i="p2H">Câu hỏi để hỏi con</h3><ul><li data-i="q1">Hai người đứng cạnh nhau có thấy cùng một cầu vồng không?</li><li data-i="q2">Vì sao không thể đi tới chân cầu vồng?</li><li data-i="q3">Lúc nào trong ngày dễ thấy cầu vồng nhất, và nên nhìn về hướng nào?</li></ul></div>
+      <div class="box"><h3 data-i="p3H">Bài liên quan</h3><div class="rel"><a href="vi-sao-troi-mua.html"><span data-i="r1">Vì sao trời mưa?</span><small data-i="r1n">đọc ngay</small></a><span class="later"><span data-i="r2">Vì sao bầu trời màu xanh?</span><small data-i="soon">sắp có</small></span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn" href="vi-sao-troi-mua.html" data-i="nextA">Bài trước: Vì sao trời mưa?</a>
+  <a class="btn ghost" href="../index.html" data-i="homeA">Về trang chủ Thắc mắc</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html" data-i="nStart">Trang chủ</a><a href="../../../products.html" data-i="nProd">Sản phẩm</a><a href="../../../blog.html" data-i="nBlog">Blog</a><a href="../../../arcade.html" data-i="nArc">Giải trí</a><a href="../index.html" data-i="nKids">Thắc mắc</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={
+vi:{sub:"Hệ thống AI · Bảo mật",nStart:"Trang chủ",nArc:"Giải trí",nKids:"Thắc mắc",nProd:"Sản phẩm",nBlog:"Blog",kHome:"Trang chủ",kNat:"Thiên nhiên",kBody:"Cơ thể",kSpace:"Vũ trụ",kTech:"Công nghệ",kRand:"Bài ngẫu nhiên",title:"Cầu vồng hình thành thế nào?",age:"8–16 tuổi",time:"6 phút đọc",lvlL:"Mức đọc",lvB:"Cơ bản 8–11",lvA:"Nâng cao 12–16",ansL:"Trả lời một câu",ans:"Ánh nắng trắng đi vào giọt mưa, bị bẻ cong, tách thành nhiều màu, dội lại ở mặt sau giọt rồi đi ra mắt bạn, mỗi màu ở một góc hơi khác.",l1:"Ánh sáng trắng = nhiều màu",l3:"Ánh sáng bị bẻ cong và tách màu",l4:"Dội lại mặt sau, ra ở góc 42°",you:"Mặt Trời ở sau lưng bạn",l2:"Màn mưa ở phía trước",l5:"Mỗi giọt mưa gửi một màu tới mắt bạn",replay:"Phát lại",factL:"Bạn có biết?",prev:"Lùi",next:"Tiếp",step:"Cảnh",
+ labH:"Thử tự làm: đổi độ cao Mặt Trời",labP:"Bạn đứng quay lưng về phía Mặt Trời, nhìn về màn mưa. Cầu vồng luôn là một vòng tròn 42° quanh điểm đối diện Mặt Trời, tức là điểm nằm ở bóng đầu bạn. Mặt Trời càng lên cao, điểm đó càng chìm xuống và cầu vồng càng thấp. Kéo thanh trượt để tìm lúc cầu vồng biến mất.",
+ homeH:"Hoặc làm cầu vồng ở nhà",h1:"Chọn một buổi sáng hoặc chiều có nắng, khi bóng của bạn dài hơn người bạn.",h2:"Đứng quay lưng về phía Mặt Trời, cầm vòi tưới để chế độ phun sương.",h3:"Phun lên cao, trước mặt bạn, hơi chếch xuống dưới bóng đầu.",h4:"Nhìn kỹ: cầu vồng nhỏ hiện ra, đỏ ở ngoài, tím ở trong. Bước sang một bên, nó đi theo bạn!",
+ rS:"Mặt Trời cao",rP:"Đỉnh cầu vồng",rQ:"Cầu vồng phụ",rL:"Bóng của bạn",slide:"Kéo để đổi độ cao Mặt Trời (sau lưng bạn)",one:"Một cầu vồng",two:"Thêm cầu vồng phụ",under:"dưới chân trời",off:"tắt",long:"rất dài",
+ sHigh:"Đỉnh cầu vồng cao {a}° trên chân trời. Mặt Trời thấp thì cầu vồng to và cao.",sEdge:"Cầu vồng chỉ còn một mẩu sát chân trời, sắp biến mất!",sGone:"Mặt Trời cao hơn 42°: cầu vồng chìm hẳn dưới chân trời. Vì thế buổi trưa hiếm khi thấy cầu vồng.",sTwo:" Cầu vồng phụ ở ngoài, mờ hơn, thứ tự màu ngược lại.",
+ quizH:"Đố vui",quizP:"Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.",parH:"Cho bố mẹ và thầy cô",p1H:"Nói kỹ hơn",
+ p1:"Ánh sáng đi chậm hơn trong nước nên bị khúc xạ khi vào và ra khỏi giọt. Chiết suất của nước hơi khác với mỗi màu (tán sắc), nên tím bị bẻ nhiều hơn đỏ. Sau một lần phản xạ bên trong, rất nhiều tia dồn về quanh góc lệch nhỏ nhất, khoảng 138°, tức 42° so với điểm đối Mặt Trời: đỏ khoảng 42°, tím khoảng 40°. Cầu vồng phụ do hai lần phản xạ, ở khoảng 51° với màu đảo ngược; dải trời tối hơn giữa hai cầu vồng gọi là dải Alexander. Hình minh họa giọt nước phóng đại độ tách màu cho dễ thấy.",
+ p2H:"Câu hỏi để hỏi con",q1:"Hai người đứng cạnh nhau có thấy cùng một cầu vồng không?",q2:"Vì sao không thể đi tới chân cầu vồng?",q3:"Lúc nào trong ngày dễ thấy cầu vồng nhất, và nên nhìn về hướng nào?",p3H:"Bài liên quan",r1:"Vì sao trời mưa?",r1n:"đọc ngay",r2:"Vì sao bầu trời màu xanh?",soon:"sắp có",nextA:"Bài trước: Vì sao trời mưa?",homeA:"Về trang chủ Thắc mắc",ok:"Chính xác!",
+ steps:[["Ánh sáng trắng chứa nhiều màu","Ánh nắng trông trắng, nhưng thật ra là đỏ, cam, vàng, lục, lam, chàm, tím trộn lẫn. Khi đi qua lăng kính, các màu tách ra.","Ánh nắng trông trắng nhưng là hỗn hợp của mọi màu ánh sáng. Mỗi màu ứng với một bước sóng: đỏ khoảng 700 nanomét, tím khoảng 400 nanomét. Lăng kính bẻ mỗi bước sóng một chút khác nhau nên các màu tách ra.","Năm 1666, Isaac Newton dùng lăng kính tách ánh nắng thành dải màu, rồi dùng lăng kính thứ hai gộp chúng lại thành ánh sáng trắng."],
+ ["Mặt Trời sau lưng, mưa trước mặt","Muốn thấy cầu vồng, bạn phải đứng quay lưng về phía Mặt Trời và nhìn về phía đang có mưa. Nắng chiếu qua đầu bạn, vào màn mưa.","Cầu vồng luôn nằm đối diện Mặt Trời. Hãy tưởng tượng một đường thẳng từ Mặt Trời, qua đầu bạn, xuống điểm bóng đầu bạn: cầu vồng là vòng tròn 42° quanh điểm đó.","Cầu vồng thường gặp vào buổi sáng hoặc buổi chiều, khi Mặt Trời còn thấp và mưa rào vừa đi qua."],
+ ["Giọt mưa bẻ cong ánh sáng","Ánh sáng đi vào giọt mưa thì chậm lại và bị bẻ cong. Màu tím bị bẻ nhiều hơn màu đỏ, nên các màu bắt đầu tách ra.","Khi đi từ không khí vào nước, ánh sáng chậm lại từ khoảng 300.000 xuống 225.000 km/giây nên bị khúc xạ. Chiết suất của nước với tím lớn hơn với đỏ một chút, gọi là tán sắc.","Giọt mưa nhỏ gần như tròn hoàn hảo, nên mọi giọt đều bẻ ánh sáng theo cùng một kiểu."],
+ ["Dội lại và đi ra ở góc 42°","Ánh sáng chạm mặt sau giọt nước, dội ngược lại như gặp gương, rồi đi ra phía trước. Mỗi màu đi ra ở một góc hơi khác: đỏ khoảng 42°, tím khoảng 40°.","Sau một lần phản xạ bên trong và một lần khúc xạ nữa khi đi ra, rất nhiều tia sáng dồn về quanh góc 42°. Đó là góc lệch nhỏ nhất, nơi ánh sáng tập trung đủ sáng để mắt nhận ra.","Nếu ánh sáng dội hai lần trong giọt, ta có cầu vồng phụ ở khoảng 51°, mờ hơn và màu xếp ngược lại."],
+ ["Hàng triệu giọt làm nên vòng cung","Mỗi giọt chỉ gửi một màu tới mắt bạn. Các giọt nằm ở góc 42° gửi màu đỏ, giọt thấp hơn một chút gửi màu tím. Hàng triệu giọt cùng lúc tạo thành vòng cung.","Mọi giọt nằm trên một hình nón 42° quanh điểm đối Mặt Trời đều gửi màu đỏ tới mắt bạn, nên cầu vồng có hình tròn. Mặt đất che nửa dưới; từ máy bay có thể thấy cả vòng tròn.","Cầu vồng không phải một vật ở một chỗ. Mỗi người thấy cầu vồng của riêng mình, mỗi mắt thậm chí thấy một cầu vồng hơi khác."]],
+ quiz:[["Muốn thấy cầu vồng, Mặt Trời phải ở đâu?",["Trước mặt bạn","Sau lưng bạn","Ngay trên đỉnh đầu"],1,"Cầu vồng luôn ở phía đối diện Mặt Trời.","Gợi ý: ánh sáng phải dội ngược trở lại từ giọt mưa về phía bạn."],
+ ["Màu nào nằm ở mép ngoài cùng của cầu vồng chính?",["Tím","Đỏ","Xanh lục"],1,"Đỏ đi ra ở góc lớn nhất, khoảng 42°, nên nằm ngoài cùng.","Gợi ý: màu nào bị bẻ ít nhất trong giọt nước?"],
+ ["Vì sao buổi trưa hè hiếm khi thấy cầu vồng?",["Buổi trưa không bao giờ mưa","Mặt Trời cao hơn 42° nên cầu vồng chìm dưới chân trời","Nắng trưa không có màu"],1,"Mặt Trời càng cao, cầu vồng càng thấp. Quá 42° là nó nằm dưới chân trời.","Gợi ý: thử kéo thanh trượt ở phần Thử tự làm."]]},
+en:{sub:"AI systems · Security",nStart:"Start",nArc:"Arcade",nKids:"Wonder",nProd:"Products",nBlog:"Blog",kHome:"Home",kNat:"Nature",kBody:"Body",kSpace:"Space",kTech:"Tech",kRand:"Random",title:"How do rainbows form?",age:"Ages 8–16",time:"6 min read",lvlL:"Reading level",lvB:"Basic 8–11",lvA:"Advanced 12–16",ansL:"The one-line answer",ans:"White sunlight enters a raindrop, bends, splits into colours, bounces off the back of the drop and comes out to your eye, each colour at a slightly different angle.",l1:"White light = many colours",l3:"Light bends and splits",l4:"Bounces off the back, exits at 42°",you:"The Sun is behind you",l2:"Rain falling ahead",l5:"Each raindrop sends one colour to your eye",replay:"Replay",factL:"Did you know?",prev:"Back",next:"Next",step:"Scene",
+ labH:"Try it: move the Sun",labP:"You stand with your back to the Sun, facing the rain. A rainbow is always a 42° circle around the point opposite the Sun, which is where the shadow of your head falls. The higher the Sun climbs, the lower that point sinks, and the lower the rainbow. Drag the slider to find when the rainbow disappears.",
+ homeH:"Or make a rainbow at home",h1:"Pick a sunny morning or afternoon, when your shadow is longer than you are tall.",h2:"Stand with your back to the Sun and set a garden hose to a fine mist.",h3:"Spray it high in front of you, a little below the shadow of your head.",h4:"Look closely: a small rainbow appears, red outside and violet inside. Step sideways and it follows you!",
+ rS:"Sun height",rP:"Rainbow top",rQ:"Second rainbow",rL:"Your shadow",slide:"Drag to change the Sun's height (behind you)",one:"One rainbow",two:"Add a second rainbow",under:"below horizon",off:"off",long:"very long",
+ sHigh:"The top of the rainbow is {a}° above the horizon. A low Sun gives a big, tall rainbow.",sEdge:"Only a sliver is left at the horizon. It is about to vanish!",sGone:"The Sun is higher than 42°, so the rainbow has sunk below the horizon. That is why midday rainbows are rare.",sTwo:" The second rainbow sits outside, fainter, with its colours reversed.",
+ quizH:"Quick quiz",quizP:"No scores. If you miss, read the hint and try again.",parH:"For parents and teachers",p1H:"A bit deeper",
+ p1:"Light travels more slowly in water, so it refracts as it enters and leaves the drop. Water's refractive index differs slightly by colour (dispersion), so violet bends more than red. After one internal reflection, many rays bunch up near the minimum deviation of about 138°, which is 42° from the antisolar point: red at about 42°, violet at about 40°. The secondary bow comes from two reflections, at about 51°, with colours reversed; the darker sky between the two is Alexander's band. The droplet diagram exaggerates the colour spread so it is easy to see.",
+ p2H:"Questions to ask",q1:"Do two people standing side by side see the same rainbow?",q2:"Why can you never reach the end of a rainbow?",q3:"What time of day is best for spotting a rainbow, and which way should you look?",p3H:"Related",r1:"Why does it rain?",r1n:"read now",r2:"Why is the sky blue?",soon:"coming soon",nextA:"Previous: Why does it rain?",homeA:"Back to Wonder home",ok:"Correct!",
+ steps:[["White light holds many colours","Sunlight looks white, but it is really red, orange, yellow, green, blue, indigo and violet mixed together. A prism pulls the colours apart.","Sunlight looks white but is a mix of every colour of light. Each colour has its own wavelength: red about 700 nanometres, violet about 400. A prism bends each wavelength by a slightly different amount, so the colours separate.","In 1666 Isaac Newton split sunlight into a band of colours with a prism, then used a second prism to merge them back into white light."],
+ ["Sun behind you, rain ahead","To see a rainbow, stand with your back to the Sun and look toward the rain. Sunlight shines past your head into the falling drops.","A rainbow always sits opposite the Sun. Picture a straight line from the Sun, through your head, to the shadow of your head: the rainbow is a 42° circle around that point.","Rainbows are most common in the morning or late afternoon, when the Sun is low and a shower has just passed."],
+ ["Raindrops bend the light","When light enters a raindrop it slows down and bends. Violet bends more than red, so the colours start to spread apart.","Going from air into water, light slows from about 300,000 to 225,000 km per second, so it refracts. Water bends violet slightly more than red; this is called dispersion.","Small raindrops are almost perfect spheres, so every drop bends light in the same way."],
+ ["Bounce and exit at 42°","The light hits the back of the drop, bounces like off a mirror, and comes back out the front. Each colour leaves at a slightly different angle: red at about 42°, violet at about 40°.","After one internal reflection and one more refraction on the way out, lots of rays pile up near 42°. That is the angle of minimum deviation, where the light is concentrated enough for your eye to notice.","If light bounces twice inside the drop, you get a second rainbow at about 51°, fainter and with the colours in reverse order."],
+ ["Millions of drops make the arc","Each drop sends just one colour to your eye. Drops at 42° send red, drops a little lower send violet. Millions of drops together draw the arc.","Every drop on a 42° cone around the antisolar point sends red to your eye, so the rainbow is a circle. The ground hides the bottom half; from a plane you can see the full ring.","A rainbow is not an object in one place. Everyone sees their own rainbow, and each of your eyes sees a slightly different one."]],
+ quiz:[["Where must the Sun be for you to see a rainbow?",["In front of you","Behind you","Straight overhead"],1,"A rainbow is always opposite the Sun.","Hint: the light has to bounce back from the raindrops toward you."],
+ ["Which colour is on the outside edge of the main rainbow?",["Violet","Red","Green"],1,"Red leaves at the biggest angle, about 42°, so it is outermost.","Hint: which colour bends least inside the drop?"],
+ ["Why are rainbows rare at midday in summer?",["It never rains at noon","The Sun is above 42°, so the rainbow is below the horizon","Noon sunlight has no colours"],1,"The higher the Sun, the lower the rainbow. Past 42° it is below the horizon.","Hint: try the slider in the Try it section."]]}
+};
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+let L="vi",LV="b",s=1,seed=11,two=false;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(!T[L])L="en";if(LV!=="a")LV="b";
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const COL=["#d9483f","#ee8a3a","#f2cf4a","#6db46f","#3f8fc0","#4f5fb0","#8a5aa8"];
+/* big bow: centre below horizon, red outside */
+const BX=560,BY=310,BR=230;
+$("bow").innerHTML=COL.map((c,i)=>{const r=BR-i*7.5;return `<path d="M${BX-r} ${BY} A${r} ${r} 0 0 1 ${BX+r} ${BY}" stroke="${c}" stroke-width="8" pathLength="1" stroke-dasharray="1" style="animation-delay:${(i*.08).toFixed(2)}s"/>`}).join('');
+$("spark").innerHTML=Array.from({length:22},()=>{const a=Math.PI*(.12+rnd()*.76),r=BR-rnd()*48;return `<circle cx="${(BX-Math.cos(a)*r).toFixed(0)}" cy="${(BY-Math.sin(a)*r).toFixed(0)}" r="${(1+rnd()*1.6).toFixed(1)}" style="animation-delay:${(rnd()*1.6).toFixed(2)}s"/>`}).join('');
+$("rain").innerHTML=Array.from({length:60},()=>{const x=(470+rnd()*330).toFixed(0),y=(110+rnd()*60).toFixed(0);return `<line x1="${x}" y1="${y}" x2="${x-3}" y2="${+y+14}" style="animation-delay:${(rnd()*1).toFixed(2)}s"/>`}).join('');
+/* lens 1: prism */
+{let o=`<path d="M-10 -38 L24 22 L-44 22Z" fill="#dff1f3" fill-opacity=".35" stroke="#eaf6f7" stroke-width="2"/>`;
+ o+=`<path class="ray" d="M-80 4 L-24 -6" stroke="#fffdf3" stroke-width="5" fill="none" pathLength="1" stroke-dasharray="1"/>`;
+ o+=COL.map((c,i)=>`<path class="ray late" d="M-24 -6 L6 -2 L80 ${(-6+i*9).toFixed(0)}" stroke="${c}" stroke-width="4" fill="none" pathLength="1" stroke-dasharray="1"/>`).join('');
+ $("mz1").innerHTML=o}
+/* lens 3/4: real ray trace through a sphere, refractive index spread exaggerated so colours separate */
+const R=34,b=.86,NS=[1.30,1.32,1.34,1.36,1.38,1.40,1.42];
+const dot=(a,c)=>a[0]*c[0]+a[1]*c[1];
+const hit=(p,d)=>{const t=-2*dot(p,d);return [p[0]+t*d[0],p[1]+t*d[1]]};
+const refr=(d,nrm,eta)=>{const ci=-dot(nrm,d),k=1-eta*eta*(1-ci*ci),f=eta*ci-Math.sqrt(k);return [eta*d[0]+f*nrm[0],eta*d[1]+f*nrm[1]]};
+const refl=(d,nrm)=>{const k=2*dot(d,nrm);return [d[0]-k*nrm[0],d[1]-k*nrm[1]]};
+const P1=[-R*Math.sqrt(1-b*b),-R*b];
+const trace=n=>{const n1=[P1[0]/R,P1[1]/R],d1=refr([1,0],n1,1/n),P2=hit(P1,d1),n2=[-P2[0]/R,-P2[1]/R],d2=refl(d1,n2),P3=hit(P2,d2),n3=[-P3[0]/R,-P3[1]/R],d3=refr(d2,n3,n);return {P2,P3,d3}};
+const f=v=>v.toFixed(1);
+{const drop=`<circle r="${R}" fill="url(#dropG)" fill-opacity=".85" stroke="#eaf6f7" stroke-width="1.5"/>`;
+ const inRay=`<path class="ray" d="M-110 ${f(P1[1])} L${f(P1[0])} ${f(P1[1])}" stroke="#fffdf3" stroke-width="4" fill="none" pathLength="1" stroke-dasharray="1"/>`;
+ const tr=NS.map(trace);
+ $("mz3").innerHTML=`<g transform="translate(10 12) scale(1.6)">`+drop+inRay+tr.map((t,i)=>`<path class="ray late" d="M${f(P1[0])} ${f(P1[1])} L${f(t.P2[0])} ${f(t.P2[1])}" stroke="${COL[i]}" stroke-width="2.4" fill="none" pathLength="1" stroke-dasharray="1"/>`).join('')+`</g>`;
+ const red=tr[0],E=[red.P3[0]+red.d3[0]*90,red.P3[1]+red.d3[1]*90];
+ $("mz4").innerHTML=`<g transform="translate(16 -24)">`+drop+inRay+tr.map((t,i)=>{const e=[t.P3[0]+t.d3[0]*90,t.P3[1]+t.d3[1]*90];return `<path class="ray late" d="M${f(P1[0])} ${f(P1[1])} L${f(t.P2[0])} ${f(t.P2[1])} L${f(t.P3[0])} ${f(t.P3[1])} L${f(e[0])} ${f(e[1])}" stroke="${COL[i]}" stroke-width="2.2" fill="none" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/>`}).join('')
+  +`<g class="ang"><path d="M${f(red.P3[0])} ${f(red.P3[1])} l-80 0" fill="none" stroke="#fffdf3" stroke-width="1.5" stroke-dasharray="4 4"/>`
+  +(()=>{const a=Math.atan2(red.d3[1],red.d3[0]),r=34,x=red.P3[0]+Math.cos(a)*r,y=red.P3[1]+Math.sin(a)*r;return `<path d="M${f(red.P3[0]-r)} ${f(red.P3[1])} A${r} ${r} 0 0 0 ${f(x)} ${f(y)}" fill="none" stroke="#ffd77a" stroke-width="2"/><text x="${f(red.P3[0]-50)}" y="${f(red.P3[1]+24)}" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="16" fill="#ffd77a">42°</text>`})()+`</g></g>`}
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join('');
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T[L].steps[s-1];
+  $("num").textContent=`${T[L].step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T[L].step} ${i}: ${T[L].steps[i-1][0]}`)}
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=()=>{sc.classList.add("re");const k=sc.dataset.s;sc.dataset.s="0";void sc.getBoundingClientRect();requestAnimationFrame(()=>{sc.classList.remove("re");sc.dataset.s=k})};
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+
+/* lab: front view toward the rain; 3 px per degree; antisolar point sits e degrees below the horizon */
+const HZ=170,CX=160,K=3;
+const arcs=(e,r0,rev,w,op)=>{const cy=HZ+e*K,cols=rev?[...COL].reverse():COL;return cols.map((c,i)=>{const r=(r0-i*.42)*K;return `<circle cx="${CX}" cy="${cy}" r="${r.toFixed(1)}" stroke="${c}" stroke-width="${w}" opacity="${op}"/>`}).join('')};
+function lab(){
+  const e=+$("sun").value,g=T[L],num=v=>L==="vi"?String(v).replace(".",","):String(v);
+  let o="";if(two)o+=arcs(e,53.4,true,2.2,.5);
+  o+=arcs(e,42.4,false,2.4,.85);
+  $("lbow").innerHTML=o;
+  const sh=e<2?null:1.4/Math.tan(e*Math.PI/180);
+  $("rs").textContent=e+"°";
+  $("rp").textContent=e<42?(42-e)+"°":g.under;
+  $("rq").textContent=!two?g.off:e<51?(51-e)+"°":g.under;
+  $("rl").textContent=sh===null?g.long:num(sh.toFixed(1))+" m";
+  $("state").textContent=(e>=42?g.sGone:e>=38?g.sEdge:g.sHigh.replace("{a}",42-e))+(two&&e<51?g.sTwo:"");
+}
+$("sun").addEventListener("input",lab);
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;two=b.dataset.two==="1";for(const x of $("seg").children)x.setAttribute("aria-pressed",x===b);lab()});
+
+function quiz(){
+  $("quiz").innerHTML=T[L].quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join('')}<p class="fb" id="fb${i}"></p></div>`).join('');
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T[L].quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T[L].ok} ${q[3]}`:q[4]});
+
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  for(const el of document.querySelectorAll("[data-i]")){const v=T[l][el.dataset.i];if(typeof v==="string")el.textContent=v}
+  document.title=T[l].title+(l==="vi"?" | Thắc mắc | Raymond Doan":" | Wonder | Raymond Doan");$("lcode").textContent=l.toUpperCase();
+  $("lbtn").setAttribute("aria-label",l==="vi"?"Ngôn ngữ: Tiếng Việt":"Language: English");
+  for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===l);
+  for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+  dots.setAttribute("aria-label",T[l].step);
+  show(s);quiz();lab();
+}
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign("../../en/nature/how-do-rainbows-form.html");else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+setLang(L);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* Kids layer for doanora.com/kids/. Loaded after ../../styles.css: same palette and type,
+   only bigger text, rounder cards and larger touch targets for readers aged 8 to 16. */
+.kids { font-size: 18px; }
+.kids .wrap { max-width: 1180px; }
+.kids h1 { font-size: clamp(2.1rem, 5vw, 3rem); }
+
+.kbar { background: var(--surface-2); color: var(--on-dark); position: relative; z-index: 2; }
+.kbar .wrap { display: flex; gap: 8px; flex-wrap: wrap; padding-block: 10px; }
+.kbar a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; color: inherit; text-decoration: none; font-weight: 600; font-size: 1rem; }
+.kbar a:hover { background: rgba(255, 250, 246, 0.14); }
+.kbar a[aria-current="page"] { background: var(--pop); color: var(--fg); }
+.kbar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.khero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; }
+.khero .lede { font-size: 1.15rem; }
+.khero svg { width: 100%; height: auto; display: block; border-radius: 20px; overflow: hidden; }
+.ksearch { margin-top: 1.4em; display: flex; flex-direction: column; gap: 6px; max-width: 34rem; }
+.ksearch label { font-weight: 600; font-size: 0.95rem; }
+.ksearch input { font: inherit; min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--fg); }
+.ksearch input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.kempty { margin-top: 1rem; color: var(--muted); }
+
+.kgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ktopic, .karticle { position: relative; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
+.ktopic { padding: 20px; gap: 8px; min-height: 170px; }
+.ktopic .kicon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: var(--on-accent); }
+.ktopic .kicon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ktopic h3, .karticle h3 { margin: 0; font-size: 1.3rem; }
+.ktopic p, .karticle p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.ktopic:not(.soon):hover, .karticle:not(.soon):hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 18px 34px -22px var(--shadow); }
+.ktopic:not(.soon):hover .kicon svg { animation: kbob 0.8s ease-in-out infinite alternate; }
+.ktopic.soon, .karticle.soon { background: transparent; border-style: dashed; border-color: var(--border-strong); }
+.ktopic.soon .kicon { opacity: 0.55; }
+.karticle .kpic { aspect-ratio: 16 / 9; background: var(--surface) center / cover no-repeat; border-bottom: 1px solid var(--border); }
+.karticle.soon .kpic { background: repeating-linear-gradient(135deg, var(--surface) 0 14px, var(--bg) 14px 28px); }
+.karticle .kbody { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.kchips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.kchip { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); white-space: nowrap; }
+.soon .kchip.when { border-style: dashed; }
+.c-nature { background: var(--surface-2); }
+.c-body { background: var(--accent); }
+.c-space { background: #3d4a7a; }
+.c-tech { background: var(--accent-2); }
+
+.kparents { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; }
+.kparents p { margin: 0; max-width: 40em; }
+.kbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 700 1.05rem var(--font-display); text-decoration: none; }
+.kbtn:hover { background: var(--accent-2); }
+.kbtn.ghost { background: var(--bg); color: var(--fg); border: 1px solid var(--border-strong); }
+.kcrumbs { font-size: 0.95rem; color: var(--muted); margin: 0 0 0.6em; }
+.kcrumbs a { color: inherit; }
+
+/* hero animation: a cloud that grows, rains, and a sun that pulses */
+.kh-cloud { transform-box: fill-box; transform-origin: center; animation: kgrow 6s ease-in-out infinite; }
+.kh-drop { animation: kfall 1.2s linear infinite; }
+.kh-sun { transform-box: fill-box; transform-origin: center; animation: kpulse 4s ease-in-out infinite alternate; }
+.kh-vap { opacity: 0; animation: krise 4s ease-in infinite; }
+@keyframes kgrow { 0%, 100% { transform: scale(0.92); } 50% { transform: scale(1.04); } }
+@keyframes kfall { from { transform: translateY(-8px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(70px); opacity: 0; } }
+@keyframes kpulse { to { transform: scale(1.12); } }
+@keyframes krise { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-80px); } }
+@keyframes kbob { to { transform: translateY(-3px) rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .kh-cloud, .kh-drop, .kh-sun, .kh-vap, .ktopic:hover .kicon svg { animation: none !important; }
+  .kh-vap { opacity: 0.6; }
+  .ktopic, .karticle { transition: none; }
+}
+
+@media (max-width: 900px) {
+  .kgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .khero { grid-template-columns: minmax(0, 1fr); }
+  .khero svg { max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .kids { font-size: 17px; }
+  .kgrid.two { grid-template-columns: minmax(0, 1fr); }
+  .ktopic { min-height: 0; padding: 16px; }
+  .kparents { grid-template-columns: minmax(0, 1fr); }
+}

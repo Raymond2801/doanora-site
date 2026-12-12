@@ -934,6 +934,20 @@ footer.site-footer nav a:hover { color: var(--fg); }
   .buy-row .btn { width: 100%; justify-content: center; }
   .related { padding-block: 44px 48px; margin-top: 40px; }
 }
+@media (max-width: 600px) {
+  /* phones: five menu links (with Kids) need the whole second row, so the language button moves
+     up beside the shop button; on the narrowest screens the links may wrap to a third row */
+  .lang-switch { order: 2; }
+  nav.links { flex: 1 1 100%; flex-wrap: wrap; justify-content: space-between; gap: 2px; }
+  nav.links a { font-size: 0.95rem; padding: 0.5em 0.5em; }
+}
+@media (max-width: 400px) {
+  nav.links { gap: 0; }
+  nav.links a { font-size: 0.875rem; padding: 0.45em 0.25em; }
+  .brand { gap: 10px; }
+  .brand-name { white-space: nowrap; font-size: 1.05rem; }
+  .nav-cta { padding: 0.55em 0.85em; }
+}
 @media (max-width: 315px) {
   /* folded-phone cover screens: drop the logo square so the name and the shop button both fit */
   .brand-mark { display: none; }
