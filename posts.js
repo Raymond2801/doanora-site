@@ -38,6 +38,115 @@
 window.BLOG_POSTS = [
   {
     type: "news",
+    slug: "news-2026-12-12",
+    title: "AI & ICT security news: week ending 12 Dec 2026",
+    date: "2026-12-12",
+    tag: "Weekly digest",
+    summary: "A .NET web server flaw is being exploited in Australia, scam emails follow the Woolworths breach, and a fake CAPTCHA turns an AI agent against its victim.",
+    body: [
+      "Three stories to act on since Wednesday's digest. A flaw in Microsoft's .NET Framework is being used against Australian organisations, scam emails have followed the Woolworths data breach, and a fake \"prove you are human\" box can put an AI agent to work for a thief.",
+      { "h": ".NET web servers: patch, restart, then check nobody got in first" },
+      {
+        "fig": "img/news-2026-12-12-1-web-server.svg", "size": [760, 300],
+        "alt": "A stack of servers, a warning triangle and a shield with a tick"
+      },
+      "Australia's cyber security agency, ASD's ACSC, has warned that it knows of Australian organisations being actively exploited through CVE-2026-142748, nicknamed NemesIIS. It is a flaw in classic ASP.NET applications on Microsoft's .NET Framework, running on Windows servers with IIS, Microsoft's web server. It is scored 9.8 out of 10 and can let an attacker run code on the server with one crafted web request and no login. .NET 5 and later and ASP.NET Core are not affected. Huntress and Rapid7 report attackers running commands on servers, and some going further, including taking the server's ASP.NET machine keys.",
+      "Microsoft released the fix on 8 December (US time). If you have a website, booking system or business application on a Windows server, ask whoever runs it to install the .NET Framework update, restart the server and confirm both in writing. A patch does not remove an intruder who is already inside, so ACSC also says to check device and network logs for suspicious activity. If there are signs of a break-in, treat the server as compromised and change its machine keys and passwords. Microsoft also released a separate out-of-band update on 10 December for another IIS flaw, CVE-2026-105519, which affects applications that use ASP.NET Forms authentication with access restrictions set in configuration. CISA lists that one as exploited too, so ask for both.",
+      { "h": "Woolworths breach: expect scam messages that know your name" },
+      {
+        "fig": "img/news-2026-12-12-2-scam-email.svg", "size": [760, 300],
+        "alt": "A contact card, an envelope and a fishing hook"
+      },
+      "Woolworths says a database of about 14 million customer records was accessed without authorisation. It holds names, dates of birth, home and email addresses, phone numbers and Everyday Rewards card numbers, and the company says bank card details and passwords were not included. How many people are affected is still being assessed. By 10 December the ABC was reporting that customers had received phishing emails dressed up as Everyday Rewards.",
+      "This matters beyond Woolworths. Your staff and customers may be on that list, and a message that quotes someone's birthday or address can look genuine. Tell your team not to click links in unexpected refund or rewards messages, to open the website themselves, and never to give passwords or one-time codes to someone who contacts them. If your business confirms a caller's identity with a date of birth or address, add a second check. It is also a good week to ask what customer data you keep and whether you need all of it.",
+      { "h": "ClickFix: a fake CAPTCHA that puts an AI agent to work for the thief" },
+      {
+        "fig": "img/news-2026-12-12-3-fake-captcha.svg", "size": [760, 300],
+        "alt": "A browser window with a tick box, a robot head and a cookie"
+      },
+      "On 8 December Microsoft described a campaign against cryptocurrency users on Windows. A compromised website shows a fake CAPTCHA that asks the visitor to press Win+R, paste and press Enter, which runs a hidden command. It installs a fake PDF Viewer browser extension and, if missing, downloads OpenCode, a legitimate AI coding agent, which is set to approve its own actions and fed instructions by the attacker. The data taken includes browser cookies, browsing history and what people type into forms, and a scheduled task keeps putting the pieces back.",
+      "The target here is crypto users, but the same trick could be aimed at anyone, and stolen browser cookies can let someone into accounts you are already signed in to. Give staff one plain rule: a real CAPTCHA never asks you to paste a command into your computer. If someone already has, removing the extension is not enough. Have your IT provider remove the extension, the AI agent setup and the scheduled task, then sign out active sessions and change passwords. Check too for AI tools on work computers that nobody asked for.",
+      { "h": "What this means for my products" },
+      "The SME Security Incident Response Runbook includes first-step actions for phishing, a compromised account and a suspected data leak, plus an incident log. The SME Security Awareness Poster Pack has 12 plain-English posters, including phishing, passwords, software updates and AI tools. If a provider runs your web server, the SME Vendor Risk Assessment Matrix has a vendor register and 30 plain-English security questions to put to them."
+    ],
+    sources: [
+      { "title": "iTnews: NemesIIS Microsoft web server flaw under rapid attack", "url": "https://www.itnews.com.au/news/nemesiis-microsoft-web-server-flaw-found-by-melbourne-researcher-under-rapid-attack-631027" },
+      { "title": "iTWire: ASD's ACSC statement on attacks against .NET servers", "url": "https://itwire.com/business-it-news/security/asds-acsc-the-patch-now-people-has-issued-a-new-statement-as-hackers-hit-australian-net-servers" },
+      { "title": "Huntress: Exploitation of NemesIIS targets IIS servers running ASP.NET", "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" },
+      { "title": "Rapid7: NemesIIS (CVE-2026-142748)", "url": "https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/" },
+      { "title": "Tenable: CVE-2026-105519 Microsoft IIS zero-day FAQ", "url": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched" },
+      { "title": "ABC News: Woolworths shoppers get scam emails after cyber attack", "url": "https://www.abc.net.au/news/2026-12-10/woolworths-shoppers-get-scam-emails-after-cyber-attack/107473208" },
+      { "title": "eSecurity Planet: Woolworths data breach exposes customer records", "url": "https://www.esecurityplanet.com/threats/news-woolworths-data-breach-dark-web-sample-australia-apac/" },
+      { "title": "Microsoft: ClickFix campaign targets crypto users with AI coding agent", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/" },
+      { "title": "BleepingComputer: ClickFix attacks install OpenCode AI agent to steal data", "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/" }
+    ],
+    tr: {
+      vi: {
+        title: "Tin AI và an ninh ICT: tuần kết thúc ngày 12/12/2026",
+        tag: "Bản tin tuần",
+        summary: "Một lỗ hổng máy chủ web .NET đang bị khai thác tại Úc, email lừa đảo xuất hiện sau vụ lộ dữ liệu Woolworths, và một CAPTCHA giả biến AI agent thành công cụ chống lại nạn nhân.",
+        body: [
+          "Ba tin cần hành động kể từ bản tin hôm thứ Tư. Một lỗ hổng trong .NET Framework của Microsoft đang được dùng để tấn công các tổ chức ở Úc, email lừa đảo đã xuất hiện sau vụ lộ dữ liệu của Woolworths, và một ô \"chứng minh bạn là người\" giả có thể khiến một AI agent làm việc cho kẻ trộm.",
+          { "h": "Máy chủ web .NET: vá, khởi động lại, rồi kiểm tra xem đã có ai vào trước chưa" },
+          {
+            "fig": "img/news-2026-12-12-1-web-server.svg", "size": [760, 300],
+            "alt": "Một chồng máy chủ, một tam giác cảnh báo và một tấm khiên có dấu tích"
+          },
+          "Cơ quan an ninh mạng của Úc, ASD's ACSC, cảnh báo rằng họ biết các tổ chức ở Úc đang bị khai thác qua CVE-2026-142748, biệt danh NemesIIS. Đây là lỗ hổng trong các ứng dụng ASP.NET kiểu cũ trên .NET Framework của Microsoft, chạy trên máy chủ Windows có IIS, phần mềm máy chủ web của Microsoft. Lỗ hổng được chấm 9,8 trên 10 và có thể cho kẻ tấn công chạy mã trên máy chủ chỉ bằng một yêu cầu web được chế sẵn, không cần đăng nhập. .NET 5 trở lên và ASP.NET Core không bị ảnh hưởng. Huntress và Rapid7 cho biết kẻ tấn công đã chạy lệnh trên các máy chủ, và một số đi xa hơn, gồm cả việc lấy machine key ASP.NET của máy chủ.",
+          "Microsoft phát hành bản vá ngày 8 tháng 12 (giờ Mỹ). Nếu bạn có website, hệ thống đặt lịch hay ứng dụng kinh doanh chạy trên máy chủ Windows, hãy yêu cầu người vận hành cài bản cập nhật .NET Framework, khởi động lại máy chủ và xác nhận cả hai việc bằng văn bản. Bản vá không đuổi được kẻ đã lọt vào bên trong, nên ACSC cũng khuyên kiểm tra nhật ký thiết bị và mạng để tìm hoạt động đáng ngờ. Nếu có dấu hiệu bị xâm nhập, hãy coi máy chủ đã bị chiếm và đổi machine key cùng mật khẩu. Ngày 10 tháng 12 Microsoft cũng phát hành một bản cập nhật ngoài lịch riêng cho một lỗ hổng IIS khác, CVE-2026-105519, ảnh hưởng tới các ứng dụng dùng ASP.NET Forms authentication kèm giới hạn truy cập đặt trong cấu hình. CISA cũng ghi nhận lỗ hổng này đang bị khai thác, nên hãy yêu cầu cả hai bản.",
+          { "h": "Vụ lộ dữ liệu Woolworths: hãy chờ sẵn những tin nhắn lừa biết tên bạn" },
+          {
+            "fig": "img/news-2026-12-12-2-scam-email.svg", "size": [760, 300],
+            "alt": "Một thẻ liên hệ, một phong bì thư và một lưỡi câu"
+          },
+          "Woolworths cho biết một cơ sở dữ liệu khoảng 14 triệu hồ sơ khách hàng đã bị truy cập trái phép. Trong đó có tên, ngày sinh, địa chỉ nhà và email, số điện thoại và số thẻ Everyday Rewards, và công ty nói thông tin thẻ ngân hàng và mật khẩu không nằm trong số đó. Số người bị ảnh hưởng vẫn đang được đánh giá. Đến ngày 10 tháng 12, ABC đưa tin khách hàng đã nhận được email lừa đảo giả dạng Everyday Rewards.",
+          "Chuyện này không chỉ là của Woolworths. Nhân viên và khách hàng của bạn có thể nằm trong danh sách đó, và một tin nhắn nêu đúng ngày sinh hay địa chỉ có thể trông như thật. Hãy dặn đội ngũ không bấm link trong tin nhắn bất ngờ về hoàn tiền hay điểm thưởng, tự mở website, và không bao giờ đưa mật khẩu hay mã dùng một lần cho người chủ động liên hệ. Nếu doanh nghiệp bạn xác nhận danh tính người gọi bằng ngày sinh hoặc địa chỉ, hãy thêm một bước kiểm tra nữa. Tuần này cũng là dịp tốt để hỏi mình đang giữ dữ liệu khách hàng nào và có thật sự cần hết không.",
+          { "h": "ClickFix: CAPTCHA giả khiến một AI agent làm việc cho kẻ trộm" },
+          {
+            "fig": "img/news-2026-12-12-3-fake-captcha.svg", "size": [760, 300],
+            "alt": "Một cửa sổ trình duyệt có ô đánh dấu, một đầu robot và một chiếc bánh cookie"
+          },
+          "Ngày 8 tháng 12, Microsoft mô tả một chiến dịch nhắm vào người dùng tiền mã hóa trên Windows. Một website bị xâm nhập hiện một CAPTCHA giả, yêu cầu khách bấm Win+R, dán rồi nhấn Enter, thao tác này chạy một lệnh ẩn. Lệnh cài một tiện ích trình duyệt giả tên PDF Viewer và, nếu máy chưa có, tải OpenCode, một AI agent lập trình hợp pháp, được đặt chế độ tự phê duyệt hành động của chính nó và nhận chỉ thị từ kẻ tấn công. Dữ liệu bị lấy gồm cookie trình duyệt, lịch sử duyệt web và những gì người dùng gõ vào biểu mẫu, và một tác vụ theo lịch liên tục cài lại các thành phần.",
+          "Mục tiêu ở đây là người dùng tiền mã hóa, nhưng cùng một mẹo có thể nhắm vào bất kỳ ai, và cookie trình duyệt bị đánh cắp có thể cho người khác vào những tài khoản bạn đang đăng nhập sẵn. Hãy cho nhân viên một quy tắc đơn giản: CAPTCHA thật không bao giờ yêu cầu bạn dán lệnh vào máy tính. Nếu ai đó đã làm, chỉ gỡ tiện ích là chưa đủ. Hãy nhờ bên IT gỡ tiện ích, phần cài đặt AI agent và tác vụ theo lịch, rồi đăng xuất các phiên đang hoạt động và đổi mật khẩu. Cũng nên kiểm tra xem máy tính công việc có công cụ AI nào không ai yêu cầu cài không.",
+          { "h": "Điều này liên quan gì đến sản phẩm của tôi" },
+          "SME Security Incident Response Runbook có các bước xử lý đầu tiên cho lừa đảo qua email (phishing), tài khoản bị chiếm và nghi ngờ lộ dữ liệu, kèm sổ ghi sự cố. SME Security Awareness Poster Pack có 12 poster tiếng Anh dễ hiểu, gồm phishing, mật khẩu, cập nhật phần mềm và công cụ AI. Nếu một nhà cung cấp vận hành máy chủ web cho bạn, SME Vendor Risk Assessment Matrix có sổ đăng ký nhà cung cấp và 30 câu hỏi bảo mật dễ hiểu để hỏi họ."
+        ]
+      },
+      es: {
+        title: "Noticias de IA y seguridad TIC: semana que termina el 12 dic 2026",
+        tag: "Resumen semanal",
+        summary: "Atacan un fallo de servidores web .NET en Australia, llegan correos fraudulentos tras la filtración de Woolworths y un CAPTCHA falso pone a un agente de IA contra la víctima.",
+        body: [
+          "Tres noticias para actuar desde el resumen del miércoles. Un fallo en .NET Framework de Microsoft se está usando contra organizaciones australianas, han llegado correos fraudulentos tras la filtración de datos de Woolworths y una casilla falsa de \"demuestra que eres humano\" puede poner a un agente de IA a trabajar para un ladrón.",
+          { "h": "Servidores web .NET: instala el parche, reinicia y comprueba que nadie entró antes" },
+          {
+            "fig": "img/news-2026-12-12-1-web-server.svg", "size": [760, 300],
+            "alt": "Una pila de servidores, un triángulo de advertencia y un escudo con una marca de verificación"
+          },
+          "La agencia australiana de ciberseguridad, ASD's ACSC, ha advertido que sabe de organizaciones australianas atacadas activamente a través de CVE-2026-142748, apodado NemesIIS. Es un fallo en las aplicaciones ASP.NET clásicas sobre .NET Framework de Microsoft, en servidores Windows con IIS, el servidor web de Microsoft. Tiene una puntuación de 9,8 sobre 10 y puede permitir que un atacante ejecute código en el servidor con una sola solicitud web preparada y sin iniciar sesión. .NET 5 y posteriores y ASP.NET Core no están afectados. Huntress y Rapid7 informan de atacantes que ejecutan comandos en servidores, y algunos van más allá, incluso llevándose las claves de máquina (machine keys) ASP.NET del servidor.",
+          "Microsoft publicó la corrección el 8 de diciembre (hora de EE. UU.). Si tienes un sitio web, un sistema de reservas o una aplicación de negocio en un servidor Windows, pide a quien lo administre que instale la actualización de .NET Framework, reinicie el servidor y confirme ambas cosas por escrito. Un parche no expulsa a un intruso que ya está dentro, así que ACSC también indica revisar los registros de dispositivos y de red en busca de actividad sospechosa. Si hay señales de una intrusión, da el servidor por comprometido y cambia sus claves de máquina y contraseñas. El 10 de diciembre Microsoft también publicó una actualización aparte, fuera de ciclo, para otro fallo de IIS, CVE-2026-105519, que afecta a las aplicaciones que usan ASP.NET Forms authentication con restricciones de acceso definidas en la configuración. CISA también lo registra como explotado, así que pide las dos.",
+          { "h": "Filtración de Woolworths: espera mensajes fraudulentos que saben tu nombre" },
+          {
+            "fig": "img/news-2026-12-12-2-scam-email.svg", "size": [760, 300],
+            "alt": "Una tarjeta de contacto, un sobre y un anzuelo"
+          },
+          "Woolworths dice que se accedió sin autorización a una base de datos de unos 14 millones de registros de clientes. Contiene nombres, fechas de nacimiento, direcciones postales y de correo, números de teléfono y números de tarjeta Everyday Rewards, y la empresa afirma que no incluía datos de tarjetas bancarias ni contraseñas. Todavía se está evaluando cuántas personas están afectadas. El 10 de diciembre, ABC informaba de que clientes habían recibido correos de phishing que se hacían pasar por Everyday Rewards.",
+          "Esto va más allá de Woolworths. Tu personal y tus clientes pueden estar en esa lista, y un mensaje que cita el cumpleaños o la dirección de alguien puede parecer auténtico. Pide a tu equipo que no haga clic en enlaces de mensajes inesperados sobre reembolsos o puntos, que abra el sitio web por su cuenta y que nunca dé contraseñas ni códigos de un solo uso a quien se ponga en contacto. Si tu negocio confirma la identidad de quien llama con la fecha de nacimiento o la dirección, añade una segunda comprobación. También es una buena semana para preguntarte qué datos de clientes guardas y si los necesitas todos.",
+          { "h": "ClickFix: un CAPTCHA falso que pone a un agente de IA a trabajar para el ladrón" },
+          {
+            "fig": "img/news-2026-12-12-3-fake-captcha.svg", "size": [760, 300],
+            "alt": "Una ventana de navegador con una casilla marcada, una cabeza de robot y una galleta"
+          },
+          "El 8 de diciembre Microsoft describió una campaña contra usuarios de criptomonedas en Windows. Un sitio web comprometido muestra un CAPTCHA falso que pide pulsar Win+R, pegar y pulsar Intro, lo que ejecuta un comando oculto. Este instala una extensión de navegador falsa llamada PDF Viewer y, si no está, descarga OpenCode, un agente de programación con IA legítimo, que se configura para aprobar sus propias acciones y recibe instrucciones del atacante. Los datos robados incluyen cookies del navegador, historial de navegación y lo que la gente escribe en formularios, y una tarea programada vuelve a colocar las piezas.",
+          "El objetivo aquí son los usuarios de criptomonedas, pero el mismo truco podría dirigirse a cualquiera, y las cookies de navegador robadas pueden dejar que alguien entre en cuentas en las que ya tienes la sesión iniciada. Da a tu personal una regla sencilla: un CAPTCHA auténtico nunca te pide pegar un comando en tu ordenador. Si alguien ya lo hizo, quitar la extensión no basta. Pide a tu proveedor de TI que elimine la extensión, la instalación del agente de IA y la tarea programada, y luego cierra las sesiones activas y cambia las contraseñas. Revisa también si hay en los equipos de trabajo herramientas de IA que nadie pidió.",
+          { "h": "Qué significa esto para mis productos" },
+          "El SME Security Incident Response Runbook incluye los primeros pasos ante phishing, una cuenta comprometida y una posible filtración de datos, además de un registro de incidentes. El SME Security Awareness Poster Pack tiene 12 carteles en inglés claro, entre ellos phishing, contraseñas, actualizaciones de software y herramientas de IA. Si un proveedor administra tu servidor web, la SME Vendor Risk Assessment Matrix tiene un registro de proveedores y 30 preguntas de seguridad en inglés claro para hacerles."
+        ]
+      }
+    }
+  },
+  {
+    type: "news",
     slug: "news-2026-12-09",
     title: "AI & ICT security news: week ending 9 Dec 2026",
     date: "2026-12-09",
