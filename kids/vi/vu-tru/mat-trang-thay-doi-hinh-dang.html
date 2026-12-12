@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vì sao Mặt Trăng thay đổi hình dạng? | Thắc mắc | Raymond Doan</title>
+<meta name="description" content="Mặt Trăng luôn có một nửa được Mặt Trời chiếu sáng. Khi nó đi vòng quanh Trái Đất, ta nhìn nửa sáng đó từ những góc khác nhau, nên thấy lúc nhiều lúc ít.">
+<link rel="canonical" href="https://doanora.com/kids/vi/vu-tru/mat-trang-thay-doi-hinh-dang.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/vu-tru/mat-trang-thay-doi-hinh-dang.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/space/why-does-the-moon-change-shape.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 8-16, warm and direct
+   IDEA a page of doanora.com/kids/: the site's own header, palette and type, rounder and larger
+   PICTURE watercolour lake at night; a moon drawn on top that changes phase, plus a top-down orbit panel and a moon-driving lab
+   COLOUR cream #f6f1ea ground, brown ink #241208, terracotta #b7410e accent, teal #28616c, mint #7fbb9e, night #1b2a52
+   TYPE Hanken Grotesk + IBM Plex Sans
+   LAYOUT laptop: title and answer across the top, scene 62% left, step card right; phone: stacked, scene first */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.fig{background:#1b2a52}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab svg{border-radius:14px;background:#14204a}
+.read{grid-template-columns:repeat(4,minmax(0,1fr))}
+.read strong{font-size:clamp(18px,1.8vw,24px);white-space:normal;line-height:1.15;display:block}
+.segs{display:flex;flex-direction:column;gap:8px}
+@media(max-width:1100px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lab svg{max-width:none}}
+/* scene */
+.cap{font:700 15px var(--fd);fill:#fffaf6;paint-order:stroke;stroke:#14204a;stroke-width:5px}
+.lb{opacity:0;transition:opacity .6s;font:700 21px var(--fd);fill:#fffaf6;paint-order:stroke;stroke:#14204a;stroke-width:6px}
+#scene[data-s="1"] .l1,#scene[data-s="2"] .l2,#scene[data-s="3"] .l3,#scene[data-s="4"] .l4,#scene[data-s="5"] .l5{opacity:1}
+.panel,.big,.prow{opacity:0;transition:opacity .8s}
+#scene[data-s="1"] .big,#scene[data-s="2"] .big,#scene[data-s="3"] .big,#scene[data-s="5"] .big{opacity:1}
+#scene[data-s="4"] .prow{opacity:1}
+#scene[data-s="1"] .p1,#scene[data-s="2"] .p2,#scene[data-s="3"] .p3,#scene[data-s="5"] .p5{opacity:1}
+.glow{animation:breathe 5s ease-in-out infinite alternate}
+.tw{animation:tw 2.4s ease-in-out infinite alternate}
+.ray{stroke-dasharray:1;stroke-dashoffset:1}
+#scene[data-s="1"] .p1 .ray{animation:draw 1.2s ease-out forwards}
+#scene[data-s="1"] .p1 .ray.late{animation-delay:1.1s}
+.bnc{opacity:0}
+#scene[data-s="1"] .bnc{animation:fadein .6s 2s forwards}
+.orb8 g{opacity:0}
+#scene[data-s="2"] .orb8 g{animation:fadein .5s forwards}
+.prow .ph{opacity:0}
+#scene[data-s="4"] .prow .ph{animation:pop .6s forwards}
+.prow .brk{opacity:0}
+#scene[data-s="4"] .prow .brk{animation:fadein .6s 2.6s forwards}
+.p5 .bad{opacity:0}
+#scene[data-s="5"] .p5 .bad{animation:fadein .6s 1.2s forwards}
+.p5 .ecl{opacity:0}
+#scene[data-s="5"] .p5 .ecl{animation:fadein .8s 2.2s forwards}
+.beam{animation:shim 3s ease-in-out infinite alternate}
+#scene.re *{animation:none!important}
+@keyframes breathe{from{opacity:.55}to{opacity:.95}}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes shim{from{opacity:.35}to{opacity:.8}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ray{stroke-dashoffset:0}.orb8 g,.prow .ph,.prow .brk,.bnc,.p5 .bad,.p5 .ecl{opacity:1}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub" data-i="sub">Hệ thống AI · Bảo mật</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html" data-i="nStart">Trang chủ</a>
+      <a href="../../../products.html" data-i="nProd">Sản phẩm</a>
+      <a href="../../../blog.html" data-i="nBlog">Blog</a>
+      <a href="../../../arcade.html" data-i="nArc">Giải trí</a>
+      <a href="../index.html" aria-current="page" data-i="nKids">Thắc mắc</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">VI</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span data-i="kHome">Trang chủ</span></a>
+    <a href="../thien-nhien/index.html"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span data-i="kNat">Thiên nhiên</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span data-i="kSpace">Vũ trụ</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i="nKids">Thắc mắc</a> › <a href="index.html" data-i="kSpace">Vũ trụ</a> › <span data-i="title">Vì sao Mặt Trăng thay đổi hình dạng?</span></div>
+  <div class="top">
+    <div>
+      <h1 data-i="title">Vì sao Mặt Trăng thay đổi hình dạng?</h1>
+      <div class="meta"><span class="chip" data-i="age">8–16 tuổi</span><span class="chip" data-i="time">6 phút đọc</span><span class="chip" data-i="kSpace">Vũ trụ</span></div>
+      <div class="lvl"><small data-i="lvlL">Mức đọc</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true" data-i="lvB">Cơ bản 8–11</button><button type="button" data-lv="a" aria-pressed="false" data-i="lvA">Nâng cao 12–16</button></div></div>
+    </div>
+    <p class="ans"><b data-i="ansL">Trả lời một câu</b><span data-i="ans">Mặt Trăng luôn có một nửa được Mặt Trời chiếu sáng. Khi nó đi vòng quanh Trái Đất, ta nhìn nửa sáng đó từ những góc khác nhau, nên thấy lúc nhiều lúc ít.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Moon">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Moon phases animation">
+        <defs>
+          <radialGradient id="moonG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fffbea"/><stop offset=".7" stop-color="#f1e6c4"/><stop offset="1" stop-color="#d9cba3"/></radialGradient>
+          <radialGradient id="haloG"><stop offset="0" stop-color="#fff3c8" stop-opacity=".55"/><stop offset=".45" stop-color="#fff3c8" stop-opacity=".16"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="earthG" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#7cc0d6"/><stop offset=".7" stop-color="#2f7ea2"/><stop offset="1" stop-color="#1f5b7a"/></radialGradient>
+          <linearGradient id="sunL" x1="0" x2="1"><stop offset="0" stop-color="#ffd77a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></linearGradient>
+          <linearGradient id="shadowG" x1="0" x2="1"><stop offset="0" stop-color="#05091a" stop-opacity=".85"/><stop offset="1" stop-color="#05091a" stop-opacity=".1"/></linearGradient>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".6"/></filter>
+        </defs>
+        <image href="../../assets/img/mat-trang-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+        <g fill="#fffbea" id="stars"></g>
+
+        <!-- big moon in the sky -->
+        <g class="big" transform="translate(235 135)">
+          <circle class="glow" r="150" fill="url(#haloG)"/>
+          <g id="bigmoon"></g>
+          <text class="cap" y="92" text-anchor="middle" id="bigcap"></text>
+        </g>
+
+        <!-- panel frame shared by 1,2,3,5 -->
+        <g class="panel p1 p2 p3 p5" id="frame">
+          <rect x="405" y="22" width="290" height="318" rx="18" fill="#0d1636" fill-opacity=".72" stroke="#fffaf6" stroke-opacity=".35"/>
+          <rect class="beam" x="406" y="23" width="70" height="316" rx="17" fill="url(#sunL)"/>
+          <text class="cap" x="420" y="48" data-i="sunL">Ánh nắng →</text>
+        </g>
+
+        <!-- 1: sunlight bounces off the Moon -->
+        <g class="panel p1">
+          <path class="ray" d="M430 150 L520 150" stroke="#ffd77a" stroke-width="4" fill="none" pathLength="1"/>
+          <path class="ray" d="M430 110 L522 126" stroke="#ffd77a" stroke-width="3" fill="none" pathLength="1"/>
+          <path class="ray" d="M430 190 L522 174" stroke="#ffd77a" stroke-width="3" fill="none" pathLength="1"/>
+          <g transform="translate(550 150)" id="m1"></g>
+          <path class="ray late" d="M560 172 L612 252" stroke="#fffaf6" stroke-width="3" stroke-dasharray="1" fill="none" pathLength="1"/>
+          <path class="ray late" d="M530 128 L470 90" stroke="#fffaf6" stroke-opacity=".5" stroke-width="2" fill="none" pathLength="1"/>
+          <path class="ray late" d="M532 176 L480 230" stroke="#fffaf6" stroke-opacity=".5" stroke-width="2" fill="none" pathLength="1"/>
+          <circle cx="625" cy="275" r="26" fill="url(#earthG)"/>
+          <path d="M612 266 q8 -6 14 2 q6 8 -4 12 q-10 2 -10 -14z" fill="#7fbb9e" opacity=".9"/>
+          <text class="cap" x="520" y="110" text-anchor="middle" data-i="mL">Mặt Trăng</text>
+          <text class="cap" x="625" y="322" text-anchor="middle" data-i="eL">Trái Đất</text>
+          <text class="cap bnc" x="608" y="214" data-i="bounce">dội tới mắt bạn</text>
+        </g>
+
+        <!-- 2: half is always lit, seen from above -->
+        <g class="panel p2">
+          <circle cx="560" cy="185" r="100" fill="none" stroke="#fffaf6" stroke-opacity=".35" stroke-dasharray="4 6"/>
+          <circle cx="560" cy="185" r="24" fill="url(#earthG)"/>
+          <path d="M560 161 A24 24 0 0 1 560 209 Z" fill="#05091a" opacity=".55"/>
+          <g class="orb8" id="orb8"></g>
+          <text class="cap" x="560" y="330" text-anchor="middle" data-i="above">Nhìn từ trên cao xuống</text>
+        </g>
+
+        <!-- 3: one moon travelling round, live -->
+        <g class="panel p3">
+          <circle cx="560" cy="185" r="100" fill="none" stroke="#fffaf6" stroke-opacity=".35" stroke-dasharray="4 6"/>
+          <circle cx="560" cy="185" r="24" fill="url(#earthG)"/>
+          <path d="M560 161 A24 24 0 0 1 560 209 Z" fill="#05091a" opacity=".55"/>
+          <line id="sight" x1="560" y1="185" x2="460" y2="185" stroke="#ffd77a" stroke-width="2" stroke-dasharray="3 5"/>
+          <g id="m3"></g>
+          <text class="cap" x="560" y="330" text-anchor="middle" id="daylbl"></text>
+        </g>
+
+        <!-- 5: Earth's shadow only reaches the full Moon -->
+        <g class="panel p5">
+          <path d="M572 160 L695 172 L695 198 L572 210 Z" fill="url(#shadowG)"/>
+          <circle cx="560" cy="185" r="24" fill="url(#earthG)"/>
+          <path d="M560 161 A24 24 0 0 1 560 209 Z" fill="#05091a" opacity=".55"/>
+          <circle cx="560" cy="185" r="100" fill="none" stroke="#fffaf6" stroke-opacity=".3" stroke-dasharray="4 6"/>
+          <g transform="translate(560 285)" id="m5a"></g>
+          <g class="bad" transform="translate(600 278)"><circle r="11" fill="#b7410e"/><path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#fffaf6" stroke-width="3" stroke-linecap="round"/></g>
+          <text class="cap bad" x="560" y="327" text-anchor="middle" data-i="noSh">Bán nguyệt: không có bóng nào</text>
+          <g class="ecl" transform="translate(660 185)"><circle r="16" fill="#a8452a"/><circle r="16" fill="#3a0c05" opacity=".35"/></g>
+          <text class="cap ecl" x="688" y="136" text-anchor="end" data-i="eclL">Nguyệt thực</text>
+          <text class="cap ecl" x="688" y="154" text-anchor="end" data-i="eclL2">chỉ khi trăng tròn</text>
+        </g>
+
+        <!-- 4: the eight phases -->
+        <g class="prow" id="row"></g>
+
+        <text class="lb l1" x="400" y="420" text-anchor="middle" data-i="c1">Mặt Trăng phản chiếu ánh nắng</text>
+        <text class="lb l2" x="400" y="420" text-anchor="middle" data-i="c2">Nửa hướng về Mặt Trời luôn sáng</text>
+        <text class="lb l3" x="400" y="420" text-anchor="middle" data-i="c3">Đi một vòng mất khoảng 29,5 ngày</text>
+        <text class="lb l4" x="400" y="420" text-anchor="middle" data-i="c4">Lớn dần, tròn, rồi nhỏ dần</text>
+        <text class="lb l5" x="400" y="420" text-anchor="middle" data-i="c5">Trăng khuyết không phải do bóng Trái Đất</text>
+      </svg>
+      <button class="replay" id="replay" type="button" data-i="replay">Phát lại</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b data-i="factL">Bạn có biết?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button" data-i="prev">Lùi</button><button class="btn" id="next" type="button" data-i="next">Tiếp</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+  <div class="wrap sec">
+    <div>
+      <h2 data-i="labH">Thử tự làm: lái Mặt Trăng</h2>
+      <p data-i="labP">Kéo thanh trượt để đưa Mặt Trăng đi quanh Trái Đất. Bên trái là cảnh nhìn từ trên cao, ánh nắng chiếu từ bên trái. Bên phải là Mặt Trăng bạn thấy trên trời đêm đó. Thử bấm Nam bán cầu để xem bạn bè ở Úc thấy trăng thế nào.</p>
+      <details>
+        <summary data-i="homeH">Hoặc làm các pha trăng ở nhà</summary>
+        <ol class="how"><li data-i="h1">Tắt đèn trong phòng, chỉ để một chiếc đèn bàn không chụp ở một đầu phòng. Đèn là Mặt Trời.</li><li data-i="h2">Cắm một quả bóng nhỏ màu sáng lên đầu bút chì. Đó là Mặt Trăng, còn đầu bạn là Trái Đất.</li><li data-i="h3">Cầm bóng ngang tầm mắt, duỗi thẳng tay, rồi xoay người thật chậm một vòng ngược chiều kim đồng hồ.</li><li data-i="h4">Nhìn phần sáng trên quả bóng lớn dần, tròn, rồi nhỏ dần. Khi đầu bạn che đèn, bạn vừa làm ra một lần nguyệt thực!</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Moon orbit and the Moon you see" id="labsvg">
+        <defs>
+          <radialGradient id="moonG2" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fffbea"/><stop offset=".7" stop-color="#f1e6c4"/><stop offset="1" stop-color="#d9cba3"/></radialGradient>
+          <linearGradient id="sunL2" x1="0" x2="1"><stop offset="0" stop-color="#ffd77a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></linearGradient>
+        </defs>
+        <image href="../../assets/img/mat-trang-nen.jpg" x="-40" y="-20" width="420" height="236" preserveAspectRatio="none" opacity=".55"/>
+        <rect x="0" y="0" width="40" height="200" fill="url(#sunL2)"/>
+        <circle cx="105" cy="100" r="66" fill="none" stroke="#fffaf6" stroke-opacity=".4" stroke-dasharray="3 5"/>
+        <circle cx="105" cy="100" r="15" fill="#2f7ea2"/>
+        <path d="M105 85 A15 15 0 0 1 105 115 Z" fill="#05091a" opacity=".55"/>
+        <line id="lsight" x1="105" y1="100" x2="40" y2="100" stroke="#ffd77a" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g id="lm"></g>
+        <line x1="205" y1="20" x2="205" y2="180" stroke="#fffaf6" stroke-opacity=".25"/>
+        <g transform="translate(262 92)" id="lview"></g>
+        <text x="262" y="182" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="700" font-size="13" fill="#fffaf6" data-i="youSee">Bạn thấy</text>
+      </svg>
+      <div>
+        <div class="read">
+          <div><small data-i="rD">Ngày thứ</small><strong id="rd">7</strong></div>
+          <div><small data-i="rN">Tên pha</small><strong id="rn">–</strong></div>
+          <div><small data-i="rP">Phần sáng</small><strong id="rp">50%</strong></div>
+          <div><small data-i="rR">Trăng mọc</small><strong id="rr">12:00</strong></div>
+        </div>
+        <label for="day" class="note" data-i="slide">Kéo để đổi ngày, tính từ trăng non</label>
+        <input type="range" id="day" min="0" max="29.5" step="0.5" value="7.5">
+        <p class="state" id="state"></p>
+        <div class="seg" role="group" id="seg"><button type="button" data-h="n" aria-pressed="true" data-i="north">Bắc bán cầu (Việt Nam)</button><button type="button" data-h="s" aria-pressed="false" data-i="south">Nam bán cầu (Úc)</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2 data-i="quizH">Đố vui</h2>
+    <p data-i="quizP">Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2 data-i="parH">Cho bố mẹ và thầy cô</h2>
+    <div class="cols">
+      <div class="box"><h3 data-i="p1H">Nói kỹ hơn</h3><p data-i="p1">Pha trăng do hình học giữa Mặt Trời, Trái Đất và Mặt Trăng: một nửa Mặt Trăng luôn được chiếu sáng, và phần nửa đó quay về phía ta phụ thuộc góc Mặt Trời và Mặt Trăng nhìn từ Trái Đất (góc ly giác). Phần đĩa sáng xấp xỉ (1 − cos góc) ÷ 2. Chu kỳ pha (tháng giao hội) dài 29,53 ngày, hơn chu kỳ quay quanh Trái Đất so với các sao (27,32 ngày) vì Trái Đất cũng đi quanh Mặt Trời. Bóng Trái Đất chỉ gây ra nguyệt thực, và chỉ vào đêm trăng tròn khi Mặt Trăng đi qua mặt phẳng quỹ đạo Trái Đất (quỹ đạo Mặt Trăng nghiêng khoảng 5°). Hình vẽ không theo tỉ lệ: Mặt Trăng cách Trái Đất khoảng 30 lần đường kính Trái Đất.</p></div>
+      <div class="box"><h3 data-i="p2H">Câu hỏi để hỏi con</h3><ul><li data-i="q1">Đêm trăng tròn, trăng mọc lúc nào và ở hướng nào so với lúc Mặt Trời lặn?</li><li data-i="q2">Vì sao có hôm ta thấy Mặt Trăng giữa ban ngày?</li><li data-i="q3">Nếu đứng trên Mặt Trăng nhìn về Trái Đất, bạn có thấy Trái Đất có pha không?</li></ul></div>
+      <div class="box"><h3 data-i="p3H">Bài liên quan</h3><div class="rel"><a href="ngay-dem-bon-mua.html"><span data-i="r1">Vì sao có ngày và đêm, có bốn mùa?</span><small data-i="r1n">đọc ngay</small></a><a href="../thien-nhien/cau-vong-hinh-thanh.html"><span data-i="r2">Cầu vồng hình thành thế nào?</span><small data-i="r1n">đọc ngay</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn" href="ngay-dem-bon-mua.html" data-i="nextA">Bài tiếp: Vì sao có ngày và đêm, có bốn mùa?</a>
+  <a class="btn ghost" href="../index.html" data-i="homeA">Về trang chủ Thắc mắc</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html" data-i="nStart">Trang chủ</a><a href="../../../products.html" data-i="nProd">Sản phẩm</a><a href="../../../blog.html" data-i="nBlog">Blog</a><a href="../../../arcade.html" data-i="nArc">Giải trí</a><a href="../index.html" data-i="nKids">Thắc mắc</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={
+vi:{sub:"Hệ thống AI · Bảo mật",nStart:"Trang chủ",nArc:"Giải trí",nKids:"Thắc mắc",nProd:"Sản phẩm",nBlog:"Blog",kHome:"Trang chủ",kNat:"Thiên nhiên",kSpace:"Vũ trụ",title:"Vì sao Mặt Trăng thay đổi hình dạng?",age:"8–16 tuổi",time:"6 phút đọc",lvlL:"Mức đọc",lvB:"Cơ bản 8–11",lvA:"Nâng cao 12–16",ansL:"Trả lời một câu",ans:"Mặt Trăng luôn có một nửa được Mặt Trời chiếu sáng. Khi nó đi vòng quanh Trái Đất, ta nhìn nửa sáng đó từ những góc khác nhau, nên thấy lúc nhiều lúc ít.",
+ sunL:"Ánh nắng →",mL:"Mặt Trăng",eL:"Trái Đất",bounce:"dội tới mắt bạn",above:"Nhìn từ trên cao xuống",noSh:"Bán nguyệt: không có bóng nào",eclL:"Nguyệt thực",eclL2:"chỉ khi trăng tròn",
+ c1:"Mặt Trăng phản chiếu ánh nắng",c2:"Nửa hướng về Mặt Trời luôn sáng",c3:"Đi một vòng mất khoảng 29,5 ngày",c4:"Lớn dần, tròn, rồi nhỏ dần",c5:"Trăng khuyết không phải do bóng Trái Đất",
+ dayL:"Ngày {d}",big1:"Trăng tròn",big2:"Bán nguyệt đầu tháng",big5:"Bán nguyệt đầu tháng",grow:"lớn dần (đầu tháng)",shrink:"nhỏ dần (cuối tháng)",
+ short:["Trăng non","Lưỡi liềm","Bán nguyệt","Gần tròn","Trăng tròn","Gần tròn","Bán nguyệt","Lưỡi liềm"],
+ names:["Trăng non","Lưỡi liềm đầu tháng","Bán nguyệt đầu tháng","Trăng gần tròn đầu tháng","Trăng tròn","Trăng gần tròn cuối tháng","Bán nguyệt cuối tháng","Lưỡi liềm cuối tháng"],
+ replay:"Phát lại",factL:"Bạn có biết?",prev:"Lùi",next:"Tiếp",step:"Cảnh",
+ labH:"Thử tự làm: lái Mặt Trăng",labP:"Kéo thanh trượt để đưa Mặt Trăng đi quanh Trái Đất. Bên trái là cảnh nhìn từ trên cao, ánh nắng chiếu từ bên trái. Bên phải là Mặt Trăng bạn thấy trên trời đêm đó. Thử bấm Nam bán cầu để xem bạn bè ở Úc thấy trăng thế nào.",
+ homeH:"Hoặc làm các pha trăng ở nhà",h1:"Tắt đèn trong phòng, chỉ để một chiếc đèn bàn không chụp ở một đầu phòng. Đèn là Mặt Trời.",h2:"Cắm một quả bóng nhỏ màu sáng lên đầu bút chì. Đó là Mặt Trăng, còn đầu bạn là Trái Đất.",h3:"Cầm bóng ngang tầm mắt, duỗi thẳng tay, rồi xoay người thật chậm một vòng ngược chiều kim đồng hồ.",h4:"Nhìn phần sáng trên quả bóng lớn dần, tròn, rồi nhỏ dần. Khi đầu bạn che đèn, bạn vừa làm ra một lần nguyệt thực!",
+ youSee:"Bạn thấy",rD:"Ngày thứ",rN:"Tên pha",rP:"Phần sáng",rR:"Trăng mọc",slide:"Kéo để đổi ngày, tính từ trăng non",north:"Bắc bán cầu (Việt Nam)",south:"Nam bán cầu (Úc)",about:"khoảng ",
+ tips:["Mặt Trăng nằm giữa Trái Đất và Mặt Trời. Nửa sáng quay đi chỗ khác, và trăng mọc cùng Mặt Trời nên bị nắng che lấp.","Một mảnh sáng mảnh mai, dễ thấy ở phía tây ngay sau hoàng hôn.","Đúng một nửa đĩa sáng. Mặt Trăng đã đi được một phần tư vòng.","Gần tròn rồi! Trăng sáng suốt buổi tối.","Mặt Trăng ở phía bên kia Trái Đất, đối diện Mặt Trời. Trăng mọc lúc hoàng hôn và sáng cả đêm.","Phần sáng bắt đầu nhỏ lại. Trăng mọc muộn sau khi trời tối.","Nửa còn lại sáng. Trăng mọc khoảng nửa đêm, nhìn thấy rõ lúc bình minh.","Mảnh cuối cùng, chỉ thấy ở phía đông trước lúc bình minh."],
+ sTail:" Nhìn từ Nam bán cầu, hình trăng bị lộn ngược: phần sáng nằm ở phía bên kia.",
+ quizH:"Đố vui",quizP:"Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.",parH:"Cho bố mẹ và thầy cô",p1H:"Nói kỹ hơn",
+ p1:"Pha trăng do hình học giữa Mặt Trời, Trái Đất và Mặt Trăng: một nửa Mặt Trăng luôn được chiếu sáng, và phần nửa đó quay về phía ta phụ thuộc góc Mặt Trời và Mặt Trăng nhìn từ Trái Đất (góc ly giác). Phần đĩa sáng xấp xỉ (1 − cos góc) ÷ 2. Chu kỳ pha (tháng giao hội) dài 29,53 ngày, hơn chu kỳ quay quanh Trái Đất so với các sao (27,32 ngày) vì Trái Đất cũng đi quanh Mặt Trời. Bóng Trái Đất chỉ gây ra nguyệt thực, và chỉ vào đêm trăng tròn khi Mặt Trăng đi qua mặt phẳng quỹ đạo Trái Đất (quỹ đạo Mặt Trăng nghiêng khoảng 5°). Hình vẽ không theo tỉ lệ: Mặt Trăng cách Trái Đất khoảng 30 lần đường kính Trái Đất.",
+ p2H:"Câu hỏi để hỏi con",q1:"Đêm trăng tròn, trăng mọc lúc nào và ở hướng nào so với lúc Mặt Trời lặn?",q2:"Vì sao có hôm ta thấy Mặt Trăng giữa ban ngày?",q3:"Nếu đứng trên Mặt Trăng nhìn về Trái Đất, bạn có thấy Trái Đất có pha không?",p3H:"Bài liên quan",r1:"Vì sao có ngày và đêm, có bốn mùa?",r1n:"đọc ngay",r2:"Cầu vồng hình thành thế nào?",nextA:"Bài tiếp: Vì sao có ngày và đêm, có bốn mùa?",homeA:"Về trang chủ Thắc mắc",ok:"Chính xác!",
+ steps:[["Mặt Trăng mượn ánh nắng","Mặt Trăng không tự phát sáng như bóng đèn. Nó là một quả cầu đá xám khổng lồ. Ta thấy nó vì ánh nắng Mặt Trời chiếu vào rồi dội lại tới mắt ta.","Mặt Trăng không tự phát sáng. Đá trên bề mặt chỉ phản xạ khoảng 12% ánh nắng, tối gần như nhựa đường. Nó trông sáng chói vì nền trời đêm quá tối. Ánh sáng dội từ Mặt Trăng tới mắt bạn mất khoảng 1,3 giây.","Mặt Trăng cách chúng ta khoảng 384.000 km. Bạn có thể xếp khoảng 30 quả Trái Đất thành hàng vào khoảng cách đó."],
+ ["Lúc nào cũng có một nửa sáng","Giống như Trái Đất có ngày và đêm, Mặt Trăng luôn có một nửa hướng về Mặt Trời được chiếu sáng, nửa kia tối. Dù Mặt Trăng ở đâu trên đường đi, nửa sáng vẫn quay về phía Mặt Trời.","Mặt Trời ở rất xa nên ánh nắng tới gần như song song. Vì thế đường ranh giới sáng tối luôn chia Mặt Trăng thành hai nửa bằng nhau. Nhìn từ trên cao, cả tám vị trí của Mặt Trăng đều sáng ở phía Mặt Trời.","Mặt Trăng luôn quay cùng một mặt về phía Trái Đất. Mặt bên kia chỉ được chụp lần đầu năm 1959, bởi tàu Luna 3. Mặt đó cũng có ngày và đêm, không phải lúc nào cũng tối."],
+ ["Mặt Trăng đi vòng quanh ta","Mặt Trăng đi một vòng quanh Trái Đất mất khoảng 29,5 ngày, tính từ trăng non tới trăng non. Khi nó đi, ta nhìn nửa sáng từ những góc khác nhau: lúc thấy ít, lúc thấy nhiều.","Gọi góc giữa Mặt Trời và Mặt Trăng, nhìn từ Trái Đất, là góc ly giác. 0° là trăng non, 90° là bán nguyệt, 180° là trăng tròn. Phần đĩa sáng bằng khoảng (1 − cos góc) ÷ 2, nên ở 90° đúng một nửa sáng.","So với các vì sao, Mặt Trăng đi hết một vòng trong 27,3 ngày. Nhưng Trái Đất cũng đang đi quanh Mặt Trời, nên Mặt Trăng cần thêm khoảng 2 ngày để trở lại trăng non."],
+ ["Tám pha của Mặt Trăng","Sau trăng non, phần sáng lớn dần (trăng đầu tháng) cho tới trăng tròn, rồi nhỏ dần (trăng cuối tháng) cho tới khi biến mất. Ở Việt Nam, trăng đầu tháng sáng ở bên phải.","Khi phần sáng lớn dần gọi là trăng đầu tháng, khi nhỏ dần là trăng cuối tháng. Bán nguyệt đầu tháng còn gọi là thượng huyền, cuối tháng là hạ huyền. Ở Bắc bán cầu, trăng đầu tháng sáng bên phải; ở Nam bán cầu như Úc thì ngược lại.","Âm lịch bắt đầu mỗi tháng vào ngày trăng non (mùng 1). Vì vậy đêm rằm, ngày 15, trăng tròn hoặc gần tròn, và Tết Trung thu luôn có trăng sáng."],
+ ["Không phải bóng Trái Đất","Nhiều người nghĩ bóng Trái Đất che Mặt Trăng làm trăng khuyết. Không phải vậy! Bóng Trái Đất chỉ chạm Mặt Trăng khi có nguyệt thực, và lúc đó luôn là đêm trăng tròn.","Bóng Trái Đất luôn chĩa về phía ngược với Mặt Trời. Mặt Trăng chỉ đi vào bóng khi nằm sau Trái Đất, tức lúc trăng tròn. Quỹ đạo Mặt Trăng nghiêng khoảng 5°, nên đa số đêm trăng tròn nó đi lướt phía trên hoặc phía dưới bóng. Vì thế nguyệt thực chỉ có vài lần mỗi năm.","Khi nguyệt thực toàn phần, Mặt Trăng chuyển màu đỏ cam. Đó là ánh sáng của mọi bình minh và hoàng hôn trên Trái Đất, bị không khí bẻ cong vào trong bóng."]],
+ quiz:[["Mặt Trăng sáng nhờ đâu?",["Tự phát ra ánh sáng","Phản chiếu ánh nắng Mặt Trời","Phản chiếu ánh đèn thành phố"],1,"Mặt Trăng là đá, nó chỉ dội lại ánh nắng.","Gợi ý: xem lại cảnh 1, ánh sáng đi từ đâu tới Mặt Trăng?"],
+ ["Vì sao có lúc ta chỉ thấy trăng lưỡi liềm?",["Bóng Trái Đất che bớt","Ta chỉ nhìn thấy một mảnh nhỏ của nửa được chiếu sáng","Mây che mất một phần"],1,"Đúng: nửa sáng lúc đó gần như quay đi chỗ khác.","Gợi ý: bóng Trái Đất chỉ chạm Mặt Trăng khi có nguyệt thực."],
+ ["Từ trăng non tới trăng tròn mất khoảng bao lâu?",["Một ngày","Khoảng hai tuần","Một năm"],1,"Khoảng 15 ngày, nửa của chu kỳ 29,5 ngày.","Gợi ý: kéo thanh trượt ở phần Thử tự làm từ trăng non tới trăng tròn."]]},
+en:{sub:"AI systems · Security",nStart:"Start",nArc:"Arcade",nKids:"Wonder",nProd:"Products",nBlog:"Blog",kHome:"Home",kNat:"Nature",kSpace:"Space",title:"Why does the Moon change shape?",age:"Ages 8–16",time:"6 min read",lvlL:"Reading level",lvB:"Basic 8–11",lvA:"Advanced 12–16",ansL:"The one-line answer",ans:"Half of the Moon is always lit by the Sun. As the Moon travels around the Earth, we see that lit half from different angles, so sometimes we see a lot of it and sometimes only a little.",
+ sunL:"Sunlight →",mL:"Moon",eL:"Earth",bounce:"bounces to your eye",above:"Seen from high above",noSh:"Half moon: no shadow at all",eclL:"Lunar eclipse",eclL2:"only at full moon",
+ c1:"The Moon reflects sunlight",c2:"The half facing the Sun is always lit",c3:"One trip around takes about 29.5 days",c4:"Growing, full, then shrinking",c5:"Phases are not Earth's shadow",
+ dayL:"Day {d}",big1:"Full moon",big2:"First quarter",big5:"First quarter",grow:"waxing (growing)",shrink:"waning (shrinking)",
+ short:["New","Crescent","Quarter","Gibbous","Full","Gibbous","Quarter","Crescent"],
+ names:["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"],
+ replay:"Replay",factL:"Did you know?",prev:"Back",next:"Next",step:"Scene",
+ labH:"Try it: drive the Moon",labP:"Drag the slider to move the Moon around the Earth. On the left is the view from high above, with sunlight coming from the left. On the right is the Moon you would see in the sky that night. Tap Southern Hemisphere to see how friends in Australia see it.",
+ homeH:"Or make Moon phases at home",h1:"Turn off the room lights and leave one bare lamp at one end of the room. The lamp is the Sun.",h2:"Push a small light-coloured ball onto a pencil. That is the Moon, and your head is the Earth.",h3:"Hold the ball at eye level with your arm straight, then turn slowly all the way round, anticlockwise.",h4:"Watch the lit part of the ball grow, go full, then shrink. When your head blocks the lamp, you have made a lunar eclipse!",
+ youSee:"You see",rD:"Day",rN:"Phase",rP:"Lit part",rR:"Moonrise",slide:"Drag to change the day, counted from new moon",north:"Northern Hemisphere",south:"Southern Hemisphere (Australia)",about:"about ",
+ tips:["The Moon is between the Earth and the Sun. Its lit half faces away, and it rises with the Sun, so the daylight hides it.","A thin sliver, easy to spot in the west just after sunset.","Exactly half the disc is lit. The Moon has gone a quarter of the way round.","Almost full! The Moon shines all evening.","The Moon is on the far side of the Earth, opposite the Sun. It rises at sunset and shines all night.","The lit part starts to shrink. The Moon rises after dark.","The other half is lit. The Moon rises around midnight and is easy to see at sunrise.","The last sliver, seen only in the east before sunrise."],
+ sTail:" From the Southern Hemisphere the Moon looks upside down, so the lit side is on the other side.",
+ quizH:"Quick quiz",quizP:"No scores. If you miss, read the hint and try again.",parH:"For parents and teachers",p1H:"A bit deeper",
+ p1:"Phases come from the geometry of the Sun, Earth and Moon: half the Moon is always lit, and how much of that half faces us depends on the angle between the Sun and the Moon as seen from Earth (the elongation). The lit fraction is about (1 − cos angle) ÷ 2. The cycle of phases (the synodic month) lasts 29.53 days, longer than the Moon's orbit measured against the stars (27.32 days), because the Earth is also moving around the Sun. Earth's shadow only causes lunar eclipses, which happen at full moon when the Moon crosses the plane of Earth's orbit (the Moon's orbit is tilted about 5°). The diagrams are not to scale: the Moon is about 30 Earth-widths away.",
+ p2H:"Questions to ask",q1:"On a full-moon night, when and where does the Moon rise compared with sunset?",q2:"Why can we sometimes see the Moon in the daytime?",q3:"If you stood on the Moon looking at the Earth, would the Earth have phases?",p3H:"Related",r1:"Why do we have day, night and seasons?",r1n:"read now",r2:"How do rainbows form?",nextA:"Next: Why do we have day, night and seasons?",homeA:"Back to Wonder home",ok:"Correct!",
+ steps:[["The Moon borrows sunlight","The Moon does not glow like a light bulb. It is a giant ball of grey rock. We see it because sunlight hits it and bounces back to our eyes.","The Moon makes no light of its own. Its rocks reflect only about 12% of the sunlight that hits them, about as dark as fresh asphalt. It looks bright only because the night sky is so dark. Light bouncing off the Moon takes about 1.3 seconds to reach your eye.","The Moon is about 384,000 km away. You could line up about 30 Earths in that gap."],
+ ["Half is always lit","Just as the Earth has day and night, the Moon always has one half facing the Sun that is lit, and one half in darkness. Wherever the Moon is on its trip, the lit half faces the Sun.","The Sun is so far away that its rays arrive almost parallel. So the line between day and night always splits the Moon into two equal halves. Seen from above, all eight positions of the Moon are lit on the Sun's side.","The Moon always keeps the same face toward the Earth. The far side was first photographed in 1959, by the Luna 3 probe. It has day and night too, so it is not always dark."],
+ ["The Moon travels around us","The Moon takes about 29.5 days to go around the Earth, from one new moon to the next. As it moves, we see its lit half from different angles: sometimes a little, sometimes a lot.","Call the angle between the Sun and the Moon, as seen from Earth, the elongation. 0° is new moon, 90° is a quarter moon, 180° is full moon. The lit part of the disc is about (1 − cos angle) ÷ 2, so at 90° exactly half is lit.","Measured against the stars, the Moon goes all the way round in 27.3 days. But the Earth is also moving around the Sun, so the Moon needs about 2 more days to get back to new moon."],
+ ["The eight phases","After new moon the lit part grows (waxing) until full moon, then shrinks (waning) until it disappears. In the Northern Hemisphere a waxing Moon is lit on the right.","Growing is called waxing and shrinking is called waning. Gibbous means more than half lit. In the Northern Hemisphere a waxing Moon is lit on the right; in the Southern Hemisphere, like Australia, it is the other way round.","Many calendars, like the Vietnamese and Chinese lunar calendars, start each month at new moon. So the 15th of each month has a full or nearly full Moon, which is why the Mid-Autumn Festival always has a bright Moon."],
+ ["Not Earth's shadow","Many people think Earth's shadow covers part of the Moon to make the phases. Not true! Earth's shadow only touches the Moon during a lunar eclipse, and that always happens at full moon.","Earth's shadow always points away from the Sun. The Moon can only enter it when it is behind the Earth, which means full moon. The Moon's orbit is tilted about 5°, so at most full moons it slips just above or below the shadow. That is why lunar eclipses happen only a few times a year.","During a total lunar eclipse the Moon turns coppery red. That is the light of every sunrise and sunset on Earth, bent by the air into the shadow."]],
+ quiz:[["What makes the Moon shine?",["It makes its own light","It reflects sunlight","It reflects city lights"],1,"The Moon is rock. It just bounces sunlight back.","Hint: look at scene 1. Where does the light hitting the Moon come from?"],
+ ["Why do we sometimes see only a thin crescent?",["Earth's shadow covers the rest","We can see only a small part of the lit half","Clouds hide part of it"],1,"Right: the lit half is facing almost away from us.","Hint: Earth's shadow only reaches the Moon during an eclipse."],
+ ["About how long is it from new moon to full moon?",["One day","About two weeks","One year"],1,"About 15 days, half of the 29.5-day cycle.","Hint: drag the slider in Try it from new moon to full moon."]]}
+};
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+let L="vi",LV="b",s=1,seed=7,south=false;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const TAU=Math.PI*2,SYN=29.53,f=v=>v.toFixed(1);
+let uid=0;
+/* A moon at phase angle th (0 new, PI full; waxing first), radius R, drawn as seen from the north.
+   The lit half is a semicircle plus the terminator, an ellipse of half-width R*|cos th|. */
+function moon(th,R,flip){
+  const t=((th%TAU)+TAU)%TAU,wax=t<=Math.PI,a=wax?t:TAU-t,c=Math.cos(a),rx=Math.abs(c)*R,sw=c>0?0:1,id="mc"+(uid++);
+  const d=`M0 ${-R} A${R} ${R} 0 0 1 0 ${R} A${f(rx)} ${R} 0 0 ${sw} 0 ${-R}Z`;
+  const tf=(wax?"":"scale(-1 1)");
+  const maria=`<g fill="#b9ae92" opacity=".45"><ellipse cx="${f(-.25*R)}" cy="${f(-.28*R)}" rx="${f(.22*R)}" ry="${f(.17*R)}"/><ellipse cx="${f(.18*R)}" cy="${f(-.12*R)}" rx="${f(.17*R)}" ry="${f(.21*R)}"/><ellipse cx="${f(-.05*R)}" cy="${f(.3*R)}" rx="${f(.14*R)}" ry="${f(.11*R)}"/><circle cx="${f(.3*R)}" cy="${f(.42*R)}" r="${f(.06*R)}"/></g>`;
+  return `<g transform="${flip?"rotate(180)":""}"><clipPath id="${id}"><path d="${d}" transform="${tf}"/></clipPath><circle r="${R}" fill="#2a3358" opacity=".92"/><g opacity=".18">${maria}</g><g clip-path="url(#${id})"><circle r="${R}" fill="url(#moonG)"/>${maria}</g><circle r="${R}" fill="none" stroke="#fffbea" stroke-opacity=".18"/></g>`;
+}
+/* top-down moon: the half facing the Sun (left) is lit */
+const topMoon=(r,grad)=>`<circle r="${r}" fill="#2a3358" stroke="#fffaf6" stroke-opacity=".4"/><path d="M0 ${-r} A${r} ${r} 0 0 0 0 ${r}Z" fill="url(#${grad||"moonG"})"/>`;
+/* stars that twinkle */
+$("stars").innerHTML=Array.from({length:26},()=>`<circle class="tw" cx="${(rnd()*800).toFixed(0)}" cy="${(rnd()*240).toFixed(0)}" r="${(0.8+rnd()*1.4).toFixed(1)}" style="animation-delay:${(rnd()*2.4).toFixed(2)}s"/>`).join('');
+$("m1").innerHTML=topMoon(26);
+/* scene 2: eight moons on the orbit, counter-clockwise seen from above, each lit on the Sun side */
+const EX=560,EY=185,OR=100;
+const opos=th=>[EX-OR*Math.cos(th),EY+OR*Math.sin(th)];
+$("orb8").innerHTML=Array.from({length:8},(_,i)=>{const [x,y]=opos(i*TAU/8);return `<g transform="translate(${f(x)} ${f(y)})" style="animation-delay:${(i*.25).toFixed(2)}s">${topMoon(14)}</g>`}).join('');
+/* scene 4: the eight phases in a row (kept within x 120..680 so phones still see them all) */
+function row(){
+  const g=T[L],xs=i=>145+i*73;
+  $("row").innerHTML=Array.from({length:8},(_,i)=>`<g class="ph" style="animation-delay:${(i*.3).toFixed(1)}s;transform-box:fill-box;transform-origin:center"><g transform="translate(${xs(i)} 140)">${moon(i*TAU/8,25,false)}</g><text class="cap" style="font-size:13px" x="${xs(i)}" y="190" text-anchor="middle">${g.short[i]}</text></g>`).join('')
+   +`<g class="brk" fill="none" stroke="#ffd77a" stroke-width="3" stroke-linecap="round"><path d="M210 210 v8 h146 v-8"/><path d="M429 210 v8 h146 v-8"/></g>`
+   +`<text class="cap brk" x="283" y="242" text-anchor="middle">${g.grow}</text><text class="cap brk" x="502" y="242" text-anchor="middle">${g.shrink}</text>`;
+}
+/* the big moon and scene 3's moving moon */
+let day=0,raf=0,last=0;
+function drawBig(th,cap){$("bigmoon").innerHTML=moon(th,58,false);$("bigcap").textContent=cap||""}
+function tick(ts){
+  if(s!==3){raf=0;return}
+  if(last)day=(day+(ts-last)/1000*2.4)%SYN;
+  last=ts;
+  const th=day/SYN*TAU,[x,y]=opos(th);
+  $("m3").innerHTML=`<g transform="translate(${f(x)} ${f(y)})">${topMoon(16)}</g>`;
+  $("sight").setAttribute("x2",f(x));$("sight").setAttribute("y2",f(y));
+  $("daylbl").textContent=T[L].dayL.replace("{d}",Math.floor(day)+1);
+  drawBig(th,T[L].names[Math.round(day/SYN*8)%8]);
+  raf=requestAnimationFrame(tick);
+}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sceneArt(){
+  cancelAnimationFrame(raf);raf=0;last=0;
+  const g=T[L];
+  if(s===1)drawBig(Math.PI,g.big1);
+  if(s===2)drawBig(Math.PI/2,g.big2);
+  if(s===5){drawBig(Math.PI/2,g.big5);$("m5a").innerHTML=topMoon(16)}
+  if(s===3){day=reduce?7.4:0;if(reduce){last=1;tick(1);cancelAnimationFrame(raf)}else raf=requestAnimationFrame(tick)}
+}
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join('');
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T[L].steps[s-1];
+  $("num").textContent=`${T[L].step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T[L].step} ${i}: ${T[L].steps[i-1][0]}`)}
+  sceneArt();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=()=>{sc.classList.add("re");const k=sc.dataset.s;sc.dataset.s="0";void sc.getBoundingClientRect();requestAnimationFrame(()=>{sc.classList.remove("re");sc.dataset.s=k;sceneArt()})};
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+
+/* lab: top-down orbit on the left, the Moon as seen on the right */
+function lab(){
+  const d=+$("day").value,g=T[L],th=d/SYN*TAU,k=Math.round(d/SYN*8)%8;
+  const x=105-66*Math.cos(th),y=100+66*Math.sin(th);
+  $("lm").innerHTML=`<g transform="translate(${f(x)} ${f(y)})">${topMoon(10,"moonG2")}</g>`;
+  $("lsight").setAttribute("x2",f(x));$("lsight").setAttribute("y2",f(y));
+  $("lview").innerHTML=moon(th,52,south).replace(/url\(#moonG\)/g,"url(#moonG2)");
+  const pct=Math.round((1-Math.cos(th))/2*100);
+  let rise=(6+d*24/SYN)%24,hh=Math.floor(rise),mm=Math.round((rise-hh)*6)*10;if(mm===60){hh=(hh+1)%24;mm=0}
+  const num=v=>L==="vi"?String(v).replace(".",","):String(v);
+  $("rd").textContent=num(d);$("rn").textContent=g.names[k];$("rp").textContent=pct+"%";
+  $("rr").textContent=g.about+String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0");
+  $("state").textContent=g.tips[k]+(south&&k!==0&&k!==4?g.sTail:"");
+}
+$("day").addEventListener("input",lab);
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;south=b.dataset.h==="s";for(const x of $("seg").children)x.setAttribute("aria-pressed",x===b);lab()});
+
+function quiz(){
+  $("quiz").innerHTML=T[L].quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join('')}<p class="fb" id="fb${i}"></p></div>`).join('');
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T[L].quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T[L].ok} ${q[3]}`:q[4]});
+
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  for(const el of document.querySelectorAll("[data-i]")){const v=T[l][el.dataset.i];if(typeof v==="string")el.textContent=v}
+  document.title=T[l].title+(l==="vi"?" | Thắc mắc | Raymond Doan":" | Wonder | Raymond Doan");$("lcode").textContent=l.toUpperCase();
+  $("lbtn").setAttribute("aria-label",l==="vi"?"Ngôn ngữ: Tiếng Việt":"Language: English");
+  for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===l);
+  for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+  dots.setAttribute("aria-label",T[l].step);
+  row();show(s);quiz();lab();
+}
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign("../../en/space/why-does-the-moon-change-shape.html");else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+setLang(L);
+}
+</script>
+</body>
+</html>
