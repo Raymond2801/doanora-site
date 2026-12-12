@@ -29,7 +29,7 @@ window.I18N_UI.es = {
   "arcade.kids.lede": "Juegos educativos y explicaciones con imágenes para niños en edad escolar, gratis en el navegador.",
   "arcade.why.h": "Explicaciones para niños",
   "arcade.tag.explain": "Explicación",
-  "arcade.why.desc": "Explicaciones con imágenes animadas para chicos curiosos de 8 a 16 años, en inglés y vietnamita. Empieza por cómo se forma la lluvia y luego prueba el laboratorio y el quiz.",
+  "arcade.why.desc": "Explicaciones con imágenes animadas para chicos curiosos de 8 a 16 años, en español, inglés y vietnamita. Empieza por cómo se forma la lluvia y luego prueba el laboratorio y el quiz.",
   "arcade.why.go": "Abrir Asombro →",
   "arcade.lede": "Juegos pequeños para descansar entre las noticias y los productos. Se juegan en tu navegador, son gratis y no hay nada que instalar.",
   "arcade.phish.desc": "Diez mensajes: ¿seguro o phishing? Un juego tranquilo para aprender a detectar estafas, con una explicación corta después de cada respuesta. Sin cronómetro y sin vidas.",
