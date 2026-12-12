@@ -37,6 +37,89 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "blog",
+    slug: "your-details-leaked-why-it-matters",
+    title: "Your details leaked. Why that matters, and what to do tonight",
+    date: "2026-12-12",
+    tag: "Security lessons",
+    summary: "No password and no card number does not mean no harm: leaked names, birthdays, addresses and phone numbers can be used against you long after the news moves on.",
+    body: [
+      "When a breach notice says no passwords or card numbers were taken, it is tempting to shrug and delete it. Look at what was taken. Woolworths said a database of about 14 million customer records was accessed, holding names, dates of birth, home addresses, emails and phone numbers. In the same eight days, Australia Post said about 5 million customers were affected and Bunnings reported about 70,000 customer and supplier records. You can change a password in a minute. You cannot change your date of birth, and you are unlikely to move house over a breach.",
+      {
+        "fig": "img/leaked-details-hooked.svg", "size": [760, 300],
+        "alt": "A worried person reaching for a card with their birthday, home and phone, as a masked scammer hooks it away"
+      },
+      { "h": "What someone can do with your details" },
+      "They can sound like they know you. A message with your real name and details, posing as a shop, a delivery company, your bank or the police, is much easier to believe. Within days of the Woolworths breach, some customers were receiving fake Everyday Rewards emails.",
+      "They can try to take your phone number. With details such as your name, address and date of birth, a criminal may try to move your number to their own SIM. Your security codes sent by text then go to them. The ABC reported a man whose number was taken this way in 2018: within an hour criminals were into his bank account. The bank reversed the transfers because he reported it quickly.",
+      "They can pretend to be you. The harms Australian privacy guidance takes seriously include identity theft, money lost, a damaged credit report, emotional distress and, for someone whose address needs to stay private, physical danger. Stolen data can also be copied and sold, so assume the risk does not end when the headlines do.",
+      { "h": "What to do tonight" },
+      "Treat every unexpected call, text or email as unproven. Do not click the link or read out a code. Contact the organisation through a number or website you find yourself.",
+      "Stop reusing passwords, starting with your email and your bank, and use a password manager. Turn on multi-factor authentication, and choose a passkey or an authenticator app over text message codes where you can.",
+      "Watch your phone. If it suddenly shows SOS only, or you get a text about moving your number that you did not ask for, call your phone company and your bank straight away.",
+      "Consider a free ban on your credit report, which makes it harder for someone to get credit in your name. It lasts 21 days and can be extended. Ask Equifax, Experian and TaleFin, or ask one of them to pass the request to the others. Check your bank statements too.",
+      "If you are not sure where you stand, IDCARE gives free support to people affected by a breach on 1800 595 160. Report scams to Scamwatch.",
+      "If you hold other people's details in your own business, tell them plainly what was taken and what to do next. The SME Security Incident Response Runbook I put together includes a notification email template to start from."
+    ],
+    sources: [
+      { "title": "ABC News: What you can do with a cyber breach like Woolworths", "url": "https://www.abc.net.au/news/2026-12-08/what-you-can-do-with-a-cyber-breach-like-woolworths/107475976" },
+      { "title": "ABC News: What you need to know about the hacks on Australian businesses", "url": "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198" },
+      { "title": "ABC News: Woolworths shoppers get scam emails after cyber attack", "url": "https://www.abc.net.au/news/2026-12-10/woolworths-shoppers-get-scam-emails-after-cyber-attack/107473208" },
+      { "title": "ABC News: Protecting yourself from phone porting and SIM card scams", "url": "https://www.abc.net.au/news/2021-09-07/protecting-yourself-from-phone-porting-and-sim-card-scams/100421586" },
+      { "title": "IDCARE: Unauthorised mobile porting and SIM swap", "url": "https://www.idcare.org/learning-centre/fact-sheets/unauthorised-mobile-porting-sim-swap" },
+      { "title": "OAIC: Fraud and your credit report", "url": "https://www.oaic.gov.au/privacy/your-privacy-rights/credit-reporting/fraud-and-your-credit-report" },
+      { "title": "Justice Connect: How to keep safe after a data breach", "url": "https://justiceconnect.org.au/resources/how-to-keep-safe-after-a-data-breach/" }
+    ],
+    tr: {
+      vi: {
+        title: "Thông tin của bạn đã bị lộ. Vì sao đáng lo, và tối nay nên làm gì",
+        tag: "Bài học bảo mật",
+        summary: "Không lộ mật khẩu hay số thẻ không có nghĩa là vô hại: tên, ngày sinh, địa chỉ và số điện thoại bị lộ có thể bị dùng để hại bạn rất lâu sau khi báo chí thôi nhắc đến.",
+        body: [
+          "Khi thông báo lộ dữ liệu nói rằng không mất mật khẩu hay số thẻ, rất dễ nhún vai rồi xóa đi. Hãy nhìn xem thứ gì đã bị lấy. Woolworths cho biết một cơ sở dữ liệu khoảng 14 triệu hồ sơ khách hàng đã bị truy cập, trong đó có tên, ngày sinh, địa chỉ nhà, email và số điện thoại. Cũng trong tám ngày đó, Australia Post cho biết khoảng 5 triệu khách hàng bị ảnh hưởng, còn Bunnings báo khoảng 70.000 hồ sơ khách hàng và nhà cung cấp. Mật khẩu thì một phút là đổi xong. Ngày sinh thì không đổi được, và chắc bạn cũng không chuyển nhà chỉ vì một vụ lộ dữ liệu.",
+          {
+            "fig": "img/leaked-details-hooked.svg", "size": [760, 300],
+            "alt": "Một người lo lắng với tay giữ tấm thẻ có ngày sinh, địa chỉ nhà và số điện thoại, trong khi kẻ lừa đảo bịt mặt đang câu nó đi"
+          },
+          { "h": "Người ta làm được gì với thông tin của bạn" },
+          "Họ có thể nói chuyện như thể quen bạn. Một tin nhắn có đúng tên và thông tin của bạn, giả làm cửa hàng, công ty giao hàng, ngân hàng hay cảnh sát, dễ tin hơn nhiều. Chỉ vài ngày sau vụ Woolworths, một số khách đã nhận được email giả danh Everyday Rewards.",
+          "Họ có thể tìm cách chiếm số điện thoại của bạn. Với những thông tin như tên, địa chỉ và ngày sinh, kẻ xấu có thể thử chuyển số của bạn sang SIM của họ. Khi đó mã bảo mật gửi qua tin nhắn sẽ về máy họ. ABC từng đưa tin một người bị chiếm số theo cách này năm 2018: chỉ trong một giờ, kẻ gian đã vào được tài khoản ngân hàng của anh. Ngân hàng đã đảo lại các khoản chuyển tiền vì anh báo kịp.",
+          "Họ có thể mạo danh bạn. Những tác hại mà hướng dẫn về quyền riêng tư ở Úc coi là nghiêm trọng gồm bị đánh cắp danh tính, mất tiền, hồ sơ tín dụng bị tổn hại, căng thẳng tinh thần và, với người cần giữ kín địa chỉ, nguy hiểm đến thân thể. Dữ liệu bị lấy còn có thể bị sao chép và bán đi, nên hãy coi như rủi ro không chấm dứt khi tin tức lắng xuống.",
+          { "h": "Tối nay nên làm gì" },
+          "Coi mọi cuộc gọi, tin nhắn hay email bất ngờ là chưa được xác minh. Đừng bấm link, đừng đọc mã cho ai. Hãy liên hệ tổ chức đó qua số hoặc website do chính bạn tìm.",
+          "Ngừng dùng chung mật khẩu, bắt đầu từ email và ngân hàng, và dùng trình quản lý mật khẩu. Bật xác thực nhiều yếu tố, và nếu được thì chọn passkey hoặc ứng dụng tạo mã thay vì mã qua tin nhắn.",
+          "Để ý điện thoại. Nếu máy bỗng chỉ hiện SOS, hoặc bạn nhận tin nhắn về việc chuyển số mà bạn không yêu cầu, hãy gọi ngay cho nhà mạng và ngân hàng.",
+          "Cân nhắc đặt lệnh cấm truy cập hồ sơ tín dụng (credit ban), miễn phí, giúp kẻ khác khó vay mượn dưới tên bạn. Lệnh kéo dài 21 ngày và có thể gia hạn. Gửi yêu cầu tới Equifax, Experian và TaleFin, hoặc nhờ một bên chuyển yêu cầu cho hai bên còn lại. Đồng thời kiểm tra sao kê ngân hàng.",
+          "Nếu chưa biết mình đang ở tình thế nào, IDCARE hỗ trợ miễn phí người bị ảnh hưởng bởi lộ dữ liệu qua số 1800 595 160. Báo tin nhắn lừa đảo cho Scamwatch.",
+          "Nếu doanh nghiệp của bạn đang giữ thông tin của người khác, hãy nói rõ cho họ biết cái gì đã bị lấy và nên làm gì tiếp. SME Security Incident Response Runbook tôi soạn có sẵn mẫu email thông báo để bạn bắt đầu."
+        ]
+      },
+      es: {
+        title: "Tus datos se han filtrado. Por qué importa y qué hacer esta noche",
+        tag: "Lecciones de seguridad",
+        summary: "Que no haya contraseñas ni números de tarjeta no significa que no haya daño: nombres, cumpleaños, direcciones y teléfonos filtrados pueden usarse contra ti mucho después de que la noticia pase.",
+        body: [
+          "Cuando un aviso de filtración dice que no se llevaron contraseñas ni números de tarjeta, es tentador encogerse de hombros y borrarlo. Mira lo que sí se llevaron. Woolworths dijo que se accedió a una base de datos de unos 14 millones de registros de clientes, con nombres, fechas de nacimiento, direcciones postales, correos y números de teléfono. En los mismos ocho días, Australia Post dijo que unos 5 millones de clientes estaban afectados y Bunnings informó de unos 70.000 registros de clientes y proveedores. Una contraseña se cambia en un minuto. La fecha de nacimiento no se puede cambiar, y es poco probable que te mudes por una filtración.",
+          {
+            "fig": "img/leaked-details-hooked.svg", "size": [760, 300],
+            "alt": "Una persona preocupada intenta agarrar una tarjeta con su cumpleaños, su casa y su teléfono mientras un estafador enmascarado se la lleva con un anzuelo"
+          },
+          { "h": "Lo que alguien puede hacer con tus datos" },
+          "Pueden hablarte como si te conocieran. Un mensaje con tu nombre y tus datos reales, que se hace pasar por una tienda, una empresa de reparto, tu banco o la policía, resulta mucho más creíble. A los pocos días de la filtración de Woolworths, algunos clientes ya recibían correos falsos de Everyday Rewards.",
+          "Pueden intentar quitarte el número de teléfono. Con datos como tu nombre, dirección y fecha de nacimiento, un delincuente puede intentar pasar tu número a su propia tarjeta SIM. Entonces los códigos de seguridad que te envían por SMS le llegan a él. ABC contó el caso de un hombre al que le quitaron el número así en 2018: en menos de una hora los delincuentes estaban en su cuenta bancaria. El banco revirtió las transferencias porque él avisó rápido.",
+          "Pueden hacerse pasar por ti. Entre los daños que las guías australianas de privacidad consideran graves están el robo de identidad, la pérdida de dinero, un historial de crédito dañado, el sufrimiento emocional y, para quien necesita que su dirección siga siendo privada, el peligro físico. Los datos robados además pueden copiarse y venderse, así que da por hecho que el riesgo no termina cuando terminan los titulares.",
+          { "h": "Qué hacer esta noche" },
+          "Trata como no verificada cualquier llamada, mensaje o correo inesperado. No hagas clic en el enlace ni leas ningún código en voz alta. Contacta con la organización por un número o un sitio web que busques tú.",
+          "Deja de repetir contraseñas, empezando por tu correo y tu banco, y usa un gestor de contraseñas. Activa la autenticación multifactor y, donde puedas, elige una passkey o una aplicación de autenticación en lugar de códigos por SMS.",
+          "Vigila tu teléfono. Si de repente solo muestra SOS, o recibes un mensaje sobre el traslado de tu número que no has pedido, llama enseguida a tu compañía telefónica y a tu banco.",
+          "Considera pedir un bloqueo gratuito de tu informe de crédito (credit ban), que dificulta que alguien obtenga crédito a tu nombre. Dura 21 días y se puede prorrogar. Pídelo a Equifax, Experian y TaleFin, o pide a una de ellas que traslade la solicitud a las otras. Revisa también los movimientos de tu banco.",
+          "Si no tienes claro en qué situación estás, IDCARE ofrece apoyo gratuito a las personas afectadas por una filtración en el 1800 595 160. Denuncia las estafas a Scamwatch.",
+          "Si en tu negocio guardas datos de otras personas, diles claramente qué se llevaron y qué hacer ahora. El SME Security Incident Response Runbook que preparé incluye una plantilla de correo de notificación para empezar."
+        ]
+      }
+    }
+  },
+  {
     type: "news",
     slug: "news-2026-12-12",
     title: "AI & ICT security news: week ending 12 Dec 2026",
