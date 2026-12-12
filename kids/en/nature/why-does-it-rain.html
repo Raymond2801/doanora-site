@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does it rain? | Kids | Raymond Doan</title>
+<meta name="description" content="Water evaporates, cools high up into cloud droplets, and falls when the droplets merge and get too heavy.">
+<link rel="canonical" href="https://doanora.com/kids/en/nature/why-does-it-rain.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/why-does-it-rain.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/vi-sao-troi-mua.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 8-16, warm and direct
+   IDEA a page of doanora.com/kids/: the site's own header, palette and type, rounder and larger
+   PICTURE animated landscape of the water cycle in five scenes, plus a rising-air lab
+   COLOUR cream #f6f1ea ground, brown ink #241208, terracotta #b7410e accent, teal #28616c, mint #7fbb9e
+   TYPE Hanken Grotesk + IBM Plex Sans
+   LAYOUT laptop: title and answer across the top, scene 62% left, step card right; phone: stacked, scene first */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+/* scene */
+#scene .cloud{transform-box:fill-box;transform-origin:center;transition:transform 1.4s ease}
+#scene[data-s="1"] .cloud{transform:scale(.4)}
+#scene[data-s="2"] .cloud{transform:scale(.68)}
+#scene[data-s="3"] .cloud{transform:scale(1)}
+#scene[data-s="4"] .cloud{transform:scale(1.1)}
+#scene[data-s="5"] .cloud{transform:scale(.75) translateX(80px)}
+#scene stop.c0,#scene stop.c1{transition:stop-color 1.4s}
+#scene[data-s="4"] stop.c0{stop-color:#c3c8ca}
+#scene[data-s="4"] stop.c1{stop-color:#5f686e}
+.sun{transition:opacity 1.2s}
+#scene[data-s="4"] .sun{opacity:.3}
+.glow{transform-box:fill-box;transform-origin:center;transition:transform 1.2s;animation:pulse 5s ease-in-out infinite alternate}
+#scene[data-s="1"] .glow{transform:scale(1.18)}
+.beams{animation:pulse 6s ease-in-out infinite alternate}
+.dim{opacity:0;transition:opacity 1.2s}
+#scene[data-s="4"] .dim{opacity:1}
+.bow{opacity:0;transition:opacity 1.6s}
+#scene[data-s="5"] .bow{opacity:.55}
+.drift{animation:drift 50s linear infinite alternate}
+.birds{animation:fly 28s linear infinite}
+.glint ellipse{animation:tw 2.2s ease-in-out infinite alternate}
+.glint{transition:opacity 1s}
+#scene[data-s="4"] .glint{opacity:0}
+.waves{animation:sway 3s ease-in-out infinite alternate}
+.vap ellipse{opacity:0;transform-box:fill-box;transform-origin:center;animation:rise 4s ease-in infinite;animation-play-state:paused}
+#scene[data-s="2"] .vap ellipse,#scene[data-s="3"] .vap ellipse{animation-play-state:running}
+.veil,.rain,.spl{opacity:0;transition:opacity .8s}
+#scene[data-s="4"] .veil,#scene[data-s="4"] .rain,#scene[data-s="4"] .spl{opacity:1}
+.rain line{animation:fall .9s linear infinite}
+.spl ellipse{transform-box:fill-box;transform-origin:center;animation:spl 1s ease-out infinite}
+.river{stroke-dasharray:12 18;animation:flow 1.4s linear infinite;opacity:.35;transition:opacity 1s}
+#scene[data-s="4"] .river,#scene[data-s="5"] .river{opacity:1}
+.ground path{opacity:0;transition:opacity 1s}
+#scene[data-s="5"] .ground path{opacity:1;animation:flow 1.8s linear infinite}
+.mg{opacity:0;transition:opacity .6s}
+#scene[data-s="1"] .m1,#scene[data-s="3"] .m3,#scene[data-s="4"] .m4{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px}
+.lb{opacity:0;transition:opacity .6s;font:700 21px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px}
+#scene[data-s="2"] .l2,#scene[data-s="5"] .l5{opacity:1}
+.j{transform-box:fill-box;transform-origin:center;animation:jig .3s ease-in-out infinite alternate}
+.esc{animation:esc 2.4s ease-in infinite}
+.conv{animation:conv 3s ease-in infinite}
+.shell{transform-box:fill-box;transform-origin:center;animation:grow 3s ease-in-out infinite}
+.da{animation:ma 3.2s ease-in infinite}
+.db{animation:mb 3.2s ease-in infinite}
+.dm{opacity:0;animation:mm 3.2s ease-in infinite}
+#scene.re *{animation:none!important}
+@keyframes pulse{from{opacity:.25}to{opacity:.6}}
+@keyframes drift{to{transform:translateX(70px)}}
+@keyframes fly{from{transform:translateX(-120px)}to{transform:translateX(920px)}}
+@keyframes tw{from{opacity:.1}to{opacity:.9}}
+@keyframes sway{to{transform:translateX(-18px)}}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.85}100%{opacity:0;transform:translateY(-190px) scale(1.7)}}
+@keyframes fall{from{transform:translate(4px,-20px)}to{transform:translate(-14px,200px)}}
+@keyframes spl{from{transform:scale(.2);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-60}}
+@keyframes jig{from{transform:translate(-2px,1px) rotate(-12deg)}to{transform:translate(2px,-2px) rotate(12deg)}}
+@keyframes esc{0%{transform:translate(0,0);opacity:1}70%{opacity:1}100%{transform:translate(8px,-64px);opacity:0}}
+@keyframes conv{0%{transform:translate(var(--dx),var(--dy));opacity:0}20%{opacity:1}80%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes grow{0%{transform:scale(.35)}80%,100%{transform:scale(1)}}
+@keyframes ma{0%{transform:translate(0,0);opacity:1}45%{transform:translate(26px,12px);opacity:1}50%,100%{transform:translate(26px,12px);opacity:0}}
+@keyframes mb{0%{transform:translate(0,0);opacity:1}45%{transform:translate(-24px,-12px);opacity:1}50%,100%{transform:translate(-24px,-12px);opacity:0}}
+@keyframes mm{0%,45%{opacity:0;transform:translateY(0)}52%{opacity:1}100%{opacity:1;transform:translateY(34px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.vap ellipse{opacity:.7}.dm{opacity:1}.da,.db{opacity:0}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub" data-i="sub">AI systems · Security</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html" data-i="nStart">Start</a>
+      <a href="../../../products.html" data-i="nProd">Products</a>
+      <a href="../../../blog.html" data-i="nBlog">Blog</a>
+      <a href="../../../arcade.html" data-i="nArc">Arcade</a>
+      <a href="../index.html" aria-current="page" data-i="nKids">Kids</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">EN</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Kids">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span data-i="kHome">Home</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span data-i="kNat">Nature</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i="nKids">Kids</a> › <a href="index.html" data-i="kNat">Nature</a> › <span data-i="title">Why does it rain?</span></div>
+  <div class="top">
+    <div>
+      <h1 data-i="title">Why does it rain?</h1>
+      <div class="meta"><span class="chip" data-i="age">Ages 8–16</span><span class="chip" data-i="time">6 min read</span><span class="chip" data-i="kNat">Nature</span></div>
+    </div>
+    <p class="ans"><b data-i="ansL">The one-line answer</b><span data-i="ans">Water evaporates, cools high up into cloud droplets, and falls when the droplets merge and get too heavy.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Water cycle">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Water cycle animation">
+        <defs>
+          <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff4d8" stop-opacity=".9"/><stop offset=".4" stop-color="#ffd9a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+          <radialGradient id="cg" cx=".42" cy=".28" r=".8"><stop class="c0" offset="0" stop-color="#ffffff"/><stop class="c1" offset="1" stop-color="#ddd6cd"/></radialGradient>
+          <linearGradient id="cgb" x1="0" y1="0" x2="0" y2="1"><stop class="c0" offset="0" stop-color="#ffffff"/><stop class="c1" offset="1" stop-color="#ddd6cd"/></linearGradient>
+          <linearGradient id="veilG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f6b72" stop-opacity=".55"/><stop offset="1" stop-color="#5f6b72" stop-opacity="0"/></linearGradient>
+          <linearGradient id="dimG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3a42" stop-opacity=".55"/><stop offset="1" stop-color="#2c3a42" stop-opacity=".2"/></linearGradient>
+          <radialGradient id="wisp"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="bowFade" x1="0" y1="40" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+          <mask id="bowMask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="450"><rect width="800" height="450" fill="url(#bowFade)"/></mask>
+          <clipPath id="lens"><circle r="60"/></clipPath>
+          <g id="h2o"><circle r="4.6" cx="-8" cy="6" fill="#fffaf6" stroke="#241208" stroke-width="1.2"/><circle r="4.6" cx="8" cy="6" fill="#fffaf6" stroke="#241208" stroke-width="1.2"/><circle r="8" fill="#b7410e"/><circle r="2.6" cx="-2.5" cy="-2.5" fill="#e98a5d"/></g>
+        </defs>
+        <image href="../../assets/img/troi-mua-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+        <g class="sun"><circle class="glow" cx="35" cy="64" r="130" fill="url(#sunGlow)"/></g>
+        <g class="glint" fill="#fff6dc" id="glint"></g>
+        <g class="drift" id="bgc" opacity=".8"></g>
+        <g class="bow" fill="none" stroke-width="7" id="bow" mask="url(#bowMask)"></g>
+        <g class="birds" fill="none" stroke="#241208" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M0 40 q5 -6 10 0 q5 -6 10 0"/><path d="M26 54 q4 -5 8 0 q4 -5 8 0"/><path d="M-18 62 q4 -5 8 0 q4 -5 8 0"/></g>
+        <g class="vap" id="vap"></g>
+        <rect class="dim" width="800" height="450" fill="url(#dimG)"/>
+        <path class="veil" d="M440 90 L670 90 L700 330 L420 340Z" fill="url(#veilG)"/>
+        <g class="cloud" id="cloud"></g>
+        <g class="rain" id="rain" stroke="#eef6f6" stroke-width="2" stroke-linecap="round"></g>
+        <g class="spl" id="spl" fill="none" stroke="#f2f8f8" stroke-width="1.5"></g>
+        <g class="mg m1" transform="translate(215 315) scale(.85)">
+          <line x1="42" y1="-42" x2="76" y2="-76" stroke="#241208" stroke-width="12" stroke-linecap="round"/>
+          <circle r="60" fill="#e8f2f4"/>
+          <g clip-path="url(#lens)"><rect x="-60" y="0" width="120" height="60" fill="#3f8fa0"/><path d="M-60 0 q15 -5 30 0 t30 0 t30 0 t30 0" fill="none" stroke="#d9f0ec" stroke-width="2"/><g id="mz1"></g></g>
+          <circle r="60" fill="none" stroke="#241208" stroke-width="6"/>
+          <text class="cap" y="88" text-anchor="middle" data-i="l1">Fastest molecules escape</text>
+        </g>
+        <g class="mg m3" transform="translate(320 120) scale(.85)">
+          <line x1="-42" y1="-42" x2="-76" y2="-76" stroke="#241208" stroke-width="12" stroke-linecap="round"/>
+          <circle r="60" fill="#e3ecef"/>
+          <g clip-path="url(#lens)"><circle class="shell" r="26" fill="#7fbfc4" opacity=".75"/><path d="M-6 -5 L4 -7 L8 2 L1 8 L-7 4Z" fill="#7a5638"/><g id="mz3"></g></g>
+          <circle r="60" fill="none" stroke="#241208" stroke-width="6"/>
+          <text class="cap" y="88" text-anchor="middle" data-i="l3">Vapour clings to a dust speck</text>
+        </g>
+        <g class="mg m4" transform="translate(320 120) scale(.85)">
+          <line x1="-42" y1="-42" x2="-76" y2="-76" stroke="#241208" stroke-width="12" stroke-linecap="round"/>
+          <circle r="60" fill="#d5dde0"/>
+          <g clip-path="url(#lens)">
+            <g class="da"><circle cx="-26" cy="-22" r="12" fill="#4f9aa3"/><circle cx="-30" cy="-27" r="3" fill="#d9f0ec"/></g>
+            <g class="db"><circle cx="24" cy="2" r="12" fill="#4f9aa3"/><circle cx="20" cy="-3" r="3" fill="#d9f0ec"/></g>
+            <g class="dm"><path d="M-19 -6 a19 16 0 0 1 38 0 q0 6 -19 6 q-19 0 -19 -6Z" fill="#3f8a94"/><circle cx="-6" cy="-16" r="4" fill="#d9f0ec"/></g>
+          </g>
+          <circle r="60" fill="none" stroke="#241208" stroke-width="6"/>
+          <text class="cap" y="88" text-anchor="middle" data-i="l4">Two drops merge into one</text>
+        </g>
+        <text class="lb l2" x="70" y="150" data-i="l2">Invisible vapour rises</text>
+        <text class="lb l5" x="470" y="400" data-i="l5">Back to the sea</text>
+      </svg>
+      <button class="replay" id="replay" type="button" data-i="replay">Replay</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b data-i="factL">Did you know?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button" data-i="prev">Back</button><button class="btn" id="next" type="button" data-i="next">Next</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+  <div class="wrap sec">
+    <div>
+      <h2 data-i="labH">Try it: lift a parcel of air</h2>
+      <p data-i="labP">Warm, damp air rises from the sea. As it climbs it expands and cools, about 10 °C per kilometre. When it cools to the dew point, the vapour condenses and a cloud appears. Drag the slider to find where the cloud starts, then switch to a dry day to compare.</p>
+      <details>
+        <summary data-i="homeH">Or make rain in the kitchen (with an adult)</summary>
+        <ol class="how"><li data-i="h1">An adult heats a pot of water until it steams.</li><li data-i="h2">Put ice on a metal lid.</li><li data-i="h3">Hold the lid above the pot for a while.</li><li data-i="h4">Vapour hits the cold lid, forms drops, they grow and fall: tiny rain.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 220 360" role="img" aria-label="Rising air parcel">
+        <rect width="220" height="360" rx="14" fill="#d6e7df"/>
+        <rect y="330" width="220" height="30" fill="#28616c"/>
+        <g id="ticks" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#6b5847"></g>
+        <line id="base" x1="44" x2="214" stroke="#b7410e" stroke-width="2" stroke-dasharray="6 5"/>
+        <g id="parcel"></g>
+      </svg>
+      <div>
+        <div class="read">
+          <div><small data-i="rH">Height</small><strong id="rh">0 m</strong></div>
+          <div><small data-i="rT">Air temperature</small><strong id="rt">30 °C</strong></div>
+          <div><small data-i="rD">Dew point</small><strong id="rd">22 °C</strong></div>
+          <div><small data-i="rB">Cloud base</small><strong id="rb">1000 m</strong></div>
+        </div>
+        <label for="hgt" class="note" data-i="slide">Drag to lift the air</label>
+        <input type="range" id="hgt" min="0" max="3000" step="50" value="600">
+        <p class="state" id="state"></p>
+        <div class="seg" role="group" id="seg"><button type="button" data-td="22" aria-pressed="true" data-i="humid">Humid day</button><button type="button" data-td="12" aria-pressed="false" data-i="dry">Dry day</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2 data-i="quizH">Quick quiz</h2>
+    <p data-i="quizP">No scores. If you miss, read the hint and try again.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2 data-i="parH">For parents and teachers</h2>
+    <div class="cols">
+      <div class="box"><h3 data-i="p1H">A bit deeper</h3><p data-i="p1">Clouds form when air is pushed up: by sun-warmed ground, by wind meeting mountains, or by warm air sliding over cold air. In clouds below 0 °C, ice crystals grow faster than droplets and melt into rain as they fall through warmer air. Water vapour stays in the atmosphere for about 9 days on average.</p></div>
+      <div class="box"><h3 data-i="p2H">Questions to ask</h3><ul><li data-i="q1">Why does the bathroom mirror fog up after a hot shower?</li><li data-i="q2">Where might the water you drank today have been before?</li><li data-i="q3">Why do windward mountain slopes get more rain?</li></ul></div>
+      <div class="box"><h3 data-i="p3H">Related</h3><div class="rel"><a href="how-do-rainbows-form.html"><span data-i="r1">How do rainbows form?</span><small data-i="r1n">read now</small></a><span class="later"><span data-i="r2">Why do we need sleep?</span><small data-i="soon">coming soon</small></span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn" href="how-do-rainbows-form.html" data-i="nextA">Next: Rainbows</a>
+  <a class="btn ghost" href="../index.html" data-i="homeA">Back to Kids home</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html" data-i="nStart">Start</a><a href="../../../products.html" data-i="nProd">Products</a><a href="../../../blog.html" data-i="nBlog">Blog</a><a href="../../../arcade.html" data-i="nArc">Arcade</a><a href="../index.html" data-i="nKids">Kids</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={
+vi:{sub:"Hệ thống AI · Bảo mật",nStart:"Trang chủ",nArc:"Giải trí",nKids:"Trẻ em",nProd:"Sản phẩm",nBlog:"Blog",kHome:"Trang chủ",kNat:"Thiên nhiên",kBody:"Cơ thể",kSpace:"Vũ trụ",kTech:"Công nghệ",kRand:"Bài ngẫu nhiên",title:"Vì sao trời mưa?",age:"8–16 tuổi",time:"6 phút đọc",ansL:"Trả lời một câu",ans:"Nước bốc hơi, lên cao gặp lạnh thành mây; giọt mây gộp lại đủ nặng thì rơi thành mưa.",l1:"Phân tử nhanh nhất thoát ra",l2:"Hơi nước vô hình bay lên",l3:"Hơi nước bám vào hạt bụi",l4:"Hai giọt nhập làm một",l5:"Nước chảy về biển",replay:"Phát lại",factL:"Bạn có biết?",prev:"Lùi",next:"Tiếp",step:"Cảnh",labH:"Thử tự làm: đưa khối khí lên cao",labP:"Khối khí ấm, ẩm bốc lên từ mặt biển. Càng lên cao, nó càng nở ra và lạnh đi, khoảng 10 °C mỗi km. Khi nhiệt độ hạ bằng điểm sương, hơi nước ngưng tụ và mây xuất hiện. Kéo thanh trượt để xem mây bắt đầu từ độ cao nào, rồi đổi sang ngày khô để so sánh.",homeH:"Hoặc làm mưa trong bếp (cần người lớn)",h1:"Người lớn đun một nồi nước cho bốc hơi.",h2:"Đặt đá lên một chiếc nắp kim loại.",h3:"Giữ nắp phía trên nồi một lúc.",h4:"Hơi nước gặp nắp lạnh thành giọt, giọt to dần rồi rơi xuống: mưa thu nhỏ.",rH:"Độ cao",rT:"Nhiệt độ khối khí",rD:"Điểm sương",rB:"Chân mây",slide:"Kéo để đưa khối khí lên",humid:"Ngày nồm ẩm",dry:"Ngày hanh khô",below:"Chưa có mây. Khối khí còn ấm hơn điểm sương {d} °C.",at:"Mây bắt đầu hình thành ở đây!",above:"Đang ở trong mây. Hơi nước đã ngưng tụ thành giọt.",quizH:"Đố vui",quizP:"Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.",parH:"Cho bố mẹ và thầy cô",p1H:"Nói kỹ hơn",p1:"Mây hình thành khi không khí bị đẩy lên: do nắng làm mặt đất nóng, do gió gặp núi, hoặc khi khí nóng trượt lên khí lạnh. Ở mây lạnh dưới 0 °C, tinh thể băng lớn nhanh hơn giọt nước rồi tan thành mưa khi rơi qua lớp khí ấm. Hơi nước chỉ ở trong khí quyển trung bình khoảng 9 ngày.",p2H:"Câu hỏi để hỏi con",q1:"Vì sao gương nhà tắm bị mờ sau khi tắm nước nóng?",q2:"Nước con uống hôm nay có thể từng ở đâu?",q3:"Vì sao sườn núi đón gió thường mưa nhiều hơn?",p3H:"Bài liên quan",r1:"Cầu vồng hình thành thế nào?",r1n:"đọc ngay",r2:"Vì sao phải ngủ?",soon:"sắp có",nextA:"Bài tiếp theo: Cầu vồng",homeA:"Về trang chủ Kids",ok:"Chính xác!",
+ steps:[["Mặt Trời sưởi nóng mặt nước","Năng lượng từ Mặt Trời làm các phân tử nước ở mặt biển chuyển động nhanh hơn. Những phân tử nhanh nhất thoát hẳn khỏi mặt nước.","Khoảng 86% hơi nước trong không khí bốc lên từ đại dương."],
+ ["Bay hơi: nước thành hơi","Nước thành hơi nước, một chất khí vô hình. Không khí ấm và ẩm nhẹ hơn nên bốc lên cao.","Làn khói trắng trên nồi nước sôi không phải hơi nước, mà là giọt nước li ti đã ngưng tụ."],
+ ["Ngưng tụ: mây ra đời","Lên cao, không khí nở ra và lạnh đi. Đến điểm sương, hơi nước bám vào hạt bụi, muối biển, khói và thành giọt mây rất nhỏ.","Một giọt mây chỉ khoảng 0,02 mm, nhỏ hơn sợi tóc nhiều lần."],
+ ["Giọt mây gộp lại thành mưa","Giọt mây va vào nhau và nhập lại. Khi đủ to, luồng khí bốc lên không đỡ nổi nữa, chúng rơi xuống thành mưa.","Cần khoảng một triệu giọt mây cho một giọt mưa. Giọt mưa lớn không nhọn đầu mà dẹt như chiếc bánh hamburger."],
+ ["Nước trở về biển","Nước mưa chảy thành suối, sông, một phần ngấm xuống đất thành nước ngầm, rồi dần về biển. Vòng tuần hoàn lại bắt đầu.","Một phân tử nước chỉ ở trong không khí trung bình khoảng 9 ngày trước khi rơi xuống."]],
+ quiz:[["Làn khói trắng bay lên từ nồi nước sôi thật ra là gì?",["Hơi nước","Giọt nước li ti","Khói"],1,"Hơi nước vô hình. Thứ bạn nhìn thấy đã ngưng tụ thành giọt.","Gợi ý: hơi nước có nhìn thấy được không?"],
+ ["Vì sao không khí lên cao thì lạnh đi?",["Vì gió trên cao mạnh hơn","Vì áp suất giảm nên khí nở ra","Vì xa Mặt Trời hơn"],1,"Khí nở ra sẽ mất nhiệt, khoảng 10 °C mỗi km.","Gợi ý: trên cao, không khí bị ép ít hơn hay nhiều hơn?"],
+ ["Giọt mưa lớn đang rơi có hình gì?",["Giọt nước nhọn đầu","Tròn dẹt như bánh hamburger","Hình vuông"],1,"Sức cản không khí ép dẹt đáy giọt mưa.","Gợi ý: không khí đẩy ngược lên đáy giọt khi nó rơi."]]},
+en:{sub:"AI systems · Security",nStart:"Start",nArc:"Arcade",nKids:"Kids",nProd:"Products",nBlog:"Blog",kHome:"Home",kNat:"Nature",kBody:"Body",kSpace:"Space",kTech:"Tech",kRand:"Random",title:"Why does it rain?",age:"Ages 8–16",time:"6 min read",ansL:"The one-line answer",ans:"Water evaporates, cools high up into cloud droplets, and falls when the droplets merge and get too heavy.",l1:"Fastest molecules escape",l2:"Invisible vapour rises",l3:"Vapour clings to a dust speck",l4:"Two drops merge into one",l5:"Back to the sea",replay:"Replay",factL:"Did you know?",prev:"Back",next:"Next",step:"Scene",labH:"Try it: lift a parcel of air",labP:"Warm, damp air rises from the sea. As it climbs it expands and cools, about 10 °C per kilometre. When it cools to the dew point, the vapour condenses and a cloud appears. Drag the slider to find where the cloud starts, then switch to a dry day to compare.",homeH:"Or make rain in the kitchen (with an adult)",h1:"An adult heats a pot of water until it steams.",h2:"Put ice on a metal lid.",h3:"Hold the lid above the pot for a while.",h4:"Vapour hits the cold lid, forms drops, they grow and fall: tiny rain.",rH:"Height",rT:"Air temperature",rD:"Dew point",rB:"Cloud base",slide:"Drag to lift the air",humid:"Humid day",dry:"Dry day",below:"No cloud yet. The air is still {d} °C warmer than its dew point.",at:"The cloud starts right here!",above:"Inside the cloud. The vapour has condensed into droplets.",quizH:"Quick quiz",quizP:"No scores. If you miss, read the hint and try again.",parH:"For parents and teachers",p1H:"A bit deeper",p1:"Clouds form when air is pushed up: by sun-warmed ground, by wind meeting mountains, or by warm air sliding over cold air. In clouds below 0 °C, ice crystals grow faster than droplets and melt into rain as they fall through warmer air. Water vapour stays in the atmosphere for about 9 days on average.",p2H:"Questions to ask",q1:"Why does the bathroom mirror fog up after a hot shower?",q2:"Where might the water you drank today have been before?",q3:"Why do windward mountain slopes get more rain?",p3H:"Related",r1:"How do rainbows form?",r1n:"read now",r2:"Why do we need sleep?",soon:"coming soon",nextA:"Next: Rainbows",homeA:"Back to Kids home",ok:"Correct!",
+ steps:[["The Sun warms the water","Energy from the Sun makes water molecules at the sea surface move faster. The fastest ones break free of the water.","About 86% of the water vapour in the air comes from the oceans."],
+ ["Evaporation: water becomes gas","The water turns into water vapour, an invisible gas. Warm, damp air is lighter, so it rises.","The white plume over a boiling pot is not vapour. It is tiny droplets that have already condensed."],
+ ["Condensation: a cloud is born","Higher up, the air expands and cools. At the dew point, vapour clings to dust, sea salt and smoke and forms tiny cloud droplets.","A cloud droplet is only about 0.02 mm across, many times thinner than a hair."],
+ ["Droplets merge into rain","Cloud droplets bump into each other and join. Once they are big enough, the rising air cannot hold them up, and they fall as rain.","It takes about a million cloud droplets to make one raindrop. Big raindrops are not pointy; they are flattened like a burger bun."],
+ ["Water heads back to the sea","Rain runs into streams and rivers, some soaks into the ground as groundwater, and it all slowly returns to the sea. The cycle starts again.","A water molecule spends only about 9 days in the air, on average, before it falls."]],
+ quiz:[["The white plume rising from a boiling pot is really…",["Water vapour","Tiny water droplets","Smoke"],1,"Vapour is invisible. What you see has already condensed into droplets.","Hint: can you actually see water vapour?"],
+ ["Why does rising air get colder?",["Winds are stronger up high","Lower pressure lets it expand","It is farther from the Sun"],1,"Expanding air loses heat, about 10 °C per kilometre.","Hint: is air squeezed more or less up high?"],
+ ["What shape is a big falling raindrop?",["A pointy teardrop","Round and flat like a burger bun","A cube"],1,"Air pushing up from below flattens the bottom of the drop.","Hint: air pushes back on the drop's underside as it falls."]]}
+};
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+let L="en",s=1,seed=7;
+if(!T[L])L="en";
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const puffs=(cx,cy,w,R,n)=>{let o=`<rect x="${cx-w/2}" y="${cy-R*.15}" width="${w}" height="${R*.75}" rx="${R*.37}" fill="url(#cgb)"/>`;for(let i=0;i<n;i++){const t=i/(n-1)*2-1,x=cx+t*w*.46+(rnd()-.5)*12,r=R*(.5+.5*Math.cos(t*Math.PI/2))*(.8+.35*rnd())+R*.2;o+=`<circle cx="${x.toFixed(0)}" cy="${(cy-r*.45).toFixed(0)}" r="${r.toFixed(0)}" fill="url(#cg)"/>`}return o};
+$("cloud").innerHTML=puffs(555,80,240,56,9)+puffs(575,46,140,42,5);
+$("bgc").innerHTML=puffs(250,30,90,18,4)+puffs(740,28,80,16,4);
+$("bow").innerHTML=["#d9534f","#f0a04b","#f3d35b","#7fbb9e","#4f9aa3","#5a6fb5","#8a63a8"].map((c,i)=>{const r=190-i*7;return `<path d="M${620-r} 260 A${r} ${r} 0 0 1 ${620+r} 260" stroke="${c}"/>`}).join('');
+$("glint").innerHTML=Array.from({length:18},()=>{const y=168+rnd()*120,x=10+rnd()*90+(y-168)*.25;return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(3+rnd()*7).toFixed(0)}" ry="1.2" style="animation-delay:${(rnd()*2.2).toFixed(2)}s"/>`}).join('');
+$("vap").innerHTML=Array.from({length:11},(_,i)=>`<ellipse cx="${30+i*27}" cy="${320+(i%3)*28}" rx="11" ry="22" fill="url(#wisp)" style="animation-delay:${(i*.41%4).toFixed(2)}s"/>`).join('');
+$("rain").innerHTML=Array.from({length:48},()=>`<line x1="0" y1="0" x2="0" y2="0" data-x="${(445+rnd()*230).toFixed(0)}" data-y="${(105+rnd()*40).toFixed(0)}" style="animation-delay:${(rnd()*.9).toFixed(2)}s"/>`).join('');
+for(const l of $("rain").children){const x=+l.dataset.x,y=+l.dataset.y;l.setAttribute("x1",x);l.setAttribute("y1",y);l.setAttribute("x2",x-4);l.setAttribute("y2",y+16)}
+$("spl").innerHTML=Array.from({length:12},()=>`<ellipse cx="${(450+rnd()*230).toFixed(0)}" cy="${(250+rnd()*80).toFixed(0)}" rx="7" ry="2.5" style="animation-delay:${rnd().toFixed(2)}s"/>`).join('');
+$("mz1").innerHTML=Array.from({length:8},(_,i)=>{const x=-44+(i%4)*29+(rnd()-.5)*8,y=16+Math.floor(i/4)*24;return `<g transform="translate(${x.toFixed(0)} ${y})"><use class="j" href="#h2o" style="animation-delay:${(rnd()*.3).toFixed(2)}s"/></g>`}).join('')+[[-14,8],[20,10]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="esc" style="animation-delay:${i*1.2}s"><use href="#h2o"/></g></g>`).join('');
+$("mz3").innerHTML=[[-1,0],[.7,-.7],[.8,.6],[-.6,.8],[0,-1]].map(([a,b],i)=>`<g transform="scale(.7)"><g class="conv" style="--dx:${a*70}px;--dy:${b*70}px;animation-delay:${(i*.6).toFixed(1)}s"><use href="#h2o"/></g></g>`).join('');
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join('');
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const [t,say,f]=T[L].steps[s-1];
+  $("num").textContent=`${T[L].step} ${s} / 5`;$("ttl").textContent=t;$("say").textContent=say;$("fact").textContent=f;
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T[L].step} ${i}: ${T[L].steps[i-1][0]}`)}
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=()=>{sc.classList.add("re");const k=sc.dataset.s;sc.dataset.s="0";void sc.getBoundingClientRect();requestAnimationFrame(()=>{sc.classList.remove("re");sc.dataset.s=k})};
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+
+/* lab: surface 30 °C, dry lapse 9.8 °C/km, dew point falls 1.8 °C/km, moist lapse 6 °C/km above cloud base */
+const T0=30,TOP=24,BOT=330,H=3000;let Td0=22;
+const y=h=>BOT-(h/H)*(BOT-TOP);
+$("ticks").innerHTML=[0,1000,2000,3000].map(h=>`<text x="6" y="${y(h)+4}">${h/1000} km</text><line x1="40" x2="214" y1="${y(h)}" y2="${y(h)}" stroke="#241208" stroke-opacity=".12"/>`).join('');
+function lab(){
+  const h=+$("hgt").value,lcl=Math.round(125*(T0-Td0)/50)*50;
+  const tAir=h<=lcl?T0-9.8*h/1000:T0-9.8*lcl/1000-6*(h-lcl)/1000;
+  const td=h<=lcl?Td0-1.8*h/1000:tAir;
+  const yy=y(h);
+  $("base").setAttribute("y1",y(lcl));$("base").setAttribute("y2",y(lcl));
+  $("parcel").innerHTML=h<lcl?`<circle cx="128" cy="${yy}" r="20" fill="#e9b48f" stroke="#b7410e" stroke-width="2"/>`
+    :`<g fill="#fffaf6" stroke="#9c8c7e" stroke-width="2"><circle cx="112" cy="${yy+4}" r="16"/><circle cx="132" cy="${yy-6}" r="20"/><circle cx="152" cy="${yy+4}" r="15"/></g>`;
+  $("rh").textContent=h+" m";$("rt").textContent=tAir.toFixed(1)+" °C";$("rd").textContent=td.toFixed(1)+" °C";$("rb").textContent=lcl+" m";
+  const g=T[L];$("state").textContent=Math.abs(h-lcl)<=50?g.at:h<lcl?g.below.replace("{d}",(tAir-td).toFixed(1)):g.above;
+}
+$("hgt").addEventListener("input",lab);
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;Td0=+b.dataset.td;for(const x of $("seg").children)x.setAttribute("aria-pressed",x===b);lab()});
+
+function quiz(){
+  $("quiz").innerHTML=T[L].quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join('')}<p class="fb" id="fb${i}"></p></div>`).join('');
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T[L].quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T[L].ok} ${q[3]}`:q[4]});
+
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  for(const el of document.querySelectorAll("[data-i]")){const v=T[l][el.dataset.i];if(typeof v==="string")el.textContent=v}
+  document.title=T[l].title+(l==="vi"?" | Trẻ em | Raymond Doan":" | Kids | Raymond Doan");$("lcode").textContent=l.toUpperCase();
+  $("lbtn").setAttribute("aria-label",l==="vi"?"Ngôn ngữ: Tiếng Việt":"Language: English");
+  for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===l);
+  dots.setAttribute("aria-label",T[l].step);
+  show(s);quiz();lab();
+}
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign("../../vi/thien-nhien/vi-sao-troi-mua.html");else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+setLang(L);
+}
+</script>
+</body>
+</html>
