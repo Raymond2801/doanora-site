@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does lightning come from? | Wonder | Raymond Doan</title>
+<meta name="description" content="Bits of ice bumping inside a thundercloud split electric charge into a negative part and a positive part; when the difference grows too big, a giant spark jumps through the air, which is lightning, and thunder is the sound of that air bursting outward.">
+<link rel="canonical" href="https://doanora.com/kids/en/nature/where-does-lightning-come-from.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/sam-set-tu-dau-ra.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/where-does-lightning-come-from.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 8-16, warm and direct
+   IDEA a page of doanora.com/kids/: the site's own header, palette and type, rounder and larger
+   PICTURE watercolour thunderstorm over fields; five scenes from the updraft to the thunderclap, plus a flash-to-bang counter
+   COLOUR cream #f6f1ea ground, brown ink #241208, terracotta #b7410e accent, teal #28616c, mint #7fbb9e
+   TYPE Hanken Grotesk + IBM Plex Sans */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab svg{border-radius:14px}
+.read{grid-template-columns:repeat(4,minmax(0,1fr))}
+.read strong{font-size:clamp(20px,2vw,26px)}
+@media(max-width:1100px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lab svg{max-width:none}}
+@media(max-width:860px){.fig{aspect-ratio:16/10}}
+.labrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.labrow .btn{flex:0 1 auto}
+.safe{margin:18px 0 0;background:#f7e1d6;color:var(--fg);border-radius:14px;padding:12px 14px;font-size:16px;max-width:36em}
+.safe b{color:var(--acc)}
+/* scene */
+.dim{opacity:.0;transition:opacity 1s}
+#scene[data-s="2"] .dim,#scene[data-s="3"] .dim,#scene[data-s="4"] .dim,#scene[data-s="5"] .dim{opacity:1}
+.up{opacity:0;transition:opacity .8s}
+#scene[data-s="1"] .up{opacity:1}
+.up path{stroke-dasharray:14 12;animation:rise 1s linear infinite}
+.up circle{animation:float 3s linear infinite}
+.scale{opacity:0;transition:opacity .8s}
+#scene[data-s="1"] .scale{opacity:1}
+.mg{opacity:0;transition:opacity .6s}
+#scene[data-s="2"] .m2{opacity:1}
+#scene[data-s="2"] .xtal{animation:bump 3.2s ease-in-out infinite}
+#scene[data-s="2"] .grp{animation:sink 3.2s ease-in-out infinite}
+.xtal .sg,.grp .sg{opacity:0}
+#scene[data-s="2"] .xtal .sg,#scene[data-s="2"] .grp .sg{animation:sign 3.2s ease-in-out infinite}
+.chg{opacity:0;transition:opacity .8s}
+#scene[data-s="3"] .chg,#scene[data-s="4"] .chg{opacity:1}
+#scene[data-s="4"] .chg{opacity:.55}
+#scene[data-s="3"] .chg text{animation:pop .5s ease-out both}
+.chg text{font:800 22px var(--fd);paint-order:stroke;stroke-width:5px}
+.chg .p{fill:#ffd23f;stroke:#5a2a00}
+.chg .n{fill:#bfe3ff;stroke:#10264a}
+.field{opacity:0}
+#scene[data-s="3"] .field{opacity:1;transition:opacity .8s 1.2s}
+.field path{stroke-dasharray:6 8;animation:rise .8s linear infinite reverse}
+.lead,.streamer,.bolt,.flash{opacity:0}
+#scene[data-s="4"] .lead{opacity:1}
+#scene[data-s="4"] .lead path{animation:step 1.8s steps(8,end) both}
+#scene[data-s="4"] .streamer{opacity:1}
+#scene[data-s="4"] .streamer path{animation:draw .3s 1.5s ease-out both}
+#scene[data-s="4"] .bolt{animation:strike 3.4s 1.8s both}
+#scene[data-s="4"] .flash{animation:flash 3.4s 1.8s both}
+#scene[data-s="5"] .bolt{opacity:.35;transition:opacity 1s}
+.rings{opacity:0}
+#scene[data-s="5"] .rings{opacity:1}
+#scene[data-s="5"] .rings circle{animation:ring 2.4s ease-out infinite}
+.boom{opacity:0;font:800 44px var(--fd);fill:#fffbe6;stroke:#241208;stroke-width:7px;paint-order:stroke}
+#scene[data-s="5"] .boom{animation:boom 2.4s ease-out infinite}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px}
+.lb{opacity:0;transition:opacity .6s;font:700 20px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px}
+#scene[data-s="1"] .l1,#scene[data-s="4"] .l4,#scene[data-s="5"] .l5{opacity:1}
+.tag{opacity:0;transition:opacity .6s;font:700 16px var(--fd);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;fill:var(--fg)}
+#scene[data-s="3"] .tag{opacity:1;transition-delay:.6s}
+#scene.re *{animation:none!important}
+@keyframes rise{to{stroke-dashoffset:26}}
+@keyframes float{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-160px);opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes step{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes strike{0%{opacity:0}2%{opacity:1}8%{opacity:.3}12%{opacity:1}18%{opacity:.4}24%{opacity:1}60%{opacity:.85}100%{opacity:.55}}
+@keyframes flash{0%{opacity:0}2%{opacity:.75}8%{opacity:.1}12%{opacity:.6}24%{opacity:0}100%{opacity:0}}
+@keyframes ring{from{r:10px;opacity:.9;stroke-width:6px}to{r:330px;opacity:0;stroke-width:2px}}
+@keyframes boom{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.08)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes bump{0%{transform:translate(-58px,62px)}40%{transform:translate(-26px,26px)}48%{transform:translate(-26px,26px)}90%,100%{transform:translate(30px,-48px)}}
+@keyframes sink{0%,40%{transform:translate(0,0)}100%{transform:translate(6px,30px)}}
+@keyframes sign{0%,44%{opacity:0}54%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#scene[data-s="4"] .bolt{opacity:.9}.xtal .sg,.grp .sg{opacity:1}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub" data-i="sub">AI systems · Security</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html" data-i="nStart">Start</a>
+      <a href="../../../products.html" data-i="nProd">Products</a>
+      <a href="../../../blog.html" data-i="nBlog">Blog</a>
+      <a href="../../../arcade.html" data-i="nArc">Arcade</a>
+      <a href="../index.html" aria-current="page" data-i="nKids">Wonder</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">EN</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span data-i="kHome">Home</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span data-i="kNat">Nature</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i="nKids">Wonder</a> › <a href="index.html" data-i="kNat">Nature</a> › <span data-i="title">Where does lightning come from?</span></div>
+  <div class="top">
+    <div>
+      <h1 data-i="title">Where does lightning come from?</h1>
+      <div class="meta"><span class="chip" data-i="age">Ages 8–16</span><span class="chip" data-i="time">6 min read</span><span class="chip" data-i="kNat">Nature</span></div>
+      <div class="lvl"><small data-i="lvlL">Reading level</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true" data-i="lvB">Basic 8–11</button><button type="button" data-lv="a" aria-pressed="false" data-i="lvA">Advanced 12–16</button></div></div>
+    </div>
+    <p class="ans"><b data-i="ansL">The one-line answer</b><span data-i="ans">Bits of ice bumping inside a thundercloud split electric charge into a negative part and a positive part; when the difference grows too big, a giant spark jumps through the air, which is lightning, and thunder is the sound of that air bursting outward.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Lightning">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lightning animation">
+        <defs>
+          <filter id="glow" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <clipPath id="lens"><circle r="84"/></clipPath>
+          <marker id="au" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe2a8"/></marker>
+        </defs>
+        <image href="../../assets/img/sam-set-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+        <rect class="dim" width="800" height="450" fill="#10182e" fill-opacity=".3"/>
+        <!-- 1: updraft -->
+        <g class="up" fill="none" stroke="#ffe2a8" stroke-width="5" stroke-linecap="round" id="up"></g>
+        <g class="scale" stroke="#f6f1ea" stroke-width="2.5">
+          <path d="M770 20 L770 330 M762 20 L778 20 M762 330 L778 330" fill="none"/>
+          <text class="cap" x="760" y="180" text-anchor="end" data-i="km">~12 km</text>
+        </g>
+        <!-- 3: charges -->
+        <g class="field" fill="none" stroke="#ffe2a8" stroke-width="2" opacity=".7" id="field"></g>
+        <g class="chg" id="chg" text-anchor="middle"></g>
+        <text class="tag" x="400" y="52" text-anchor="middle" data-i="t1">Cloud top: positive (+)</text>
+        <text class="tag" x="400" y="372" text-anchor="middle" data-i="t2">Cloud base: negative (−)</text>
+        <text class="tag" x="390" y="440" text-anchor="middle" data-i="t3">Ground: positive (+)</text>
+        <!-- 4: strike -->
+        <rect class="flash" width="800" height="450" fill="#f4f0ff"/>
+        <g class="lead" fill="none" stroke="#d9d4ff" stroke-width="3.5" stroke-linejoin="round" opacity=".95" id="lead"></g>
+        <g class="streamer" fill="none" stroke="#d9d4ff" stroke-width="3.5"><path d="M614 442 L609 432 L611 426" pathLength="1" stroke-dasharray="1"/></g>
+        <g class="bolt" fill="none" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)" id="bolt"></g>
+        <!-- 5: thunder -->
+        <g class="rings" fill="none" stroke="#fffbe6"><circle cx="600" cy="400" r="10"/><circle cx="600" cy="400" r="10" style="animation-delay:.8s"/><circle cx="600" cy="400" r="10" style="animation-delay:1.6s"/></g>
+        <text class="boom" x="420" y="262" text-anchor="middle" style="transform-origin:420px 250px" data-i="boom">BOOM!</text>
+        <!-- 2: lens -->
+        <g class="mg m2" transform="translate(400 200)">
+          <line x1="60" y1="60" x2="100" y2="100" stroke="#241208" stroke-width="13" stroke-linecap="round"/>
+          <circle r="84" fill="#3a4a6a"/>
+          <g clip-path="url(#lens)">
+            <g fill="#e9f3ff" opacity=".55" id="mist"></g>
+            <g class="grp"><circle r="28" fill="#dfe6ee" stroke="#9fb0c4" stroke-width="3"/><circle cx="-7" cy="-6" r="5" fill="#fff" opacity=".8"/><circle cx="6" cy="7" r="4" fill="#c6d2df"/><text class="sg" x="0" y="8" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="34" fill="#1f5fbf">−</text></g>
+            <g opacity=".8"><path transform="translate(44 -46)" d="M0 -11 L9.5 -5.5 L9.5 5.5 L0 11 L-9.5 5.5 L-9.5 -5.5Z" fill="#f4fbff" stroke="#8fc3e6" stroke-width="2"/><text x="58" y="-52" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="18" fill="#ffd23f" stroke="#5a2a00" stroke-width="4" paint-order="stroke">+</text><circle cx="-46" cy="52" r="18" fill="#dfe6ee" stroke="#9fb0c4" stroke-width="3"/><text x="-46" y="60" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="24" fill="#1f5fbf">−</text></g>
+            <g class="xtal"><path d="M0 -15 L13 -7.5 L13 7.5 L0 15 L-13 7.5 L-13 -7.5Z" fill="#f4fbff" stroke="#8fc3e6" stroke-width="2"/><text class="sg" x="18" y="-8" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="22" fill="#ffd23f" stroke="#5a2a00" stroke-width="4" paint-order="stroke">+</text></g>
+          </g>
+          <circle r="84" fill="none" stroke="#241208" stroke-width="6"/>
+          <text class="cap" y="112" text-anchor="middle" data-i="l2">Ice bumps and charges split</text>
+        </g>
+        <text class="lb l1" x="400" y="436" text-anchor="middle" data-i="l1">Warm, damp air shoots upward</text>
+        <text class="lb l4" x="300" y="436" text-anchor="middle" data-i="l4">Down meets up: flash!</text>
+        <text class="lb l5" x="300" y="436" text-anchor="middle" data-i="l5">Hot air bursts outward as thunder</text>
+      </svg>
+      <button class="replay" id="replay" type="button" data-i="replay">Replay</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b data-i="factL">Did you know?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button" data-i="prev">Back</button><button class="btn" id="next" type="button" data-i="next">Next</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+  <div class="wrap sec">
+    <div>
+      <h2 data-i="labH">Try it: count the seconds, find the distance</h2>
+      <p data-i="labP">Light reaches you almost instantly, but sound travels about 1 km every 3 seconds. Pick how far away the storm is, press Make lightning, then count the seconds until you hear thunder. Divide the seconds by 3 to get the kilometres. (µs means a millionth of a second.)</p>
+      <details>
+        <summary data-i="homeH">Or make tiny lightning at home</summary>
+        <ol class="how"><li data-i="h1">Blow up a balloon and tie it.</li><li data-i="h2">Rub the balloon quickly on dry hair or a wool jumper about 20 times.</li><li data-i="h3">Turn off the lights, let your eyes adjust, then slowly bring the balloon close to a metal door handle.</li><li data-i="h4">You may see a tiny spark and hear a snap: that is mini lightning and thunder, made by the same kind of electricity!</li></ol>
+      </details>
+      <p class="safe"><b data-i="safeH">Storm safety:</b> <span data-i="safe">When thunder roars, go indoors: into a solid building or a hard-topped car. Never shelter under a tree, and keep away from pools, lakes and tall metal things. Wait 30 minutes after the last thunder before going back out.</span></p>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Flash to bang" id="labsvg">
+        <defs>
+          <linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a72"/><stop offset="1" stop-color="#8b9ab4"/></linearGradient>
+          <clipPath id="labclip"><rect width="320" height="200"/></clipPath>
+        </defs>
+        <rect width="320" height="200" fill="url(#skyL)"/>
+        <rect y="170" width="320" height="30" fill="#6f9a5a"/>
+        <g fill="#4a5674"><ellipse cx="55" cy="44" rx="52" ry="22"/><ellipse cx="30" cy="56" rx="34" ry="16"/><ellipse cx="86" cy="58" rx="36" ry="15"/><ellipse cx="58" cy="28" rx="30" ry="16" fill="#5d6a8a"/></g>
+        <path id="lbolt" d="M58 70 L48 102 L62 106 L50 140 L64 144 L56 170" fill="none" stroke="#fffbe6" stroke-width="4" stroke-linejoin="round" opacity="0"/>
+        <g clip-path="url(#labclip)"><circle id="lwave" cx="56" cy="170" r="0" fill="none" stroke="#fffbe6" stroke-width="3" stroke-dasharray="6 5" opacity="0"/></g>
+        <g id="lme" fill="#241208"><circle cx="0" cy="-22" r="5"/><rect x="-4" y="-17" width="8" height="15" rx="4"/></g>
+        <g id="lticks" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#f6f1ea"></g>
+        <rect id="lflash" width="320" height="200" fill="#fff" opacity="0" pointer-events="none"/>
+      </svg>
+      <div>
+        <div class="read">
+          <div><small data-i="rD">Distance</small><strong id="rd">3 km</strong></div>
+          <div><small data-i="rL">Light arrives after</small><strong id="rl">–</strong></div>
+          <div><small data-i="rT">Thunder arrives after</small><strong id="rt">–</strong></div>
+          <div><small data-i="rC">Timer</small><strong id="rc">0,0 s</strong></div>
+        </div>
+        <label for="dist" class="note" data-i="slide">Drag to set how far away the storm is</label>
+        <input type="range" id="dist" min="0.5" max="6" step="0.5" value="3">
+        <div class="labrow"><button class="btn" id="fire" type="button" data-i="fire">Make lightning</button><div class="seg" role="group" id="snd"><button type="button" data-snd="1" aria-pressed="true" data-i="sOn">Sound on</button><button type="button" data-snd="0" aria-pressed="false" data-i="sOff">Sound off</button></div></div>
+        <p class="state" id="state"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2 data-i="quizH">Quick quiz</h2>
+    <p data-i="quizP">No scores. If you miss, read the hint and try again.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2 data-i="parH">For parents and teachers</h2>
+    <div class="cols">
+      <div class="box"><h3 data-i="p1H">A bit deeper</h3><p data-i="p1">The most widely accepted explanation is collisions between graupel (soft hail) and ice crystals in the presence of supercooled water. The sign of the charge each particle gains depends on temperature and water content, so a thundercloud usually has three layers: positive at the top, negative in the middle, and a small positive region near the base. A branching stepped leader moves down in jumps of about 50 m; near the ground an upward streamer rises from a tall object, the two connect and the return stroke flashes, heating a channel a few centimetres wide to about 30,000 °C. About three quarters of lightning stays in the clouds. A closed car is safe because its metal shell carries the current around the outside, not because of rubber tyres. The animation is simplified and not to scale.</p></div>
+      <div class="box"><h3 data-i="p2H">Questions to ask</h3><ul><li data-i="q1">Why is thunder sometimes a sharp crack and sometimes a long rumble?</li><li data-i="q2">Why is sitting in a closed car safe during lightning?</li><li data-i="q3">Can lightning strike the same place twice?</li></ul></div>
+      <div class="box"><h3 data-i="p3H">Related</h3><div class="rel"><a href="why-is-the-sky-blue.html"><span data-i="r1">Why is the sky blue?</span><small data-i="r1n">read now</small></a><a href="why-does-it-rain.html"><span data-i="r2">Why does it rain?</span><small data-i="r1n">read now</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn" href="why-is-the-sky-blue.html" data-i="nextA">Previous: Why is the sky blue?</a>
+  <a class="btn ghost" href="../index.html" data-i="homeA">Back to Wonder home</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html" data-i="nStart">Start</a><a href="../../../products.html" data-i="nProd">Products</a><a href="../../../blog.html" data-i="nBlog">Blog</a><a href="../../../arcade.html" data-i="nArc">Arcade</a><a href="../index.html" data-i="nKids">Wonder</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={
+vi:{sub:"Hệ thống AI · Bảo mật",nStart:"Trang chủ",nArc:"Giải trí",nKids:"Thắc mắc",nProd:"Sản phẩm",nBlog:"Blog",kHome:"Trang chủ",kNat:"Thiên nhiên",title:"Sấm sét từ đâu ra?",age:"8–16 tuổi",time:"6 phút đọc",lvlL:"Mức đọc",lvB:"Cơ bản 8–11",lvA:"Nâng cao 12–16",ansL:"Trả lời một câu",
+ ans:"Hạt băng va nhau trong mây giông làm điện tách thành hai vùng âm và dương; khi chênh lệch quá lớn, một tia lửa điện khổng lồ vọt qua không khí, đó là sét, còn sấm là tiếng không khí nóng bung ra.",
+ km:"~12 km",l1:"Khí nóng ẩm bốc lên rất nhanh",l2:"Hạt băng va nhau, điện tách ra",t1:"Đỉnh mây: điện dương (+)",t2:"Đáy mây: điện âm (−)",t3:"Mặt đất: điện dương (+)",l4:"Tia đi xuống gặp tia đi lên: lóe sáng!",l5:"Không khí nóng bung ra thành tiếng sấm",boom:"ẦM!",
+ replay:"Phát lại",factL:"Bạn có biết?",prev:"Lùi",next:"Tiếp",step:"Cảnh",
+ labH:"Thử tự làm: đếm giây, đo khoảng cách",labP:"Ánh sáng tới mắt bạn gần như ngay lập tức, còn âm thanh đi khoảng 1 km mỗi 3 giây. Chọn khoảng cách tới cơn giông, bấm Phóng tia sét rồi đếm số giây cho tới khi nghe sấm. Lấy số giây chia cho 3 là ra số km. (µs là một phần triệu giây.)",
+ homeH:"Hoặc làm tia sét tí hon ở nhà",h1:"Thổi một quả bóng bay và buộc lại.",h2:"Cọ quả bóng thật nhanh vào tóc khô hoặc áo len khoảng 20 lần.",h3:"Tắt đèn, chờ mắt quen bóng tối, rồi đưa quả bóng từ từ lại gần tay nắm cửa kim loại.",h4:"Bạn có thể thấy một tia lửa nhỏ và nghe tiếng tách: đó là sét và sấm tí hon, cùng một kiểu điện!",
+ rD:"Khoảng cách",rL:"Ánh sáng tới sau",rT:"Tiếng sấm tới sau",rC:"Đồng hồ đếm",slide:"Kéo để chọn khoảng cách tới cơn giông",fire:"Phóng tia sét",sOn:"Có tiếng",sOff:"Tắt tiếng",sec:"giây",
+ sReady:"Bấm Phóng tia sét rồi đếm theo: một, hai, ba...",sWait:"Thấy chớp rồi! Đang chờ tiếng sấm...",sDone:"Nghe sấm sau {t} giây: {t} chia 3 là khoảng {d} km. Nghe được sấm là đủ gần để bị sét đánh!",
+ safeH:"An toàn khi có giông:",safe:"Nghe tiếng sấm là vào ngay nhà kiên cố hoặc ô tô kín mui. Không trú dưới gốc cây, tránh xa bể bơi, ao hồ và đồ kim loại cao. Chờ 30 phút sau tiếng sấm cuối cùng rồi mới ra ngoài.",
+ quizH:"Đố vui",quizP:"Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.",parH:"Cho bố mẹ và thầy cô",p1H:"Nói kỹ hơn",
+ p1:"Cách giải thích được chấp nhận rộng rãi nhất là va chạm giữa hạt mưa đá mềm (graupel) và tinh thể băng khi có giọt nước siêu lạnh. Dấu điện tích mỗi hạt nhận được phụ thuộc nhiệt độ và lượng nước, nên mây giông thường có ba lớp: dương ở trên, âm ở giữa và một vùng dương nhỏ gần đáy. Tia tiên đạo phân nhánh đi xuống từng nấc khoảng 50 m; gần mặt đất, tia đón đi lên từ vật nhô cao, hai tia nối nhau và tia hồi quy lóe lên, nung kênh khí rộng vài xentimét tới khoảng 30.000 °C. Khoảng ba phần tư tia sét nằm trong mây. Ô tô kín an toàn nhờ vỏ kim loại dẫn dòng điện đi vòng ngoài, không phải nhờ lốp cao su. Hình động đơn giản hóa và không theo tỉ lệ.",
+ p2H:"Câu hỏi để hỏi con",q1:"Vì sao tiếng sấm lúc thì đanh gọn, lúc thì rền dài?",q2:"Vì sao ngồi trong ô tô kín lại an toàn khi có sét?",q3:"Sét có thể đánh hai lần vào cùng một chỗ không?",
+ p3H:"Bài liên quan",r1:"Vì sao bầu trời màu xanh?",r1n:"đọc ngay",r2:"Vì sao trời mưa?",nextA:"Bài trước: Bầu trời xanh",homeA:"Về trang chủ Thắc mắc",ok:"Chính xác!",
+ steps:[["Mây giông mọc thật cao","Vào ngày nóng ẩm, không khí ấm bốc lên rất nhanh, mang theo nhiều hơi nước. Đám mây vọt lên cao hơn cả máy bay chở khách và trở thành mây giông.","Luồng khí bốc lên trong mây giông có thể nhanh hơn 100 km/giờ. Đỉnh mây vươn tới 10–15 km, nơi lạnh dưới −40 °C, rồi bè ra thành hình cái đe.","Một đám mây giông lớn có thể chứa hàng trăm nghìn tấn nước."],
+ ["Hạt băng va nhau","Phần trên của mây rất lạnh, có những tinh thể băng nhỏ và những viên mưa đá mềm. Gió xô chúng va vào nhau liên tục. Mỗi lần va, một chút điện chuyển từ hạt này sang hạt kia, giống như khi bạn cọ quả bóng bay vào tóc.","Trong vùng mây khoảng −10 đến −20 °C, tinh thể băng nhẹ va vào hạt mưa đá mềm (graupel) giữa những giọt nước siêu lạnh. Mỗi lần va chạm, điện tích chuyển giữa hai hạt: tinh thể băng thường mang điện dương, graupel mang điện âm.","Các nhà khoa học vẫn đang nghiên cứu chính xác vì sao hạt băng tích điện. Đây vẫn là một câu hỏi chưa có lời giải trọn vẹn."],
+ ["Đám mây thành cục pin khổng lồ","Tinh thể băng nhẹ mang điện dương bị gió thổi lên đỉnh mây. Hạt mưa đá nặng hơn mang điện âm ở lại phía dưới. Mặt đất bên dưới thì hóa dương. Điện âm và điện dương hút nhau rất mạnh.","Sự tách điện tạo ra hiệu điện thế lên tới hàng trăm triệu vôn giữa các vùng trong mây và giữa mây với mặt đất. Không khí bình thường cách điện rất tốt, nhưng khi điện trường đủ mạnh, nó không giữ nổi nữa.","Vùng đất tích điện dương bên dưới đi theo đám mây giông như một cái bóng."],
+ ["Tia lửa điện khổng lồ","Một tia mờ đi xuống từ đáy mây theo từng bước gấp khúc. Gần mặt đất, một tia khác vọt lên đón nó. Khi chúng chạm nhau, dòng điện cực mạnh lao qua và lóe sáng chói: đó là tia sét.","Tia tiên đạo đi xuống từng nấc dài khoảng 50 mét. Khi nó tới gần, tia đón đi lên từ cây, nhà hay cột cao. Hai tia nối nhau, rồi tia hồi quy lóe lên với dòng điện khoảng 30.000 ampe, chạy trong một kênh chỉ to cỡ ngón tay.","Phần lớn tia sét, khoảng ba trên bốn, không chạm đất mà chạy bên trong mây hoặc giữa các đám mây."],
+ ["Tiếng sấm","Tia sét làm không khí quanh nó nóng tới khoảng 30.000 °C, nóng gấp năm lần bề mặt Mặt Trời. Không khí nở bung cực nhanh và tạo ra tiếng nổ: đó là sấm. Bạn thấy chớp gần như ngay lập tức, còn tiếng sấm tới chậm hơn nhiều.","Không khí bị nung nóng trong vài phần triệu giây nên nở ra như một vụ nổ, tạo sóng xung kích rồi thành sóng âm. Âm thanh đi khoảng 343 mét mỗi giây, nên cứ 3 giây là khoảng 1 km. Sấm rền dài vì âm thanh từ các đoạn khác nhau của tia sét tới tai bạn vào những lúc khác nhau.","Trên toàn Trái Đất có khoảng 40 đến 50 tia sét mỗi giây."]],
+ quiz:[["Vì sao bạn thấy chớp trước khi nghe sấm?",["Mắt nhanh hơn tai","Ánh sáng đi nhanh hơn âm thanh rất nhiều","Sấm xảy ra sau tia sét"],1,"Ánh sáng đi khoảng 300.000 km mỗi giây, âm thanh chỉ khoảng 0,34 km mỗi giây.","Gợi ý: thử phần đếm giây ở trên."],
+ ["Bạn đếm được 9 giây từ lúc thấy chớp tới lúc nghe sấm. Cơn giông cách bao xa?",["Khoảng 1 km","Khoảng 3 km","Khoảng 9 km"],1,"9 chia 3 bằng 3, nên cơn giông cách khoảng 3 km.","Gợi ý: cứ 3 giây là khoảng 1 km."],
+ ["Đang chơi ngoài sân thì nghe tiếng sấm. Bạn nên làm gì?",["Đứng dưới gốc cây to","Vào ngay trong nhà hoặc ô tô kín","Chạy ra giữa sân rộng"],1,"Nghe được sấm là đủ gần để bị sét đánh. Nhà kiên cố hoặc ô tô kín mui là chỗ an toàn.","Gợi ý: sét hay đánh vào vật cao nhất xung quanh, và ngoài trời không có chỗ nào an toàn."]]},
+en:{sub:"AI systems · Security",nStart:"Start",nArc:"Arcade",nKids:"Wonder",nProd:"Products",nBlog:"Blog",kHome:"Home",kNat:"Nature",title:"Where does lightning come from?",age:"Ages 8–16",time:"6 min read",lvlL:"Reading level",lvB:"Basic 8–11",lvA:"Advanced 12–16",ansL:"The one-line answer",
+ ans:"Bits of ice bumping inside a thundercloud split electric charge into a negative part and a positive part; when the difference grows too big, a giant spark jumps through the air, which is lightning, and thunder is the sound of that air bursting outward.",
+ km:"~12 km",l1:"Warm, damp air shoots upward",l2:"Ice bumps and charges split",t1:"Cloud top: positive (+)",t2:"Cloud base: negative (−)",t3:"Ground: positive (+)",l4:"Down meets up: flash!",l5:"Hot air bursts outward as thunder",boom:"BOOM!",
+ replay:"Replay",factL:"Did you know?",prev:"Back",next:"Next",step:"Scene",
+ labH:"Try it: count the seconds, find the distance",labP:"Light reaches you almost instantly, but sound travels about 1 km every 3 seconds. Pick how far away the storm is, press Make lightning, then count the seconds until you hear thunder. Divide the seconds by 3 to get the kilometres. (µs means a millionth of a second.)",
+ homeH:"Or make tiny lightning at home",h1:"Blow up a balloon and tie it.",h2:"Rub the balloon quickly on dry hair or a wool jumper about 20 times.",h3:"Turn off the lights, let your eyes adjust, then slowly bring the balloon close to a metal door handle.",h4:"You may see a tiny spark and hear a snap: that is mini lightning and thunder, made by the same kind of electricity!",
+ rD:"Distance",rL:"Light arrives after",rT:"Thunder arrives after",rC:"Timer",slide:"Drag to set how far away the storm is",fire:"Make lightning",sOn:"Sound on",sOff:"Sound off",sec:"s",
+ sReady:"Press Make lightning, then count along: one, two, three...",sWait:"Flash! Now waiting for the thunder...",sDone:"Thunder after {t} seconds: {t} divided by 3 is about {d} km. If you can hear thunder, you are close enough to be struck!",
+ safeH:"Storm safety:",safe:"When thunder roars, go indoors: into a solid building or a hard-topped car. Never shelter under a tree, and keep away from pools, lakes and tall metal things. Wait 30 minutes after the last thunder before going back out.",
+ quizH:"Quick quiz",quizP:"No scores. If you miss, read the hint and try again.",parH:"For parents and teachers",p1H:"A bit deeper",
+ p1:"The most widely accepted explanation is collisions between graupel (soft hail) and ice crystals in the presence of supercooled water. The sign of the charge each particle gains depends on temperature and water content, so a thundercloud usually has three layers: positive at the top, negative in the middle, and a small positive region near the base. A branching stepped leader moves down in jumps of about 50 m; near the ground an upward streamer rises from a tall object, the two connect and the return stroke flashes, heating a channel a few centimetres wide to about 30,000 °C. About three quarters of lightning stays in the clouds. A closed car is safe because its metal shell carries the current around the outside, not because of rubber tyres. The animation is simplified and not to scale.",
+ p2H:"Questions to ask",q1:"Why is thunder sometimes a sharp crack and sometimes a long rumble?",q2:"Why is sitting in a closed car safe during lightning?",q3:"Can lightning strike the same place twice?",
+ p3H:"Related",r1:"Why is the sky blue?",r1n:"read now",r2:"Why does it rain?",nextA:"Previous: Why is the sky blue?",homeA:"Back to Wonder home",ok:"Correct!",
+ steps:[["A storm cloud grows tall","On a hot, humid day, warm air rises very fast, carrying lots of water vapour. The cloud shoots up higher than a passenger jet flies and becomes a thundercloud.","Updrafts inside a thundercloud can be faster than 100 km per hour. The top reaches 10–15 km, where it is colder than −40 °C, and spreads out into an anvil shape.","A big thundercloud can hold hundreds of thousands of tonnes of water."],
+ ["Ice bumps into ice","The upper part of the cloud is freezing, full of tiny ice crystals and soft hailstones. The wind keeps knocking them together. Each bump moves a little electricity from one piece to the other, like rubbing a balloon on your hair.","Where the cloud is about −10 to −20 °C, light ice crystals collide with soft hail (graupel) among supercooled water droplets. Each collision moves charge between the two: the ice crystals usually end up positive and the graupel negative.","Scientists are still working out exactly how ice picks up its charge. It is a question without a complete answer yet."],
+ ["The cloud becomes a giant battery","Light, positive ice crystals are blown up to the top of the cloud. Heavier, negative hail stays lower down. The ground below turns positive. Negative and positive pull on each other very strongly.","The separated charges build up hundreds of millions of volts between parts of the cloud, and between the cloud and the ground. Normal air is a very good insulator, but once the electric field is strong enough, it cannot hold any more.","The patch of positive ground beneath a storm follows the cloud around like a shadow."],
+ ["A giant spark","A faint channel creeps down from the cloud base in zigzag steps. Near the ground, another one jumps up to meet it. When they touch, a huge current rushes through and flashes brightly: that is the lightning bolt.","The stepped leader moves down in jumps of about 50 metres. As it gets close, an upward streamer rises from a tree, house or pole. They connect, and the return stroke flashes with a current of about 30,000 amps, flowing through a channel only about as thick as a finger.","Most lightning, about three out of four flashes, never touches the ground; it stays inside a cloud or jumps between clouds."],
+ ["Thunder","Lightning heats the air around it to about 30,000 °C, five times hotter than the surface of the Sun. The air bursts outward incredibly fast and makes a bang: that is thunder. You see the flash almost instantly, but the thunder arrives much later.","The air is heated in a few millionths of a second, so it expands like an explosion, making a shock wave that turns into sound. Sound travels about 343 metres per second, so every 3 seconds is about 1 km. Thunder rumbles because sound from different parts of the bolt reaches you at different times.","Across the whole Earth there are about 40 to 50 lightning flashes every second."]],
+ quiz:[["Why do you see the flash before you hear the thunder?",["Eyes are faster than ears","Light travels much faster than sound","Thunder happens after the lightning"],1,"Light travels about 300,000 km per second; sound only about 0.34 km per second.","Hint: try the counter in Try it."],
+ ["You count 9 seconds between the flash and the thunder. How far away is the storm?",["About 1 km","About 3 km","About 9 km"],1,"9 divided by 3 is 3, so the storm is about 3 km away.","Hint: every 3 seconds is about 1 km."],
+ ["You are playing outside and hear thunder. What should you do?",["Stand under a big tree","Go inside a building or closed car right away","Run to the middle of the field"],1,"If you can hear thunder, you are close enough to be struck. A solid building or hard-topped car is safe.","Hint: lightning likes the tallest thing around, and nowhere outdoors is safe."]]}
+};
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+let L="en",LV="b",s=1,seed=5;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+/* 1: updraft arrows and rising droplets */
+$("up").innerHTML=[[330,0],[420,.35],[510,.7]].map(([x,d])=>`<path d="M${x} 440 C${x-14} 330 ${x+16} 220 ${x} 90" marker-end="url(#au)" style="animation-delay:${d}s"/>`).join('')
+ +Array.from({length:14},(_,i)=>`<circle cx="${(300+rnd()*240).toFixed(0)}" cy="${(300+rnd()*130).toFixed(0)}" r="3" fill="#e6f4ff" stroke="none" style="animation-delay:${(i*.21).toFixed(2)}s"/>`).join('');
+/* 2: cloud mist in the lens */
+$("mist").innerHTML=Array.from({length:22},()=>`<circle cx="${(-80+rnd()*160).toFixed(0)}" cy="${(-80+rnd()*160).toFixed(0)}" r="${(2+rnd()*3).toFixed(1)}"/>`).join('');
+/* 3: charges: + in the anvil, − low in the cloud, + on the ground */
+{const p=[],put=(x,y,c,t)=>p.push(`<text class="${c}" x="${x}" y="${y}" style="animation-delay:${(p.length*.05).toFixed(2)}s">${t}</text>`);
+ [[150,110],[230,90],[300,70],[380,64],[460,70],[540,80],[620,95],[690,110],[270,120],[520,120]].forEach(([x,y])=>put(x,y,"p","+"));
+ [[220,300],[290,315],[360,305],[430,318],[500,306],[570,315],[640,300],[330,280],[470,285],[600,282]].forEach(([x,y])=>put(x,y,"n","−"));
+ [[120,424],[200,428],[560,426],[650,430],[720,424],[600,442]].forEach(([x,y])=>put(x,y,"p","+"));
+ $("chg").innerHTML=p.join('');
+ $("field").innerHTML=[210,270,540,640].map(x=>`<path d="M${x} 335 L${x} 412"/>`).join('')}
+/* 4: stepped leader with branches; the main channel becomes the bolt */
+{const main="M556 334 L570 348 L561 360 L580 372 L572 386 L594 398 L588 410 L606 420 L611 426";
+ const br=["M570 348 L548 366 L553 382","M580 372 L602 376 L610 392","M572 386 L556 402 L560 412"];
+ $("lead").innerHTML=[main,...br].map(d=>`<path d="${d}" pathLength="1" stroke-dasharray="1"/>`).join('');
+ const bolt="M556 334 L570 348 L561 360 L580 372 L572 386 L594 398 L588 410 L606 420 L614 442";
+ $("bolt").innerHTML=`<ellipse cx="560" cy="336" rx="90" ry="26" fill="#d9ccff" opacity=".45" stroke="none"/><path d="${bolt}" stroke="#b9a8ff" stroke-width="20" opacity=".55"/><path d="${bolt}" stroke="#fffdf6" stroke-width="7"/>`+br.slice(0,2).map(d=>`<path d="${d}" stroke="#f4f0ff" stroke-width="3"/>`).join('')}
+
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join('');
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T[L].steps[s-1];
+  $("num").textContent=`${T[L].step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T[L].step} ${i}: ${T[L].steps[i-1][0]}`)}
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=()=>{sc.classList.add("re");const k=sc.dataset.s;sc.dataset.s="0";void sc.getBoundingClientRect();requestAnimationFrame(()=>{sc.classList.remove("re");sc.dataset.s=k})};
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+
+/* lab: flash-to-bang in real time; sound at 343 m/s, light at 300,000 km/s */
+const X0=56,PX=240/6,VS=.343;
+let snd=true,run=null,ac=null;
+const num=v=>L==="vi"?String(v).replace(".",","):String(v);
+function place(){
+  const d=+$("dist").value,x=X0+d*PX;
+  $("lme").setAttribute("transform",`translate(${x} 170)`);
+  $("lticks").innerHTML=[1,2,3,4,5,6].map(k=>`<g><line x1="${X0+k*PX}" y1="170" x2="${X0+k*PX}" y2="176" stroke="#f6f1ea"/><text x="${X0+k*PX}" y="188" text-anchor="middle">${k} km</text></g>`).join('');
+  $("rd").textContent=num(d)+" km";
+  $("rl").textContent=Math.round(d/300000*1e6)+" µs";
+  $("rt").textContent=num((d/VS).toFixed(1))+" "+T[L].sec;
+}
+function rumble(d){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+  const len=2.6,buf=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),ch=buf.getChannelData(0);
+  let v=0;for(let i=0;i<ch.length;i++){v=v*.985+(Math.random()*2-1)*.15;ch[i]=v}
+  const src=ac.createBufferSource(),lp=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;
+  src.buffer=buf;lp.type="lowpass";lp.frequency.value=Math.max(90,420-d*55);
+  const peak=Math.max(.25,1.3-d*.17);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.05);g.gain.exponentialRampToValueAtTime(peak*.4,t+.6);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  src.connect(lp);lp.connect(g);g.connect(ac.destination);src.start();
+}
+function fire(){
+  if(run)cancelAnimationFrame(run.id);
+  const d=+$("dist").value,tt=d/VS,t0=performance.now();
+  if(snd){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+  $("lbolt").setAttribute("opacity","1");$("lflash").setAttribute("opacity",".8");
+  $("state").textContent=T[L].sWait;
+  run={d,tt,t0,done:false};
+  const tick=now=>{
+    const el=(now-t0)/1000,fl=Math.max(0,.8-el*2.4);
+    $("lflash").setAttribute("opacity",fl.toFixed(2));$("lbolt").setAttribute("opacity",Math.max(.15,1-el*.6).toFixed(2));
+    const r=Math.min(el,tt)*VS*PX;
+    $("lwave").setAttribute("r",r.toFixed(1));$("lwave").setAttribute("opacity",el<tt+1?"1":"0");
+    $("rc").textContent=num(Math.min(el,tt).toFixed(1))+" "+T[L].sec;
+    if(el>=tt&&!run.done){run.done=true;if(snd)rumble(d);const ts=Math.round(tt);$("state").textContent=T[L].sDone.replaceAll("{t}",ts).replace("{d}",num(Math.round(ts/3*10)/10))}
+    if(el<tt+1.2)run.id=requestAnimationFrame(tick);else{run=null;$("lbolt").setAttribute("opacity","0")}
+  };
+  run.id=requestAnimationFrame(tick);
+}
+function reset(){if(run){cancelAnimationFrame(run.id);run=null}$("lwave").setAttribute("opacity","0");$("lbolt").setAttribute("opacity","0");$("lflash").setAttribute("opacity","0");$("rc").textContent=num("0.0")+" "+T[L].sec;$("state").textContent=T[L].sReady;place()}
+$("dist").addEventListener("input",reset);
+$("fire").onclick=fire;
+$("snd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;snd=b.dataset.snd==="1";for(const x of $("snd").children)x.setAttribute("aria-pressed",x===b)});
+
+function quiz(){
+  $("quiz").innerHTML=T[L].quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join('')}<p class="fb" id="fb${i}"></p></div>`).join('');
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T[L].quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T[L].ok} ${q[3]}`:q[4]});
+
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  for(const el of document.querySelectorAll("[data-i]")){const v=T[l][el.dataset.i];if(typeof v==="string")el.textContent=v}
+  document.title=T[l].title+(l==="vi"?" | Thắc mắc | Raymond Doan":" | Wonder | Raymond Doan");$("lcode").textContent=l.toUpperCase();
+  $("lbtn").setAttribute("aria-label",l==="vi"?"Ngôn ngữ: Tiếng Việt":"Language: English");
+  for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===l);
+  for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+  dots.setAttribute("aria-label",T[l].step);
+  show(s);quiz();reset();
+}
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign("../../vi/thien-nhien/sam-set-tu-dau-ra.html");else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+setLang(L);
+}
+</script>
+</body>
+</html>
