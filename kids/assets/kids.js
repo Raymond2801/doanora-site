@@ -1,11 +1,11 @@
-/* Kids pages: each language has its own address (/kids/vi/..., /kids/en/...), so the language
-   button goes to the other version of the same page instead of translating in place.
-   The choice is saved under the site's own key, rd-lang, so the rest of doanora.com follows it.
-   Spanish is not written for Kids yet: it opens the English page and keeps Spanish for the site. */
+/* Kids pages: each language has its own address (/kids/vi/..., /kids/en/..., /kids/es/...), so the
+   language button goes to the other version of the same page instead of translating in place.
+   The choice is saved under the site's own key, rd-lang, so the rest of doanora.com follows it. */
 (function () {
   'use strict';
   var root = document.documentElement;
-  var here = root.getAttribute('lang') === 'vi' ? 'vi' : 'en';
+  var here = root.getAttribute('lang');
+  if (here !== 'vi' && here !== 'es') here = 'en';
 
   function save(code) { try { localStorage.setItem('rd-lang', code); } catch (e) {} }
 
@@ -26,7 +26,7 @@
       opts[i].addEventListener('click', function (ev) {
         var code = ev.currentTarget.getAttribute('data-lang');
         save(code);
-        var target = code === 'vi' ? 'vi' : 'en';
+        var target = code === 'vi' || code === 'es' ? code : 'en';
         if (target === here) { close(); return; }
         var alt = root.getAttribute('data-alt-' + target);
         if (alt) location.assign(alt);

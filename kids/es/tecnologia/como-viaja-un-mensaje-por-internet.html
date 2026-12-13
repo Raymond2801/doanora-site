@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cómo viaja un mensaje por internet? | Asombro | Raymond Doan</title>
+<meta name="description" content="Tu mensaje se convierte en ceros y unos, se corta en paquetes pequeños con etiqueta, pasa por muchos routers y cables de fibra óptica y se vuelve a armar en el orden correcto en el otro teléfono.">
+<link rel="canonical" href="https://doanora.com/kids/es/tecnologia/como-viaja-un-mensaje-por-internet.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/cong-nghe/internet-dua-tin-nhan-di-the-nao.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/tech/how-does-the-internet-send-a-message.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/tecnologia/como-viaja-un-mensaje-por-internet.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 8-16, warm and direct
+   IDEA a page of doanora.com/kids/: the site's own header, palette and type, rounder and larger
+   PICTURE watercolour coast at dusk: a home on the left, an island with a phone tower, a city across the water;
+   five scenes follow one message from bits to packets, routers, an undersea cable and back together, plus a packet lab
+   COLOUR cream #f6f1ea ground, brown ink #241208, terracotta #b7410e accent, teal #28616c, mint #7fbb9e
+   TYPE Hanken Grotesk + IBM Plex Sans, IBM Plex Mono for bits
+   LAYOUT laptop: title and answer across the top, scene 62% left, step card right; phone: stacked, scene first */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab svg{border-radius:14px}
+.read{grid-template-columns:repeat(4,minmax(0,1fr))}
+.read strong{font-size:clamp(20px,2vw,26px)}
+@media(max-width:1100px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lab svg{max-width:none}}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px}
+.replay{top:auto;bottom:12px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+
+.lbl{font:700 15px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px}
+.lbl.on{fill:#fffaf6;stroke:#241208}
+.bit{font-size:13px;fill:#28616c}
+.wf path{animation:wf 1.6s ease-out infinite}
+.wf path:nth-child(2){animation-delay:.25s}.wf path:nth-child(3){animation-delay:.5s}
+@keyframes wf{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.zz{animation:zz 1.2s linear infinite}
+@keyframes zz{to{stroke-dashoffset:-48}}
+.txt{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);color:var(--fg);font:inherit;font-size:17px;margin:4px 0 10px}
+.txt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.slots span{font:500 15px 'IBM Plex Mono',ui-monospace,monospace;white-space:pre;padding:6px 10px;border-radius:10px;border:1px dashed var(--line2);background:var(--bg);color:var(--muted)}
+.slots span b{font-family:var(--fd);color:var(--acc);margin-right:6px}
+.slots span.got{border-style:solid;border-color:var(--teal);background:#dcefe5;color:var(--fg)}
+#send{flex:0 1 auto;min-width:9em}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub" data-i="sub">Sistemas IA · Seguridad</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="../../../index.html" data-i="nStart">Inicio</a>
+      <a href="../../../products.html" data-i="nProd">Productos</a>
+      <a href="../../../blog.html" data-i="nBlog">Blog</a>
+      <a href="../../../arcade.html" data-i="nArc">Arcade</a>
+      <a href="../index.html" aria-current="page" data-i="nKids">Asombro</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">ES</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Asombro">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
+    <a href="../naturaleza/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Naturaleza</span></a>
+    <a href="../cuerpo/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cuerpo</span></a>
+    <a href="../espacio/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Espacio</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tecnología</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i="nKids">Asombro</a> › <a href="index.html" data-i="kTech">Tecnología</a> › <span data-i="title">¿Cómo viaja un mensaje por internet?</span></div>
+  <div class="top">
+    <div>
+      <h1 data-i="title">¿Cómo viaja un mensaje por internet?</h1>
+      <div class="meta"><span class="chip" data-i="age">8–16 años</span><span class="chip" data-i="time">6 min de lectura</span><span class="chip" data-i="kTech">Tecnología</span></div>
+      <div class="lvl"><small data-i="lvlL">Nivel de lectura</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true" data-i="lvB">Básico 8–11</button><button type="button" data-lv="a" aria-pressed="false" data-i="lvA">Avanzado 12–16</button></div></div>
+    </div>
+    <p class="ans"><b data-i="ansL">La respuesta en una frase</b><span data-i="ans">Tu mensaje se convierte en ceros y unos, se corta en paquetes pequeños con etiqueta, pasa por muchos routers y cables de fibra óptica y se vuelve a armar en el orden correcto en el otro teléfono.</span></p>
+  </div>
+
+  <section class="stage" aria-label="¿Cómo viaja un mensaje por internet?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animación: un mensaje viaja desde tu casa por routers y un cable submarino hasta el teléfono de Lan">
+
+        <defs>
+          <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16364a" stop-opacity=".35"/><stop offset="1" stop-color="#0c2233" stop-opacity=".8"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#fffbe0"/><stop offset=".4" stop-color="#ffe28a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd25a" stop-opacity="0"/></radialGradient>
+          <clipPath id="lensC"><circle r="80"/></clipPath>
+        </defs>
+        <image href="../../assets/img/internet-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+
+        <g class="sg g1">
+          <rect x="190" y="26" width="112" height="200" rx="18" fill="#241208"/>
+          <rect x="197" y="40" width="98" height="172" rx="9" fill="#fffaf6"/>
+          <rect x="204" y="54" width="84" height="34" rx="12" fill="#7fbb9e"/>
+          <text id="i1msg" x="246" y="77" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="15" fill="#241208"></text>
+          <g id="i1fly"></g>
+          <rect x="330" y="30" width="362" height="196" rx="16" fill="#fffaf6" fill-opacity=".93" stroke="#241208" stroke-opacity=".2"/>
+          <text x="350" y="62" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="19" fill="#241208" data-i="i1h">Las computadoras solo entienden 0 y 1</text>
+          <g class="mono" font-size="17" fill="#241208">
+            <text id="i1r0" x="350" y="98"></text><text id="i1r1" x="350" y="126"></text><text id="i1r2" x="350" y="154"></text><text id="i1r3" x="350" y="182"></text>
+          </g>
+          <text id="i1tot" x="350" y="212" font-family="Hanken Grotesk,sans-serif" font-weight="700" font-size="16" fill="#b7410e"></text>
+        </g>
+
+        <g class="sg g2">
+          <g id="i2cut" stroke="#241208" stroke-width="2" stroke-dasharray="5 5" opacity="0"><line x1="260" y1="52" x2="260" y2="132"/><line x1="400" y1="52" x2="400" y2="132"/><line x1="540" y1="52" x2="540" y2="132"/></g>
+          <g id="i2pk"></g>
+        </g>
+
+        <g class="sg g3">
+          <g class="wf" fill="none" stroke="#fffaf6" stroke-width="4" stroke-linecap="round"><path d="M160 270 a14 14 0 0 1 14 -14"/><path d="M160 260 a26 26 0 0 1 24 -22"/><path d="M160 250 a38 38 0 0 1 34 -30"/></g>
+          <path d="M205 232 L255 140 M205 232 L318 205 M255 140 L340 80 M255 140 L395 160 M318 205 L395 160 M340 80 L430 90 M395 160 L430 90 M395 160 L478 200 M430 90 L478 200" stroke="#28616c" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+          <g id="i3nodes"></g>
+          <text class="lbl" x="210" y="262" data-i="wifi">Router wifi</text>
+          <text class="lbl" x="490" y="196" data-i="isp">Proveedor de internet</text>
+          <g id="i3pk"></g>
+        </g>
+
+        <g class="sg g4">
+          <path d="M0 272 L800 272 L800 450 L0 450Z" fill="url(#seaG)"/>
+          <path id="i4cab" d="M440 276 C 470 450, 650 450, 690 288" fill="none" stroke="#241208" stroke-width="7" stroke-linecap="round"/>
+          <path d="M440 276 C 470 450, 650 450, 690 288" fill="none" stroke="#7fbb9e" stroke-width="2" stroke-linecap="round"/>
+          <g id="i4p"></g>
+          <text class="lbl on" x="430" y="304" text-anchor="end" data-i="cable">Cable de fibra óptica en el fondo del mar</text>
+          <g transform="translate(300 120)">
+            <line x1="56" y1="56" x2="96" y2="96" stroke="#241208" stroke-width="13" stroke-linecap="round"/>
+            <circle r="80" fill="#1c2f3d"/>
+            <g clip-path="url(#lensC)">
+              <rect x="-90" y="-26" width="180" height="52" fill="#9fd0d8" fill-opacity=".18"/>
+              <rect x="-90" y="-18" width="180" height="36" fill="#bfe6ec" fill-opacity=".22"/>
+              <path id="i4zz" d="M-100 0 L-80 -16 L-48 16 L-16 -16 L16 16 L48 -16 L80 16 L100 0" fill="none" stroke="#ffe28a" stroke-width="2.5" stroke-dasharray="10 6" class="zz"/>
+              <g id="i4zp"></g>
+            </g>
+            <circle r="80" fill="none" stroke="#241208" stroke-width="6"/>
+            <text class="cap" y="110" text-anchor="middle" data-i="fibre">Luz rebotando por una fibra de vidrio</text>
+          </g>
+        </g>
+
+        <g class="sg g5">
+          <text id="i5lab" class="lbl" x="440" y="40"></text>
+          <rect x="586" y="24" width="104" height="200" rx="18" fill="#241208"/>
+          <rect x="593" y="38" width="90" height="172" rx="9" fill="#fffaf6"/>
+          <text x="638" y="58" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="15" fill="#241208" data-i="lan">Lan</text>
+          <line x1="593" y1="66" x2="683" y2="66" stroke="#241208" stroke-opacity=".15"/>
+          <g id="i5bub" opacity="0"></g>
+          <g id="i5pk"></g>
+          <g id="i5ack" opacity="0"><rect x="-22" y="-12" width="44" height="24" rx="8" fill="#28616c"/><text y="5" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="13" fill="#fffaf6">ACK</text></g>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button" data-i="replay">Repetir</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b data-i="factL">¿Sabías que…?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button" data-i="prev">Atrás</button><button class="btn" id="next" type="button" data-i="next">Siguiente</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2 data-i="labH">Pruébalo: envía un mensaje</h2>
+      <p data-i="labP">Escribe tu mensaje, elige cuántas letras van en cada paquete y pulsa Enviar. Activa Red inestable para ver cómo se pierden paquetes y se vuelven a enviar. Los paquetes toman caminos distintos, así que a veces llegan desordenados.</p>
+      <details>
+        <summary data-i="homeH">O juega a los paquetes con tus amigos</summary>
+        <ol class="how"><li data-i="h1">Escribe una frase en un papel, córtala en 5 trozos y escribe del 1 al 5 y el nombre de quien la recibe en cada trozo.</li><li data-i="h2">Todos los demás son routers. Pásense los trozos de mano en mano por caminos distintos hasta quien los recibe.</li><li data-i="h3">Quien los recibe ordena los trozos por número y lee la frase en voz alta.</li><li data-i="h4">Jueguen otra vez, pero un router esconde un trozo. Quien recibe debe decir qué número falta para que se lo vuelvan a enviar.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 640 280" role="img" aria-label="Simulador de paquetes: los paquetes viajan de ti a Lan por tres caminos" id="nsvg">
+        <rect width="640" height="280" fill="#efe6d8"/>
+        <g id="nroutes" fill="none" stroke="#28616c" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"></g>
+        <g id="nrouters"></g>
+        <g transform="translate(50 140)"><circle r="30" fill="#b7410e"/><path d="M-14 4 L0 -10 L14 4 V16 H-14Z" fill="#fffaf6"/><text class="cap" y="52" text-anchor="middle" data-i="you">Tú</text></g>
+        <g transform="translate(590 140)"><circle r="30" fill="#28616c"/><path d="M-14 4 L0 -10 L14 4 V16 H-14Z" fill="#fffaf6"/><text class="cap" y="52" text-anchor="middle" data-i="lan">Lan</text></g>
+        <g id="nfly"></g>
+      </svg>
+      <div>
+        <div class="read">
+          <div><small data-i="rN">Paquetes</small><strong id="rn">–</strong></div>
+          <div><small data-i="rB">Bits</small><strong id="rb">–</strong></div>
+          <div><small data-i="rO">Desordenados</small><strong id="ro">–</strong></div>
+          <div><small data-i="rR">Reenviados</small><strong id="rr">–</strong></div>
+        </div>
+        <label for="msg" class="note" data-i="msgL">Mensaje</label>
+        <input id="msg" class="txt" type="text" maxlength="40" autocomplete="off">
+        <label for="psz" class="note"><span data-i="sizeL">Letras por paquete:</span> <b id="pszv">6</b></label>
+        <input type="range" id="psz" min="1" max="12" step="1" value="6">
+        <div class="seg" role="group" id="net"><button type="button" data-bad="0" aria-pressed="true" data-i="good">Red buena</button><button type="button" data-bad="1" aria-pressed="false" data-i="bad">Red inestable</button></div>
+        <div class="row" style="margin-top:14px"><button class="btn" id="send" type="button" data-i="send">¡Enviar!</button></div>
+        <p class="state" id="state"></p>
+        <div class="slots" id="slots" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2 data-i="quizH">Prueba rápida</h2>
+    <p data-i="quizP">Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2 data-i="parH">Para madres, padres y docentes</h2>
+    <div class="cols">
+      <div class="box"><h3 data-i="p1H">Un poco más a fondo</h3><p data-i="p1">Internet reparte el trabajo en capas. La app de chat crea el contenido. TCP (o QUIC) corta los datos en segmentos numerados, espera confirmaciones y reenvía lo que se pierde. IP añade direcciones para que los routers reenvíen cada paquete por su cuenta. Debajo están el wifi, el cobre, la fibra o la radio móvil. Antes de enviar, el dispositivo también le pide al DNS que convierta un nombre como doanora.com en una dirección IP. La animación corta un mensaje corto en 4 paquetes para que se vea; un mensaje tan corto en realidad cabe en uno. El contenido suele ir cifrado (TLS, y cifrado de extremo a extremo en muchas apps de chat), así que las paradas del camino solo ven las direcciones.</p></div>
+      <div class="box"><h3 data-i="p2H">Preguntas para conversar</h3><ul><li data-i="q1">Si se corta un cable submarino, ¿se detiene todo internet? ¿Por qué no?</li><li data-i="q2">Por el camino, ¿quién puede ver tu mensaje y quién puede leer lo que dice?</li><li data-i="q3">¿Por qué una videollamada se entrecorta con mala conexión mientras los mensajes de texto siguen llegando?</li></ul></div>
+      <div class="box"><h3 data-i="p3H">Relacionados</h3><div class="rel"><a href="como-aprende-la-ia.html"><span data-i="r1">¿Cómo aprende la IA?</span><small data-i="r1n">leer ahora</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn" href="como-aprende-la-ia.html" data-i="nextA">Siguiente: ¿Cómo aprende la IA?</a>
+  <a class="btn ghost" href="../index.html" data-i="homeA">Volver al inicio de Asombro</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Pie de página"><a href="../../../index.html" data-i="nStart">Inicio</a><a href="../../../products.html" data-i="nProd">Productos</a><a href="../../../blog.html" data-i="nBlog">Blog</a><a href="../../../arcade.html" data-i="nArc">Arcade</a><a href="../index.html" data-i="nKids">Asombro</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"es":{"sub":"Sistemas IA · Seguridad","nStart":"Inicio","nArc":"Arcade","nKids":"Asombro","nProd":"Productos","nBlog":"Blog","kHome":"Inicio","kTech":"Tecnología","age":"8–16 años","lvlL":"Nivel de lectura","lvB":"Básico 8–11","lvA":"Avanzado 12–16","ansL":"La respuesta en una frase","replay":"Repetir","factL":"¿Sabías que…?","prev":"Atrás","next":"Siguiente","step":"Escena","quizH":"Prueba rápida","quizP":"Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.","parH":"Para madres, padres y docentes","p1H":"Un poco más a fondo","p2H":"Preguntas para conversar","p3H":"Relacionados","r1n":"leer ahora","soon":"próximamente","homeA":"Volver al inicio de Asombro","ok":"¡Correcto!","sib":"como-aprende-la-ia.html","title":"¿Cómo viaja un mensaje por internet?","time":"6 min de lectura","ans":"Tu mensaje se convierte en ceros y unos, se corta en paquetes pequeños con etiqueta, pasa por muchos routers y cables de fibra óptica y se vuelve a armar en el orden correcto en el otro teléfono.","sceneAria":"Animación: un mensaje viaja desde tu casa por routers y un cable submarino hasta el teléfono de Lan","msg1":"Hola Lan 👋","rows":["H","o","…","👋"],"i1h":"Las computadoras solo entienden 0 y 1","i1tot":"Mensaje completo: {b} bytes = {n} bits","msg":"Hola Lan, ¿jugamos fútbol?","parts":["Hola Lan,","¿jugamos","fútbol","?"],"pk":"Paquete {i}/4","route":"Tú → Lan","wifi":"Router wifi","isp":"Proveedor de internet","cable":"Cable de fibra óptica en el fondo del mar","fibre":"Luz rebotando por una fibra de vidrio","lan":"Lan","mess":"Los paquetes llegan desordenados","sorted":"Ordenados: 1, 2, 3, 4","got":"✓ Entregado","labH":"Pruébalo: envía un mensaje","labP":"Escribe tu mensaje, elige cuántas letras van en cada paquete y pulsa Enviar. Activa Red inestable para ver cómo se pierden paquetes y se vuelven a enviar. Los paquetes toman caminos distintos, así que a veces llegan desordenados.","homeH":"O juega a los paquetes con tus amigos","h1":"Escribe una frase en un papel, córtala en 5 trozos y escribe del 1 al 5 y el nombre de quien la recibe en cada trozo.","h2":"Todos los demás son routers. Pásense los trozos de mano en mano por caminos distintos hasta quien los recibe.","h3":"Quien los recibe ordena los trozos por número y lee la frase en voz alta.","h4":"Jueguen otra vez, pero un router esconde un trozo. Quien recibe debe decir qué número falta para que se lo vuelvan a enviar.","labAria":"Simulador de paquetes: los paquetes viajan de Tú a Lan por tres caminos","you":"Tú","rN":"Paquetes","rB":"Bits","rO":"Desordenados","rR":"Reenviados","msgL":"Mensaje","sizeL":"Letras por paquete:","good":"Red buena","bad":"Red inestable","send":"¡Enviar!","sIdle":"Pulsa Enviar para empezar.","sGo":"Enviando {n} paquetes…","sLost":"¡El paquete {k} se perdió! El teléfono de Lan nunca lo confirmó, así que tu teléfono lo envía otra vez.","sDone":"Lan recibió los {n} paquetes y los volvió a juntar: «{m}»","sOut":" {o} llegó después de un paquete con número mayor, pero igual quedó en su lugar.","lost":"¡perdido!","p1":"Internet reparte el trabajo en capas. La app de chat crea el contenido. TCP (o QUIC) corta los datos en segmentos numerados, espera confirmaciones y reenvía lo que se pierde. IP añade direcciones para que los routers reenvíen cada paquete por su cuenta. Debajo están el wifi, el cobre, la fibra o la radio móvil. Antes de enviar, el dispositivo también le pide al DNS que convierta un nombre como doanora.com en una dirección IP. La animación corta un mensaje corto en 4 paquetes para que se vea; un mensaje tan corto en realidad cabe en uno. El contenido suele ir cifrado (TLS, y cifrado de extremo a extremo en muchas apps de chat), así que las paradas del camino solo ven las direcciones.","q1":"Si se corta un cable submarino, ¿se detiene todo internet? ¿Por qué no?","q2":"Por el camino, ¿quién puede ver tu mensaje y quién puede leer lo que dice?","q3":"¿Por qué una videollamada se entrecorta con mala conexión mientras los mensajes de texto siguen llegando?","r1":"¿Cómo aprende la IA?","nextA":"Siguiente: ¿Cómo aprende la IA?","steps":[["Las letras se vuelven ceros y unos","Cuando escribes «Hola Lan» y pulsas enviar, tu teléfono convierte cada letra en una fila de ceros y unos llamados bits. Las computadoras, los cables y el wifi solo pueden llevar señales de encendido y apagado como estas.","Cada carácter se codifica en bytes (de 8 bits cada uno) con UTF-8: la letra H es 01001000. La mayoría de los emojis ocupan 4 bytes. El mensaje entero «Hola Lan 👋» ocupa 13 bytes, o sea 104 bits.","Una sola foto del móvil suele ocupar varios millones de bytes, cientos de miles de veces más que este mensaje."],["Cortado en paquetes con etiqueta","El mensaje se corta en paquetes pequeños. Cada paquete lleva una etiqueta como un sobre: para quién es, de quién es y qué número tiene. Así los paquetes pueden viajar por separado y juntarse después.","Cada paquete tiene una cabecera con la dirección IP de quien envía y de quien recibe, como 203.0.113.7. TCP añade un número de secuencia para que quien recibe sepa qué trozo va primero. Un paquete suele llevar hasta unos 1500 bytes.","Los paquetes pequeños permiten que millones de personas compartan los mismos cables: los paquetes de todos se turnan, así que nadie espera a que termine el archivo enorme de otra persona."],["Los routers pasan los paquetes","Los paquetes vuelan por wifi hasta el router de tu casa y luego a tu proveedor de internet. Cada router lee la etiqueta con la dirección y pasa el paquete a la siguiente parada más cercana al destino, como una oficina de correos que clasifica cartas.","Cada router consulta una tabla de rutas para elegir el siguiente salto. Los routers se avisan entre sí qué caminos funcionan, así que cuando un enlace se rompe o se satura, los paquetes van por otro lado. Un viaje suele cruzar entre 10 y 20 routers.","Los paquetes de un mismo mensaje pueden tomar caminos distintos y llegar desordenados."],["Viajando como luz bajo el mar","Para llegar a otro país, los paquetes viajan por cables de fibra óptica tendidos en el fondo del mar. Cada bit se convierte en un destello de luz que rebota por una fibra de vidrio tan fina como un pelo.","Dentro de la fibra, la luz se refleja totalmente en las paredes, así que puede recorrer muchísima distancia sin apagarse mucho. Viaja a unos 200 000 km por segundo, un poco más lento que en el vacío. Casi todos los datos de internet entre continentes van por cables submarinos, no por satélites.","Hay cientos de cables submarinos, más de un millón de kilómetros en total, suficiente para dar más de 25 vueltas a la Tierra."],["Se vuelve a armar en orden","Los mensajes suelen ir primero al servidor de la app de chat, y el servidor los envía al teléfono de Lan. El teléfono ordena los paquetes por número, los une en la frase y muestra «entregado». Cualquier paquete perdido se envía otra vez.","Quien recibe devuelve confirmaciones (ACK) de lo que llegó; lo que no se confirma tras una breve espera se envía otra vez. Muchas apps de chat también usan cifrado de extremo a extremo: los routers, e incluso el servidor, solo ven la etiqueta con la dirección, no lo que dice el mensaje.","Para dar media vuelta al mundo y volver, un mensaje suele tardar menos de una quinta parte de segundo."]],"quiz":[["¿Por qué se corta un mensaje en paquetes pequeños?",["Para que se vea más bonito","Para que mucha gente comparta las líneas y solo se reenvíe el paquete perdido","Porque las computadoras no pueden leer frases largas"],1,"Los paquetes pequeños comparten bien la línea, y si se pierde uno solo hay que reenviar ese.","Pista: si se pierde un trozo, ¿reenviarías toda la frase o solo ese trozo?"],["¿Cómo viajan casi todos los datos de internet entre continentes?",["Por satélites en el espacio","Por cables de fibra óptica en el fondo del mar","Por ondas de radio de las antenas de telefonía"],1,"Los cables submarinos llevan casi todos los datos entre continentes.","Pista: vuelve a mirar la escena 4."],["El paquete 3 llega antes que el 2. ¿Qué hace el teléfono de Lan?",["Tira el mensaje","Los vuelve a ordenar usando los números de las etiquetas","Muestra las palabras desordenadas"],1,"Los números de secuencia de las etiquetas le permiten rearmar la frase.","Pista: ¿qué está escrito en la etiqueta de cada paquete?"]]}};
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let L="es",LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const clamp=(x,a,b)=>x<a?a:x>b?b:x;
+const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const along=(pts,k)=>{k=clamp(k,0,1);let tot=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d}let r=k*tot;for(let i=0;i<seg.length;i++){if(r<=seg[i]||i===seg.length-1){const q=seg[i]?clamp(r/seg[i],0,1):0;return [lerp(pts[i][0],pts[i+1][0],q),lerp(pts[i][1],pts[i+1][1],q)]}r-=seg[i]}return pts[pts.length-1]};
+const fx=v=>(+v).toFixed(1);
+
+const COLS=["#b7410e","#28616c","#a07a12","#6b4fa0"];
+const FINAL={1:5,2:4,3:3.6,4:1.2,5:7.4};
+const G={};
+const H=[146,292],N0=[205,232],N1=[255,140],N2=[318,205],N3=[340,80],N4=[395,160],N5=[430,90],TW=[478,200];
+const ROUTES=[[H,N0,N1,N3,N5,TW],[H,N0,N2,N4,TW],[H,N0,N1,N4,N5,TW],[H,N0,N2,N4,N5,TW]];
+const NODES=[N0,N1,N2,N3,N4,N5,TW];
+const enc=new TextEncoder();
+const bin=ch=>[...enc.encode(ch)].map(b=>b.toString(2).padStart(8,"0")).join(" ");
+const wrap=(str,max)=>{const out=[];let cur="";for(const w of str.split(" ")){if(cur&&(cur+" "+w).length>max){out.push(cur);cur=w}else cur=cur?cur+" "+w:w}if(cur)out.push(cur);return out};
+function packet(parent,i,w,txt,hdr){
+  const g=el("g",{},parent);
+  const head=el("g",{},g);
+  el("rect",{x:0,y:-44,width:w,height:44,rx:9,fill:COLS[i]},head);
+  const a=el("text",{x:10,y:-26,"font-family":"Hanken Grotesk,sans-serif","font-weight":800,"font-size":14,fill:"#fffaf6"},head);a.textContent=hdr[0];
+  const b=el("text",{x:10,y:-9,"font-family":"IBM Plex Sans,sans-serif","font-size":12.5,fill:"#fffaf6"},head);b.textContent=hdr[1];
+  el("rect",{x:0,y:0,width:w,height:44,rx:9,fill:"#fffaf6",stroke:"#241208","stroke-opacity":.35},g);
+  const c=el("text",{x:w/2,y:28,"text-anchor":"middle","font-family":"Hanken Grotesk,sans-serif","font-weight":700,"font-size":17,fill:"#241208"},g);c.textContent=txt;
+  return {g,head};
+}
+function SCENE_INIT(){
+  const g=T[L];
+  $("i1msg").textContent=g.msg1;
+  g.rows.forEach((ch,i)=>{$("i1r"+i).textContent=ch==="…"?"…":`${ch}  →  ${bin(ch)}`});
+  const nb=enc.encode(g.msg1).length;
+  $("i1tot").textContent=g.i1tot.replace("{b}",nb).replace("{n}",nb*8);
+  const fly=$("i1fly");fly.innerHTML="";G.fly=[];
+  for(let i=0;i<21;i++){const e=el("text",{class:"mono bit","text-anchor":"middle"},fly);e.textContent=(i*7%3)%2?"1":"0";G.fly.push({e,x:210+(i%7)*12,d:(i*0.37)%2.2})}
+  /* scene 2 */
+  const p2=$("i2pk");p2.innerHTML="";G.p2=g.parts.map((txt,i)=>packet(p2,i,140,txt,[g.pk.replace("{i}",i+1),g.route]));
+  /* scene 3 */
+  const nd=$("i3nodes");nd.innerHTML="";G.nodes=NODES.map((p,i)=>{const r=el("rect",{x:p[0]-13,y:p[1]-11,width:26,height:22,rx:6,fill:"#28616c",stroke:"#fffaf6","stroke-width":2.5},nd);el("circle",{cx:p[0]-5,cy:p[1],r:2.2,fill:"#7fbb9e"},nd);el("circle",{cx:p[0]+3,cy:p[1],r:2.2,fill:"#7fbb9e"},nd);return r});
+  const p3=$("i3pk");p3.innerHTML="";G.p3=ROUTES.map((r,i)=>{const e=el("g",{},p3);el("rect",{x:-12,y:-10,width:24,height:20,rx:5,fill:COLS[i],stroke:"#fffaf6","stroke-width":2},e);const t=el("text",{y:5,"text-anchor":"middle","font-family":"Hanken Grotesk,sans-serif","font-weight":800,"font-size":13,fill:"#fffaf6"},e);t.textContent=i+1;return e});
+  /* scene 4 */
+  const p4=$("i4p");p4.innerHTML="";G.cab=$("i4cab");G.cabL=G.cab.getTotalLength();
+  G.p4=Array.from({length:7},()=>el("circle",{r:9,fill:"url(#glow)"},p4));
+  const zp=$("i4zp");zp.innerHTML="";G.zp=Array.from({length:3},()=>el("circle",{r:7,fill:"url(#glow)"},zp));
+  /* scene 5 */
+  const p5=$("i5pk");p5.innerHTML="";
+  G.p5=g.parts.map((txt,i)=>{const e=el("g",{},p5);el("rect",{x:0,y:0,width:124,height:30,rx:8,fill:"#fffaf6",stroke:COLS[i],"stroke-width":2.5},e);el("rect",{x:0,y:0,width:26,height:30,rx:8,fill:COLS[i]},e);const n=el("text",{x:13,y:20,"text-anchor":"middle","font-family":"Hanken Grotesk,sans-serif","font-weight":800,"font-size":14,fill:"#fffaf6"},e);n.textContent=i+1;const tt=el("text",{x:34,y:20,"font-family":"Hanken Grotesk,sans-serif","font-weight":700,"font-size":14,fill:"#241208"},e);tt.textContent=txt;return e});
+  const bub=$("i5bub");bub.innerHTML="";const lines=wrap(g.msg,11);
+  el("rect",{x:598,y:74,width:80,height:lines.length*17+14,rx:10,fill:"#e8e1d6"},bub);
+  lines.forEach((ln,i)=>{const t=el("text",{x:605,y:92+i*17,"font-family":"IBM Plex Sans,sans-serif","font-size":13,fill:"#241208"},bub);t.textContent=ln});
+  const ok=el("text",{x:678,y:lines.length*17+104,"text-anchor":"end","font-family":"Hanken Grotesk,sans-serif","font-weight":800,"font-size":13,fill:"#28616c"},bub);ok.textContent=g.got;
+}
+const ARR=[1,3,0,2];
+function SCENE_TICK(n,t){
+  if(n===1){
+    for(let i=0;i<4;i++)$("i1r"+i).setAttribute("opacity",ease((t-.5-i*.55)/.4));
+    $("i1tot").setAttribute("opacity",ease((t-3)/.4));
+    for(const b of G.fly){const k=((t+b.d)%2.2)/2.2;b.e.setAttribute("x",b.x);b.e.setAttribute("y",fx(100+k*104));b.e.setAttribute("opacity",fx(Math.sin(Math.PI*k)))}
+  }else if(n===2){
+    const cut=ease((t-.8)/.4)*(1-ease((t-2.2)/.4));$("i2cut").setAttribute("opacity",fx(cut));
+    G.p2.forEach((p,i)=>{const k=ease((t-1.8-i*.12)/.9);const x=lerp(120+i*140,104+i*152,k),y=lerp(60,124,k)+(k>=1?Math.sin(t*2+i)*3:0);p.g.setAttribute("transform",`translate(${fx(x)} ${fx(y)})`);p.head.setAttribute("opacity",fx(ease((t-2.4-i*.15)/.5)))});
+  }else if(n===3){
+    const hot=NODES.map(()=>false);
+    G.p3.forEach((e,i)=>{const k=((t-i*.8)%7+7)%7/4.2;if(t<i*.8||k>1){e.setAttribute("opacity",0);return}const p=along(ROUTES[i],k);e.setAttribute("opacity",1);e.setAttribute("transform",`translate(${fx(p[0])} ${fx(p[1])})`);NODES.forEach((q,j)=>{if(Math.hypot(q[0]-p[0],q[1]-p[1])<16)hot[j]=true})});
+    G.nodes.forEach((r,j)=>r.setAttribute("fill",hot[j]?"#b7410e":"#28616c"));
+  }else if(n===4){
+    G.p4.forEach((c,i)=>{const k=((t/3+i/7)%1);const p=G.cab.getPointAtLength(G.cabL*k);c.setAttribute("cx",fx(p.x));c.setAttribute("cy",fx(p.y))});
+    const Z=[[-100,0],[-80,-16],[-48,16],[-16,-16],[16,16],[48,-16],[80,16],[100,0]];
+    G.zp.forEach((c,i)=>{const p=along(Z,(t/1.6+i/3)%1);c.setAttribute("cx",fx(p[0]));c.setAttribute("cy",fx(p[1]))});
+  }else if(n===5){
+    const g=T[L];
+    $("i5lab").textContent=t<3.8?g.mess:g.sorted;$("i5lab").setAttribute("opacity",fx(ease((t-.3)/.4)*(1-ease((t-5.2)/.4))));
+    ARR.forEach((pi,slot)=>{const e=G.p5[pi];const a=.3+slot*.7;const k1=ease((t-a)/.9);
+      let x=lerp(170,440,k1),y=lerp(260,52+slot*40,k1);
+      const k2=ease((t-3.8)/.8);y=lerp(y,52+pi*40,k2);
+      const k3=ease((t-5.2)/.8);x=lerp(x,600,k3);y=lerp(y,84,k3);
+      e.setAttribute("transform",`translate(${fx(x)} ${fx(y)})`);e.setAttribute("opacity",fx(t<a?0:1-ease((t-5.6)/.5)))});
+    $("i5bub").setAttribute("opacity",fx(ease((t-5.8)/.5)));
+    const ka=(t-6.6)/1.6;const ack=$("i5ack");
+    if(ka<0||ka>1)ack.setAttribute("opacity",0);else{ack.setAttribute("opacity",fx(Math.sin(Math.PI*ka)));ack.setAttribute("transform",`translate(${fx(lerp(580,170,ka))} ${fx(lerp(200,250,ka))})`)}
+  }
+}
+
+/* lab: a small packet network with three routes and an optional patchy link */
+const RT=[{pts:[[50,140],[150,60],[320,40],[490,60],[590,140]],d:2.6},{pts:[[50,140],[180,140],[320,140],[460,140],[590,140]],d:1.9},{pts:[[50,140],[150,220],[320,240],[490,220],[590,140]],d:3.1}];
+let LS=null,bad=false,labRAF=0;
+function LAB_INIT(){
+  const g=T[L];
+  $("nroutes").innerHTML=RT.map(r=>`<polyline points="${r.pts.map(p=>p.join(",")).join(" ")}"/>`).join("");
+  $("nrouters").innerHTML=RT.flatMap(r=>r.pts.slice(1,-1)).map(p=>`<rect x="${p[0]-12}" y="${p[1]-10}" width="24" height="20" rx="5" fill="#28616c" stroke="#efe6d8" stroke-width="2"/>`).join("");
+  if(!$("msg").value||$("msg").dataset.def==="1"){$("msg").value=g.msg;$("msg").dataset.def="1"}
+  if(!LS)idle();
+}
+const chunks=()=>{const ch=Array.from($("msg").value||" ");const k=+$("psz").value;const out=[];for(let i=0;i<ch.length;i+=k)out.push(ch.slice(i,i+k).join(""));return out};
+function readouts(){
+  const parts=LS?LS.parts:chunks();
+  $("rn").textContent=parts.length;$("rb").textContent=enc.encode(parts.join("")).length*8;
+  $("ro").textContent=LS?LS.out:"–";$("rr").textContent=LS?LS.res:"–";
+  $("slots").innerHTML=parts.map((p,i)=>{const got=LS&&LS.got[i];return `<span class="${got?"got":""}"><b>${i+1}</b>${got?p.replace(/&/g,"&amp;").replace(/</g,"&lt;"):"?"}</span>`}).join("");
+}
+function idle(){LS=null;$("nfly").innerHTML="";$("state").textContent=T[L].sIdle;readouts()}
+function launch(i,at){
+  const r=Math.floor(Math.random()*3),R=RT[r];
+  const e=el("g",{},$("nfly"));
+  el("rect",{x:-13,y:-11,width:26,height:22,rx:5,fill:COLS[i%4],stroke:"#fffaf6","stroke-width":2},e);
+  const tx=el("text",{y:5,"text-anchor":"middle","font-family":"Hanken Grotesk,sans-serif","font-weight":800,"font-size":12,fill:"#fffaf6"},e);tx.textContent=i+1;
+  LS.fl.push({i,R,e,start:at,dur:R.d*(0.85+Math.random()*.3),lose:bad&&Math.random()<.3?.3+Math.random()*.4:null,dead:false});
+}
+function send(){
+  cancelAnimationFrame(labRAF);
+  $("msg").dataset.def="0";
+  const parts=chunks();
+  LS={parts,got:parts.map(()=>false),out:0,res:0,max:-1,fl:[],t:0,last:performance.now(),done:false};
+  $("nfly").innerHTML="";
+  parts.forEach((p,i)=>launch(i,i*.35));
+  $("state").textContent=T[L].sGo.replace("{n}",parts.length);
+  readouts();
+  labRAF=requestAnimationFrame(step);
+}
+function step(now){
+  if(!LS)return;
+  const dt=Math.min(.05,(now-LS.last)/1000);LS.last=now;LS.t+=RM?dt*3:dt;const t=LS.t;
+  for(const f of LS.fl){
+    if(f.dead)continue;
+    const k=(t-f.start)/f.dur;
+    if(k<0){f.e.setAttribute("opacity",0);continue}
+    if(f.lose!==null&&k>=f.lose){
+      if(!f.lostAt){f.lostAt=t;const p=along(f.R.pts,f.lose);f.e.querySelector("rect").setAttribute("fill","#7a6a5c");const x=el("text",{x:16,y:-12,"font-family":"Hanken Grotesk,sans-serif","font-weight":800,"font-size":14,fill:"#b7410e"},f.e);x.textContent="✗ "+T[L].lost;f.e.setAttribute("transform",`translate(${fx(p[0])} ${fx(p[1])})`);$("state").textContent=T[L].sLost.replace("{k}",f.i+1)}
+      const a=t-f.lostAt;f.e.setAttribute("opacity",fx(Math.max(0,1-a/1.2)));
+      if(a>1.4){f.dead=true;f.e.remove();LS.res++;launch(f.i,t);readouts()}
+      continue;
+    }
+    if(k>=1){f.dead=true;f.e.remove();if(!LS.got[f.i]){LS.got[f.i]=true;if(f.i<LS.max)LS.out++;LS.max=Math.max(LS.max,f.i)}readouts();continue}
+    const p=along(f.R.pts,k);f.e.setAttribute("opacity",1);f.e.setAttribute("transform",`translate(${fx(p[0])} ${fx(p[1])})`);
+  }
+  if(LS.got.every(Boolean)){
+    const g=T[L];$("state").textContent=g.sDone.replace("{n}",LS.parts.length).replace("{m}",LS.parts.join(""))+(LS.out?g.sOut.replace("{o}",LS.out):"");
+    LS.done=true;return;
+  }
+  labRAF=requestAnimationFrame(step);
+}
+$("send").onclick=send;
+$("psz").addEventListener("input",()=>{$("pszv").textContent=$("psz").value;if(!LS||LS.done){LS=null;readouts()}});
+$("msg").addEventListener("input",()=>{$("msg").dataset.def="0";if(!LS||LS.done){LS=null;readouts()}});
+$("net").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bad=b.dataset.bad==="1";for(const x of $("net").children)x.setAttribute("aria-pressed",x===b)});
+
+let t0=performance.now();
+function tick(now){const t=RM?(FINAL[s]||20):(now-t0)/1000;try{SCENE_TICK(s,t)}catch(e){}if(!RM)requestAnimationFrame(tick)}
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join('');
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;t0=performance.now();
+  const st=T[L].steps[s-1];
+  $("num").textContent=`${T[L].step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T[L].step} ${i}: ${T[L].steps[i-1][0]}`)}
+  if(RM)requestAnimationFrame(tick);
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=()=>{t0=performance.now();if(RM)requestAnimationFrame(tick)};
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+
+function quiz(){
+  $("quiz").innerHTML=T[L].quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join('')}<p class="fb" id="fb${i}"></p></div>`).join('');
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T[L].quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T[L].ok} ${q[3]}`:q[4]});
+
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  for(const el of document.querySelectorAll("[data-i]")){const v=T[l][el.dataset.i];if(typeof v==="string")el.textContent=v}
+  $("lbtn").setAttribute("aria-label","Idioma: Español");
+  for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===l);
+  for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+  dots.setAttribute("aria-label",T[l].step);
+  SCENE_INIT();show(s);quiz();LAB_INIT();
+}
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi":"../../vi/cong-nghe/internet-dua-tin-nhan-di-the-nao.html","en":"../../en/tech/how-does-the-internet-send-a-message.html","es":"como-viaja-un-mensaje-por-internet.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+setLang(L);
+if(!RM)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

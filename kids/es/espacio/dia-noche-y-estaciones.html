@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Por qué hay día, noche y estaciones? | Asombro | Raymond Doan</title>
+<meta name="description" content="La Tierra gira, y eso nos da el día y la noche. Su eje está inclinado mientras viaja alrededor del Sol, así que cada mitad de la Tierra recibe por turnos luz más directa y días más largos: eso es el verano.">
+<link rel="canonical" href="https://doanora.com/kids/es/espacio/dia-noche-y-estaciones.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/vu-tru/ngay-dem-bon-mua.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/space/day-night-and-seasons.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/espacio/dia-noche-y-estaciones.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 8-16, warm and direct
+   IDEA a page of doanora.com/kids/: the site's own header, palette and type, rounder and larger
+   PICTURE watercolour space with the Sun at the left edge; a spinning Earth, a polar view, an orbit with a fixed tilted axis, slanted sunbeams; plus a day-length lab
+   COLOUR cream #f6f1ea ground, brown ink #241208, terracotta #b7410e accent, teal #28616c, mint #7fbb9e, night #1b2a52
+   TYPE Hanken Grotesk + IBM Plex Sans
+   LAYOUT laptop: title and answer across the top, scene 62% left, step card right; phone: stacked, scene first */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.fig{background:#1b2a6a}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab svg{border-radius:14px}
+.read{grid-template-columns:repeat(4,minmax(0,1fr))}
+.read strong{font-size:clamp(18px,1.8vw,24px);white-space:normal;line-height:1.15;display:block}
+.seg + .seg{margin-top:10px}
+@media(max-width:1100px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lab svg{max-width:none}}
+/* scene */
+.cap{font:700 15px var(--fd);fill:#fffaf6;paint-order:stroke;stroke:#141a4a;stroke-width:5px}
+.capd{font:700 14px var(--fd);fill:#ffd77a;paint-order:stroke;stroke:#141a4a;stroke-width:5px}
+.lb{opacity:0;transition:opacity .6s;font:700 21px var(--fd);fill:#fffaf6;paint-order:stroke;stroke:#141a4a;stroke-width:6px}
+#scene[data-s="1"] .l1,#scene[data-s="2"] .l2,#scene[data-s="3"] .l3,#scene[data-s="4"] .l4,#scene[data-s="5"] .l5{opacity:1}
+.sc{opacity:0;transition:opacity .8s;pointer-events:none}
+#scene[data-s="1"] .s1,#scene[data-s="2"] .s2,#scene[data-s="3"] .s3,#scene[data-s="4"] .s4,#scene[data-s="5"] .s5{opacity:1}
+.dim{opacity:0;transition:opacity .9s}
+#scene[data-s="3"] .dim,#scene[data-s="5"] .dim{opacity:1}
+.spin{animation:slide 18s linear infinite}
+.turn{transform-box:view-box;transform-origin:470px 215px;animation:ccw 12s linear infinite}
+.rays line{animation:flow 1.2s linear infinite}
+.flare{animation:shim 3s ease-in-out infinite alternate}
+.tw{animation:tw 2.4s ease-in-out infinite alternate}
+.beam{stroke-dasharray:1;stroke-dashoffset:1}
+#scene[data-s="4"] .beam{animation:draw 1.4s ease-out forwards}
+#scene[data-s="4"] .beam.late{animation-delay:.5s}
+.patch{opacity:0}
+#scene[data-s="4"] .patch{animation:fadein .5s 1.5s forwards}
+#scene[data-s="4"] .patch.late{animation-delay:2s}
+.hint{opacity:0}
+#scene[data-s="4"] .hint{animation:fadein .6s 2.4s forwards}
+#scene[data-s="5"] .hint5{animation:fadein .6s 1s forwards}
+.hint5{opacity:0}
+#scene.re *{animation:none!important}
+@keyframes slide{from{transform:translateX(-520px)}to{transform:none}}
+@keyframes ccw{to{transform:rotate(-360deg)}}
+@keyframes flow{to{stroke-dashoffset:-26}}
+@keyframes shim{from{opacity:.45}to{opacity:.95}}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.beam{stroke-dashoffset:0}.patch,.hint,.hint5{opacity:1}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub" data-i="sub">Sistemas IA · Seguridad</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="../../../index.html" data-i="nStart">Inicio</a>
+      <a href="../../../products.html" data-i="nProd">Productos</a>
+      <a href="../../../blog.html" data-i="nBlog">Blog</a>
+      <a href="../../../arcade.html" data-i="nArc">Arcade</a>
+      <a href="../index.html" aria-current="page" data-i="nKids">Asombro</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">ES</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Asombro">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
+    <a href="../naturaleza/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Naturaleza</span></a>
+    <a href="../cuerpo/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cuerpo</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Espacio</span></a>
+    <a href="../tecnologia/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tecnología</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i="nKids">Asombro</a> › <a href="index.html" data-i="kSpace">Espacio</a> › <span data-i="title">¿Por qué hay día, noche y estaciones?</span></div>
+  <div class="top">
+    <div>
+      <h1 data-i="title">¿Por qué hay día, noche y estaciones?</h1>
+      <div class="meta"><span class="chip" data-i="age">8–16 años</span><span class="chip" data-i="time">7 min de lectura</span><span class="chip" data-i="kSpace">Espacio</span></div>
+      <div class="lvl"><small data-i="lvlL">Nivel de lectura</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true" data-i="lvB">Básico 8–11</button><button type="button" data-lv="a" aria-pressed="false" data-i="lvA">Avanzado 12–16</button></div></div>
+    </div>
+    <p class="ans"><b data-i="ansL">La respuesta en una frase</b><span data-i="ans">La Tierra gira, y eso nos da el día y la noche. Su eje está inclinado mientras viaja alrededor del Sol, así que cada mitad de la Tierra recibe por turnos luz más directa y días más largos: eso es el verano.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Día, noche y estaciones">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animación de día, noche y estaciones">
+        <defs>
+          <radialGradient id="seaG" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#7cc8dc"/><stop offset=".65" stop-color="#2f7ea2"/><stop offset="1" stop-color="#1d4f74"/></radialGradient>
+          <linearGradient id="nightG" x1="0" x2="1"><stop offset="0" stop-color="#050a24" stop-opacity="0"/><stop offset=".47" stop-color="#050a24" stop-opacity="0"/><stop offset=".56" stop-color="#050a24" stop-opacity=".72"/><stop offset="1" stop-color="#050a24" stop-opacity=".82"/></linearGradient>
+          <radialGradient id="shineG" cx=".3" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sunG"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#ffd35e"/><stop offset="1" stop-color="#f29a2e"/></radialGradient>
+          <radialGradient id="sunHalo"><stop offset="0" stop-color="#ffd35e" stop-opacity=".6"/><stop offset="1" stop-color="#ffd35e" stop-opacity="0"/></radialGradient>
+          <linearGradient id="beamG" x1="0" x2="1"><stop offset="0" stop-color="#ffe08a" stop-opacity=".15"/><stop offset="1" stop-color="#ffe08a" stop-opacity=".75"/></linearGradient>
+          <clipPath id="globe1"><circle cx="470" cy="215" r="130"/></clipPath>
+          <clipPath id="globe4"><circle cx="500" cy="225" r="150"/></clipPath>
+          <g id="land">
+            <path d="M30 60 q30 -30 70 -10 q30 10 20 40 q-10 30 -40 30 q-20 40 -10 70 q-30 10 -40 -30 q-30 -40 0 -100z"/>
+            <path d="M150 40 q40 -20 90 0 q30 20 10 40 q-40 10 -50 40 q20 30 0 70 q-30 20 -40 -20 q-20 -40 -30 -60 q-10 -40 20 -70z"/>
+            <path d="M270 50 q60 -30 130 -10 q40 20 20 50 q-30 20 -60 10 q-20 30 -60 20 q-40 -20 -30 -70z"/>
+            <path d="M360 150 q30 -10 50 10 q10 30 -20 40 q-40 0 -30 -50z"/>
+            <path d="M440 60 q30 -10 50 10 q-10 30 -40 20 q-20 -10 -10 -30z"/>
+            <path d="M60 220 q60 -10 120 0 q-20 20 -120 0z"/>
+          </g>
+        </defs>
+        <image href="../../assets/img/bon-mua-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+        <g fill="#fffbea" id="stars"></g>
+        <rect class="dim" width="800" height="450" fill="#0b1238" fill-opacity=".8"/>
+
+        <!-- 1: spinning globe, day side faces the Sun -->
+        <g class="sc s1">
+          <g class="rays" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 12" opacity=".85"><line x1="150" y1="130" x2="360" y2="130"/><line x1="160" y1="172" x2="342" y2="172"/><line x1="170" y1="215" x2="336" y2="215"/><line x1="160" y1="258" x2="342" y2="258"/><line x1="150" y1="300" x2="360" y2="300"/></g>
+          <circle cx="470" cy="215" r="130" fill="url(#seaG)"/>
+          <g clip-path="url(#globe1)"><g class="spin" fill="#7fbb9e" stroke="#5e9c7f" stroke-width="2"><use href="#land" x="340" y="85"/><use href="#land" x="860" y="85"/></g></g>
+          <circle cx="470" cy="215" r="130" fill="url(#nightG)"/>
+          <circle cx="470" cy="215" r="130" fill="url(#shineG)"/>
+          <line x1="470" y1="62" x2="470" y2="368" stroke="#fffaf6" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/>
+          <text class="cap" x="400" y="108" text-anchor="middle" data-i="dayW">Día</text>
+          <text class="cap" x="545" y="108" text-anchor="middle" data-i="nightW">Noche</text>
+          <text class="cap" x="190" y="100" data-i="sunW">Sol</text>
+          <path d="M395 364 q75 24 150 0" fill="none" stroke="#ffd77a" stroke-width="3" marker-end="url(#ar)"/>
+          <text class="capd" x="556" y="372" data-i="spinW">gira</text>
+        </g>
+        <marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#ffd77a"/></marker>
+
+        <!-- 2: seen from above the North Pole, you ride round from midnight to sunrise to noon to sunset -->
+        <g class="sc s2">
+          <circle cx="470" cy="215" r="120" fill="url(#seaG)"/>
+          <path d="M470 95 A120 120 0 0 1 470 335 Z" fill="#050a24" opacity=".72"/>
+          <circle cx="470" cy="215" r="5" fill="#fffaf6"/>
+          <text class="cap" x="470" y="242" text-anchor="middle" data-i="pole">Polo Norte</text>
+          <g class="turn"><g transform="translate(590 215)"><circle r="9" fill="#b7410e" stroke="#fffaf6" stroke-width="2"/><path d="M9 0 h16" stroke="#fffaf6" stroke-width="3" stroke-linecap="round"/></g></g>
+          <path d="M600 120 A150 150 0 0 0 380 90" fill="none" stroke="#ffd77a" stroke-width="3" marker-end="url(#ar)"/>
+          <text class="cap" x="640" y="220" data-i="midn">Medianoche</text>
+          <text class="cap" x="470" y="80" text-anchor="middle" data-i="rise">Amanecer</text>
+          <text class="cap" x="335" y="220" text-anchor="end" data-i="noon">Mediodía</text>
+          <text class="cap" x="470" y="362" text-anchor="middle" data-i="set">Atardecer</text>
+          <text class="capd" x="470" y="40" text-anchor="middle" data-i="above">Mirando desde arriba del Polo Norte</text>
+        </g>
+
+        <!-- 3 and 5: the orbit, with our own Sun in the middle -->
+        <g class="sc s3 s5">
+          <ellipse cx="400" cy="215" rx="235" ry="105" fill="none" stroke="#fffaf6" stroke-opacity=".45" stroke-dasharray="5 7"/>
+          <circle cx="400" cy="215" r="90" fill="url(#sunHalo)" class="flare"/>
+          <circle cx="400" cy="215" r="40" fill="url(#sunG)"/>
+          <g id="fixed"></g>
+        </g>
+        <g class="sc s3"><g id="mover"></g></g>
+        <g class="sc s5" id="dist"></g>
+
+        <!-- 4: straight and slanted sunbeams on a tilted Earth in June -->
+        <g class="sc s4" id="tilt"></g>
+
+        <text class="lb l1" x="400" y="425" text-anchor="middle" data-i="c1">La mitad que mira al Sol tiene día</text>
+        <text class="lb l2" x="400" y="425" text-anchor="middle" data-i="c2">Una vuelta: amanecer, mediodía, atardecer, medianoche</text>
+        <text class="lb l3" x="400" y="425" text-anchor="middle" data-i="c3">El eje inclinado siempre apunta hacia el mismo lado</text>
+        <text class="lb l4" x="400" y="425" text-anchor="middle" data-i="c4">Sol directo: verano. Sol inclinado: invierno</text>
+        <text class="lb l5" x="400" y="425" text-anchor="middle" data-i="c5">Estar más cerca o más lejos no causa las estaciones</text>
+      </svg>
+      <button class="replay" id="replay" type="button" data-i="replay">Repetir</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b data-i="factL">¿Sabías que…?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button" data-i="prev">Atrás</button><button class="btn" id="next" type="button" data-i="next">Siguiente</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+  <div class="wrap sec">
+    <div>
+      <h2 data-i="labH">Pruébalo: elige un día y una ciudad</h2>
+      <p data-i="labP">Arrastra el control para recorrer un año. Mira qué tan alto sube el Sol al mediodía y cuánto dura el día en Hanói, Ciudad Ho Chi Minh, Perth o Londres. Fíjate: cuando Hanói tiene su día más largo, Perth tiene el más corto.</p>
+      <details>
+        <summary data-i="homeH">O pruébalo en casa con una linterna</summary>
+        <ol class="how"><li data-i="h1">Pon una hoja cuadriculada sobre una mesa y baja las luces del cuarto.</li><li data-i="h2">Ilumina la hoja con una linterna en vertical, desde unos 30 cm de altura. Dibuja el contorno de la mancha de luz.</li><li data-i="h3">Mantén la misma distancia pero inclina la linterna para que ilumine en diagonal. Vuelve a dibujar la mancha.</li><li data-i="h4">Cuenta los cuadritos de cada mancha. La misma luz cubre más cuadritos cuando llega inclinada, así que cada uno recibe menos. ¡Así es el sol de invierno!</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Altura del Sol al mediodía y duración del día" id="labsvg">
+        <defs>
+          <linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8fc0"/><stop offset="1" stop-color="#bfe0ef"/></linearGradient>
+          <radialGradient id="sunL"><stop offset="0" stop-color="#fff6cf"/><stop offset=".6" stop-color="#ffd35e"/><stop offset="1" stop-color="#f29a2e"/></radialGradient>
+        </defs>
+        <rect width="320" height="200" fill="url(#skyL)"/>
+        <path d="M15 150 A105 105 0 0 1 225 150" fill="none" stroke="#fffaf6" stroke-opacity=".7" stroke-dasharray="3 5"/>
+        <rect y="150" width="320" height="50" fill="#7fbb9e"/>
+        <rect y="150" width="320" height="4" fill="#5e9c7f"/>
+        <g id="lsun"></g>
+        <text id="ldir" x="18" y="172" font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="12" fill="#241208"></text>
+        <rect x="236" y="0" width="84" height="200" fill="#14204a"/>
+        <g id="lclock" transform="translate(278 92)"></g>
+        <text x="278" y="170" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="12" fill="#fffaf6" data-i="clockL">24 horas</text>
+      </svg>
+      <div>
+        <div class="read">
+          <div><small data-i="rD">Fecha</small><strong id="rd">21/6</strong></div>
+          <div><small data-i="rL">Horas de luz</small><strong id="rl">–</strong></div>
+          <div><small data-i="rH">Altura del Sol al mediodía</small><strong id="rh">–</strong></div>
+          <div><small data-i="rS">Estación</small><strong id="rs">–</strong></div>
+        </div>
+        <label for="doy" class="note" data-i="slide">Arrastra para cambiar el día del año</label>
+        <input type="range" id="doy" min="1" max="365" step="1" value="172">
+        <p class="state" id="state"></p>
+        <div class="seg" role="group" id="city"><button type="button" data-c="0" aria-pressed="true" data-i="cHN">Hanói</button><button type="button" data-c="1" aria-pressed="false" data-i="cSG">Ciudad Ho Chi Minh</button><button type="button" data-c="2" aria-pressed="false" data-i="cPE">Perth</button><button type="button" data-c="3" aria-pressed="false" data-i="cLO">Londres</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2 data-i="quizH">Prueba rápida</h2>
+    <p data-i="quizP">Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2 data-i="parH">Para madres, padres y docentes</h2>
+    <div class="cols">
+      <div class="box"><h3 data-i="p1H">Un poco más a fondo</h3><p data-i="p1">El día y la noche vienen del giro de la Tierra (un día solar dura 24 horas; una vuelta respecto a las estrellas tarda 23 h 56 min). Las estaciones vienen de que el eje está inclinado 23,4° respecto a la perpendicular al plano de la órbita y mantiene una dirección casi fija: el hemisferio que se inclina hacia el Sol tiene un Sol más alto (la energía por metro cuadrado depende del seno de la altura del Sol) y días más largos. La órbita es casi circular (excentricidad 0,017), así que la distancia solo cambia la luz que llega a la Tierra en un 7 % a lo largo del año, mucho menos que el efecto de la inclinación. El tiempo más cálido suele llegar unas semanas después del solsticio porque la tierra y el mar tardan en calentarse. El panel de Pruébalo incluye la refracción atmosférica en la duración del día; las estaciones van por meses y Ciudad Ho Chi Minh usa temporada de lluvias y temporada seca.</p></div>
+      <div class="box"><h3 data-i="p2H">Preguntas para conversar</h3><ul><li data-i="q1">¿Por qué los días de verano en Londres son mucho más largos que en Ciudad Ho Chi Minh?</li><li data-i="q2">Si el eje de la Tierra no estuviera inclinado, ¿seguiríamos teniendo estaciones?</li><li data-i="q3">¿En qué estación cae la Navidad en Perth? ¿Por qué?</li></ul></div>
+      <div class="box"><h3 data-i="p3H">Relacionados</h3><div class="rel"><a href="por-que-cambia-la-luna.html"><span data-i="r1">¿Por qué cambia de forma la Luna?</span><small data-i="r1n">leer ahora</small></a><a href="../naturaleza/por-que-llueve.html"><span data-i="r2">¿Por qué llueve?</span><small data-i="r1n">leer ahora</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn" href="por-que-cambia-la-luna.html" data-i="nextA">Anterior: ¿Por qué cambia de forma la Luna?</a>
+  <a class="btn ghost" href="../index.html" data-i="homeA">Volver al inicio de Asombro</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Pie de página"><a href="../../../index.html" data-i="nStart">Inicio</a><a href="../../../products.html" data-i="nProd">Productos</a><a href="../../../blog.html" data-i="nBlog">Blog</a><a href="../../../arcade.html" data-i="nArc">Arcade</a><a href="../index.html" data-i="nKids">Asombro</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"es":{"sub":"Sistemas IA · Seguridad","nStart":"Inicio","nArc":"Arcade","nKids":"Asombro","nProd":"Productos","nBlog":"Blog","kHome":"Inicio","kNat":"Naturaleza","kSpace":"Espacio","age":"8–16 años","lvlL":"Nivel de lectura","lvB":"Básico 8–11","lvA":"Avanzado 12–16","ansL":"La respuesta en una frase","replay":"Repetir","factL":"¿Sabías que…?","prev":"Atrás","next":"Siguiente","step":"Escena","quizH":"Prueba rápida","quizP":"Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.","parH":"Para madres, padres y docentes","p1H":"Un poco más a fondo","p2H":"Preguntas para conversar","p3H":"Relacionados","r1n":"leer ahora","homeA":"Volver al inicio de Asombro","ok":"¡Correcto!","title":"¿Por qué hay día, noche y estaciones?","time":"7 min de lectura","ans":"La Tierra gira, y eso nos da el día y la noche. Su eje está inclinado mientras viaja alrededor del Sol, así que cada mitad de la Tierra recibe por turnos luz más directa y días más largos: eso es el verano.","dayW":"Día","nightW":"Noche","sunW":"Sol","spinW":"gira","pole":"Polo Norte","midn":"Medianoche","rise":"Amanecer","noon":"Mediodía","set":"Atardecer","above":"Mirando desde arriba del Polo Norte","c1":"La mitad que mira al Sol tiene día","c2":"Una vuelta: amanecer, mediodía, atardecer, medianoche","c3":"El eje inclinado siempre apunta hacia el mismo lado","c4":"Sol directo: verano. Sol inclinado: invierno","c5":"Estar más cerca o más lejos no causa las estaciones","mon":["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],"jun":"Junio","dec":"Diciembre","mar":"Marzo","sep":"Septiembre","jun2":"El norte se inclina hacia el Sol","dec2":"El sur se inclina hacia el Sol","north":"Hemisferio norte","south":"Hemisferio sur","eq":"ecuador","straight":"directa, concentrada: verano","slant":"inclinada, repartida: invierno","near":"Principios de enero: más cerca","near2":"147 millones de km","nearS":"Vietnam: invierno · Australia: verano","far":"Principios de julio: más lejos","far2":"152 millones de km","farS":"Vietnam: verano · Australia: invierno","labH":"Pruébalo: elige un día y una ciudad","labP":"Arrastra el control para recorrer un año. Mira qué tan alto sube el Sol al mediodía y cuánto dura el día en Hanói, Ciudad Ho Chi Minh, Perth o Londres. Fíjate: cuando Hanói tiene su día más largo, Perth tiene el más corto.","homeH":"O pruébalo en casa con una linterna","h1":"Pon una hoja cuadriculada sobre una mesa y baja las luces del cuarto.","h2":"Ilumina la hoja con una linterna en vertical, desde unos 30 cm de altura. Dibuja el contorno de la mancha de luz.","h3":"Mantén la misma distancia pero inclina la linterna para que ilumine en diagonal. Vuelve a dibujar la mancha.","h4":"Cuenta los cuadritos de cada mancha. La misma luz cubre más cuadritos cuando llega inclinada, así que cada uno recibe menos. ¡Así es el sol de invierno!","clockL":"24 horas","rD":"Fecha","rL":"Horas de luz","rH":"Altura del Sol al mediodía","rS":"Estación","slide":"Arrastra para cambiar el día del año","cHN":"Hanói","cSG":"Ciudad Ho Chi Minh","cPE":"Perth","cLO":"Londres","hm":"{h} h {m} min","toS":"Al mediodía, mira al sur","toN":"Al mediodía, mira al norte","seasons":["Invierno","Primavera","Verano","Otoño"],"wet":"Temporada de lluvias","dry":"Temporada seca","sLong":"El día dura {d} más que la noche. El Sol sube alto y su luz llega más directa.","sShort":"La noche dura {d} más que el día. El Sol se queda bajo y su luz llega más inclinada.","sEven":"El día y la noche duran más o menos lo mismo.","sTrop":" Cerca del ecuador, los días duran casi 12 horas todo el año.","sOver":" ¡Hoy el Sol del mediodía está casi justo encima!","p1":"El día y la noche vienen del giro de la Tierra (un día solar dura 24 horas; una vuelta respecto a las estrellas tarda 23 h 56 min). Las estaciones vienen de que el eje está inclinado 23,4° respecto a la perpendicular al plano de la órbita y mantiene una dirección casi fija: el hemisferio que se inclina hacia el Sol tiene un Sol más alto (la energía por metro cuadrado depende del seno de la altura del Sol) y días más largos. La órbita es casi circular (excentricidad 0,017), así que la distancia solo cambia la luz que llega a la Tierra en un 7 % a lo largo del año, mucho menos que el efecto de la inclinación. El tiempo más cálido suele llegar unas semanas después del solsticio porque la tierra y el mar tardan en calentarse. El panel de Pruébalo incluye la refracción atmosférica en la duración del día; las estaciones van por meses y Ciudad Ho Chi Minh usa temporada de lluvias y temporada seca.","q1":"¿Por qué los días de verano en Londres son mucho más largos que en Ciudad Ho Chi Minh?","q2":"Si el eje de la Tierra no estuviera inclinado, ¿seguiríamos teniendo estaciones?","q3":"¿En qué estación cae la Navidad en Perth? ¿Por qué?","r1":"¿Por qué cambia de forma la Luna?","r2":"¿Por qué llueve?","nextA":"Anterior: ¿Por qué cambia de forma la Luna?","steps":[["La Tierra gira","La Tierra es como una peonza gigante que da una vuelta cada día. La mitad que mira al Sol tiene día y la mitad del otro lado tiene noche. Al girar la Tierra, el lugar donde vives pasa al día y luego a la noche.","La Tierra gira alrededor de un eje que pasa por los polos Norte y Sur, más o menos una vez cada 24 horas. En el ecuador el suelo se mueve a unos 1670 km por hora, pero no lo notamos porque todo lo que nos rodea, incluso el aire, se mueve con nosotros.","Medida respecto a las estrellas, la Tierra da una vuelta en 23 horas y 56 minutos. Los 4 minutos de más hacen falta para alcanzar al Sol, porque la Tierra también avanza a su alrededor."],["El Sol no se mueve, giramos nosotros","Visto desde arriba del Polo Norte, la Tierra gira en sentido contrario a las agujas del reloj, de oeste a este. Te lleva hacia la luz del sol por el lado este, por eso el Sol siempre sale por el este y se pone por el oeste.","El amanecer es cuando tu lugar cruza la línea entre la noche y el día y entra en la luz; el atardecer es cuando vuelve a salir. La Tierra gira 360° en 24 horas, así que el Sol parece cruzar el cielo a 15° por hora. Las estrellas de noche se mueven por el cielo de la misma manera.","Cuando son las 7 de la tarde en Vietnam, son las 8 de la noche en Perth, Australia, y el mediodía en Londres (en invierno). Los husos horarios existen porque la Tierra gira."],["Alrededor del Sol, inclinada","La Tierra también da una vuelta alrededor del Sol, que tarda un año. Su eje está inclinado unos 23,5° y siempre apunta hacia el mismo lado. Así, durante medio año el hemisferio norte se inclina hacia el Sol y durante el otro medio, el hemisferio sur.","Una vuelta alrededor del Sol dura unos 365,25 días, por eso el calendario añade el 29 de febrero cada 4 años. El eje está inclinado 23,4° y siempre apunta cerca de la Estrella Polar. En junio el norte se inclina hacia el Sol; en diciembre, el sur; en marzo y septiembre las dos mitades reciben la misma luz.","La inclinación cambia muy despacio, entre unos 22,1° y 24,5°, en un ciclo de unos 41 000 años."],["Sol directo, verano","Cuando tu mitad de la Tierra se inclina hacia el Sol, el Sol del mediodía sube más y su luz llega más directa. El mismo rayo de sol cae sobre un trozo de suelo más pequeño, así que lo calienta más. Además, los días son más largos que las noches. Eso es el verano.","La luz inclinada reparte su energía en un área más grande: con el Sol a 45° sobre el horizonte, cada metro cuadrado recibe un 71 % de lo que recibiría con el Sol justo encima. Súmale días más largos y el suelo recoge más sol cada día, así que se calienta.","Cerca del Polo Norte hay días de verano en que el Sol nunca se pone: es el sol de medianoche. En pleno invierno hay días en que nunca sale."],["No es estar más cerca o más lejos","Mucha gente cree que el verano es cuando la Tierra está más cerca del Sol. ¡No es verdad! La Tierra está más cerca a principios de enero, cuando en Vietnam es invierno y en Australia es verano. Las dos mitades de la Tierra siempre tienen estaciones opuestas.","La órbita de la Tierra es casi un círculo: lo más cerca, unos 147 millones de km (principios de enero); lo más lejos, unos 152 millones de km (principios de julio), una diferencia de solo un 3 %. Si la distancia causara las estaciones, toda la Tierra tendría la misma estación a la vez. Pero el norte y el sur siempre tienen estaciones opuestas, así que la causa es la inclinación.","Cerca del ecuador, como en Ciudad Ho Chi Minh, el Sol del mediodía siempre está alto y los días duran casi 12 horas todo el año. Por eso allí se habla de temporada de lluvias y temporada seca en vez de cuatro estaciones."]],"quiz":[["¿Por qué tenemos día y noche?",["El Sol da vueltas alrededor de la Tierra","La Tierra gira sobre su eje","Las nubes tapan el Sol de noche"],1,"La Tierra gira y te lleva al lado iluminado y luego al lado oscuro.","Pista: mira las escenas 1 y 2. ¿Qué es lo que gira?"],["¿Qué causa las estaciones?",["Que la Tierra se acerca y se aleja del Sol","La inclinación del eje de la Tierra","Que el Sol se calienta y se enfría"],1,"La inclinación da a cada mitad de la Tierra su turno de luz más directa.","Pista: la Tierra está más cerca del Sol a principios de enero, cuando en Vietnam es invierno."],["Cuando es verano en Australia, ¿qué estación es en el hemisferio norte?",["Verano","Invierno","Primavera"],1,"Las dos mitades de la Tierra siempre tienen estaciones opuestas.","Pista: en Pruébalo, elige Perth y luego Hanói el mismo día."]]}};
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+let L="es",LV="b",s=1,seed=5,city=0;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const f=v=>v.toFixed(1),RAD=Math.PI/180,TILT=23.44;
+$("stars").innerHTML=Array.from({length:22},()=>`<circle class="tw" cx="${(250+rnd()*550).toFixed(0)}" cy="${(rnd()*450).toFixed(0)}" r="${(0.7+rnd()*1.3).toFixed(1)}" style="animation-delay:${(rnd()*2.4).toFixed(2)}s"/>`).join('');
+
+/* a small Earth on the orbit: the axis leans 23.4° toward +x on screen (top to the right), the night half faces away from the Sun */
+const SX=400,SY=215,RX=235,RY=105;
+function earth(x,y,r,lbl,lbl2,below,anc){
+  const ta=anc||"middle",tx=anc==="start"?-r-8:anc==="end"?r+8:0;
+  const a=Math.atan2(y-SY,x-SX)/RAD;
+  const lp=below?r+20:-r-12;
+  return `<g transform="translate(${f(x)} ${f(y)})"><circle r="${r}" fill="url(#seaG)"/><g fill="#7fbb9e"><ellipse cx="-4" cy="-6" rx="${f(r*.4)}" ry="${f(r*.28)}"/><ellipse cx="${f(r*.35)}" cy="${f(r*.3)}" rx="${f(r*.25)}" ry="${f(r*.2)}"/></g>`
+   +`<path d="M0 ${-r} A${r} ${r} 0 0 1 0 ${r}Z" fill="#050a24" opacity=".7" transform="rotate(${f(a)})"/>`
+   +`<g transform="rotate(${TILT})"><line y1="${-r-14}" y2="${r+14}" stroke="#fffaf6" stroke-width="2.5" stroke-linecap="round"/><circle cy="${-r-14}" r="3" fill="#b7410e"/></g>`
+   +(lbl?`<text class="cap" x="${tx}" y="${lp}" text-anchor="${ta}">${lbl}</text>`:"")+(lbl2?`<text class="capd" x="${tx}" y="${lp+(below?18:-18)}" text-anchor="${ta}">${lbl2}</text>`:"")+`</g>`;
+}
+/* March at the back (top), June on the left, September at the front, December on the right: anticlockwise seen from above */
+const opos=m=>{const t=Math.PI*(1+(m-5.67)/6);return [SX+RX*Math.cos(t),SY-RY*Math.sin(t)]};
+function fixedArt(){
+  const g=T[L];
+  if(s===3){const pts=[[5.67,g.jun,g.jun2,true,"start"],[11.67,g.dec,g.dec2,true,"end"],[2.67,g.mar,"",false],[8.67,g.sep,"",true]];
+    $("fixed").innerHTML=pts.map(p=>{const [x,y]=opos(p[0]);return `<g opacity=".9">${earth(x,y,20,p[1],p[2],p[3],p[4])}</g>`}).join('');}
+  if(s===5){$("fixed").innerHTML="";
+    const [x1,y1]=opos(12.1),[x2,y2]=opos(6.1);
+    $("dist").innerHTML=earth(x1,y1,22,g.near,g.near2,true,"end")+earth(x2,y2,22,g.far,g.far2,true,"start")
+     +`<text class="capd hint5" x="${f(x1+30)}" y="${f(y1-48)}" text-anchor="end">${g.nearS}</text><text class="capd hint5" x="${f(x2-30)}" y="${f(y2-48)}" text-anchor="start">${g.farS}</text>`;}
+}
+/* scene 4: side view in June, Sun on the left; latitude p sits at angle (p - TILT) on the sunlit limb */
+const C4=[500,225],R4=150;
+function tiltArt(){
+  const g=T[L],[cx,cy]=C4;
+  const pt=a=>[cx-R4*Math.cos(a*RAD),cy-R4*Math.sin(a*RAD)];
+  const beam=(lat,cls)=>{const a=lat-TILT,[,yy]=pt(a),y1=yy-12,y2=yy+12;
+    const xa=cx-Math.sqrt(R4*R4-(y1-cy)**2),xb=cx-Math.sqrt(R4*R4-(y2-cy)**2);
+    return `<path class="beam ${cls}" d="M60 ${f(y1)} L${f(xa)} ${f(y1)} L${f(xb)} ${f(y2)} L60 ${f(y2)}Z" fill="url(#beamG)" stroke="#ffe08a" stroke-width="1.5" pathLength="1"/>`
+     +`<path class="patch ${cls}" d="M${f(xa)} ${f(y1)} A${R4} ${R4} 0 0 0 ${f(xb)} ${f(y2)}" fill="none" stroke="#b7410e" stroke-width="7" stroke-linecap="round"/>`};
+  const [nx,ny]=pt(40-TILT),[sx,sy]=pt(-40-TILT);
+  $("tilt").innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R4}" fill="url(#seaG)"/>`
+   +`<g clip-path="url(#globe4)"><g fill="#7fbb9e" opacity=".9" transform="rotate(${-TILT} ${cx} ${cy})"><use href="#land" x="${cx-250}" y="${cy-120}"/></g></g>`
+   +`<rect x="${cx}" y="${cy-R4}" width="${R4}" height="${2*R4}" fill="#050a24" opacity=".62" clip-path="url(#globe4)"/>`
+   +`<g transform="rotate(${-TILT} ${cx} ${cy})"><line x1="${cx}" y1="${cy-R4-26}" x2="${cx}" y2="${cy+R4+26}" stroke="#fffaf6" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy-R4-26}" r="5" fill="#b7410e"/><line x1="${cx-R4}" y1="${cy}" x2="${cx+R4}" y2="${cy}" stroke="#ffd77a" stroke-width="2" stroke-dasharray="6 6"/></g>`
+   +beam(40,"")+beam(-40,"late")
+   +`<text class="cap" x="${cx+R4-6}" y="${cy-R4+10}" text-anchor="end">${g.jun}</text>`
+   +`<text class="cap" x="${f(nx-12)}" y="${f(ny-28)}" text-anchor="end">${g.north}</text><text class="capd hint" x="${f(nx-12)}" y="${f(ny-10)}" text-anchor="end">${g.straight}</text>`
+   +`<text class="cap" x="${f(sx-24)}" y="${f(sy-40)}" text-anchor="end">${g.south}</text><text class="capd hint" x="${f(sx-24)}" y="${f(sy-22)}" text-anchor="end">${g.slant}</text>`;
+}
+/* scene 3: an Earth travelling round once every 16 s */
+let raf=0,t0=0;
+function tick(ts){
+  if(s!==3){raf=0;return}
+  if(!t0)t0=ts;
+  const m=((ts-t0)/16000*12+5.67)%12,[x,y]=opos(m);
+  $("mover").innerHTML=earth(x,y,26,T[L].mon[Math.floor(m)],"",false);
+  raf=requestAnimationFrame(tick);
+}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sceneArt(){
+  cancelAnimationFrame(raf);raf=0;t0=0;
+  fixedArt();
+  if(s===4)tiltArt();
+  if(s===3){if(reduce){$("mover").innerHTML=""}else raf=requestAnimationFrame(tick)}
+}
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join('');
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T[L].steps[s-1];
+  $("num").textContent=`${T[L].step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T[L].step} ${i}: ${T[L].steps[i-1][0]}`)}
+  sceneArt();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=()=>{sc.classList.add("re");const k=sc.dataset.s;sc.dataset.s="0";void sc.getBoundingClientRect();requestAnimationFrame(()=>{sc.classList.remove("re");sc.dataset.s=k;sceneArt()})};
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+
+/* lab: solar declination, noon altitude and day length (sunrise at -0.833° for refraction) */
+const CITIES=[21.03,10.82,-31.95,51.51],MD=[31,28,31,30,31,30,31,31,30,31,30,31];
+function date(n){let m=0;while(n>MD[m]){n-=MD[m];m++}return [n,m]}
+function lab(){
+  const n=+$("doy").value,g=T[L],lat=CITIES[city];
+  const dec=-TILT*Math.cos(2*Math.PI/365*(n+10));
+  const c=(Math.sin(-0.833*RAD)-Math.sin(lat*RAD)*Math.sin(dec*RAD))/(Math.cos(lat*RAD)*Math.cos(dec*RAD));
+  const hrs=c<=-1?24:c>=1?0:2*Math.acos(c)/RAD/15;
+  const alt=90-Math.abs(lat-dec);
+  const [d,m]=date(n);
+  const hm=x=>{let h=Math.floor(x),mm=Math.round((x-h)*60);if(mm===60){h++;mm=0}return g.hm.replace("{h}",h).replace("{m}",mm)};
+  $("rd").textContent=L!=="en"?`${d}/${m+1}`:`${d} ${g.mon[m].slice(0,3)}`;
+  $("rl").textContent=hm(hrs);
+  $("rh").textContent=Math.round(alt)+"°";
+  let season;
+  if(city===1)season=(m>=4&&m<=10)?g.wet:g.dry;
+  else{let k=Math.floor(((m+1)%12)/3);if(lat<0)k=(k+2)%4;season=g.seasons[k]}
+  $("rs").textContent=season;
+  const diff=Math.abs(2*hrs-24);
+  let st=diff<0.25?g.sEven:(hrs>12?g.sLong:g.sShort).replace("{d}",hm(diff));
+  if(Math.abs(lat)<23.5)st+=alt>87?g.sOver:g.sTrop;
+  $("state").textContent=st;
+  /* sky: the noon Sun sits on the dome at its altitude; a little person casts a shadow */
+  const ca=Math.cos(alt*RAD),sa=Math.sin(alt*RAD),x=120-105*ca,y=150-105*sa,shadow=Math.min(100,22/Math.tan(Math.max(alt,1)*RAD));
+  $("lsun").innerHTML=`<line x1="${f(x)}" y1="${f(y)}" x2="120" y2="128" stroke="#ffd35e" stroke-width="2" stroke-dasharray="4 4"/><path d="M120 150 h${f(shadow)}" stroke="#241208" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>`
+   +`<g fill="#241208"><circle cx="120" cy="131" r="4"/><rect x="117" y="135" width="6" height="15" rx="3"/></g><circle cx="${f(x)}" cy="${f(y)}" r="13" fill="url(#sunL)"/>`
+   +`<path d="M45 150 A75 75 0 0 1 ${f(120-75*ca)} ${f(150-75*sa)}" fill="none" stroke="#b7410e" stroke-width="2.5"/><text x="${f(120-60*Math.cos(alt/2*RAD))}" y="${f(146-60*Math.sin(alt/2*RAD))}" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="13" fill="#241208">${Math.round(alt)}°</text>`;
+  $("ldir").textContent=(lat-dec)>=0?g.toS:g.toN;
+  /* 24-hour ring: daylight in gold, centred on noon at the top */
+  const R=34,half=hrs/24*Math.PI,ax=v=>R*Math.sin(v),ay=v=>-R*Math.cos(v);
+  const arc=hrs>=24?`<circle r="${R}" fill="none" stroke="#ffd35e" stroke-width="12"/>`:hrs<=0?"":`<path d="M${f(ax(-half))} ${f(ay(-half))} A${R} ${R} 0 ${hrs>12?1:0} 1 ${f(ax(half))} ${f(ay(half))}" fill="none" stroke="#ffd35e" stroke-width="12"/>`;
+  $("lclock").innerHTML=`<circle r="${R}" fill="none" stroke="#3b4a86" stroke-width="12"/>${arc}<text y="5" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="15" fill="#fffaf6">${hrs.toFixed(1).replace(".",L!=="en"?",":".")}</text>`;
+}
+$("doy").addEventListener("input",lab);
+$("city").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;city=+b.dataset.c;for(const x of $("city").children)x.setAttribute("aria-pressed",x===b);lab()});
+
+function quiz(){
+  $("quiz").innerHTML=T[L].quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join('')}<p class="fb" id="fb${i}"></p></div>`).join('');
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T[L].quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T[L].ok} ${q[3]}`:q[4]});
+
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  for(const el of document.querySelectorAll("[data-i]")){const v=T[l][el.dataset.i];if(typeof v==="string")el.textContent=v}
+  document.title=T[l].title+" | Asombro | Raymond Doan";$("lcode").textContent=l.toUpperCase();
+  $("lbtn").setAttribute("aria-label","Idioma: Español");
+  for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===l);
+  for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+  dots.setAttribute("aria-label",T[l].step);
+  show(s);quiz();lab();
+}
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi":"../../vi/vu-tru/ngay-dem-bon-mua.html","en":"../../en/space/day-night-and-seasons.html","es":"dia-noche-y-estaciones.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+setLang(L);
+}
+</script>
+</body>
+</html>

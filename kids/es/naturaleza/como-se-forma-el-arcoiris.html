@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cómo se forma el arcoíris? | Asombro | Raymond Doan</title>
+<meta name="description" content="La luz blanca del sol entra en una gota de lluvia, se desvía, se separa en colores, rebota en la parte de atrás de la gota y sale hacia tus ojos, cada color con un ángulo un poco distinto.">
+<link rel="canonical" href="https://doanora.com/kids/es/naturaleza/como-se-forma-el-arcoiris.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/cau-vong-hinh-thanh.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/how-do-rainbows-form.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/naturaleza/como-se-forma-el-arcoiris.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 8-16, warm and direct
+   IDEA a page of doanora.com/kids/: the site's own header, palette and type, rounder and larger
+   PICTURE watercolour countryside after rain; five scenes from white light to the bow, plus a sun-height lab
+   COLOUR cream #f6f1ea ground, brown ink #241208, terracotta #b7410e accent, teal #28616c, mint #7fbb9e
+   TYPE Hanken Grotesk + IBM Plex Sans
+   LAYOUT laptop: title and answer across the top, scene 62% left, step card right; phone: stacked, scene first */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab svg{border-radius:14px}
+.read{grid-template-columns:repeat(4,minmax(0,1fr))}
+.read strong{font-size:clamp(20px,2vw,26px)}
+@media(max-width:1100px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lab svg{max-width:none}}
+/* scene */
+.warm{transition:opacity 1.2s;opacity:.55}
+#scene[data-s="1"] .warm{opacity:.9}
+#scene[data-s="5"] .warm{opacity:.75}
+.beams{opacity:0;transition:opacity 1.2s}
+#scene[data-s="1"] .beams,#scene[data-s="2"] .beams{opacity:1}
+.beams path{animation:pulse 4s ease-in-out infinite alternate}
+.dim{opacity:0;transition:opacity 1.2s}
+#scene[data-s="2"] .dim,#scene[data-s="3"] .dim,#scene[data-s="4"] .dim{opacity:1}
+.veil,.rain{opacity:0;transition:opacity .9s}
+#scene[data-s="2"] .veil,#scene[data-s="2"] .rain,#scene[data-s="3"] .rain,#scene[data-s="4"] .rain{opacity:1}
+#scene[data-s="3"] .veil,#scene[data-s="4"] .veil{opacity:.6}
+#scene[data-s="5"] .rain{opacity:.45}
+#scene[data-s="5"] .veil{opacity:.35}
+.rain line{animation:fall 1s linear infinite}
+.bow{opacity:0;transition:opacity 1s}
+#scene[data-s="5"] .bow{opacity:.68}
+#scene[data-s="5"] .bow path{animation:draw 2.6s ease-out both}
+.spark{opacity:0;transition:opacity .8s}
+#scene[data-s="5"] .spark{opacity:1}
+.spark circle{animation:tw 1.6s ease-in-out infinite alternate}
+.drift{animation:drift 40s linear infinite alternate}
+.birds{animation:fly 30s linear infinite}
+.mg{opacity:0;transition:opacity .6s}
+#scene[data-s="1"] .m1,#scene[data-s="3"] .m3,#scene[data-s="4"] .m4{opacity:1}
+#scene[data-s="1"] .m1 .ray,#scene[data-s="3"] .m3 .ray,#scene[data-s="4"] .m4 .ray{animation:draw 1.6s ease-out both}
+#scene[data-s="1"] .m1 .ray.late,#scene[data-s="3"] .m3 .ray.late{animation-delay:1s}
+#scene[data-s="4"] .m4 .ray.late{animation-delay:1.4s}
+.m4 .ang{opacity:0}
+#scene[data-s="4"] .m4 .ang{animation:fadein .6s 3s both}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px}
+.lb{opacity:0;transition:opacity .6s;font:700 21px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px}
+#scene[data-s="2"] .l2,#scene[data-s="5"] .l5{opacity:1}
+.you{opacity:0;transition:opacity .6s}
+#scene[data-s="2"] .you,#scene[data-s="5"] .you{opacity:1}
+.you .arr{animation:nudge 1.4s ease-in-out infinite alternate}
+#scene.re *{animation:none!important}
+@keyframes pulse{from{opacity:.25}to{opacity:.7}}
+@keyframes drift{to{transform:translateX(60px)}}
+@keyframes fly{from{transform:translateX(-120px)}to{transform:translateX(920px)}}
+@keyframes tw{from{opacity:.1}to{opacity:1}}
+@keyframes fall{from{transform:translate(3px,-20px)}to{transform:translate(-10px,150px)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes nudge{from{transform:translate(0,0)}to{transform:translate(-6px,6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.m4 .ang{opacity:1}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub" data-i="sub">Sistemas IA · Seguridad</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="../../../index.html" data-i="nStart">Inicio</a>
+      <a href="../../../products.html" data-i="nProd">Productos</a>
+      <a href="../../../blog.html" data-i="nBlog">Blog</a>
+      <a href="../../../arcade.html" data-i="nArc">Arcade</a>
+      <a href="../index.html" aria-current="page" data-i="nKids">Asombro</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">ES</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Asombro">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Naturaleza</span></a>
+    <a href="../cuerpo/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cuerpo</span></a>
+    <a href="../espacio/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Espacio</span></a>
+    <a href="../tecnologia/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tecnología</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i="nKids">Asombro</a> › <a href="index.html" data-i="kNat">Naturaleza</a> › <span data-i="title">¿Cómo se forma el arcoíris?</span></div>
+  <div class="top">
+    <div>
+      <h1 data-i="title">¿Cómo se forma el arcoíris?</h1>
+      <div class="meta"><span class="chip" data-i="age">8–16 años</span><span class="chip" data-i="time">6 min de lectura</span><span class="chip" data-i="kNat">Naturaleza</span></div>
+      <div class="lvl"><small data-i="lvlL">Nivel de lectura</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true" data-i="lvB">Básico 8–11</button><button type="button" data-lv="a" aria-pressed="false" data-i="lvA">Avanzado 12–16</button></div></div>
+    </div>
+    <p class="ans"><b data-i="ansL">La respuesta en una frase</b><span data-i="ans">La luz blanca del sol entra en una gota de lluvia, se desvía, se separa en colores, rebota en la parte de atrás de la gota y sale hacia tus ojos, cada color con un ángulo un poco distinto.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Arcoíris">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animación del arcoíris">
+        <defs>
+          <linearGradient id="warmG" x1="0" y1="1" x2=".6" y2="0"><stop offset="0" stop-color="#ffd38a" stop-opacity=".55"/><stop offset=".55" stop-color="#ffe7b8" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="beamG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff6dc" stop-opacity=".0"/><stop offset=".3" stop-color="#fff6dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient>
+          <linearGradient id="veilG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f5d68" stop-opacity=".5"/><stop offset="1" stop-color="#4f5d68" stop-opacity="0"/></linearGradient>
+          <linearGradient id="dimG" x1="1" y1="0" x2="0" y2=".6"><stop offset="0" stop-color="#2c3a48" stop-opacity=".42"/><stop offset="1" stop-color="#2c3a48" stop-opacity="0"/></linearGradient>
+          <linearGradient id="bowFade" x1="0" y1="60" x2="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+          <mask id="bowMask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="450"><rect width="800" height="450" fill="url(#bowFade)"/></mask>
+          <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+          <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter>
+          <clipPath id="lens"><circle r="70"/></clipPath>
+          <radialGradient id="dropG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f3fbfc"/><stop offset=".7" stop-color="#bfe0e6"/><stop offset="1" stop-color="#8fc3cc"/></radialGradient>
+        </defs>
+        <image href="../../assets/img/cau-vong-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+        <rect class="warm" width="800" height="450" fill="url(#warmG)"/>
+        <g class="beams"><path d="M-40 470 L520 60 L560 110 Z" fill="url(#beamG)"/><path d="M60 470 L640 120 L660 170 Z" fill="url(#beamG)" style="animation-delay:1.3s"/><path d="M-60 380 L420 40 L440 70 Z" fill="url(#beamG)" style="animation-delay:2.4s"/></g>
+        <rect class="dim" width="800" height="450" fill="url(#dimG)"/>
+        <g class="birds" fill="none" stroke="#241208" stroke-width="2" stroke-linecap="round" opacity=".45"><path d="M0 70 q5 -6 10 0 q5 -6 10 0"/><path d="M26 84 q4 -5 8 0 q4 -5 8 0"/></g>
+        <path class="veil" d="M480 120 L800 110 L800 300 L460 290Z" fill="url(#veilG)" filter="url(#blur)"/>
+        <g class="rain" id="rain" stroke="#eef6f8" stroke-width="1.6" stroke-linecap="round" opacity=".9"></g>
+        <g class="bow" id="bow" fill="none" mask="url(#bowMask)" filter="url(#soft)"></g>
+        <g class="spark" id="spark" fill="#fffdf3"></g>
+        <g class="mg m1" transform="translate(220 140)">
+          <line x1="-50" y1="50" x2="-88" y2="88" stroke="#241208" stroke-width="13" stroke-linecap="round"/>
+          <circle r="70" fill="#2e3c46"/>
+          <g clip-path="url(#lens)" id="mz1"></g>
+          <circle r="70" fill="none" stroke="#241208" stroke-width="6"/>
+          <text class="cap" y="98" text-anchor="middle" data-i="l1">Luz blanca = muchos colores</text>
+        </g>
+        <g class="mg m3" transform="translate(300 150)">
+          <line x1="50" y1="-50" x2="88" y2="-88" stroke="#241208" stroke-width="13" stroke-linecap="round"/>
+          <circle r="70" fill="#2e3c46"/>
+          <g clip-path="url(#lens)" id="mz3"></g>
+          <circle r="70" fill="none" stroke="#241208" stroke-width="6"/>
+          <text class="cap" y="98" text-anchor="middle" data-i="l3">La luz se desvía y se separa</text>
+        </g>
+        <g class="mg m4" transform="translate(300 150)">
+          <line x1="50" y1="-50" x2="88" y2="-88" stroke="#241208" stroke-width="13" stroke-linecap="round"/>
+          <circle r="70" fill="#2e3c46"/>
+          <g clip-path="url(#lens)" id="mz4"></g>
+          <circle r="70" fill="none" stroke="#241208" stroke-width="6"/>
+          <text class="cap" y="98" text-anchor="middle" data-i="l4">Rebota atrás y sale a 42°</text>
+        </g>
+        <g class="you" transform="translate(70 380)">
+          <g class="arr" fill="none" stroke="#b7410e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 -10 L-22 22 M-22 2 L-22 22 L-2 22"/></g>
+          <circle cx="-34" cy="34" r="14" fill="#ffd77a" stroke="#b7410e" stroke-width="3"/>
+          <text class="cap" x="20" y="14" data-i="you">El Sol está detrás de ti</text>
+        </g>
+        <text class="lb l2" x="520" y="96" data-i="l2">Lluvia cayendo delante</text>
+        <text class="lb l5" x="300" y="420" data-i="l5">Cada gota envía un color a tus ojos</text>
+      </svg>
+      <button class="replay" id="replay" type="button" data-i="replay">Repetir</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b data-i="factL">¿Sabías que…?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button" data-i="prev">Atrás</button><button class="btn" id="next" type="button" data-i="next">Siguiente</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+  <div class="wrap sec">
+    <div>
+      <h2 data-i="labH">Pruébalo: mueve el Sol</h2>
+      <p data-i="labP">Te pones de espaldas al Sol, mirando hacia la lluvia. Un arcoíris es siempre un círculo de 42° alrededor del punto opuesto al Sol, que es donde cae la sombra de tu cabeza. Cuanto más sube el Sol, más baja ese punto y más bajo queda el arcoíris. Arrastra el control para descubrir cuándo desaparece.</p>
+      <details>
+        <summary data-i="homeH">O haz un arcoíris en casa</summary>
+        <ol class="how"><li data-i="h1">Elige una mañana o una tarde de sol, cuando tu sombra sea más larga que tu altura.</li><li data-i="h2">Ponte de espaldas al Sol y pon la manguera en modo de llovizna fina.</li><li data-i="h3">Rocía alto delante de ti, un poco por debajo de la sombra de tu cabeza.</li><li data-i="h4">Mira con atención: aparece un arcoíris pequeño, rojo por fuera y violeta por dentro. ¡Da un paso al costado y te sigue!</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Arcoíris y altura del sol" id="labsvg">
+        <defs>
+          <linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7486"/><stop offset="1" stop-color="#a9b9c2"/></linearGradient>
+          <clipPath id="above"><rect width="320" height="168"/></clipPath>
+        </defs>
+        <image href="../../assets/img/cau-vong-nen.jpg" x="-250" y="0" width="756" height="425" preserveAspectRatio="none"/>
+        <rect width="320" height="200" fill="#2c3a48" fill-opacity=".12"/>
+        <g clip-path="url(#above)" fill="none" id="lbow"></g>
+        <g id="lme" fill="#241208"><circle cx="160" cy="176" r="4"/><rect x="157" y="180" width="6" height="12" rx="3"/></g>
+      </svg>
+      <div>
+        <div class="read">
+          <div><small data-i="rS">Altura del Sol</small><strong id="rs">20°</strong></div>
+          <div><small data-i="rP">Cima del arcoíris</small><strong id="rp">22°</strong></div>
+          <div><small data-i="rQ">Segundo arcoíris</small><strong id="rq">–</strong></div>
+          <div><small data-i="rL">Tu sombra</small><strong id="rl">3,8 m</strong></div>
+        </div>
+        <label for="sun" class="note" data-i="slide">Arrastra para cambiar la altura del Sol (detrás de ti)</label>
+        <input type="range" id="sun" min="0" max="60" step="1" value="20">
+        <p class="state" id="state"></p>
+        <div class="seg" role="group" id="seg"><button type="button" data-two="0" aria-pressed="true" data-i="one">Un arcoíris</button><button type="button" data-two="1" aria-pressed="false" data-i="two">Añadir un segundo arcoíris</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2 data-i="quizH">Prueba rápida</h2>
+    <p data-i="quizP">Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2 data-i="parH">Para madres, padres y docentes</h2>
+    <div class="cols">
+      <div class="box"><h3 data-i="p1H">Un poco más a fondo</h3><p data-i="p1">La luz viaja más despacio en el agua, así que se refracta al entrar y al salir de la gota. El índice de refracción del agua cambia un poco con el color (dispersión), por eso el violeta se desvía más que el rojo. Tras una reflexión interna, muchos rayos se concentran cerca de la desviación mínima de unos 138°, es decir, 42° desde el punto antisolar: el rojo a unos 42° y el violeta a unos 40°. El arcoíris secundario viene de dos reflexiones, a unos 51°, con los colores invertidos; el cielo más oscuro entre los dos es la banda de Alejandro. El dibujo de la gota exagera la separación de colores para que se vea bien.</p></div>
+      <div class="box"><h3 data-i="p2H">Preguntas para conversar</h3><ul><li data-i="q1">¿Dos personas una al lado de la otra ven el mismo arcoíris?</li><li data-i="q2">¿Por qué nunca puedes llegar al final de un arcoíris?</li><li data-i="q3">¿A qué hora del día es más fácil ver un arcoíris y hacia dónde hay que mirar?</li></ul></div>
+      <div class="box"><h3 data-i="p3H">Relacionados</h3><div class="rel"><a href="por-que-llueve.html"><span data-i="r1">¿Por qué llueve?</span><small data-i="r1n">leer ahora</small></a><a href="por-que-el-cielo-es-azul.html"><span data-i="r2">¿Por qué el cielo es azul?</span><small data-i="r1n">leer ahora</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn" href="por-que-llueve.html" data-i="nextA">Anterior: ¿Por qué llueve?</a>
+  <a class="btn ghost" href="../index.html" data-i="homeA">Volver al inicio de Asombro</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Pie de página"><a href="../../../index.html" data-i="nStart">Inicio</a><a href="../../../products.html" data-i="nProd">Productos</a><a href="../../../blog.html" data-i="nBlog">Blog</a><a href="../../../arcade.html" data-i="nArc">Arcade</a><a href="../index.html" data-i="nKids">Asombro</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"es":{"sub":"Sistemas IA · Seguridad","nStart":"Inicio","nArc":"Arcade","nKids":"Asombro","nProd":"Productos","nBlog":"Blog","kHome":"Inicio","kNat":"Naturaleza","kBody":"Cuerpo","kSpace":"Espacio","kTech":"Tecnología","kRand":"Al azar","age":"8–16 años","lvlL":"Nivel de lectura","lvB":"Básico 8–11","lvA":"Avanzado 12–16","ansL":"La respuesta en una frase","replay":"Repetir","factL":"¿Sabías que…?","prev":"Atrás","next":"Siguiente","step":"Escena","quizH":"Prueba rápida","quizP":"Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.","parH":"Para madres, padres y docentes","p1H":"Un poco más a fondo","p2H":"Preguntas para conversar","p3H":"Relacionados","r1n":"leer ahora","soon":"próximamente","homeA":"Volver al inicio de Asombro","ok":"¡Correcto!","title":"¿Cómo se forma el arcoíris?","time":"6 min de lectura","ans":"La luz blanca del sol entra en una gota de lluvia, se desvía, se separa en colores, rebota en la parte de atrás de la gota y sale hacia tus ojos, cada color con un ángulo un poco distinto.","l1":"Luz blanca = muchos colores","l3":"La luz se desvía y se separa","l4":"Rebota atrás y sale a 42°","you":"El Sol está detrás de ti","l2":"Lluvia cayendo delante","l5":"Cada gota envía un color a tus ojos","labH":"Pruébalo: mueve el Sol","labP":"Te pones de espaldas al Sol, mirando hacia la lluvia. Un arcoíris es siempre un círculo de 42° alrededor del punto opuesto al Sol, que es donde cae la sombra de tu cabeza. Cuanto más sube el Sol, más baja ese punto y más bajo queda el arcoíris. Arrastra el control para descubrir cuándo desaparece.","homeH":"O haz un arcoíris en casa","h1":"Elige una mañana o una tarde de sol, cuando tu sombra sea más larga que tu altura.","h2":"Ponte de espaldas al Sol y pon la manguera en modo de llovizna fina.","h3":"Rocía alto delante de ti, un poco por debajo de la sombra de tu cabeza.","h4":"Mira con atención: aparece un arcoíris pequeño, rojo por fuera y violeta por dentro. ¡Da un paso al costado y te sigue!","rS":"Altura del Sol","rP":"Cima del arcoíris","rQ":"Segundo arcoíris","rL":"Tu sombra","slide":"Arrastra para cambiar la altura del Sol (detrás de ti)","one":"Un arcoíris","two":"Añadir un segundo arcoíris","under":"bajo el horizonte","off":"apagado","long":"muy larga","sHigh":"La cima del arcoíris está {a}° sobre el horizonte. Un Sol bajo da un arcoíris grande y alto.","sEdge":"Solo queda un trocito junto al horizonte. ¡Está a punto de desaparecer!","sGone":"El Sol está a más de 42°, así que el arcoíris se hundió bajo el horizonte. Por eso los arcoíris al mediodía son raros.","sTwo":" El segundo arcoíris queda por fuera, más tenue y con los colores al revés.","p1":"La luz viaja más despacio en el agua, así que se refracta al entrar y al salir de la gota. El índice de refracción del agua cambia un poco con el color (dispersión), por eso el violeta se desvía más que el rojo. Tras una reflexión interna, muchos rayos se concentran cerca de la desviación mínima de unos 138°, es decir, 42° desde el punto antisolar: el rojo a unos 42° y el violeta a unos 40°. El arcoíris secundario viene de dos reflexiones, a unos 51°, con los colores invertidos; el cielo más oscuro entre los dos es la banda de Alejandro. El dibujo de la gota exagera la separación de colores para que se vea bien.","q1":"¿Dos personas una al lado de la otra ven el mismo arcoíris?","q2":"¿Por qué nunca puedes llegar al final de un arcoíris?","q3":"¿A qué hora del día es más fácil ver un arcoíris y hacia dónde hay que mirar?","r1":"¿Por qué llueve?","r2":"¿Por qué el cielo es azul?","nextA":"Anterior: ¿Por qué llueve?","steps":[["La luz blanca tiene muchos colores","La luz del sol parece blanca, pero en realidad es rojo, naranja, amarillo, verde, azul, añil y violeta mezclados. Un prisma separa los colores.","La luz del sol parece blanca, pero es una mezcla de todos los colores de la luz. Cada color tiene su longitud de onda: el rojo unos 700 nanómetros, el violeta unos 400. Un prisma desvía cada longitud de onda un poco distinto, así que los colores se separan.","En 1666 Isaac Newton separó la luz del sol en una franja de colores con un prisma y luego usó un segundo prisma para volver a juntarlos en luz blanca."],["El Sol detrás, la lluvia delante","Para ver un arcoíris, ponte de espaldas al Sol y mira hacia la lluvia. La luz pasa junto a tu cabeza y entra en las gotas que caen.","Un arcoíris siempre está en el lado opuesto al Sol. Imagina una línea recta desde el Sol, por tu cabeza, hasta la sombra de tu cabeza: el arcoíris es un círculo de 42° alrededor de ese punto.","Los arcoíris son más comunes por la mañana o al final de la tarde, cuando el Sol está bajo y acaba de pasar un chaparrón."],["Las gotas desvían la luz","Cuando la luz entra en una gota de lluvia, se frena y se desvía. El violeta se desvía más que el rojo, así que los colores empiezan a separarse.","Al pasar del aire al agua, la luz se frena de unos 300 000 a 225 000 km por segundo, así que se refracta. El agua desvía el violeta un poco más que el rojo; esto se llama dispersión.","Las gotas pequeñas son casi esferas perfectas, así que todas desvían la luz de la misma manera."],["Rebota y sale a 42°","La luz choca con la parte de atrás de la gota, rebota como en un espejo y vuelve a salir por delante. Cada color sale con un ángulo un poco distinto: el rojo a unos 42° y el violeta a unos 40°.","Tras una reflexión interna y otra refracción al salir, muchos rayos se acumulan cerca de los 42°. Es el ángulo de desviación mínima, donde la luz se concentra lo bastante para que tu ojo la note.","Si la luz rebota dos veces dentro de la gota, aparece un segundo arcoíris a unos 51°, más tenue y con los colores en orden inverso."],["Millones de gotas forman el arco","Cada gota envía un solo color a tus ojos. Las gotas a 42° envían rojo y las que están un poco más abajo envían violeta. Millones de gotas juntas dibujan el arco.","Todas las gotas situadas en un cono de 42° alrededor del punto antisolar envían rojo a tus ojos, por eso el arcoíris es un círculo. El suelo tapa la mitad de abajo; desde un avión se puede ver el anillo entero.","Un arcoíris no es un objeto en un lugar. Cada persona ve su propio arcoíris, e incluso cada uno de tus ojos ve uno un poco distinto."]],"quiz":[["¿Dónde tiene que estar el Sol para que veas un arcoíris?",["Delante de ti","Detrás de ti","Justo encima"],1,"El arcoíris siempre está en el lado opuesto al Sol.","Pista: la luz tiene que rebotar en las gotas y volver hacia ti."],["¿Qué color está en el borde exterior del arcoíris principal?",["Violeta","Rojo","Verde"],1,"El rojo sale con el ángulo más grande, unos 42°, así que queda por fuera.","Pista: ¿qué color se desvía menos dentro de la gota?"],["¿Por qué son raros los arcoíris al mediodía en verano?",["Nunca llueve al mediodía","El Sol está a más de 42°, así que el arcoíris queda bajo el horizonte","La luz del mediodía no tiene colores"],1,"Cuanto más alto el Sol, más bajo el arcoíris. Pasados los 42° queda bajo el horizonte.","Pista: prueba el control de la sección Pruébalo."]]}};
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+let L="es",LV="b",s=1,seed=11,two=false;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(!T[L])L="en";if(LV!=="a")LV="b";
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const COL=["#d9483f","#ee8a3a","#f2cf4a","#6db46f","#3f8fc0","#4f5fb0","#8a5aa8"];
+/* big bow: centre below horizon, red outside */
+const BX=560,BY=310,BR=230;
+$("bow").innerHTML=COL.map((c,i)=>{const r=BR-i*7.5;return `<path d="M${BX-r} ${BY} A${r} ${r} 0 0 1 ${BX+r} ${BY}" stroke="${c}" stroke-width="8" pathLength="1" stroke-dasharray="1" style="animation-delay:${(i*.08).toFixed(2)}s"/>`}).join('');
+$("spark").innerHTML=Array.from({length:22},()=>{const a=Math.PI*(.12+rnd()*.76),r=BR-rnd()*48;return `<circle cx="${(BX-Math.cos(a)*r).toFixed(0)}" cy="${(BY-Math.sin(a)*r).toFixed(0)}" r="${(1+rnd()*1.6).toFixed(1)}" style="animation-delay:${(rnd()*1.6).toFixed(2)}s"/>`}).join('');
+$("rain").innerHTML=Array.from({length:60},()=>{const x=(470+rnd()*330).toFixed(0),y=(110+rnd()*60).toFixed(0);return `<line x1="${x}" y1="${y}" x2="${x-3}" y2="${+y+14}" style="animation-delay:${(rnd()*1).toFixed(2)}s"/>`}).join('');
+/* lens 1: prism */
+{let o=`<path d="M-10 -38 L24 22 L-44 22Z" fill="#dff1f3" fill-opacity=".35" stroke="#eaf6f7" stroke-width="2"/>`;
+ o+=`<path class="ray" d="M-80 4 L-24 -6" stroke="#fffdf3" stroke-width="5" fill="none" pathLength="1" stroke-dasharray="1"/>`;
+ o+=COL.map((c,i)=>`<path class="ray late" d="M-24 -6 L6 -2 L80 ${(-6+i*9).toFixed(0)}" stroke="${c}" stroke-width="4" fill="none" pathLength="1" stroke-dasharray="1"/>`).join('');
+ $("mz1").innerHTML=o}
+/* lens 3/4: real ray trace through a sphere, refractive index spread exaggerated so colours separate */
+const R=34,b=.86,NS=[1.30,1.32,1.34,1.36,1.38,1.40,1.42];
+const dot=(a,c)=>a[0]*c[0]+a[1]*c[1];
+const hit=(p,d)=>{const t=-2*dot(p,d);return [p[0]+t*d[0],p[1]+t*d[1]]};
+const refr=(d,nrm,eta)=>{const ci=-dot(nrm,d),k=1-eta*eta*(1-ci*ci),f=eta*ci-Math.sqrt(k);return [eta*d[0]+f*nrm[0],eta*d[1]+f*nrm[1]]};
+const refl=(d,nrm)=>{const k=2*dot(d,nrm);return [d[0]-k*nrm[0],d[1]-k*nrm[1]]};
+const P1=[-R*Math.sqrt(1-b*b),-R*b];
+const trace=n=>{const n1=[P1[0]/R,P1[1]/R],d1=refr([1,0],n1,1/n),P2=hit(P1,d1),n2=[-P2[0]/R,-P2[1]/R],d2=refl(d1,n2),P3=hit(P2,d2),n3=[-P3[0]/R,-P3[1]/R],d3=refr(d2,n3,n);return {P2,P3,d3}};
+const f=v=>v.toFixed(1);
+{const drop=`<circle r="${R}" fill="url(#dropG)" fill-opacity=".85" stroke="#eaf6f7" stroke-width="1.5"/>`;
+ const inRay=`<path class="ray" d="M-110 ${f(P1[1])} L${f(P1[0])} ${f(P1[1])}" stroke="#fffdf3" stroke-width="4" fill="none" pathLength="1" stroke-dasharray="1"/>`;
+ const tr=NS.map(trace);
+ $("mz3").innerHTML=`<g transform="translate(10 12) scale(1.6)">`+drop+inRay+tr.map((t,i)=>`<path class="ray late" d="M${f(P1[0])} ${f(P1[1])} L${f(t.P2[0])} ${f(t.P2[1])}" stroke="${COL[i]}" stroke-width="2.4" fill="none" pathLength="1" stroke-dasharray="1"/>`).join('')+`</g>`;
+ const red=tr[0],E=[red.P3[0]+red.d3[0]*90,red.P3[1]+red.d3[1]*90];
+ $("mz4").innerHTML=`<g transform="translate(16 -24)">`+drop+inRay+tr.map((t,i)=>{const e=[t.P3[0]+t.d3[0]*90,t.P3[1]+t.d3[1]*90];return `<path class="ray late" d="M${f(P1[0])} ${f(P1[1])} L${f(t.P2[0])} ${f(t.P2[1])} L${f(t.P3[0])} ${f(t.P3[1])} L${f(e[0])} ${f(e[1])}" stroke="${COL[i]}" stroke-width="2.2" fill="none" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/>`}).join('')
+  +`<g class="ang"><path d="M${f(red.P3[0])} ${f(red.P3[1])} l-80 0" fill="none" stroke="#fffdf3" stroke-width="1.5" stroke-dasharray="4 4"/>`
+  +(()=>{const a=Math.atan2(red.d3[1],red.d3[0]),r=34,x=red.P3[0]+Math.cos(a)*r,y=red.P3[1]+Math.sin(a)*r;return `<path d="M${f(red.P3[0]-r)} ${f(red.P3[1])} A${r} ${r} 0 0 0 ${f(x)} ${f(y)}" fill="none" stroke="#ffd77a" stroke-width="2"/><text x="${f(red.P3[0]-50)}" y="${f(red.P3[1]+24)}" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="16" fill="#ffd77a">42°</text>`})()+`</g></g>`}
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join('');
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T[L].steps[s-1];
+  $("num").textContent=`${T[L].step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T[L].step} ${i}: ${T[L].steps[i-1][0]}`)}
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=()=>{sc.classList.add("re");const k=sc.dataset.s;sc.dataset.s="0";void sc.getBoundingClientRect();requestAnimationFrame(()=>{sc.classList.remove("re");sc.dataset.s=k})};
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+
+/* lab: front view toward the rain; 3 px per degree; antisolar point sits e degrees below the horizon */
+const HZ=170,CX=160,K=3;
+const arcs=(e,r0,rev,w,op)=>{const cy=HZ+e*K,cols=rev?[...COL].reverse():COL;return cols.map((c,i)=>{const r=(r0-i*.42)*K;return `<circle cx="${CX}" cy="${cy}" r="${r.toFixed(1)}" stroke="${c}" stroke-width="${w}" opacity="${op}"/>`}).join('')};
+function lab(){
+  const e=+$("sun").value,g=T[L],num=v=>L!=="en"?String(v).replace(".",","):String(v);
+  let o="";if(two)o+=arcs(e,53.4,true,2.2,.5);
+  o+=arcs(e,42.4,false,2.4,.85);
+  $("lbow").innerHTML=o;
+  const sh=e<2?null:1.4/Math.tan(e*Math.PI/180);
+  $("rs").textContent=e+"°";
+  $("rp").textContent=e<42?(42-e)+"°":g.under;
+  $("rq").textContent=!two?g.off:e<51?(51-e)+"°":g.under;
+  $("rl").textContent=sh===null?g.long:num(sh.toFixed(1))+" m";
+  $("state").textContent=(e>=42?g.sGone:e>=38?g.sEdge:g.sHigh.replace("{a}",42-e))+(two&&e<51?g.sTwo:"");
+}
+$("sun").addEventListener("input",lab);
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;two=b.dataset.two==="1";for(const x of $("seg").children)x.setAttribute("aria-pressed",x===b);lab()});
+
+function quiz(){
+  $("quiz").innerHTML=T[L].quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join('')}<p class="fb" id="fb${i}"></p></div>`).join('');
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T[L].quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T[L].ok} ${q[3]}`:q[4]});
+
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  for(const el of document.querySelectorAll("[data-i]")){const v=T[l][el.dataset.i];if(typeof v==="string")el.textContent=v}
+  document.title=T[l].title+" | Asombro | Raymond Doan";$("lcode").textContent=l.toUpperCase();
+  $("lbtn").setAttribute("aria-label","Idioma: Español");
+  for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===l);
+  for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+  dots.setAttribute("aria-label",T[l].step);
+  show(s);quiz();lab();
+}
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi":"../../vi/thien-nhien/cau-vong-hinh-thanh.html","en":"../../en/nature/how-do-rainbows-form.html","es":"como-se-forma-el-arcoiris.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+setLang(L);
+}
+</script>
+</body>
+</html>

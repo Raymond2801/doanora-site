@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://doanora.com/kids/vi/thien-nhien/vi-sao-bau-troi-mau-xanh.html">
 <link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/vi-sao-bau-troi-mau-xanh.html">
 <link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/why-is-the-sky-blue.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/naturaleza/por-que-el-cielo-es-azul.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -199,6 +200,7 @@ ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
       <ul class="lmenu" id="lmenu" hidden>
         <li><button type="button" lang="en" data-lang="en">English</button></li>
         <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
       </ul>
     </div>
   </div>
@@ -510,7 +512,7 @@ function setLang(l){
 }
 const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
 $("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
-$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign("../../en/nature/why-is-the-sky-blue.html");else closeMenu()});
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi":"vi-sao-bau-troi-mau-xanh.html","en":"../../en/nature/why-is-the-sky-blue.html","es":"../../es/naturaleza/por-que-el-cielo-es-azul.html"}[b.dataset.lang]);else closeMenu()});
 document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
 setLang(L);
 }
