@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vì sao chúng ta phải thở? | Thắc mắc | Raymond Doan</title>
+<meta name="description" content="Mỗi tế bào trong người bạn cần ôxy để “đốt” thức ăn lấy năng lượng, và thải ra khí cacbonic. Thở là cách đưa ôxy vào máu và đẩy khí cacbonic ra ngoài, liên tục, cả khi bạn ngủ.">
+<link rel="canonical" href="https://doanora.com/kids/vi/co-the/vi-sao-chung-ta-phai-tho.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/co-the/vi-sao-chung-ta-phai-tho.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/body/why-do-we-breathe.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/cuerpo/por-que-respiramos.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour meadow with trees at the edges (hoi-tho-nen.jpg); five scenes: a cell burns sugar with oxygen, the diaphragm pumps air, the airway tree, gas swap in an air sac, the brain sets the pace. LAB minute ventilation = breaths x volume; fresh air reaching the air sacs = breaths x (volume - 150 mL dead space); oxygen kept is estimated as 6% of that alveolar air (gives about 0.25 L/min at rest). Plus a 30 s breath counter. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read{grid-template-columns:repeat(2,minmax(0,1fr))}
+#htLab .capS{font-size:17px}
+@media(max-width:520px){.lab svg{max-width:none}}
+.btn[disabled]{opacity:.5;cursor:default}
+@keyframes htSpark{from{transform:scale(.8) rotate(0)}to{transform:scale(1.15) rotate(20deg)}}
+.ht-spark{animation:htSpark .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes htIn1{0%{transform:translate(150px,270px);opacity:0}15%{opacity:1}80%{transform:translate(340px,262px);opacity:1}100%{transform:translate(380px,256px);opacity:0}}
+@keyframes htIn2{0%{transform:translate(170px,170px);opacity:0}15%{opacity:1}80%{transform:translate(350px,236px);opacity:1}100%{transform:translate(386px,246px);opacity:0}}
+@keyframes htOut1{0%{transform:translate(420px,240px);opacity:0}20%{opacity:1}85%{opacity:1}100%{transform:translate(620px,190px);opacity:0}}
+@keyframes htOut2{0%{transform:translate(420px,270px);opacity:0}20%{opacity:1}85%{opacity:1}100%{transform:translate(620px,292px);opacity:0}}
+.ht-in1{animation:htIn1 3s ease-in-out infinite both}.ht-in2{animation:htIn2 3s .4s ease-in-out infinite both}
+.ht-out1{animation:htOut1 3s 1.5s ease-in-out infinite both}.ht-out2{animation:htOut2 3s 1.9s ease-in-out infinite both}
+@keyframes htBreathe{0%,100%{transform:scale(1)}45%,55%{transform:scale(1.1,1.14)}}
+.ht-lung{animation:htBreathe 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes htDia{0%,100%{transform:translateY(0)}45%,55%{transform:translateY(26px)}}
+.ht-dia{animation:htDia 4s ease-in-out infinite}
+@keyframes htAirIn{0%,5%{opacity:0;transform:translateX(20px)}20%,40%{opacity:1}50%,100%{opacity:0;transform:translateX(-10px)}}
+@keyframes htAirOut{0%,50%{opacity:0;transform:translateX(-10px)}70%,90%{opacity:1}100%{opacity:0;transform:translateX(20px)}}
+.ht-air{animation:htAirIn 4s ease-in-out infinite}.ht-airo{animation:htAirOut 4s ease-in-out infinite}
+@keyframes htB1{0%,30%{transform:scaleX(1)}70%,100%{transform:scaleX(.76)}}
+.ht-b1{animation:htB1 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left}
+@keyframes htWr{from{transform:translateX(0)}to{transform:translateX(-70px)}}
+@keyframes htWx{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+.ht-wr{animation:htWr 4s linear infinite}.ht-wx{animation:htWx 1.6s linear infinite}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Hệ thống AI · Bảo mật</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html">Trang chủ</a>
+      <a href="../../../products.html">Sản phẩm</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Giải trí</a>
+      <a href="../index.html" aria-current="page">Thắc mắc</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Ngôn ngữ: Tiếng Việt"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">VI</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Trang chủ</span></a>
+    <a href="../thien-nhien/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Thiên nhiên</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cơ thể</span></a>
+    <a href="../vu-tru/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Vũ trụ</span></a>
+    <a href="../cong-nghe/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Công nghệ</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Thắc mắc</a> › <a href="index.html">Cơ thể</a> › <span>Vì sao chúng ta phải thở?</span></div>
+  <div class="top">
+    <div>
+      <h1>Vì sao chúng ta phải thở?</h1>
+      <div class="meta"><span class="chip">8–16 tuổi</span><span class="chip">6 phút đọc</span><span class="chip">Cơ thể</span></div>
+      <div class="lvl"><small>Mức đọc</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Cơ bản 8–11</button><button type="button" data-lv="a" aria-pressed="false">Nâng cao 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>Trả lời một câu</b><span>Mỗi tế bào trong người bạn cần ôxy để “đốt” thức ăn lấy năng lượng, và thải ra khí cacbonic. Thở là cách đưa ôxy vào máu và đẩy khí cacbonic ra ngoài, liên tục, cả khi bạn ngủ.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Vì sao chúng ta phải thở?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình động: tế bào dùng ôxy, phổi phồng xẹp nhờ cơ hoành, cây phế quản, trao đổi khí ở phế nang, não điều khiển nhịp thở">
+
+        <defs>
+          <path id="htTr1" d="M400 70 L400 182 C400 200 380 214 360 236 C346 252 336 270 330 296"/>
+          <path id="htTr2" d="M400 70 L400 182 C400 200 420 214 440 236 C454 252 464 270 470 296"/>
+          <path id="htTr3" d="M400 70 L400 182 C400 200 382 212 372 236 C366 256 372 280 380 310"/>
+          <path id="htO1" d="M470 214 C480 250 490 290 500 330"/>
+          <path id="htO2" d="M520 210 C524 250 528 290 534 332"/>
+          <path id="htC1" d="M560 336 C556 296 552 256 548 214"/>
+          <path id="htC2" d="M600 334 C590 294 582 256 576 216"/>
+          <path id="htWr" d="M120 0 Q137.5 -16 155 0 T190 0 T225 0 T260 0 T295 0 T330 0 T365 0 T400 0 T435 0 T470 0 T505 0 T540 0 T575 0 T610 0 T645 0 T680 0 T715 0 T750 0"/>
+          <path id="htWx" d="M120 0 Q130 -34 140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 T420 0 T440 0 T460 0 T480 0 T500 0 T520 0 T540 0 T560 0 T580 0 T600 0 T620 0 T640 0 T660 0 T680 0 T700 0 T720 0 T740 0"/>
+          <clipPath id="htClipW"><rect x="300" y="0" width="380" height="450"/></clipPath>
+          <g id="htO"><circle r="9" fill="#4f9ad0" stroke="#fffaf6" stroke-width="2"/><text y="4" text-anchor="middle" font-size="9" font-weight="700" fill="#fffaf6" font-family="IBM Plex Sans,sans-serif">O₂</text></g>
+          <g id="htC"><circle r="9" fill="#7c7066" stroke="#fffaf6" stroke-width="2"/><text y="4" text-anchor="middle" font-size="8" font-weight="700" fill="#fffaf6" font-family="IBM Plex Sans,sans-serif">CO₂</text></g>
+          <g id="htLungL"><path d="M392 196 C370 190 340 206 326 240 C312 276 312 318 322 340 C342 350 372 346 392 336 Z" fill="#e99b9b" stroke="#b05a5a" stroke-width="3"/></g>
+          <g id="htLungR"><path d="M408 196 C430 190 460 206 474 240 C488 276 488 318 478 340 C458 350 428 346 408 336 Z" fill="#e99b9b" stroke="#b05a5a" stroke-width="3"/></g>
+        </defs>
+        <image href="../../assets/img/hoi-tho-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+
+        <g class="sg g1">
+          <circle cx="400" cy="262" r="118" fill="#fbe3d6" stroke="#c06c47" stroke-width="4" opacity=".96"/>
+          <ellipse cx="350" cy="300" rx="30" ry="16" fill="#f0b48f" stroke="#c06c47" stroke-width="2"/><path d="M326 300 q8 -10 16 0 t16 0 t16 0" fill="none" stroke="#c06c47" stroke-width="2"/>
+          <ellipse cx="452" cy="220" rx="26" ry="14" fill="#f0b48f" stroke="#c06c47" stroke-width="2"/><path d="M432 220 q7 -9 14 0 t14 0 t12 0" fill="none" stroke="#c06c47" stroke-width="2"/>
+          <circle cx="400" cy="250" r="20" fill="#9a6fb0" opacity=".7"/>
+          <g class="ht-spark"><path d="M400 214 l8 22 22 2 -18 12 6 22 -18 -14 -18 14 6 -22 -18 -12 22 -2z" fill="#f2c46b" stroke="#b7410e" stroke-width="2"/></g>
+          <g class="ht-in1"><rect x="-12" y="-12" width="24" height="24" rx="4" fill="#fffaf6" stroke="#8a7a66" stroke-width="2"/></g>
+          <g class="ht-in2"><use href="#htO"/></g>
+          <g class="ht-out1"><use href="#htC"/></g>
+          <g class="ht-out2"><circle r="8" fill="#6fb0c8" stroke="#fffaf6" stroke-width="2"/></g>
+          <text class="capS" x="160" y="268">đường +</text><text class="capS" x="168" y="186">O₂ →</text>
+          <text class="capS" x="560" y="200">→ CO₂</text><text class="capS" x="562" y="300">→ H₂O</text>
+          <text class="capS" x="372" y="190">năng lượng</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Tế bào cần ôxy để lấy năng lượng</text>
+        </g>
+
+        <g class="sg g2">
+          <path d="M318 130 C300 160 286 200 284 260 C282 320 292 370 312 410 H488 C508 370 518 320 516 260 C514 200 500 160 482 130 Z" fill="#fbe9dd" stroke="#c06c47" stroke-width="3" opacity=".95"/>
+          <circle cx="400" cy="92" r="34" fill="#fbe9dd" stroke="#c06c47" stroke-width="3"/>
+          <path d="M392 120 h16 v62 h-16z" fill="#f3d2c2" stroke="#b05a5a" stroke-width="2"/>
+          <g class="ht-lung"><use href="#htLungL"/><use href="#htLungR"/></g>
+          <path class="ht-dia" d="M300 352 C330 312 470 312 500 352" fill="none" stroke="#b7410e" stroke-width="7" stroke-linecap="round"/>
+          <g class="ht-air"><path d="M440 84 h40 m-10 -8 l10 8 -10 8" fill="none" stroke="#4f9ad0" stroke-width="4" stroke-linecap="round" transform="rotate(180 460 84)"/></g>
+          <g class="ht-airo"><path d="M440 96 h40 m-10 -8 l10 8 -10 8" fill="none" stroke="#7c7066" stroke-width="4" stroke-linecap="round"/></g>
+          <text class="capS" x="508" y="352">← cơ hoành</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Cơ hoành kéo xuống, không khí ùa vào</text>
+        </g>
+
+        <g class="sg g3">
+          <rect x="250" y="70" width="300" height="300" rx="20" fill="#fffaf6" opacity=".55"/>
+          <g fill="none" stroke="#b05a5a" stroke-linecap="round">
+            <path d="M400 70 L400 182" stroke-width="16" stroke="#e7b3a8"/><path d="M400 70 L400 182" stroke-width="3"/>
+            <path d="M400 182 C400 200 380 214 360 236 M400 182 C400 200 420 214 440 236" stroke-width="10" stroke="#e7b3a8"/>
+            <path d="M360 236 C346 252 336 270 330 296 M360 236 C368 256 374 280 380 310 M440 236 C454 252 464 270 470 296 M440 236 C432 256 426 280 420 310" stroke-width="6" stroke="#e7b3a8"/>
+            <path d="M330 296 l-14 24 M330 296 l8 26 M380 310 l-10 22 M380 310 l10 20 M470 296 l14 24 M470 296 l-8 26 M420 310 l10 22 M420 310 l-10 20" stroke-width="3"/>
+          </g>
+          <g fill="#e99b9b" stroke="#b05a5a" stroke-width="1.5"><circle cx="316" cy="324" r="6"/><circle cx="338" cy="326" r="6"/><circle cx="370" cy="336" r="6"/><circle cx="390" cy="334" r="6"/><circle cx="484" cy="324" r="6"/><circle cx="462" cy="326" r="6"/><circle cx="430" cy="336" r="6"/><circle cx="410" cy="334" r="6"/></g>
+          <circle cx="614" cy="300" r="62" fill="#fffaf6" stroke="#28616c" stroke-width="3"/>
+          <line x1="490" y1="326" x2="552" y2="306" stroke="#28616c" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M614 238 v30" stroke="#b05a5a" stroke-width="5"/>
+          <g fill="#f2b3ad" stroke="#b05a5a" stroke-width="2"><circle cx="596" cy="290" r="15"/><circle cx="626" cy="282" r="15"/><circle cx="640" cy="310" r="15"/><circle cx="610" cy="320" r="15"/><circle cx="584" cy="318" r="13"/></g>
+          <use href="#htO" data-p="htTr1" data-d="2.6"/><use href="#htO" data-p="htTr2" data-d="2.6" data-w=".8"/><use href="#htO" data-p="htTr3" data-d="2.6" data-w="1.6"/>
+          <text class="capS" x="412" y="120">khí quản</text><text class="capS" x="452" y="226">phế quản</text><text class="capS" x="588" y="226">phế nang</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Đường đi của không khí</text>
+        </g>
+
+        <g class="sg g4">
+          <rect x="120" y="86" width="560" height="300" rx="20" fill="#fffaf6" opacity=".92"/>
+          <circle cx="540" cy="190" r="84" fill="#f6d7d0" stroke="#b05a5a" stroke-width="3"/>
+          <path d="M430 330 C470 300 520 296 560 316 C600 336 640 334 670 316 V350 C640 368 600 370 560 350 C520 330 470 334 430 364 Z" fill="#d9534f" stroke="#9e2a2a" stroke-width="2"/>
+          <use href="#htO" data-p="htO1" data-d="2.4"/><use href="#htO" data-p="htO2" data-d="2.4" data-w="1.2"/>
+          <use href="#htC" data-p="htC1" data-d="2.4" data-w=".6"/><use href="#htC" data-p="htC2" data-d="2.4" data-w="1.8"/>
+          <text class="capS" x="440" y="300">↓ O₂ vào máu</text><text class="capS" x="566" y="262">↑ CO₂ ra ngoài</text>
+          <text class="capS" x="436" y="384" style="font-size:12px">mao mạch</text>
+          <text class="capS" x="140" y="150">Hít vào: O₂ 21% · CO₂ 0,04%</text>
+          <text class="capS" x="140" y="180">Thở ra: O₂ ~16% · CO₂ ~4%</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Trao đổi khí ở phế nang</text>
+        </g>
+
+        <g class="sg g5">
+          <rect x="120" y="86" width="560" height="320" rx="20" fill="#fffaf6" opacity=".92"/>
+          <g transform="translate(150 110)"><path d="M10 40 C0 20 20 0 44 6 C60 -6 90 0 96 20 C116 24 118 56 100 64 C96 84 64 90 52 80 C36 92 6 84 10 64 C-4 58 -2 44 10 40Z" fill="#f2c0c8" stroke="#a5566a" stroke-width="3"/><path d="M30 30 q14 10 26 0 q12 -10 24 4 M24 56 q16 -8 30 4 q14 10 30 -4" fill="none" stroke="#a5566a" stroke-width="2.5"/></g>
+          <text class="capS" x="140" y="220">não đo CO₂</text>
+          <text class="cap" x="300" y="150">Lúc nghỉ</text>
+          <text class="cap" x="300" y="280">Lúc chạy</text>
+          <g clip-path="url(#htClipW)">
+            <g transform="translate(180 200)"><g class="ht-wr"><use href="#htWr" fill="none" stroke="#28616c" stroke-width="4"/></g></g>
+            <g transform="translate(180 340)"><g class="ht-wx"><use href="#htWx" fill="none" stroke="#b7410e" stroke-width="4"/></g></g>
+          </g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Não tự chỉnh nhịp thở</text>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Phát lại</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>Bạn có biết?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Cảnh"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Lùi</button><button class="btn" id="next" type="button">Tiếp</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Thử tự làm: mỗi phút bạn hít bao nhiêu không khí?</h2>
+      <p>Chọn một hoạt động hoặc tự kéo số lần thở và độ sâu mỗi hơi. Không phải mọi không khí hít vào đều tới được phế nang: khoảng 150 mL luôn nằm lại trong mũi, khí quản và phế quản. Số liệu theo một người lớn trung bình.</p>
+      <details open>
+        <summary>Đếm nhịp thở của chính bạn</summary>
+        <ol class="how"><li>Ngồi yên một phút cho thở đều.</li><li>Bấm “Bắt đầu đếm”, mỗi lần bạn hít vào thì bấm “Một hơi”.</li><li>Sau 30 giây, máy nhân đôi để ra số lần thở mỗi phút. Thử lại sau khi nhảy tại chỗ 1 phút!</li></ol>
+        <div class="row" style="margin-top:12px"><button class="btn" id="htGo" type="button">Bắt đầu đếm (30 giây)</button><button class="btn ghost" id="htTap" type="button" disabled>Một hơi</button></div>
+        <p class="state" id="htCnt" aria-live="polite" style="color:var(--on)">Bấm bắt đầu rồi đếm từng hơi hít vào.</p>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 220" role="img" aria-label="Thử tự làm: mỗi phút bạn hít bao nhiêu không khí?" id="htLab">
+        <rect width="600" height="220" fill="#f3e4cf"/>
+        <g id="htLungs" transform="translate(150 110)">
+          <path d="M-8 -70 C-40 -78 -84 -56 -98 -8 C-110 40 -100 70 -86 80 C-60 90 -26 86 -8 76 Z" fill="#e99b9b" stroke="#b05a5a" stroke-width="3"/>
+          <path d="M8 -70 C40 -78 84 -56 98 -8 C110 40 100 70 86 80 C60 90 26 86 8 76 Z" fill="#e99b9b" stroke="#b05a5a" stroke-width="3"/>
+          <path d="M-6 -104 h12 v36 h-12z" fill="#e7b3a8"/>
+        </g>
+        <g transform="translate(300 30)">
+          <text class="capS" x="0" y="14" id="htLabA"></text>
+          <rect x="0" y="26" width="270" height="22" rx="11" fill="#e6d9c5"/><rect id="htBarVE" x="0" y="26" width="0" height="22" rx="11" fill="#7c9fb0"/>
+          <rect x="0" y="84" width="270" height="22" rx="11" fill="#e6d9c5"/><rect id="htBarVA" x="0" y="84" width="0" height="22" rx="11" fill="#4f9ad0"/>
+          <text class="capS" x="0" y="76" id="htLabB"></text>
+          <text class="capS" x="0" y="150" id="htLabC"></text>
+        </g>
+      </svg>
+      <div>
+        <div class="seg" role="group" id="htAct" style="margin-bottom:10px"><button type="button" data-a="0" aria-pressed="true">Nghỉ</button><button type="button" data-a="1" aria-pressed="false">Đi bộ</button><button type="button" data-a="2" aria-pressed="false">Chạy</button></div>
+        <label for="htF" style="font-weight:600">Số lần thở mỗi phút: <span id="htFv" class="mono"></span></label>
+        <input type="range" id="htF" min="6" max="60" step="1" value="12">
+        <label for="htV" style="font-weight:600">Mỗi hơi (mL): <span id="htVv" class="mono"></span></label>
+        <input type="range" id="htV" min="200" max="3000" step="50" value="500">
+        <div class="read">
+          <div><small>Không khí mỗi phút</small><strong id="htRe"></strong></div>
+          <div><small>Tới phế nang</small><strong id="htRa"></strong></div>
+          <div><small>Phần tới phế nang</small><strong id="htRp"></strong></div>
+          <div><small>Ôxy giữ lại (ước tính)</small><strong id="htRo"></strong></div>
+        </div>
+        <p class="state" id="htSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Đố vui</h2>
+    <p>Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Cho bố mẹ và thầy cô</h2>
+    <div class="cols">
+      <div class="box"><h3>Nói kỹ hơn</h3><p>Thông khí phút (tổng khí thở mỗi phút) bằng tần số thở nhân thể tích khí lưu thông, lúc nghỉ ở người lớn khoảng 6 L/phút (12–20 lần × khoảng 500 mL). Khoảng 150 mL mỗi hơi nằm trong “khoảng chết” giải phẫu (mũi, khí quản, phế quản) nên không tham gia trao đổi khí; vì vậy thở nhanh nông kém hiệu quả hơn thở chậm sâu. Nhịp thở chủ yếu được điều khiển bởi nồng độ CO₂ và độ pH máu, qua thụ thể hóa học trung ương ở hành não và thụ thể ngoại biên ở động mạch cảnh, động mạch chủ. Tần số thở lúc nghỉ ở trẻ khoảng 10 tuổi thường 18–30 lần/phút, chậm dần tới mức người lớn ở tuổi thiếu niên. Phần mô phỏng dùng số liệu người lớn và ước lượng ôxy hấp thu đơn giản, chỉ để minh họa.</p><h4>Nguồn đã kiểm</h4><ul class="src"><li><a href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system" rel="noopener">NHLBI (NIH): How the Lungs Work</a></li><li><a href="https://www.nhlbi.nih.gov/health/lungs/breathing-benefits" rel="noopener">NHLBI (NIH): What breathing does for the body</a></li><li><a href="https://www.lung.org/lung-health-diseases/how-lungs-work" rel="noopener">American Lung Association: How lungs work</a></li></ul></div>
+      <div class="box"><h3>Câu hỏi để hỏi con</h3><ul><li>Vì sao sau khi chạy xong, bạn vẫn thở nhanh thêm một lúc?</li><li>Nếu cây xanh làm ra ôxy, thì khí cacbonic bạn thở ra sẽ đi đâu?</li><li>Ở trên núi cao, không khí loãng hơn. Cơ thể bạn sẽ phải làm gì?</li></ul></div>
+      <div class="box"><h3>Bài liên quan</h3><div class="rel"><a href="tim-bom-mau.html"><span>Tim bơm máu đi khắp người thế nào?</span><small>đọc ngay</small></a><a href="vi-sao-phai-ngu.html"><span>Vì sao chúng ta phải ngủ?</span><small>đọc ngay</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Về trang chủ Thắc mắc</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html">Trang chủ</a><a href="../../../products.html">Sản phẩm</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Giải trí</a><a href="../index.html">Thắc mắc</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Cảnh", "ok": "Chính xác!", "steps": [["Tế bào cần ôxy", "Cơ thể bạn có hàng chục nghìn tỉ tế bào. Mỗi tế bào “đốt” đường từ thức ăn với ôxy để lấy năng lượng, giống ngọn lửa cần không khí. Chất thải là khí cacbonic và nước.", "Đây là hô hấp tế bào, diễn ra trong ty thể: glucozơ + ôxy → cacbonic + nước + năng lượng (dưới dạng ATP). Không có ôxy, tế bào não chỉ chịu được vài phút trước khi bị tổn thương.", "Bạn thở khoảng 20.000 lần mỗi ngày mà hầu như không để ý."], ["Cơ hoành làm việc", "Dưới phổi có một tấm cơ hình vòm gọi là cơ hoành. Khi nó co lại và kéo xuống, lồng ngực rộng ra, không khí ùa vào phổi. Khi nó thả lỏng, không khí bị đẩy ra.", "Cơ hoành và cơ liên sườn làm tăng thể tích lồng ngực, áp suất trong phổi giảm thấp hơn áp suất khí quyển nên không khí chảy vào. Thở ra lúc nghỉ chủ yếu là thụ động: cơ thả lỏng, phổi đàn hồi co lại.", "Phổi không có cơ để tự phồng lên. Nó giống quả bóng được kéo giãn từ bên ngoài."], ["Cây phế quản", "Không khí đi qua mũi (được làm ấm và ẩm), xuống khí quản, rẽ vào hai phế quản rồi chia nhánh mãi như rễ cây, tới hàng trăm triệu túi khí nhỏ xíu gọi là phế nang.", "Ống dẫn khí chia đôi khoảng 23 lần từ khí quản tới phế nang. Tổng diện tích bề mặt phế nang khoảng 50–75 m², cỡ một căn hộ nhỏ, gói gọn trong lồng ngực.", "Phổi phải có 3 thùy, phổi trái chỉ có 2 để chừa chỗ cho tim."], ["Đổi khí ở phế nang", "Mỗi phế nang được bọc bởi mạch máu siêu nhỏ. Ôxy đi từ không khí trong phế nang sang máu, còn khí cacbonic đi từ máu sang phế nang để bạn thở ra.", "Khí khuếch tán qua thành mỏng chưa tới 1 phần nghìn milimét, từ nơi nồng độ cao sang nơi thấp. Không khí hít vào có khoảng 21% ôxy và 0,04% CO₂; khí thở ra còn khoảng 16% ôxy và có khoảng 4% CO₂.", "Khí thở ra vẫn còn nhiều ôxy, nên thổi ngạt cấp cứu vẫn giúp được người khác."], ["Não giữ nhịp", "Bạn không cần nhớ phải thở. Một vùng ở thân não theo dõi lượng khí cacbonic trong máu. Khi bạn chạy, cơ tạo nhiều CO₂ hơn, não ra lệnh thở nhanh và sâu hơn.", "Thụ thể hóa học ở hành não và ở động mạch cảnh cảm nhận CO₂ và độ axit của máu, rồi điều chỉnh tần số và độ sâu nhịp thở. Bạn nín thở được một lúc, nhưng khi CO₂ tăng đủ cao, não buộc bạn thở lại.", "Lúc nghỉ, người lớn thở khoảng 12–20 lần mỗi phút; trẻ khoảng 10 tuổi thường nhanh hơn một chút."]], "jRest": "Nghỉ", "jWalk": "Đi bộ", "jRun": "Chạy", "jF": "Số lần thở mỗi phút", "jV": "Mỗi hơi (mL)", "jVE": "Không khí mỗi phút", "jVA": "Tới phế nang", "jO2": "Ôxy giữ lại (ước tính)", "jPct": "Phần tới phế nang", "jL": "L", "jLm": "L/phút", "jPer": "lần/phút", "jS0": "Thở đều, nhẹ: đủ ôxy cho cơ thể đang nghỉ.", "jS1": "Thở nhanh mà nông: nhiều không khí chỉ đi ra đi vào ống dẫn, ít tới phế nang. Thở chậm và sâu hiệu quả hơn.", "jS2": "Vận động: cơ cần nhiều ôxy hơn, nên não cho bạn thở nhanh và sâu hơn hẳn.", "jS3": "Rất nặng: đây là mức của người chạy hết sức trong thời gian ngắn.", "jStart": "Bắt đầu đếm (30 giây)", "jTap": "Một hơi", "jCount": "Còn {t} giây · đã đếm {n} hơi", "jRes": "Bạn thở khoảng {r} lần mỗi phút.", "jIdle": "Bấm bắt đầu rồi đếm từng hơi hít vào.", "quiz": [["Tế bào cần ôxy để làm gì?", ["Để “đốt” đường lấy năng lượng", "Để làm máu có màu đỏ", "Để làm phổi phồng lên"], 0, "Tế bào dùng ôxy đốt đường từ thức ăn lấy năng lượng, thải ra CO₂ và nước.", "Gợi ý: nghĩ tới ngọn lửa cần không khí."], ["Cái gì làm không khí đi vào phổi?", ["Phổi tự phồng lên bằng cơ của nó", "Cơ hoành co lại kéo xuống, lồng ngực rộng ra", "Mũi hút không khí vào"], 1, "Phổi không có cơ; cơ hoành và cơ liên sườn làm lồng ngực rộng ra.", "Gợi ý: tấm cơ hình vòm dưới phổi tên là gì?"], ["Ôxy đi vào máu ở đâu?", ["Ở khí quản", "Ở dạ dày", "Ở phế nang, những túi khí nhỏ cuối cây phế quản"], 2, "Phế nang có thành rất mỏng và bọc kín mạch máu nhỏ, nên khí đi qua dễ dàng.", "Gợi ý: nơi nhỏ nhất, cuối cùng của cây phế quản."], ["Não dựa vào gì để biết cần thở nhanh hơn?", ["Lượng khí cacbonic trong máu", "Đồng hồ trong não", "Màu da"], 0, "Khi CO₂ trong máu tăng, não ra lệnh thở nhanh và sâu hơn.", "Gợi ý: khi chạy, cơ thải ra nhiều khí gì?"]]};
+const L="vi";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+
+/* lab: VE = f x VT; alveolar air VA = f x (VT - 150 mL dead space); oxygen kept ~ 6% of VA
+   (0.25 L/min at rest with 12 x 500 mL). Presets: rest 12 x 500, walk 18 x 1000, run 32 x 1600. */
+const HT=[[12,500],[18,1000],[32,1600]];
+function htDraw(){
+  const f=+$("htF").value,v=+$("htV").value;
+  const ve=f*v/1000,va=Math.max(0,f*(v-150)/1000),o2=va*.06,pct=Math.max(0,(v-150)/v*100);
+  $("htFv").textContent=f+" "+T.jPer;$("htVv").textContent=v;
+  $("htRe").textContent=num(ve.toFixed(1))+" "+T.jLm;$("htRa").textContent=num(va.toFixed(1))+" "+T.jLm;
+  $("htRp").textContent=Math.round(pct)+"%";$("htRo").textContent=num(o2.toFixed(2))+" "+T.jLm;
+  $("htBarVE").setAttribute("width",(Math.min(1,ve/100)*270).toFixed(1));$("htBarVA").setAttribute("width",(Math.min(1,va/100)*270).toFixed(1));
+  $("htLabA").textContent=T.jVE+": "+num(ve.toFixed(1))+" "+T.jLm;$("htLabB").textContent=T.jVA+": "+num(va.toFixed(1))+" "+T.jLm;
+  $("htLabC").textContent="O₂ → "+num(o2.toFixed(2))+" "+T.jLm;
+  const sc2=.85+Math.min(1,v/3000)*.4;$("htLungs").setAttribute("transform",`translate(150 116) scale(${sc2.toFixed(2)})`);
+  $("htSt").textContent=pct<55?T.jS1:ve<10?T.jS0:ve<70?T.jS2:T.jS3;
+}
+let htT=0,htN=0,htEnd=0;
+function htTick(){const left=Math.max(0,Math.ceil((htEnd-performance.now())/1000));
+  if(left>0){$("htCnt").textContent=T.jCount.replace("{t}",left).replace("{n}",htN);htT=setTimeout(htTick,200)}
+  else{htT=0;$("htTap").disabled=true;$("htGo").disabled=false;$("htCnt").textContent=T.jRes.replace("{r}",htN*2)}}
+function LAB_INIT(){
+  for(const id of ["htF","htV"])$(id).addEventListener("input",()=>{for(const x of $("htAct").children)x.setAttribute("aria-pressed","false");htDraw()});
+  $("htAct").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=HT[+b.dataset.a];$("htF").value=p[0];$("htV").value=p[1];for(const x of $("htAct").children)x.setAttribute("aria-pressed",x===b);htDraw()});
+  $("htGo").onclick=()=>{htN=0;htEnd=performance.now()+30000;$("htTap").disabled=false;$("htGo").disabled=true;if(htT)clearTimeout(htT);htTick()};
+  $("htTap").onclick=()=>{htN++;$("htCnt").textContent=T.jCount.replace("{t}",Math.max(0,Math.ceil((htEnd-performance.now())/1000))).replace("{n}",htN)};
+  htDraw();
+}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();r.setAttribute("width",(bb.width+(+r.getAttribute("height")>34?32:24)).toFixed(0))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "vi-sao-chung-ta-phai-tho.html", "en": "../../en/body/why-do-we-breathe.html", "es": "../../es/cuerpo/por-que-respiramos.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>

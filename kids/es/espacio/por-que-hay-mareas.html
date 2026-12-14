@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Por qué hay mareas? | Asombro | Raymond Doan</title>
+<meta name="description" content="La Luna atrae el océano del lado cercano con más fuerza que al resto de la Tierra, y tira de la Tierra separándola del agua del lado lejano, así que el mar se abomba por los dos lados. Al girar la Tierra a través de esos abultamientos, muchos lugares tienen dos mareas altas al día.">
+<link rel="canonical" href="https://doanora.com/kids/es/espacio/por-que-hay-mareas.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/vu-tru/vi-sao-co-thuy-trieu.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/space/why-are-there-tides.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/espacio/por-que-hay-mareas.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour beach at dusk (thuy-trieu-nen.jpg); five scenes: water rises and falls, the Moon pulls the near side, two bulges, Earth turns through them, spring and neap tides. LAB top view: tide height h(phi) = M cos 2(phi-moon) + S cos 2(phi-sun), M = (384400/d)^3, S = 0.46; strength = |M + S e^(2i angle)|. Bulges exaggerated. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read{grid-template-columns:repeat(3,minmax(0,1fr))}
+.read strong{white-space:normal;line-height:1.15}
+@media(max-width:700px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lab svg{max-width:none}}
+.lab .note{color:var(--muted)}
+@keyframes ttTide{0%,100%{transform:translateY(-62px)}50%{transform:translateY(46px)}}
+.tt-sea{animation:ttTide 6s ease-in-out infinite}
+@keyframes ttB1{from{transform:translateX(0) scaleX(1)}to{transform:translateX(12px) scaleX(1.12)}}
+.tt-b1{animation:ttB1 2.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes ttB2{from{transform:scale(.78,1)}to{transform:scale(1,1)}}
+.tt-b2{animation:ttB2 2.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes ttPulse{from{opacity:.55}to{opacity:1}}
+.tt-arrows{animation:ttPulse 1.2s ease-in-out infinite alternate}
+@keyframes ttSpin{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.tt-spin{animation:ttSpin 10s linear infinite;transform-box:view-box;transform-origin:250px 250px}
+@keyframes ttFade{from{opacity:0}to{opacity:1}}
+.tt-r1{animation:ttFade .8s .3s both}.tt-r2{animation:ttFade .8s 1.6s both}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Sistemas IA · Seguridad</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="../../../index.html">Inicio</a>
+      <a href="../../../products.html">Productos</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Arcade</a>
+      <a href="../index.html" aria-current="page">Asombro</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">ES</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Asombro">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
+    <a href="../naturaleza/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Naturaleza</span></a>
+    <a href="../cuerpo/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cuerpo</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Espacio</span></a>
+    <a href="../tecnologia/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tecnología</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Asombro</a> › <a href="index.html">Espacio</a> › <span>¿Por qué hay mareas?</span></div>
+  <div class="top">
+    <div>
+      <h1>¿Por qué hay mareas?</h1>
+      <div class="meta"><span class="chip">8–16 años</span><span class="chip">6 min de lectura</span><span class="chip">Espacio</span></div>
+      <div class="lvl"><small>Nivel de lectura</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Básico 8–11</button><button type="button" data-lv="a" aria-pressed="false">Avanzado 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>La respuesta en una frase</b><span>La Luna atrae el océano del lado cercano con más fuerza que al resto de la Tierra, y tira de la Tierra separándola del agua del lado lejano, así que el mar se abomba por los dos lados. Al girar la Tierra a través de esos abultamientos, muchos lugares tienen dos mareas altas al día.</span></p>
+  </div>
+
+  <section class="stage" aria-label="¿Por qué hay mareas?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animación: el mar sube y baja, la Luna forma dos abultamientos de agua, la Tierra gira a través de ellos, mareas vivas y muertas">
+
+        <defs>
+          <path id="ttWave" d="M430.0 210.0 L432.4 210.3 L434.8 211.3 L437.2 212.8 L439.6 214.9 L442.0 217.6 L444.4 220.8 L446.8 224.5 L449.2 228.6 L451.6 233.0 L454.0 237.6 L456.4 242.5 L458.8 247.5 L461.2 252.5 L463.6 257.5 L466.0 262.4 L468.4 267.0 L470.8 271.4 L473.2 275.5 L475.6 279.2 L478.0 282.4 L480.4 285.1 L482.8 287.2 L485.2 288.7 L487.6 289.7 L490.0 290.0 L492.4 289.7 L494.8 288.7 L497.2 287.2 L499.6 285.1 L502.0 282.4 L504.4 279.2 L506.8 275.5 L509.2 271.4 L511.6 267.0 L514.0 262.4 L516.4 257.5 L518.8 252.5 L521.2 247.5 L523.6 242.5 L526.0 237.6 L528.4 233.0 L530.8 228.6 L533.2 224.5 L535.6 220.8 L538.0 217.6 L540.4 214.9 L542.8 212.8 L545.2 211.3 L547.6 210.3 L550.0 210.0 L552.4 210.3 L554.8 211.3 L557.2 212.8 L559.6 214.9 L562.0 217.6 L564.4 220.8 L566.8 224.5 L569.2 228.6 L571.6 233.0 L574.0 237.6 L576.4 242.5 L578.8 247.5 L581.2 252.5 L583.6 257.5 L586.0 262.4 L588.4 267.0 L590.8 271.4 L593.2 275.5 L595.6 279.2 L598.0 282.4 L600.4 285.1 L602.8 287.2 L605.2 288.7 L607.6 289.7 L610.0 290.0 L612.4 289.7 L614.8 288.7 L617.2 287.2 L619.6 285.1 L622.0 282.4 L624.4 279.2 L626.8 275.5 L629.2 271.4 L631.6 267.0 L634.0 262.4 L636.4 257.5 L638.8 252.5 L641.2 247.5 L643.6 242.5 L646.0 237.6 L648.4 233.0 L650.8 228.6 L653.2 224.5 L655.6 220.8 L658.0 217.6 L660.4 214.9 L662.8 212.8 L665.2 211.3 L667.6 210.3 L670.0 210.0"/>
+          <radialGradient id="ttEarth"><stop offset="0" stop-color="#5aa0c0"/><stop offset="1" stop-color="#2f6f90"/></radialGradient>
+          <g id="ttLand"><path d="M-30 -50 C-10 -60 10 -40 4 -24 C-6 -12 -26 -18 -34 -30Z M20 6 C40 0 54 20 44 36 C30 50 12 40 14 24Z M-50 10 C-40 0 -26 8 -30 22 C-34 34 -50 30 -50 10Z" fill="#7fae6a" stroke="#4d7a42" stroke-width="2"/></g>
+          <g id="ttMoon"><circle r="24" fill="#d9d4c7" stroke="#9a9384" stroke-width="2"/><circle cx="-7" cy="-6" r="5" fill="#bdb6a6"/><circle cx="8" cy="7" r="4" fill="#bdb6a6"/></g>
+          <marker id="ttArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2c46b"/></marker>
+        </defs>
+        <image href="../../assets/img/thuy-trieu-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+
+        <g class="sg g1">
+          <rect class="tt-sea" x="0" y="330" width="800" height="200" fill="#4f8fb0" opacity=".55"/>
+          <g transform="translate(470 190)">
+            <rect x="-6" y="0" width="12" height="230" fill="#8a6a4a" stroke="#5b4430" stroke-width="2"/>
+            <g stroke="#fffaf6" stroke-width="3"><line x1="-6" y1="60" x2="10" y2="60"/><line x1="-6" y1="90" x2="10" y2="90"/><line x1="-6" y1="120" x2="10" y2="120"/><line x1="-6" y1="150" x2="10" y2="150"/><line x1="-6" y1="180" x2="10" y2="180"/></g>
+          </g>
+          <text class="capS" x="490" y="256">← marea alta</text>
+          <text class="capS" x="490" y="366">← marea baja</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">La marea sube y baja</text>
+        </g>
+
+        <g class="sg g2">
+          <rect x="120" y="86" width="560" height="320" rx="20" fill="#14263a" opacity=".92"/>
+          <ellipse class="tt-b1" cx="300" cy="246" rx="78" ry="78" fill="#7fc2dc" opacity=".8"/>
+          <circle cx="300" cy="246" r="70" fill="url(#ttEarth)"/><use href="#ttLand" x="300" y="246"/>
+          <use href="#ttMoon" x="610" y="246"/>
+          <g stroke="#f2c46b" stroke-width="5" marker-end="url(#ttArr)" class="tt-arrows">
+            <line x1="380" y1="246" x2="470" y2="246"/><line x1="300" y1="246" x2="356" y2="246" stroke-width="4"/><line x1="222" y1="246" x2="256" y2="246" stroke-width="3"/>
+          </g>
+          <text class="capS" x="580" y="294" style="fill:#fffaf6;stroke:#14263a">Luna</text>
+          <text class="capS" x="262" y="350" style="fill:#fffaf6;stroke:#14263a">Tierra</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">La Luna atrae más el lado cercano</text>
+        </g>
+
+        <g class="sg g3">
+          <rect x="120" y="86" width="560" height="320" rx="20" fill="#14263a" opacity=".92"/>
+          <ellipse class="tt-b2" cx="320" cy="246" rx="96" ry="72" fill="#7fc2dc" opacity=".8"/>
+          <circle cx="320" cy="246" r="70" fill="url(#ttEarth)"/><use href="#ttLand" x="320" y="246"/>
+          <use href="#ttMoon" x="620" y="246"/>
+          <g stroke="#f2c46b" stroke-width="5" marker-end="url(#ttArr)">
+            <line x1="420" y1="246" x2="470" y2="246"/><line x1="220" y1="246" x2="170" y2="246"/>
+          </g>
+          <text class="capS" x="400" y="210" style="fill:#fffaf6;stroke:#14263a">atracción más fuerte</text>
+          <text class="capS" x="140" y="210" style="fill:#fffaf6;stroke:#14263a">atracción más débil</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Dos abultamientos, en lados opuestos</text>
+        </g>
+
+        <g class="sg g4">
+          <rect x="120" y="86" width="560" height="320" rx="20" fill="#14263a" opacity=".92"/>
+          <ellipse cx="250" cy="250" rx="84" ry="64" fill="#7fc2dc" opacity=".8"/>
+          <g class="tt-spin"><circle cx="250" cy="250" r="58" fill="url(#ttEarth)"/><use href="#ttLand" x="250" y="250"/><circle cx="314" cy="250" r="8" fill="#f2c46b" stroke="#fffaf6" stroke-width="2"/></g>
+          <path d="M374 222 l22 28 -22 28" fill="none" stroke="#d9d4c7" stroke-width="3"/>
+          <text class="capS" x="352" y="300" style="fill:#d9d4c7;stroke:#14263a">Luna →</text>
+          <line x1="430" y1="250" x2="670" y2="250" stroke="#fffaf6" stroke-opacity=".3" stroke-width="2"/>
+          <use href="#ttWave" fill="none" stroke="#7fc2dc" stroke-width="4"/>
+          <circle r="8" fill="#f2c46b" stroke="#fffaf6" stroke-width="2" data-p="ttWave" data-d="10"/>
+          <text class="capS" x="430" y="186" style="fill:#fffaf6;stroke:#14263a">nivel del agua donde estás</text>
+          <text class="capS" x="520" y="320" style="fill:#fffaf6;stroke:#14263a">↔ ≈ 24 h 50 min</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">La Tierra gira a través de ellos</text>
+        </g>
+
+        <g class="sg g5">
+          <rect x="120" y="86" width="560" height="330" rx="20" fill="#14263a" opacity=".92"/>
+          <circle cx="120" cy="250" r="70" fill="#f2c46b"/><text class="capS" x="132" y="410" style="fill:#f2c46b;stroke:#14263a">Sol</text>
+          <g class="tt-r1">
+            <ellipse cx="320" cy="170" rx="52" ry="34" fill="#7fc2dc" opacity=".85"/>
+            <circle cx="320" cy="170" r="30" fill="url(#ttEarth)"/>
+            <g transform="translate(400 170) scale(.6)"><use href="#ttMoon"/></g>
+            <text class="capS" x="440" y="176" style="fill:#fffaf6;stroke:#14263a">Alineados: marea viva</text>
+          </g>
+          <g class="tt-r2">
+            <ellipse cx="320" cy="340" rx="36" ry="40" fill="#7fc2dc" opacity=".85"/>
+            <circle cx="320" cy="340" r="30" fill="url(#ttEarth)"/>
+            <g transform="translate(320 278) scale(.6)"><use href="#ttMoon"/></g>
+            <text class="capS" x="380" y="346" style="fill:#fffaf6;stroke:#14263a">En ángulo recto: marea muerta</text>
+          </g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">El Sol también ayuda</text>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Repetir</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>¿Sabías que…?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Escena"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Atrás</button><button class="btn" id="next" type="button">Siguiente</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Pruébalo: coloca la Luna y mira cómo se abomba el mar</h2>
+      <p>Es una vista desde encima del polo norte, con la luz del Sol llegando por la izquierda. Arrastra la Luna por su órbita y cambia su distancia. La capa azul muestra los abultamientos (exagerados).</p>
+      <details>
+        <summary>Obsérvalo tú mismo en la playa</summary>
+        <ol class="how"><li>Busca la tabla de mareas de una playa cercana.</li><li>Marca con una piedra hasta dónde llega el agua en marea alta y en marea baja.</li><li>Compara con el calendario lunar: ¿la diferencia es mayor la semana de luna llena o luna nueva?</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Pruébalo: coloca la Luna y mira cómo se abomba el mar" id="ttLab">
+        <rect width="600" height="360" fill="#14263a"/>
+        <g id="ttRays" stroke="#f2c46b" stroke-opacity=".35" stroke-width="2"></g>
+        <text class="capS" x="14" y="28" style="fill:#f2c46b;stroke:#14263a">Sol →</text>
+        <circle id="ttOrbit" cx="300" cy="180" r="140" fill="none" stroke="#fffaf6" stroke-opacity=".25" stroke-dasharray="4 6"/>
+        <path id="ttOcean" fill="#7fc2dc" opacity=".85"/>
+        <circle cx="300" cy="180" r="56" fill="#2f6f90"/>
+        <g transform="translate(300 180)"><use href="#ttLand" transform="scale(.85)"/></g>
+        <circle cx="244" cy="180" r="56" fill="none"/>
+        <path d="M300 124 A56 56 0 0 1 300 236" fill="#000" opacity=".28"/>
+        <g id="ttM" style="cursor:grab"><circle r="26" fill="transparent"/><circle r="18" fill="#3a3a3a"/><path id="ttMlit" fill="#e9e4d6"/></g>
+      </svg>
+      <div>
+        <label for="ttA" style="font-weight:600">Posición de la Luna: <span id="ttAv" class="mono"></span></label>
+        <input type="range" id="ttA" min="0" max="360" step="1" value="0">
+        <label for="ttD" style="font-weight:600">Distancia de la Luna: <span id="ttDv" class="mono"></span></label>
+        <input type="range" id="ttD" min="356500" max="406700" step="100" value="384400">
+        <div class="read">
+          <div><small>Fase lunar</small><strong id="ttRp"></strong></div>
+          <div><small>Tipo de marea</small><strong id="ttRk"></strong></div>
+          <div><small>Fuerza de la marea</small><strong id="ttRs"></strong></div>
+        </div>
+        <p class="note" style="margin:0 0 8px">Fuerza de la marea = comparada con la Luna sola a su distancia media</p>
+        <p class="state" id="ttSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Prueba rápida</h2>
+    <p>Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Para madres, padres y docentes</h2>
+    <div class="cols">
+      <div class="box"><h3>Un poco más a fondo</h3><p>Las mareas se deben a la fuerza de marea: la diferencia entre la atracción gravitatoria en puntos de la Tierra y en su centro, proporcional a la masa dividida por el cubo de la distancia. Por eso el Sol, aunque es mucho más masivo, produce mareas de solo un 46% de las de la Luna. El modelo de “dos abultamientos” explica el principio; el océano real se comporta como grandes cuencas bloqueadas por continentes, así que la amplitud y el número de mareas altas al día varían muchísimo según el lugar (el suroeste de Australia suele tener menos de 1 m; el noroeste, más de 8 m). Las mareas vivas suelen llegar uno o dos días después de la luna nueva o llena. El simulador usa fuerzas relativas M = (384.400/d)³ y S = 0,46, solo como ilustración.</p><h4>Fuentes consultadas</h4><ul class="src"><li><a href="https://science.nasa.gov/moon/tides" rel="noopener">NASA Science: Tides</a></li><li><a href="https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html" rel="noopener">NOAA: Tides and variations (spring and neap tides)</a></li><li><a href="https://media.bom.gov.au/social/blog/1677/explainer-tidal-rangethe-difference-between-high-and-low-tide-around-australia/" rel="noopener">Bureau of Meteorology: Tidal range around Australia</a></li></ul></div>
+      <div class="box"><h3>Preguntas para conversar</h3><ul><li>¿Por qué la marea alta llega unos 50 minutos más tarde cada día?</li><li>Si la Luna estuviera el doble de cerca, ¿cómo cambiarían las mareas?</li><li>¿Por qué quienes pescan o navegan necesitan conocer las mareas?</li></ul></div>
+      <div class="box"><h3>Relacionados</h3><div class="rel"><a href="por-que-cambia-la-luna.html"><span>¿Por qué cambia de forma la Luna?</span><small>leer ahora</small></a><a href="../naturaleza/por-que-el-mar-es-salado.html"><span>¿Por qué el mar es salado?</span><small>leer ahora</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Volver al inicio de Asombro</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Pie de página"><a href="../../../index.html">Inicio</a><a href="../../../products.html">Productos</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Arcade</a><a href="../index.html">Asombro</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Escena", "ok": "¡Correcto!", "steps": [["El mar “respira” cada día", "Si pasaras todo el día en una playa, verías el agua subir poco a poco y luego retirarse. En muchos lugares la marea alta llega cada 12 horas y 25 minutos, así que cada día llega unos 50 minutos más tarde.", "Las mareas son la subida y bajada del nivel del mar causadas por las fuerzas de marea de la Luna y el Sol. El ciclo principal (semidiurno) dura 12 h 25 min, la mitad de un día lunar de 24 h 50 min.", "La bahía de Fundy, en Canadá, tiene mareas de hasta unos 16 m, como un edificio de 5 pisos."], ["La Luna atrae el agua", "La Luna atrae todo lo que hay en la Tierra, pero cuanto más cerca está algo, con más fuerza lo atrae. El océano del lado que mira a la Luna es atraído más que el resto de la Tierra, así que el agua se acumula allí en un abultamiento.", "La gravedad disminuye con el cuadrado de la distancia. Lo que produce las mareas es la diferencia de atracción entre un lado y otro de la Tierra (la fuerza de marea), que disminuye con el cubo de la distancia: el doble de lejos es 8 veces más débil.", "La Luna está en promedio a unos 384.400 km de la Tierra."], ["El segundo abultamiento", "Curiosamente, el agua del lado opuesto de la Tierra también se abomba. Es porque la Luna atrae a la Tierra con más fuerza que al agua más lejana, así que la Tierra se aleja un poco de esa agua y la deja abombada detrás.", "Comparada con el centro de la Tierra, el agua cercana es atraída hacia la Luna y el agua lejana es atraída menos que el centro, así que se desplaza hacia afuera. El océano queda un poco estirado, con dos abultamientos en lados opuestos.", "Los dibujos están muy exagerados. En mar abierto, los abultamientos miden solo como medio metro."], ["La Tierra gira a través de ellos", "Los dos abultamientos se quedan alineados con la Luna mientras la Tierra gira una vez al día por debajo. Cuando tu playa pasa por un abultamiento, hay marea alta; entre uno y otro, marea baja.", "Como la Luna avanza en su órbita en el mismo sentido en que gira la Tierra, un punto tarda unas 24 h 50 min en volver a quedar bajo la Luna. La forma de las costas y del fondo marino hace que cada lugar sea distinto: unos tienen dos mareas altas al día y otros solo una.", "En Perth (Australia), la marea suele cambiar menos de 1 m y muchos días solo hay una marea alta."], ["El Sol ayuda", "El Sol también produce mareas, algo menos de la mitad de fuertes que las de la Luna. En luna nueva y luna llena, el Sol, la Tierra y la Luna se alinean: mareas vivas. En cuarto creciente y menguante forman un ángulo recto: mareas muertas.", "El Sol tiene unas 27 millones de veces la masa de la Luna, pero está unas 390 veces más lejos, así que su fuerza de marea es solo un 46% de la de la Luna. Cada mes lunar hay dos periodos de mareas vivas y dos de mareas muertas.", "En la región de Kimberley, al norte de Australia Occidental, las mareas vivas pueden subir y bajar más de 11 m."]], "jAng": "Posición de la Luna", "jDist": "Distancia de la Luna", "jKm": "km", "jStr": "Fuerza de la marea", "jPh": "Fase lunar", "jKind": "Tipo de marea", "jNew": "Luna nueva", "jWax1": "Luna creciente", "jFQ": "Cuarto creciente", "jWax2": "Gibosa creciente", "jFull": "Luna llena", "jWan1": "Gibosa menguante", "jLQ": "Cuarto menguante", "jWan2": "Luna menguante", "jSpring": "Marea viva", "jNeap": "Marea muerta", "jMid": "Intermedia", "jKing": "Marea viva extraordinaria", "jSun": "Sol", "jNote": "comparada con la Luna sola a su distancia media", "jS0": "El Sol y la Luna tiran en la misma línea: los abultamientos más grandes, mareas altas muy altas y bajas muy bajas.", "jS1": "El Sol tira en ángulo recto con la Luna y la compensa en parte: poca diferencia entre marea alta y baja.", "jS2": "Un punto intermedio: mareas medianas.", "jS3": " La Luna está cerca (perigeo), así que las mareas son bastante más fuertes.", "jS4": " La Luna está lejos (apogeo), así que las mareas son más débiles.", "quiz": [["¿Qué causa la mayor parte de la marea?", ["El viento fuerte", "La gravedad de la Luna", "Los peces nadando"], 1, "La atracción de la Luna, más la del Sol, que aporta algo menos de la mitad.", "Pista: ¿cuál es el objeto grande más cercano en el cielo?"], ["¿Por qué hay un abultamiento en el lado opuesto a la Luna?", ["Porque el Sol lo atrae", "Porque la Tierra es atraída más que el agua más lejana, que se “queda atrás”", "Porque allí hay mucho viento"], 1, "El agua lejana es atraída menos que el centro de la Tierra, así que se desplaza hacia afuera.", "Pista: compara la atracción sobre el centro de la Tierra y sobre el agua lejana."], ["¿Cuándo hay mareas vivas?", ["En luna nueva o luna llena", "En cuarto creciente o menguante", "Solo en primavera"], 0, "El Sol, la Tierra y la Luna están alineados, así que sus fuerzas de marea se suman.", "Pista: ¿cuándo están alineados los tres?"], ["En muchos lugares, ¿cuánto tiempo pasa entre dos mareas altas?", ["1 hora", "Unas 12 horas y 25 minutos", "Una semana"], 1, "Con dos abultamientos, hay marea alta cada medio día lunar (24 h 50 min).", "Pista: la Tierra pasa por dos abultamientos en un día más o menos."]]};
+const L="es";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+
+/* lab: Sun to the left. Moon angle a: 0 = new moon (towards the Sun, left), 180 = full moon (right).
+   Tide height at direction phi: M cos 2(phi - moon) + S cos 2(phi - sun); M = (384400/d)^3, S = 0.46.
+   Strength (range relative to Moon alone at mean distance) = |M + S e^(2ia)|. */
+const TT={cx:300,cy:180,R:56,orb:140};
+let ttRay="";for(let y=40;y<=340;y+=30)ttRay+=`<line x1="10" y1="${y}" x2="150" y2="${y}"/>`;
+function ttDraw(){
+  const a=+$("ttA").value,d=+$("ttD").value,rad=a*Math.PI/180;
+  const M=(384400/d)**3,S=.46;
+  const pm=Math.PI+rad;/* screen angle of the Moon: a=0 puts it left, towards the Sun */
+  const mx=TT.cx+TT.orb*Math.cos(pm)*(d/384400)**.6,my=TT.cy-TT.orb*Math.sin(pm)*(d/384400)**.6;
+  $("ttM").setAttribute("transform",`translate(${mx.toFixed(1)} ${my.toFixed(1)})`);
+  /* lit half faces the Sun (left) */
+  $("ttMlit").setAttribute("d","M0 -18 A18 18 0 0 0 0 18 Z");
+  let p="";for(let i=0;i<=120;i++){const ph=i/120*2*Math.PI;const h=M*Math.cos(2*(ph-pm))+S*Math.cos(2*(ph-Math.PI));const r=TT.R+6+11*h;p+=(i?"L":"M")+(TT.cx+r*Math.cos(ph)).toFixed(1)+" "+(TT.cy-r*Math.sin(ph)).toFixed(1)}
+  $("ttOcean").setAttribute("d",p+"Z");
+  const re=M+S*Math.cos(2*rad),im=S*Math.sin(2*rad),A=Math.hypot(re,im);
+  const ph=Math.round(((a%360)+360)%360/45)%8;
+  $("ttRp").textContent=[T.jNew,T.jWax1,T.jFQ,T.jWax2,T.jFull,T.jWan1,T.jLQ,T.jWan2][ph];
+  const c2=Math.cos(2*rad);
+  const kind=c2>.7?(M>1.15?T.jKing:T.jSpring):c2<-.7?T.jNeap:T.jMid;
+  $("ttRk").textContent=kind;$("ttRs").textContent=Math.round(A*100)+"%";
+  $("ttAv").textContent=a+"°";$("ttDv").textContent=String(d).replace(/\B(?=(\d{3})+(?!\d))/g,L==="en"?",":".")+" "+T.jKm;
+  let st=c2>.7?T.jS0:c2<-.7?T.jS1:T.jS2;if(M>1.15)st+=T.jS3;else if(M<.9)st+=T.jS4;
+  $("ttSt").textContent=st;
+}
+function LAB_INIT(){
+  $("ttRays").innerHTML=ttRay;
+  for(const id of ["ttA","ttD"])$(id).addEventListener("input",ttDraw);
+  let drag=false;const svg=$("ttLab");
+  const mv=e=>{if(!drag)return;const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*600-TT.cx,y=(e.clientY-r.top)/r.height*360-TT.cy;let ang=Math.atan2(-y,x)-Math.PI;let deg=Math.round(ang*180/Math.PI);deg=((deg%360)+360)%360;$("ttA").value=deg;ttDraw();e.preventDefault()};
+  $("ttM").addEventListener("pointerdown",e=>{drag=true;svg.setPointerCapture(e.pointerId);e.preventDefault()});
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",()=>{drag=false});
+  ttDraw();
+}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();r.setAttribute("width",(bb.width+(+r.getAttribute("height")>34?32:24)).toFixed(0))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "../../vi/vu-tru/vi-sao-co-thuy-trieu.html", "en": "../../en/space/why-are-there-tides.html", "es": "por-que-hay-mareas.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>

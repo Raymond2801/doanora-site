@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn hình cảm ứng biết bạn chạm ở đâu? | Thắc mắc | Raymond Doan</title>
+<meta name="description" content="Dưới mặt kính có một lưới dây dẫn trong suốt mang điện. Ngón tay bạn dẫn điện nên “lấy bớt” một chút điện trường ở chỗ chạm; con chip đo khắp lưới hàng trăm lần mỗi giây và tính ra chỗ thay đổi nhiều nhất.">
+<link rel="canonical" href="https://doanora.com/kids/vi/cong-nghe/man-hinh-cam-ung-hoat-dong-the-nao.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/cong-nghe/man-hinh-cam-ung-hoat-dong-the-nao.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/tech/how-does-a-touchscreen-work.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/tecnologia/como-funciona-una-pantalla-tactil.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour desk seen from above (cam-ung-nen.jpg); five scenes: hidden grid, a capacitor at each crossing, a finger steals field, the chip scans and finds the centre, gloves and pens. LAB 8 x 5 mutual-capacitance grid, signal at each node = strength x exp(-d^2 / 2 sigma^2); touch = local maximum above threshold; position = weighted centre of the 3 x 3 around it. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.lab svg{max-width:none}.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@keyframes cuIn{from{opacity:0}to{opacity:.75}}
+.cu-rows{animation:cuIn 1s .4s both}.cu-cols{animation:cuIn 1s 1.4s both}
+@keyframes cuDash{to{stroke-dashoffset:-22}}
+.cu-field{animation:cuDash .8s linear infinite}
+@keyframes cuDown{0%{transform:translate(70px,-150px);opacity:0}20%{opacity:1}60%,100%{transform:translate(0,0);opacity:1}}
+.cu-finger{animation:cuDown 2.4s ease-out both}
+@keyframes cuHit{0%,55%{opacity:0;transform:scale(.3)}75%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+.cu-hit circle{animation:cuHit 2.4s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes cuScan{from{transform:translateY(0)}to{transform:translateY(324px)}}
+.cu-scan{animation:cuScan 1.2s linear infinite}
+@keyframes cuCross{0%,40%{opacity:0;transform:scale(2)}60%,100%{opacity:1;transform:scale(1)}}
+.cu-cross{animation:cuCross 2.4s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes cuPop{from{opacity:0}to{opacity:1}}
+.cu-i{animation:cuPop .6s both}
+.cu-i:nth-of-type(2){animation-delay:.6s}.cu-i:nth-of-type(3){animation-delay:1.2s}.cu-i:nth-of-type(4){animation-delay:1.8s}.cu-i:nth-of-type(5){animation-delay:2.4s}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Hệ thống AI · Bảo mật</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html">Trang chủ</a>
+      <a href="../../../products.html">Sản phẩm</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Giải trí</a>
+      <a href="../index.html" aria-current="page">Thắc mắc</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Ngôn ngữ: Tiếng Việt"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">VI</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Trang chủ</span></a>
+    <a href="../thien-nhien/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Thiên nhiên</span></a>
+    <a href="../co-the/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cơ thể</span></a>
+    <a href="../vu-tru/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Vũ trụ</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Công nghệ</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Thắc mắc</a> › <a href="index.html">Công nghệ</a> › <span>Màn hình cảm ứng biết bạn chạm ở đâu?</span></div>
+  <div class="top">
+    <div>
+      <h1>Màn hình cảm ứng biết bạn chạm ở đâu?</h1>
+      <div class="meta"><span class="chip">8–16 tuổi</span><span class="chip">6 phút đọc</span><span class="chip">Công nghệ</span></div>
+      <div class="lvl"><small>Mức đọc</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Cơ bản 8–11</button><button type="button" data-lv="a" aria-pressed="false">Nâng cao 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>Trả lời một câu</b><span>Dưới mặt kính có một lưới dây dẫn trong suốt mang điện. Ngón tay bạn dẫn điện nên “lấy bớt” một chút điện trường ở chỗ chạm; con chip đo khắp lưới hàng trăm lần mỗi giây và tính ra chỗ thay đổi nhiều nhất.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Màn hình cảm ứng biết bạn chạm ở đâu?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình động: lưới dây trong suốt dưới mặt kính điện thoại, điện trường ở chỗ giao nhau, ngón tay chạm, chip quét và tìm vị trí">
+
+        <defs>
+          <clipPath id="cuScr"><rect x="296" y="50" width="208" height="360" rx="14"/></clipPath>
+          <g id="cuPhone"><rect x="282" y="34" width="236" height="392" rx="30" fill="#2b2b30"/><rect x="296" y="50" width="208" height="360" rx="14" fill="#cfe7ee"/><rect x="380" y="40" width="40" height="5" rx="2.5" fill="#55555c"/></g>
+          <g id="cuFinger"><path d="M0 0 C-14 0 -22 12 -22 26 L-22 140 L22 140 L22 26 C22 12 14 0 0 0Z" fill="#f0c4a4" stroke="#b07a5a" stroke-width="2"/><path d="M-12 8 C-6 2 6 2 12 8 L10 30 C4 34 -4 34 -10 30Z" fill="#f7ddd0" stroke="#c99a80" stroke-width="1.5"/></g>
+        </defs>
+        <image href="../../assets/img/cam-ung-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+
+        <g class="sg g1">
+          <use href="#cuPhone"/>
+          <g clip-path="url(#cuScr)">
+            <g class="cu-rows" stroke="#28616c" stroke-width="3" opacity=".75"><line x1="300" y1="80" x2="500" y2="80"/><line x1="300" y1="116" x2="500" y2="116"/><line x1="300" y1="152" x2="500" y2="152"/><line x1="300" y1="188" x2="500" y2="188"/><line x1="300" y1="224" x2="500" y2="224"/><line x1="300" y1="260" x2="500" y2="260"/><line x1="300" y1="296" x2="500" y2="296"/><line x1="300" y1="332" x2="500" y2="332"/><line x1="300" y1="368" x2="500" y2="368"/></g>
+            <g class="cu-cols" stroke="#c06c47" stroke-width="3" opacity=".75"><line x1="316" y1="56" x2="316" y2="404"/><line x1="350" y1="56" x2="350" y2="404"/><line x1="384" y1="56" x2="384" y2="404"/><line x1="418" y1="56" x2="418" y2="404"/><line x1="452" y1="56" x2="452" y2="404"/><line x1="486" y1="56" x2="486" y2="404"/></g>
+          </g>
+          <line x1="490" y1="116" x2="522" y2="116" stroke="#28616c" stroke-width="2"/><text class="capS" x="528" y="121" style="fill:#28616c">hàng</text>
+          <line x1="490" y1="171" x2="522" y2="171" stroke="#b7410e" stroke-width="2"/><text class="capS" x="528" y="176" style="fill:#b7410e">cột</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/>
+          <text class="cap" x="134" y="51">Dưới mặt kính là một lưới dây trong suốt</text>
+        </g>
+
+        <g class="sg g2">
+          <use href="#cuPhone"/>
+          <g clip-path="url(#cuScr)" opacity=".35"><g stroke="#28616c" stroke-width="3"><line x1="300" y1="80" x2="500" y2="80"/><line x1="300" y1="116" x2="500" y2="116"/><line x1="300" y1="152" x2="500" y2="152"/><line x1="300" y1="188" x2="500" y2="188"/><line x1="300" y1="224" x2="500" y2="224"/><line x1="300" y1="260" x2="500" y2="260"/><line x1="300" y1="296" x2="500" y2="296"/><line x1="300" y1="332" x2="500" y2="332"/><line x1="300" y1="368" x2="500" y2="368"/></g><g stroke="#c06c47" stroke-width="3"><line x1="316" y1="56" x2="316" y2="404"/><line x1="350" y1="56" x2="350" y2="404"/><line x1="384" y1="56" x2="384" y2="404"/><line x1="418" y1="56" x2="418" y2="404"/><line x1="452" y1="56" x2="452" y2="404"/><line x1="486" y1="56" x2="486" y2="404"/></g></g>
+          <circle cx="418" cy="224" r="16" fill="none" stroke="#b7410e" stroke-width="3"/>
+          <line x1="432" y1="232" x2="530" y2="260" stroke="#b7410e" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="600" cy="270" r="90" fill="#fffaf6" stroke="#b7410e" stroke-width="3"/>
+          <line x1="520" y1="300" x2="680" y2="300" stroke="#28616c" stroke-width="10" stroke-linecap="round"/>
+          <line x1="600" y1="186" x2="600" y2="250" stroke="#c06c47" stroke-width="10" stroke-linecap="round"/>
+          <g class="cu-field" fill="none" stroke="#4f9ad0" stroke-width="2.5" stroke-dasharray="5 6">
+            <path d="M560 294 C560 260 580 250 594 250"/><path d="M640 294 C640 260 620 250 606 250"/><path d="M540 294 C536 236 570 222 594 226"/><path d="M660 294 C664 236 630 222 606 226"/>
+          </g>
+          <text class="capS" x="548" y="340">điện trường</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/>
+          <text class="cap" x="134" y="51">Mỗi chỗ giao nhau là một tụ điện nhỏ</text>
+        </g>
+
+        <g class="sg g3">
+          <use href="#cuPhone"/>
+          <g clip-path="url(#cuScr)"><g stroke="#28616c" stroke-width="3" opacity=".45"><line x1="300" y1="80" x2="500" y2="80"/><line x1="300" y1="116" x2="500" y2="116"/><line x1="300" y1="152" x2="500" y2="152"/><line x1="300" y1="188" x2="500" y2="188"/><line x1="300" y1="224" x2="500" y2="224"/><line x1="300" y1="260" x2="500" y2="260"/><line x1="300" y1="296" x2="500" y2="296"/><line x1="300" y1="332" x2="500" y2="332"/><line x1="300" y1="368" x2="500" y2="368"/></g><g stroke="#c06c47" stroke-width="3" opacity=".45"><line x1="316" y1="56" x2="316" y2="404"/><line x1="350" y1="56" x2="350" y2="404"/><line x1="384" y1="56" x2="384" y2="404"/><line x1="418" y1="56" x2="418" y2="404"/><line x1="452" y1="56" x2="452" y2="404"/><line x1="486" y1="56" x2="486" y2="404"/></g>
+            <g class="cu-hit" fill="#b7410e"><circle cx="418" cy="224" r="11"/><circle cx="384" cy="224" r="6"/><circle cx="452" cy="224" r="6"/><circle cx="418" cy="188" r="6"/><circle cx="418" cy="260" r="6"/><circle cx="384" cy="188" r="3.5"/><circle cx="452" cy="188" r="3.5"/><circle cx="384" cy="260" r="3.5"/><circle cx="452" cy="260" r="3.5"/></g>
+          </g>
+          <g class="cu-finger"><use href="#cuFinger" x="418" y="214"/></g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/>
+          <text class="cap" x="134" y="51">Ngón tay lấy bớt điện trường</text>
+        </g>
+
+        <g class="sg g4">
+          <use href="#cuPhone"/>
+          <g clip-path="url(#cuScr)"><g stroke="#28616c" stroke-width="3" opacity=".35"><line x1="300" y1="80" x2="500" y2="80"/><line x1="300" y1="116" x2="500" y2="116"/><line x1="300" y1="152" x2="500" y2="152"/><line x1="300" y1="188" x2="500" y2="188"/><line x1="300" y1="224" x2="500" y2="224"/><line x1="300" y1="260" x2="500" y2="260"/><line x1="300" y1="296" x2="500" y2="296"/><line x1="300" y1="332" x2="500" y2="332"/><line x1="300" y1="368" x2="500" y2="368"/></g><g stroke="#c06c47" stroke-width="3" opacity=".35"><line x1="316" y1="56" x2="316" y2="404"/><line x1="350" y1="56" x2="350" y2="404"/><line x1="384" y1="56" x2="384" y2="404"/><line x1="418" y1="56" x2="418" y2="404"/><line x1="452" y1="56" x2="452" y2="404"/><line x1="486" y1="56" x2="486" y2="404"/></g>
+            <rect class="cu-scan" x="296" y="70" width="208" height="20" fill="#f2c46b" opacity=".55"/>
+            <g fill="#b7410e"><circle cx="384" cy="152" r="3.5"/><circle cx="418" cy="152" r="7"/><circle cx="452" cy="152" r="5"/><circle cx="384" cy="188" r="6"/><circle cx="418" cy="188" r="12"/><circle cx="452" cy="188" r="9"/><circle cx="384" cy="224" r="3.5"/><circle cx="418" cy="224" r="7"/><circle cx="452" cy="224" r="5"/></g>
+            <g class="cu-cross" stroke="#241208" stroke-width="3"><line x1="414" y1="182" x2="446" y2="182"/><line x1="430" y1="166" x2="430" y2="198"/><circle cx="430" cy="182" r="10" fill="none"/></g>
+          </g>
+          <text class="capS" x="520" y="186">← vị trí tính được</text>
+          <text class="capS" x="520" y="90" style="fill:#8a6a1a">← quét</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/>
+          <text class="cap" x="134" y="51">Chip quét cả lưới, tìm tâm</text>
+        </g>
+
+        <g class="sg g5">
+          <rect x="116" y="96" width="568" height="290" rx="20" fill="#fffaf6" opacity=".94"/>
+          <g class="cu-i" transform="translate(170 150)"><use href="#cuFinger" transform="scale(.55)"/><text class="cap" x="0" y="120" text-anchor="middle" style="fill:#2e7d4f">✓</text><text class="capS" x="0" y="150" text-anchor="middle">ngón tay</text></g>
+          <g class="cu-i" transform="translate(280 150)"><path d="M-24 0 h48 v90 h-48z" fill="#c9a6d8" stroke="#7a5a8a" stroke-width="2"/><path d="M-24 10 h48 M-24 22 h48 M-24 34 h48 M-24 46 h48" stroke="#a786b8" stroke-width="3"/><text class="cap" x="0" y="120" text-anchor="middle" style="fill:#b7410e">✗</text><text class="capS" x="0" y="150" text-anchor="middle">găng len</text></g>
+          <g class="cu-i" transform="translate(400 150)"><path d="M-8 0 h16 v80 l-8 14 l-8 -14z" fill="#5f9bd1" stroke="#2f5f8a" stroke-width="2"/><text class="cap" x="0" y="120" text-anchor="middle" style="fill:#b7410e">✗</text><text class="capS" x="0" y="150" text-anchor="middle">bút nhựa</text></g>
+          <g class="cu-i" transform="translate(510 150)"><path d="M-8 0 h16 v76 l-8 18 l-8 -18z" fill="#9aa0a6" stroke="#55595e" stroke-width="2"/><circle cx="0" cy="92" r="6" fill="#241208"/><text class="cap" x="0" y="120" text-anchor="middle" style="fill:#2e7d4f">✓</text><text class="capS" x="0" y="150" text-anchor="middle">bút cảm ứng</text></g>
+          <g class="cu-i" transform="translate(620 150)"><path d="M0 20 C14 44 22 56 22 68 a22 22 0 0 1 -44 0 C-22 56 -14 44 0 20Z" fill="#7fc2dc" stroke="#2f6f90" stroke-width="2"/><text class="cap" x="0" y="120" text-anchor="middle" style="fill:#c9a227">?</text><text class="capS" x="0" y="150" text-anchor="middle">giọt nước</text></g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/>
+          <text class="cap" x="134" y="51">Vì sao găng tay không chạm được?</text>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Phát lại</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>Bạn có biết?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Cảnh"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Lùi</button><button class="btn" id="next" type="button">Tiếp</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Thử tự làm: làm con chip của màn hình</h2>
+      <p>Kéo ngón tay trên màn hình mô phỏng. Mỗi chấm là một giao điểm: chấm càng to, tín hiệu thay đổi càng nhiều. Dấu chữ thập là chỗ chip tính ra. Đổi vật chạm hoặc thêm ngón thứ hai để xem điều gì xảy ra.</p>
+      <details>
+        <summary>Thử ngay trên điện thoại (hỏi người lớn trước)</summary>
+        <ol class="how"><li>Chạm màn hình bằng móng tay, bằng một cây bút chì, rồi bằng đầu ngón tay. Cái nào chạy?</li><li>Đeo găng tay len rồi thử lại. Sau đó thử một miếng giấy nhôm gấp nhỏ, tay vẫn cầm vào nó.</li><li>Nhỏ vài giọt nước lên màn hình (lau khô ngay): màn hình có nhận nhầm không?</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Thử tự làm: làm con chip của màn hình" id="cuLab" style="touch-action:none">
+        <rect width="600" height="360" rx="18" fill="#2b2b30"/>
+        <rect x="20" y="20" width="560" height="320" rx="10" fill="#cfe7ee"/>
+        <g id="cuGrid"></g>
+        <g id="cuDots" fill="#b7410e"></g>
+        <g id="cuCross" stroke="#241208" stroke-width="3" fill="none"></g>
+        <g id="cuF2" opacity=".85" style="cursor:grab"></g>
+        <g id="cuF1" style="cursor:grab"></g>
+      </svg>
+      <div>
+        <label for="cuObj" style="font-weight:600">Vật chạm</label>
+        <select id="cuObj" style="width:100%;min-height:44px;margin:6px 0 10px;font:inherit;font-size:17px;border-radius:12px;padding:0 10px">
+          <option value="finger">Ngón tay</option><option value="glove">Găng len dày</option><option value="stylus">Bút cảm ứng</option><option value="pen">Bút nhựa</option><option value="water">Giọt nước</option>
+        </select>
+        <label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600"><input type="checkbox" id="cuTwo" style="width:22px;height:22px"> Thêm ngón thứ hai</label>
+        <div class="read">
+          <div><small>Tín hiệu mạnh nhất</small><strong id="cuRm"></strong></div>
+          <div><small>Số điểm chạm</small><strong id="cuRt"></strong></div>
+          <div><small>Sai lệch</small><strong id="cuRe"></strong></div>
+        </div>
+        <p class="state" id="cuSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Đố vui</h2>
+    <p>Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Cho bố mẹ và thầy cô</h2>
+    <div class="cols">
+      <div class="box"><h3>Nói kỹ hơn</h3><p>Hầu hết điện thoại và máy tính bảng dùng cảm ứng điện dung kiểu chiếu (PCAP), đo điện dung tương hỗ tại từng giao điểm giữa điện cực hàng và cột. Ngón tay (một vật dẫn nối với cơ thể) làm giảm điện dung tương hỗ ở các nút gần đó; bộ điều khiển quét toàn bộ ma trận, trừ đi nền, tìm cực đại cục bộ và nội suy vị trí, nhờ đó nhận được nhiều điểm chạm và chính xác hơn khoảng cách điện cực. Vật cách điện (găng thường, bút nhựa) gần như không gây thay đổi. Màn hình điện trở cũ cần lực ấn để hai lớp dẫn chạm nhau. Mô phỏng dùng mô hình tín hiệu dạng chuông Gauss đơn giản, khoảng cách điện cực 4,5 mm, chỉ để minh họa.</p><h4>Nguồn đã kiểm</h4><ul class="src"><li><a href="https://engineering.mit.edu/ask-an-engineer/how-do-touch-sensitive-screens-work" rel="noopener">MIT School of Engineering: How do touch-sensitive screens work?</a></li><li><a href="https://www.explainthatstuff.com/touchscreens.html" rel="noopener">Explain that Stuff: Touchscreens</a></li></ul></div>
+      <div class="box"><h3>Câu hỏi để hỏi con</h3><ul><li>Vì sao màn hình không nhận khi bạn chạm bằng móng tay?</li><li>Làm sao để một cây bút chì có thể dùng trên màn hình cảm ứng?</li><li>Màn hình ATM ngày xưa phải ấn mạnh. Nó khác màn hình điện thoại thế nào?</li></ul></div>
+      <div class="box"><h3>Bài liên quan</h3><div class="rel"><a href="internet-dua-tin-nhan-di-the-nao.html"><span>Internet đưa tin nhắn đi thế nào?</span><small>đọc ngay</small></a><a href="../thien-nhien/sam-set-tu-dau-ra.html"><span>Sấm sét từ đâu ra?</span><small>đọc ngay</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Về trang chủ Thắc mắc</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html">Trang chủ</a><a href="../../../products.html">Sản phẩm</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Giải trí</a><a href="../index.html">Thắc mắc</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Cảnh", "ok": "Chính xác!", "steps": [["Lưới dây giấu dưới kính", "Màn hình điện thoại có nhiều lớp. Ngay dưới mặt kính là các đường dây dẫn mỏng, trong suốt nên bạn không thấy: một lớp chạy ngang (hàng), một lớp chạy dọc (cột).", "Đây là màn hình cảm ứng điện dung kiểu chiếu (projected capacitive). Điện cực làm từ vật liệu dẫn điện trong suốt, thường là ôxít thiếc indi (ITO), xếp thành hàng và cột cách nhau khoảng 4–5 mm.", "Màn hình cảm ứng điện dung đã có từ thập niên 1960, trước cả máy tính cá nhân."], ["Tụ điện ở mỗi giao điểm", "Chip gửi tín hiệu điện vào từng hàng. Ở mỗi chỗ hàng bắc qua cột, một chút điện trường “nhảy” sang cột, tạo thành một tụ điện tí hon. Chip đo được nó mạnh bao nhiêu.", "Mỗi giao điểm là một tụ điện tương hỗ (mutual capacitance) giữa điện cực phát (hàng) và điện cực nhận (cột). Chip cấp tín hiệu xoay chiều vào hàng và đo dòng cảm ứng ở cột, nên biết điện dung của từng giao điểm.", "Một màn hình điện thoại có cỡ vài trăm tới hơn một nghìn giao điểm như vậy."], ["Ngón tay chen vào", "Cơ thể bạn chứa nhiều nước muối nên dẫn điện. Khi ngón tay chạm gần, nó hút một phần điện trường đáng lẽ đi sang cột. Các giao điểm gần ngón tay đo được tín hiệu yếu đi.", "Ngón tay nối với cơ thể như một vật dẫn lớn, làm lệch đường sức điện trường khỏi điện cực nhận. Điện dung tương hỗ ở các nút gần đó giảm một lượng rất nhỏ, chưa tới 1 picofara, nhưng chip đủ nhạy để đo.", "Bạn không cần ấn mạnh. Chỉ cần ngón tay ở thật gần, kính vẫn ngăn giữa."], ["Quét và tính tâm", "Chip đo lần lượt mọi giao điểm, nhiều chục tới vài trăm lần mỗi giây. Chỗ tín hiệu yếu đi nhiều nhất là chỗ bạn chạm. Nó còn so các nút xung quanh để tìm đúng tâm, chính xác hơn cả khoảng cách giữa hai dây.", "Chip lập “bản đồ nhiệt” các thay đổi, tìm cực đại cục bộ rồi tính trọng tâm có trọng số của vài nút quanh đó (nội suy). Vì mỗi giao điểm đo riêng, màn hình nhận được nhiều ngón tay cùng lúc (đa điểm).", "Hai ngón tay đặt quá sát nhau có thể bị máy nhận nhầm thành một."], ["Găng tay, bút và nước", "Găng len dày và bút nhựa không dẫn điện nên không lấy được điện trường: màn hình không biết. Bút cảm ứng có đầu dẫn điện, còn găng “cảm ứng” có sợi dẫn điện ở đầu ngón. Giọt nước cũng dẫn điện nên đôi khi làm máy nhầm.", "Vật cách điện gần như không làm thay đổi điện dung tương hỗ. Nước làm thay đổi điện dung trên một vùng rộng; phần mềm lọc các mẫu không giống ngón tay để tránh chạm nhầm. Màn hình cảm ứng kiểu điện trở đời cũ thì khác: nó cần lực ấn để hai lớp chạm nhau.", "Một chiếc xúc xích cũng làm màn hình cảm ứng hoạt động, vì nó chứa nước muối giống ngón tay!"]], "jObj": "Vật chạm", "jFinger": "Ngón tay", "jGlove": "Găng len dày", "jStylus": "Bút cảm ứng", "jPen": "Bút nhựa", "jWater": "Giọt nước", "jTwo": "Thêm ngón thứ hai", "jMax": "Tín hiệu mạnh nhất", "jTouch": "Số điểm chạm", "jErr": "Sai lệch", "jMm": "mm", "jNone": "không có", "jS0": "Chip thấy một vùng tín hiệu giảm rõ và tính ra tâm, sai lệch chưa tới 1 mm dù dây cách nhau 4,5 mm.", "jS1": "Tín hiệu quá yếu, dưới ngưỡng: màn hình không biết bạn đang chạm.", "jS2": "Hai ngón cách xa: chip thấy hai đỉnh riêng nên nhận hai điểm chạm.", "jS3": "Hai ngón quá sát: hai vùng nhập làm một, chip tưởng là một ngón ở giữa.", "jS4": "Giọt nước làm tín hiệu thay đổi trên vùng rộng nhưng yếu. Chip thật dùng thêm phần mềm để bỏ qua kiểu này.", "quiz": [["Vì sao ngón tay làm màn hình điện dung phản ứng?", ["Vì ngón tay ấm", "Vì cơ thể dẫn điện nên lấy bớt điện trường", "Vì ngón tay ấn mạnh"], 1, "Cơ thể chứa nước muối, dẫn điện, làm điện trường ở giao điểm gần đó yếu đi.", "Gợi ý: cơ thể bạn có dẫn điện không?"], ["Chip tìm chỗ bạn chạm bằng cách nào?", ["Đo mọi giao điểm của lưới và tìm chỗ thay đổi nhiều nhất", "Dùng camera nhìn ngón tay", "Nghe tiếng chạm"], 0, "Nó quét cả lưới nhiều lần mỗi giây, tìm đỉnh rồi tính tâm.", "Gợi ý: nhớ lại bản đồ các chấm to nhỏ."], ["Vì sao găng len dày thường không dùng được?", ["Vì len cách điện", "Vì găng quá nặng", "Vì màn hình không thích màu len"], 0, "Vật cách điện không lấy được điện trường. Găng cảm ứng có sợi dẫn điện ở đầu ngón.", "Gợi ý: len có dẫn điện không?"], ["Màn hình nhận được nhiều ngón cùng lúc vì sao?", ["Vì có nhiều chip", "Vì mỗi giao điểm được đo riêng, nên thấy nhiều đỉnh", "Vì ngón tay to"], 1, "Mỗi ngón tạo một đỉnh riêng trên bản đồ, trừ khi hai ngón quá sát.", "Gợi ý: thử bật “thêm ngón thứ hai” trong phần thử tự làm."]]};
+const L="vi";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+
+/* lab: 8 columns x 5 rows, pitch 4.5 mm (70 px). Signal at a node = A exp(-d^2 / 2 s^2).
+   Touch = node that is a local maximum (4 neighbours) and above 0.25; position = weighted
+   centre of the 3 x 3 nodes around it. Objects: finger A 1 s .55; glove .1; stylus .7 s .4; pen 0; water .3 s 1.1 (pitches). */
+const CU={x0:55,y0:40,p:70,nx:8,ny:5,mm:4.5};
+const OBJ={finger:[1,.55],glove:[.1,.55],stylus:[.7,.4],pen:[0,.5],water:[.3,1.1]};
+let cuF=[{x:265,y:150},{x:420,y:250}],cuDrag=-1;
+const fingerSvg=(x,y,o)=>o==="water"?`<path transform="translate(${x} ${y})" d="M0 -26 C12 -8 20 4 20 14 a20 20 0 0 1 -40 0 C-20 4 -12 -8 0 -26Z" fill="#7fc2dc" stroke="#2f6f90" stroke-width="2" opacity=".85"/>`:
+  o==="pen"||o==="stylus"?`<g transform="translate(${x} ${y})"><path d="M-7 -90 h14 v80 l-7 10 l-7 -10z" fill="${o==="pen"?"#5f9bd1":"#9aa0a6"}" stroke="#241208" stroke-width="2"/><circle r="5" fill="${o==="pen"?"#5f9bd1":"#241208"}"/></g>`:
+  `<g transform="translate(${x} ${y})"><path d="M0 -12 C-16 -12 -24 0 -24 14 L-24 120 L24 120 L24 14 C24 0 16 -12 0 -12Z" fill="${o==="glove"?"#c9a6d8":"#f0c4a4"}" stroke="${o==="glove"?"#7a5a8a":"#b07a5a"}" stroke-width="2" opacity=".9" transform="translate(0 0)"/><circle r="5" fill="#241208" opacity=".4"/></g>`;
+function cuDraw(){
+  const o=$("cuObj").value,[A,sg]=OBJ[o],two=$("cuTwo").checked;
+  const fs=two?cuF:[cuF[0]];
+  const S=[];let mx=0;
+  for(let j=0;j<CU.ny;j++){S[j]=[];for(let i=0;i<CU.nx;i++){const nx=CU.x0+i*CU.p,ny=CU.y0+j*CU.p;let v=0;for(const f of fs){const d2=((f.x-nx)**2+(f.y-ny)**2)/(CU.p*CU.p);v+=A*Math.exp(-d2/(2*sg*sg))}S[j][i]=v;mx=Math.max(mx,v)}}
+  let dots="";for(let j=0;j<CU.ny;j++)for(let i=0;i<CU.nx;i++){const v=S[j][i];dots+=`<circle cx="${CU.x0+i*CU.p}" cy="${CU.y0+j*CU.p}" r="${(2+Math.min(1,v)*22).toFixed(1)}" opacity="${(.25+Math.min(1,v)*.7).toFixed(2)}"/>`}
+  $("cuDots").innerHTML=dots;
+  const hits=[];const g=(i,j)=>i<0||j<0||i>=CU.nx||j>=CU.ny?-1:S[j][i];
+  for(let j=0;j<CU.ny;j++)for(let i=0;i<CU.nx;i++){const v=S[j][i];if(v<.25)continue;if(v>=g(i-1,j)&&v>g(i+1,j)&&v>=g(i,j-1)&&v>g(i,j+1)){let sw=0,sx=0,sy=0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const w=g(i+a,j+b);if(w>0){sw+=w;sx+=w*(CU.x0+(i+a)*CU.p);sy+=w*(CU.y0+(j+b)*CU.p)}}hits.push({x:sx/sw,y:sy/sw})}}
+  $("cuCross").innerHTML=hits.map(h=>`<line x1="${(h.x-16).toFixed(1)}" y1="${h.y.toFixed(1)}" x2="${(h.x+16).toFixed(1)}" y2="${h.y.toFixed(1)}"/><line x1="${h.x.toFixed(1)}" y1="${(h.y-16).toFixed(1)}" x2="${h.x.toFixed(1)}" y2="${(h.y+16).toFixed(1)}"/><circle cx="${h.x.toFixed(1)}" cy="${h.y.toFixed(1)}" r="10"/>`).join("");
+  $("cuF1").innerHTML=fingerSvg(cuF[0].x,cuF[0].y,o);$("cuF2").innerHTML=two?fingerSvg(cuF[1].x,cuF[1].y,o):"";
+  $("cuRm").textContent=Math.round(mx*100)+"%";$("cuRt").textContent=hits.length||T.jNone;
+  let err="–";if(hits.length===1&&!two){const e=Math.hypot(hits[0].x-cuF[0].x,hits[0].y-cuF[0].y)/CU.p*CU.mm;err=num(e.toFixed(1))+" "+T.jMm}
+  $("cuRe").textContent=err;
+  let st;if(!hits.length)st=T.jS1;else if(o==="water")st=T.jS4;else if(two)st=hits.length>=2?T.jS2:T.jS3;else st=T.jS0;
+  $("cuSt").textContent=st;
+}
+function LAB_INIT(){
+  let gr="";for(let j=0;j<CU.ny;j++)gr+=`<line x1="20" y1="${CU.y0+j*CU.p}" x2="580" y2="${CU.y0+j*CU.p}" stroke="#28616c" stroke-width="3" opacity=".45"/>`;
+  for(let i=0;i<CU.nx;i++)gr+=`<line x1="${CU.x0+i*CU.p}" y1="20" x2="${CU.x0+i*CU.p}" y2="340" stroke="#c06c47" stroke-width="3" opacity=".45"/>`;
+  $("cuGrid").innerHTML=gr;
+  const svg=$("cuLab");
+  const pt=e=>{const r=svg.getBoundingClientRect();return {x:Math.max(24,Math.min(576,(e.clientX-r.left)/r.width*600)),y:Math.max(24,Math.min(336,(e.clientY-r.top)/r.height*360))}};
+  svg.addEventListener("pointerdown",e=>{const p=pt(e);const two=$("cuTwo").checked;const d0=Math.hypot(p.x-cuF[0].x,p.y-cuF[0].y),d1=two?Math.hypot(p.x-cuF[1].x,p.y-cuF[1].y):1e9;cuDrag=d1<d0?1:0;cuF[cuDrag]=p;svg.setPointerCapture(e.pointerId);cuDraw()});
+  svg.addEventListener("pointermove",e=>{if(cuDrag<0)return;cuF[cuDrag]=pt(e);cuDraw()});
+  svg.addEventListener("pointerup",()=>{cuDrag=-1});
+  $("cuObj").addEventListener("change",cuDraw);$("cuTwo").addEventListener("change",cuDraw);
+  cuDraw();
+}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();r.setAttribute("width",(bb.width+(+r.getAttribute("height")>34?32:24)).toFixed(0))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "man-hinh-cam-ung-hoat-dong-the-nao.html", "en": "../../en/tech/how-does-a-touchscreen-work.html", "es": "../../es/tecnologia/como-funciona-una-pantalla-tactil.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>
