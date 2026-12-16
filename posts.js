@@ -37,6 +37,113 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "news",
+    slug: "news-2026-12-16",
+    title: "AI & ICT security news: week ending 16 Dec 2026",
+    date: "2026-12-16",
+    tag: "Weekly digest",
+    summary: "Fake IT support on Microsoft Teams, a phishing kit that survives a password reset, and Australia Post customer data offered for sale.",
+    body: [
+      "Three stories to act on this week. Australia's cyber agency is warning about fake IT support on Microsoft Teams, a phishing kit can keep its grip on a Microsoft 365 account after a password change, and stolen Australia Post customer data is being offered for sale.",
+      { "h": "Fake IT support on Teams: data gone in under 10 minutes" },
+      {
+        "fig": "img/news-2026-12-16-1-fake-it-support.svg", "size": [760, 300],
+        "alt": "A caller wearing a headset, a computer screen with a pointer and a folder"
+      },
+      "On 10 December the Australian Signals Directorate's cyber security centre (ACSC) issued a critical alert that the last digest here did not cover. Attackers pose as IT support, usually in Microsoft Teams chats or calls, and talk a staff member into installing a legitimate remote access tool. The ACSC says some incidents went from first contact to data theft in under 10 minutes. No Microsoft vulnerability is involved. The attack works by deceiving people, and the ACSC warns that AI is making the approach more convincing. In one example it saw, a voice call showed signs of being AI-generated or AI-assisted.",
+      "Set one rule today: nobody installs software, gives remote access or runs a command because of a message or call they did not ask for. Give staff a known number or channel to check with. Then ask whoever manages your Microsoft 365 to restrict remote access tools to approved staff and devices, and to review who outside the business can contact your team in Teams.",
+      { "h": "Microsoft 365: a phishing kit that survives a password reset" },
+      {
+        "fig": "img/news-2026-12-16-2-kept-authenticator.svg", "size": [760, 300],
+        "alt": "A sign-in window, an open padlock and a phone holding a key"
+      },
+      "On 14 December the security company Huntress described Hostile Harbor, a phishing kit it has tied to successful sign-ins on hundreds of Microsoft 365 accounts at organisations in its partner network. The emails look like invoices, signature requests, shared files or staff handbook updates, and Huntress says many appear to come from contacts whose mailboxes were already taken over. A fake sign-in page passes your password to Microsoft, and when you approve the second step (a push prompt, a text message or an app code), the kit keeps the signed-in session.",
+      "The kit then quickly adds its own authenticator to the account, usually named NO_DEVICE, so changing the password alone does not remove the attacker. If an account is caught, ask your IT provider to sign out all sessions, remove any sign-in method you do not recognise, reset the password, and check inbox rules and mail forwarding. For protection, Huntress recommends phishing-resistant sign-in such as passkeys or security keys.",
+      { "h": "Australia Post: stolen customer data offered for sale" },
+      {
+        "fig": "img/news-2026-12-16-3-data-for-sale.svg", "size": [760, 300],
+        "alt": "A parcel, a list of customer records and a price tag"
+      },
+      "Australia Post disclosed on 8 December that an intruder had accessed data on about 5 million customers. On 14 December the ABC reported that the data was being advertised for sale on a dark web forum. Australia Post says it is investigating, and as of that day it had not confirmed that the listing is genuine. The company says customer names, addresses and email addresses were exposed, and that banking and card details, tax file numbers and identity documents were not accessed.",
+      "Some of your staff and customers may be on that list, and a scam message with the right name and address is easier to believe. Treat unexpected parcel, fee or refund messages with suspicion, and open the Australia Post app or website yourself instead of tapping a link. If your business identifies callers by name and address alone, add a second check.",
+      { "h": "What this means for my products" },
+      "The SME Security Incident Response Runbook includes first-step actions for phishing, a compromised account and a suspected data leak, plus an incident log. The SME Security Awareness Poster Pack has 12 plain-English posters, including phishing, multi-factor authentication and reporting a problem. If you want to see where your sign-in protection stands, the SME Essential Eight Quick-Start Kit has a self-assessment workbook, and multi-factor authentication is one of the eight protections it checks."
+    ],
+    sources: [
+      { "title": "iTWire: ASD's ACSC warns fake help desks on Teams are stealing data in under 10 minutes", "url": "https://itwire.com/business-it-news/security/hello-it-have-you-tried-giving-us-remote-access-asds-acsc-warns-fake-help-desks-on-teams-are-stealing-data-in-under-10-minutes" },
+      { "title": "Cyber Daily: Aussie cyber agency issues critical alert warning about fake IT support calls", "url": "https://www.cyberdaily.au/security/14567-act-now-aussie-cyber-agency-issues-critical-alert-warning-of-fake-it-support-calls" },
+      { "title": "Huntress: Hostile Harbor phishing kit, scripted account takeover", "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit" },
+      { "title": "Cyber Security News: Hostile Harbor phishing kit takes over Microsoft 365 accounts", "url": "https://cybersecuritynews.com/hostile-harbor-phishing-kit" },
+      { "title": "ABC News: Australia Post hack exposes data of 5 million Australians", "url": "https://www.abc.net.au/news/2026-12-08/australia-post-hack-exposes-data-of-5-million-australians/107477284" },
+      { "title": "ABC News: Australia Post data advertised for sale on dark web", "url": "https://www.abc.net.au/news/2026-12-14/australia-post-data-for-sale-on-dark-web/107490980" },
+      { "title": "Australian Cyber Security Magazine: Australia Post acknowledges reports of stolen records advertised on dark web", "url": "https://australiancybersecuritymagazine.com.au/australia-post-acknowledges-reports-of-stolen-records-advertised-on-dark-web/" }
+    ],
+    tr: {
+      vi: {
+        title: "Tin AI và an ninh ICT: tuần kết thúc ngày 16/12/2026",
+        tag: "Bản tin tuần",
+        summary: "Giả mạo bộ phận IT trên Microsoft Teams, một bộ công cụ lừa đảo vẫn bám được tài khoản sau khi đổi mật khẩu, và dữ liệu khách hàng Australia Post bị rao bán.",
+        body: [
+          "Ba tin cần hành động trong tuần này. Cơ quan an ninh mạng của Úc đang cảnh báo về trò giả làm nhân viên IT trên Microsoft Teams, một bộ công cụ lừa đảo có thể vẫn giữ được tài khoản Microsoft 365 sau khi bạn đổi mật khẩu, và dữ liệu khách hàng bị đánh cắp của Australia Post đang được rao bán.",
+          { "h": "Giả làm IT trên Teams: mất dữ liệu trong chưa đầy 10 phút" },
+          {
+            "fig": "img/news-2026-12-16-1-fake-it-support.svg", "size": [760, 300],
+            "alt": "Một người gọi đeo tai nghe, một màn hình máy tính có con trỏ và một thư mục"
+          },
+          "Ngày 10 tháng 12, trung tâm an ninh mạng (ACSC) thuộc Australian Signals Directorate phát cảnh báo mức nghiêm trọng mà bản tin trước ở đây chưa đề cập. Kẻ tấn công đóng vai nhân viên hỗ trợ IT, thường qua tin nhắn hoặc cuộc gọi trên Microsoft Teams, rồi thuyết phục nhân viên cài một công cụ điều khiển từ xa hợp pháp. ACSC cho biết có những vụ đi từ lần liên hệ đầu tiên đến lúc dữ liệu bị lấy trong chưa đầy 10 phút. Không có lỗ hổng nào của Microsoft ở đây. Cách tấn công này dựa vào việc đánh lừa con người, và ACSC cảnh báo AI đang khiến nó thuyết phục hơn. Trong một ví dụ họ ghi nhận, cuộc gọi thoại có dấu hiệu được AI tạo ra hoặc hỗ trợ.",
+          "Hãy đặt ra một quy tắc ngay hôm nay: không ai cài phần mềm, cấp quyền truy cập từ xa hay chạy lệnh vì một tin nhắn hoặc cuộc gọi mà mình không yêu cầu. Cho nhân viên một số điện thoại hoặc kênh quen thuộc để kiểm tra lại. Sau đó nhờ người quản lý Microsoft 365 giới hạn công cụ điều khiển từ xa cho đúng những nhân viên và thiết bị được phép, và xem lại ai bên ngoài doanh nghiệp có thể liên hệ đội ngũ của bạn qua Teams.",
+          { "h": "Microsoft 365: bộ công cụ lừa đảo vẫn sống sót sau khi đổi mật khẩu" },
+          {
+            "fig": "img/news-2026-12-16-2-kept-authenticator.svg", "size": [760, 300],
+            "alt": "Một cửa sổ đăng nhập, một ổ khóa mở và một điện thoại chứa chiếc chìa khóa"
+          },
+          "Ngày 14 tháng 12, công ty bảo mật Huntress mô tả Hostile Harbor, một bộ công cụ lừa đảo mà họ gắn với các lần đăng nhập thành công vào hàng trăm tài khoản Microsoft 365 tại các tổ chức trong mạng lưới đối tác của họ. Email trông giống hóa đơn, yêu cầu ký, tệp được chia sẻ hoặc bản cập nhật sổ tay nhân viên, và Huntress cho biết nhiều email có vẻ đến từ những người quen đã bị chiếm hộp thư. Một trang đăng nhập giả chuyển mật khẩu của bạn tới Microsoft, và khi bạn phê duyệt bước thứ hai (thông báo đẩy, tin nhắn SMS hoặc mã từ ứng dụng), bộ công cụ giữ luôn phiên đã đăng nhập.",
+          "Sau đó nó nhanh chóng thêm ứng dụng xác thực của riêng mình vào tài khoản, thường mang tên NO_DEVICE, nên chỉ đổi mật khẩu thì không đuổi được kẻ tấn công. Nếu một tài khoản bị dính, hãy nhờ bên IT đăng xuất mọi phiên, xóa bất kỳ phương thức đăng nhập nào bạn không nhận ra, đặt lại mật khẩu, và kiểm tra quy tắc hộp thư cùng việc chuyển tiếp email. Để phòng ngừa, Huntress khuyên dùng cách đăng nhập chống được lừa đảo như passkey hoặc khóa bảo mật.",
+          { "h": "Australia Post: dữ liệu khách hàng bị đánh cắp đang được rao bán" },
+          {
+            "fig": "img/news-2026-12-16-3-data-for-sale.svg", "size": [760, 300],
+            "alt": "Một bưu kiện, một danh sách hồ sơ khách hàng và một nhãn giá"
+          },
+          "Ngày 8 tháng 12, Australia Post công bố rằng một kẻ đột nhập đã truy cập dữ liệu của khoảng 5 triệu khách hàng. Ngày 14 tháng 12, ABC đưa tin dữ liệu này đang được rao bán trên một diễn đàn dark web. Australia Post cho biết đang điều tra, và tính đến hôm đó chưa xác nhận tin rao là thật. Công ty nói tên, địa chỉ và địa chỉ email của khách hàng đã bị lộ, còn thông tin ngân hàng và thẻ, mã số thuế (TFN) và giấy tờ tùy thân không bị truy cập.",
+          "Một số nhân viên và khách hàng của bạn có thể nằm trong danh sách đó, và một tin lừa đảo nêu đúng tên và địa chỉ sẽ dễ tin hơn. Hãy nghi ngờ các tin nhắn bất ngờ về bưu kiện, phí hay hoàn tiền, và tự mở ứng dụng hoặc website của Australia Post thay vì bấm vào link. Nếu doanh nghiệp bạn chỉ xác nhận người gọi bằng tên và địa chỉ, hãy thêm một bước kiểm tra nữa.",
+          { "h": "Điều này liên quan gì đến sản phẩm của tôi" },
+          "SME Security Incident Response Runbook có các bước xử lý đầu tiên cho lừa đảo qua email (phishing), tài khoản bị chiếm và nghi ngờ lộ dữ liệu, kèm sổ ghi sự cố. SME Security Awareness Poster Pack có 12 poster tiếng Anh dễ hiểu, gồm phishing, xác thực đa yếu tố và báo cáo sự cố. Nếu bạn muốn biết việc bảo vệ đăng nhập của mình đang ở đâu, SME Essential Eight Quick-Start Kit có bảng tự đánh giá, và xác thực đa yếu tố là một trong tám biện pháp được kiểm tra."
+        ]
+      },
+      es: {
+        title: "Noticias de IA y seguridad TIC: semana que termina el 16 dic 2026",
+        tag: "Resumen semanal",
+        summary: "Falso soporte informático en Microsoft Teams, un kit de phishing que sobrevive a un cambio de contraseña y datos de clientes de Australia Post a la venta.",
+        body: [
+          "Tres noticias para actuar esta semana. La agencia australiana de ciberseguridad advierte sobre falso soporte informático en Microsoft Teams, un kit de phishing puede seguir aferrado a una cuenta de Microsoft 365 después de cambiar la contraseña y se están ofreciendo a la venta datos robados de clientes de Australia Post.",
+          { "h": "Falso soporte en Teams: datos robados en menos de 10 minutos" },
+          {
+            "fig": "img/news-2026-12-16-1-fake-it-support.svg", "size": [760, 300],
+            "alt": "Una persona que llama con auriculares, una pantalla con un puntero y una carpeta"
+          },
+          "El 10 de diciembre, el centro de ciberseguridad (ACSC) de la Australian Signals Directorate emitió una alerta crítica que el último resumen de este sitio no incluyó. Los atacantes se hacen pasar por soporte informático, normalmente en chats o llamadas de Microsoft Teams, y convencen a un empleado para que instale una herramienta legítima de acceso remoto. El ACSC dice que algunos incidentes pasaron del primer contacto al robo de datos en menos de 10 minutos. No interviene ninguna vulnerabilidad de Microsoft. El ataque funciona engañando a las personas, y el ACSC avisa de que la IA lo está haciendo más convincente. En un ejemplo que vio, una llamada de voz mostraba indicios de haber sido generada o asistida por IA.",
+          "Fija hoy una regla: nadie instala software, da acceso remoto ni ejecuta un comando por un mensaje o una llamada que no haya pedido. Da a tu equipo un número o un canal conocido para comprobarlo. Después pide a quien administre tu Microsoft 365 que limite las herramientas de acceso remoto al personal y los equipos autorizados, y que revise quién de fuera del negocio puede contactar a tu equipo en Teams.",
+          { "h": "Microsoft 365: un kit de phishing que sobrevive al cambio de contraseña" },
+          {
+            "fig": "img/news-2026-12-16-2-kept-authenticator.svg", "size": [760, 300],
+            "alt": "Una ventana de inicio de sesión, un candado abierto y un teléfono con una llave"
+          },
+          "El 14 de diciembre, la empresa de seguridad Huntress describió Hostile Harbor, un kit de phishing que ha vinculado con inicios de sesión logrados en cientos de cuentas de Microsoft 365 en organizaciones de su red de socios. Los correos parecen facturas, solicitudes de firma, archivos compartidos o actualizaciones del manual del personal, y Huntress señala que muchos parecen venir de contactos cuyos buzones ya habían sido tomados. Una página de inicio de sesión falsa pasa tu contraseña a Microsoft y, cuando apruebas el segundo paso (una notificación, un SMS o un código de una app), el kit se queda con la sesión iniciada.",
+          "Después, el kit añade rápidamente su propio autenticador a la cuenta, normalmente con el nombre NO_DEVICE, así que cambiar solo la contraseña no expulsa al atacante. Si una cuenta cae, pide a tu proveedor de TI que cierre todas las sesiones, elimine cualquier método de inicio de sesión que no reconozcas, restablezca la contraseña y revise las reglas del buzón y el reenvío de correo. Para protegerte, Huntress recomienda un inicio de sesión resistente al phishing, como passkeys o llaves de seguridad.",
+          { "h": "Australia Post: datos robados de clientes a la venta" },
+          {
+            "fig": "img/news-2026-12-16-3-data-for-sale.svg", "size": [760, 300],
+            "alt": "Un paquete, una lista de registros de clientes y una etiqueta de precio"
+          },
+          "Australia Post informó el 8 de diciembre de que un intruso había accedido a datos de unos 5 millones de clientes. El 14 de diciembre, ABC informó de que los datos se anunciaban a la venta en un foro de la dark web. Australia Post dice que lo está investigando y, a esa fecha, no había confirmado que el anuncio fuera auténtico. La empresa afirma que quedaron expuestos nombres, direcciones y correos electrónicos de clientes, y que no se accedió a datos bancarios ni de tarjetas, números de identificación fiscal ni documentos de identidad.",
+          "Parte de tu personal y de tus clientes puede estar en esa lista, y un mensaje fraudulento con el nombre y la dirección correctos es más fácil de creer. Desconfía de mensajes inesperados sobre paquetes, cargos o reembolsos, y abre tú mismo la app o el sitio web de Australia Post en lugar de tocar un enlace. Si tu negocio identifica a quien llama solo por nombre y dirección, añade una segunda comprobación.",
+          { "h": "Qué significa esto para mis productos" },
+          "El SME Security Incident Response Runbook incluye las primeras acciones ante phishing, una cuenta comprometida y una posible filtración de datos, además de un registro de incidentes. El SME Security Awareness Poster Pack tiene 12 carteles en inglés sencillo, incluidos phishing, autenticación multifactor y cómo avisar de un problema. Si quieres saber cómo está la protección de tus inicios de sesión, el SME Essential Eight Quick-Start Kit trae una hoja de autoevaluación, y la autenticación multifactor es una de las ocho medidas que revisa."
+        ]
+      }
+    }
+  },
+  {
     type: "blog",
     slug: "your-details-leaked-why-it-matters",
     title: "Your details leaked. Why that matters, and what to do tonight",
