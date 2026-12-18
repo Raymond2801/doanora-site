@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cómo ven nuestros ojos? | Asombro | Raymond Doan</title>
+<meta name="description" content="La luz que rebota en las cosas atraviesa la córnea, la pupila y el cristalino, que la enfocan en una imagen diminuta y al revés sobre la retina. Allí unas células convierten la luz en señales eléctricas que viajan al cerebro, y el cerebro construye la imagen que ves.">
+<link rel="canonical" href="https://doanora.com/kids/es/cuerpo/como-ven-nuestros-ojos.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/co-the/mat-nhin-thay-the-nao.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/body/how-do-our-eyes-see.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/cuerpo/como-ven-nuestros-ojos.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour park with tree and kite (mat-nen.jpg); five scenes: light enters the eye, pupil adapts, cornea and lens focus an upside-down image, rods and cones, brain. LAB reduced eye: 60 D relaxed, image space n 1.336 (22.3 mm); accommodation amplitude 18.5 - 0.3 x age (Hofstetter mean, min 0.5 D); myopia 2 D; glasses -2 D; in focus if needed accommodation is within reach (0.25 D). */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(20px,2.2vw,26px)}
+@media(max-width:520px){.lab svg{max-width:none}}
+@keyframes eyPup{0%,35%{transform:scale(.38)}50%,85%{transform:scale(1)}100%{transform:scale(.38)}}
+.ey-pupil{animation:eyPup 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes eyDark{0%,35%{opacity:0}50%,85%{opacity:.55}100%{opacity:0}}
+.ey-dark{animation:eyDark 6s ease-in-out infinite}
+@keyframes eySun{0%,35%{opacity:1}50%,85%{opacity:.1}100%{opacity:1}}
+.ey-sun{animation:eySun 6s ease-in-out infinite}
+@keyframes eyRay{from{stroke-dashoffset:520}to{stroke-dashoffset:0}}
+.ey-ray path{stroke-dasharray:520;animation:eyRay 2.2s ease-out both}
+.ey-ray path:nth-child(2){animation-delay:.3s}.ey-ray path:nth-child(3){animation-delay:.6s}
+@keyframes eyIn{from{opacity:0}to{opacity:1}}
+.ey-img{animation:eyIn .8s 2.2s both}
+.ey-up{animation:eyIn .8s 1.6s both}
+@keyframes eyCx{from{opacity:.3}to{opacity:.9}}
+.ey-cortex{animation:eyCx 1s ease-in-out infinite alternate}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Sistemas IA · Seguridad</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="../../../index.html">Inicio</a>
+      <a href="../../../products.html">Productos</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Arcade</a>
+      <a href="../index.html" aria-current="page">Asombro</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">ES</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Asombro">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
+    <a href="../naturaleza/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Naturaleza</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cuerpo</span></a>
+    <a href="../espacio/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Espacio</span></a>
+    <a href="../tecnologia/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tecnología</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Asombro</a> › <a href="index.html">Cuerpo</a> › <span>¿Cómo ven nuestros ojos?</span></div>
+  <div class="top">
+    <div>
+      <h1>¿Cómo ven nuestros ojos?</h1>
+      <div class="meta"><span class="chip">8–16 años</span><span class="chip">6 min de lectura</span><span class="chip">Cuerpo</span></div>
+      <div class="lvl"><small>Nivel de lectura</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Básico 8–11</button><button type="button" data-lv="a" aria-pressed="false">Avanzado 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>La respuesta en una frase</b><span>La luz que rebota en las cosas atraviesa la córnea, la pupila y el cristalino, que la enfocan en una imagen diminuta y al revés sobre la retina. Allí unas células convierten la luz en señales eléctricas que viajan al cerebro, y el cerebro construye la imagen que ves.</span></p>
+  </div>
+
+  <section class="stage" aria-label="¿Cómo ven nuestros ojos?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animación: la luz de un árbol entra en el ojo, la pupila cambia de tamaño, la córnea y el cristalino forman una imagen invertida, bastones y conos, señales al cerebro">
+
+        <defs>
+          <g id="eyX">
+            <circle r="80" fill="#fffaf6" stroke="#c06c47" stroke-width="3"/>
+            <path d="M40 -69 A80 80 0 0 1 40 69" fill="none" stroke="#e46b7a" stroke-width="7"/>
+            <rect x="76" y="-9" width="56" height="18" rx="6" fill="#f2c46b" stroke="#c08a2a" stroke-width="2"/>
+            <path d="M-66 -46 Q-104 0 -66 46" fill="#cfe9f0" fill-opacity=".7" stroke="#5aa0c0" stroke-width="4"/>
+            <g stroke="#8a5a2a" stroke-width="7" stroke-linecap="round"><line x1="-64" y1="-44" x2="-64" y2="-16"/><line x1="-64" y1="16" x2="-64" y2="44"/></g>
+            <ellipse cx="-50" rx="11" ry="30" fill="#e8f4f6" stroke="#5aa0c0" stroke-width="3"/>
+          </g>
+          <g id="eyTree"><rect x="-5" y="-30" width="10" height="30" fill="#7a5230"/><circle cy="-48" r="26" fill="#6aa05a"/><circle cx="-14" cy="-38" r="14" fill="#7fb86c"/></g>
+          <path id="eyP1" d="M330 70 L150 190"/><path id="eyP2" d="M160 195 L452 252"/><path id="eyP3" d="M160 205 L452 270"/>
+          <path id="eySig1" d="M190 350 H620 V140"/><path id="eySig2" d="M300 350 H620 V140"/>
+          <path id="eyPh1" d="M220 100 L220 220"/><path id="eyPh2" d="M320 100 L320 228"/><path id="eyPh3" d="M420 100 L420 220"/><path id="eyPh4" d="M520 100 L520 228"/>
+          <path id="eyBr" d="M300 226 C360 250 440 262 520 236"/>
+        </defs>
+        <image href="../../assets/img/mat-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+
+        <g class="sg g1">
+          <circle cx="330" cy="70" r="26" fill="#f6c453"/>
+          <rect x="420" y="120" width="260" height="290" rx="20" fill="#fffaf6" opacity=".9"/>
+          <use href="#eyX" x="550" y="262"/>
+          <g fill="#f2a93b"><circle r="6" data-p="eyP1" data-d="2"/><circle r="6" data-p="eyP2" data-d="2.4" data-w="1"/><circle r="6" data-p="eyP3" data-d="2.4" data-w="1.6"/></g>
+          <g class="capS" style="font-size:13px"><text x="436" y="150">córnea</text><text x="470" y="372">cristalino</text><text x="580" y="160">retina</text></g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">La luz entra en el ojo</text>
+        </g>
+
+        <g class="sg g2">
+          <rect x="120" y="86" width="560" height="320" rx="20" fill="#fffaf6" opacity=".92"/>
+          <ellipse cx="400" cy="240" rx="170" ry="92" fill="#fff" stroke="#c06c47" stroke-width="3"/>
+          <circle cx="400" cy="240" r="70" fill="#b8742e"/>
+          <g stroke="#7a4a1c" stroke-width="2" opacity=".5"><line x1="400" y1="172" x2="400" y2="308"/><line x1="332" y1="240" x2="468" y2="240"/><line x1="352" y1="192" x2="448" y2="288"/><line x1="448" y1="192" x2="352" y2="288"/></g>
+          <circle class="ey-pupil" cx="400" cy="240" r="50" fill="#1b130e"/>
+          <circle cx="420" cy="222" r="7" fill="#fffaf6" opacity=".9"/>
+          <rect class="ey-dark" x="120" y="86" width="560" height="320" rx="20" fill="#14263a"/>
+          <circle class="ey-sun" cx="180" cy="140" r="24" fill="#f6c453"/>
+          <text class="capS" x="140" y="388">con luz: pequeña (≈ 2 mm)</text>
+          <text class="capS" x="440" y="388">a oscuras: grande (≈ 8 mm)</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">La pupila cambia de tamaño sola</text>
+        </g>
+
+        <g class="sg g3">
+          <rect x="120" y="86" width="560" height="320" rx="20" fill="#fffaf6" opacity=".93"/>
+          <line x1="140" y1="250" x2="660" y2="250" stroke="#241208" stroke-opacity=".15" stroke-dasharray="4 6"/>
+          <g transform="translate(190 250) scale(1.1)"><use href="#eyTree"/></g>
+          <g transform="translate(520 250) scale(1.5)"><use href="#eyX"/></g>
+          <g fill="none" stroke="#f2a93b" stroke-width="3" class="ey-ray">
+            <path d="M190 165 L420 200 L620 300"/><path d="M190 165 L420 250 L620 300"/><path d="M190 165 L420 294 L620 300" />
+          </g>
+          <g transform="translate(626 250) scale(.42,-.42)" class="ey-img"><use href="#eyTree"/></g>
+          <text class="capS" x="520" y="140">imagen pequeña y al revés ↓</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">La imagen en la retina está al revés</text>
+        </g>
+
+        <g class="sg g4">
+          <rect x="120" y="86" width="560" height="320" rx="20" fill="#2a1f2e" opacity=".93"/>
+          <g id="eyCells"></g>
+          <g fill="#ffe27a"><circle r="6" data-p="eyPh1" data-d="1.6"/><circle r="6" data-p="eyPh2" data-d="1.6" data-w=".5"/><circle r="6" data-p="eyPh3" data-d="1.6" data-w="1"/><circle r="6" data-p="eyPh4" data-d="1.6" data-w=".3"/></g>
+          <path d="M160 350 H620 V140" fill="none" stroke="#f2c46b" stroke-width="5" opacity=".6"/>
+          <g fill="#7fbb9e"><circle r="7" data-p="eySig1" data-d="2.2"/><circle r="7" data-p="eySig2" data-d="2" data-w=".8"/></g>
+          <g class="capS" style="fill:#fffaf6;stroke:#2a1f2e"><text x="150" y="126">bastones: ▮</text><text x="340" y="126">conos: ▲</text><text x="300" y="386">señales eléctricas al cerebro →</text></g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Bastones y conos</text>
+        </g>
+
+        <g class="sg g5">
+          <rect x="120" y="86" width="560" height="320" rx="20" fill="#fffaf6" opacity=".92"/>
+          <path d="M300 380 C300 340 286 330 274 300 L254 286 L272 268 C262 170 330 110 420 110 C510 110 560 170 560 240 C560 300 520 340 500 380Z" fill="#f2d5bf" stroke="#c06c47" stroke-width="3"/>
+          <path d="M330 220 C320 160 380 130 440 132 C510 134 540 180 536 230 C532 270 470 282 420 276 C370 270 336 260 330 220Z" fill="#f3b8c0" stroke="#d07a88" stroke-width="2"/>
+          <circle class="ey-cortex" cx="512" cy="232" r="22" fill="#b7410e" opacity=".55"/>
+          <ellipse cx="296" cy="226" rx="12" ry="9" fill="#fffaf6" stroke="#5b3a22" stroke-width="2"/><circle cx="290" cy="226" r="5" fill="#5b3a22"/>
+          <path d="M300 226 C360 250 440 262 520 236" fill="none" stroke="#f2c46b" stroke-width="4" stroke-dasharray="6 6"/>
+          <g fill="#28616c"><circle r="7" data-p="eyBr" data-d="1.8"/><circle r="7" data-p="eyBr" data-d="1.8" data-w=".9"/></g>
+          <circle cx="610" cy="150" r="52" fill="#fffaf6" stroke="#c06c47" stroke-width="2"/>
+          <g class="ey-up" transform="translate(610 186) scale(.6)"><use href="#eyTree"/></g>
+          <text class="capS" x="400" y="320">zona visual (parte de atrás de la cabeza)</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">El cerebro construye la imagen</text>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Repetir</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>¿Sabías que…?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Escena"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Atrás</button><button class="btn" id="next" type="button">Siguiente</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Pruébalo: ayuda al ojo a enfocar</h2>
+      <p>Acerca o aleja el árbol y cambia la edad y el tipo de ojo. El cristalino se abomba para enfocar. Cuando los rayos de luz se juntan justo en la retina, la imagen es nítida; si se juntan delante o detrás de la retina, se ve borrosa.</p>
+      <details>
+        <summary>Pruébalo con tus propios ojos</summary>
+        <ol class="how"><li>Acerca un libro despacio a los ojos hasta que las letras empiecen a verse borrosas. Pide a alguien que mida la distancia: es tu punto cercano.</li><li>Quédate unos minutos frente a un espejo en una habitación oscura y luego enciende la luz: mira qué rápido se cierran tus pupilas.</li><li>Dibuja un punto y una cruz separados 8 cm en un papel. Cierra el ojo izquierdo, mira la cruz con el derecho y acerca el papel: en un momento el punto desaparece en tu punto ciego.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Pruébalo: ayuda al ojo a enfocar" id="eyLab" style="touch-action:none">
+        <defs><filter id="eyBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur id="eyBlurS" stdDeviation="0"/></filter>
+          <g id="eyTree2"><rect x="-4" y="-24" width="8" height="24" fill="#7a5230"/><circle cy="-38" r="20" fill="#6aa05a"/><circle cx="-11" cy="-30" r="11" fill="#7fb86c"/></g></defs>
+        <rect width="600" height="360" rx="18" fill="#eaf3ea"/>
+        <line x1="20" y1="230" x2="590" y2="230" stroke="#241208" stroke-opacity=".2" stroke-dasharray="4 6"/>
+        <g id="eyObj" style="cursor:grab"><rect x="-26" y="-76" width="52" height="80" fill="transparent"/><use href="#eyTree2" y="230"/></g>
+        <circle cx="470" cy="230" r="90" fill="#fffaf6" stroke="#c06c47" stroke-width="3"/>
+        <path d="M520 155 A90 90 0 0 1 520 305" fill="none" stroke="#e46b7a" stroke-width="7"/>
+        <path d="M398 176 Q362 230 398 284" fill="#cfe9f0" fill-opacity=".7" stroke="#5aa0c0" stroke-width="4"/>
+        <ellipse id="eyLens" cx="408" cy="230" rx="10" ry="34" fill="#e8f4f6" stroke="#5aa0c0" stroke-width="3"/>
+        <path id="eyGl" d="M346 186 Q356 230 346 274 H332 Q342 230 332 186Z" fill="#d8eef0" stroke="#28616c" stroke-width="2" style="display:none"/>
+        <g id="eyRays" fill="none" stroke="#e08a1e" stroke-width="2.5"></g>
+        <line id="eyBlurBar" x1="560" x2="560" stroke="#b7410e" stroke-width="7" stroke-linecap="round"/>
+        <text class="capS" x="520" y="340" style="font-size:13px">retina</text>
+        <rect x="16" y="16" width="150" height="118" rx="12" fill="#fffaf6" stroke="#241208" stroke-opacity=".2"/>
+        <text class="capS" x="26" y="36" style="font-size:13px">lo que ves</text>
+        <g filter="url(#eyBlur)"><rect x="24" y="44" width="134" height="82" rx="8" fill="#cfe4f2"/><rect x="24" y="100" width="134" height="26" fill="#a9cf86"/><g transform="translate(91 118) scale(1.3)"><use href="#eyTree2"/></g></g>
+      </svg>
+      <div>
+        <label for="eyD" style="font-weight:600">Distancia al árbol: <span id="eyDv" class="mono"></span></label>
+        <input type="range" id="eyD" min="0" max="100" step="1" value="70">
+        <label for="eyA" style="font-weight:600">Edad: <span id="eyAv" class="mono"></span></label>
+        <input type="range" id="eyA" min="8" max="70" step="1" value="10">
+        <div class="seg" role="group" id="eyT" style="margin:6px 0 12px"><button type="button" data-t="n" aria-pressed="true">Ojo normal</button><button type="button" data-t="m" aria-pressed="false">Miopía (−2)</button><button type="button" data-t="g" aria-pressed="false">Miopía + gafas</button></div>
+        <div class="read">
+          <div><small>Enfoque necesario</small><strong id="eyRn"></strong></div>
+          <div><small>Máximo a esta edad</small><strong id="eyRm"></strong></div>
+          <div><small>Punto nítido más cercano</small><strong id="eyRp"></strong></div>
+          <div><small>Resultado</small><strong id="eyRr"></strong></div>
+        </div>
+        <p class="state" id="eySt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Prueba rápida</h2>
+    <p>Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Para madres, padres y docentes</h2>
+    <div class="cols">
+      <div class="box"><h3>Un poco más a fondo</h3><p>El ojo funciona como una cámara con una lente que se ajusta sola. La córnea y el cristalino enfocan la luz en una imagen real e invertida sobre la retina; los bastones y los conos convierten la luz en señales nerviosas y el cerebro las interpreta. La miopía ocurre cuando el ojo enfoca demasiado fuerte para la longitud del globo ocular, así que lo lejano se ve borroso; una lente divergente (negativa) lo corrige. La capacidad de enfocar disminuye con la edad, por eso hacia los 40–45 años muchas personas necesitan gafas para leer. El simulador usa un “ojo reducido” de 60 dioptrías y la fórmula media 18,5 − 0,3 × edad; cada ojo real es distinto.</p><h4>Fuentes consultadas</h4><ul class="src"><li><a href="https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work" rel="noopener">National Eye Institute (NIH): How the eyes work</a></li><li><a href="https://kidshealth.org/en/parents/eyes.html" rel="noopener">KidsHealth: Your eyes</a></li><li><a href="https://www.britannica.com/science/human-eye" rel="noopener">Britannica: Human eye</a></li></ul></div>
+      <div class="box"><h3>Preguntas para conversar</h3><ul><li>¿Por qué los gatos ven mejor que las personas a oscuras y qué forma tienen sus pupilas?</li><li>Si solo tuviéramos bastones y ningún cono, ¿cómo se vería el mundo?</li><li>¿Qué puedes hacer para cuidar tus ojos cuando estudias y usas pantallas?</li></ul></div>
+      <div class="box"><h3>Relacionados</h3><div class="rel"><a href="como-bombea-sangre-el-corazon.html"><span>¿Cómo bombea sangre el corazón?</span><small>leer ahora</small></a><a href="../naturaleza/como-se-forma-el-arcoiris.html"><span>¿Cómo se forma el arcoíris?</span><small>leer ahora</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Volver al inicio de Asombro</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Pie de página"><a href="../../../index.html">Inicio</a><a href="../../../products.html">Productos</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Arcade</a><a href="../index.html">Asombro</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Escena", "ok": "¡Correcto!", "steps": [["La luz entra en el ojo", "Solo ves algo cuando la luz que sale de ello llega a tu ojo. El Sol ilumina un árbol, el árbol esparce luz en todas direcciones y un poquito pasa por tu pupila y entra en tu ojo.", "Los objetos que no brillan por sí mismos reflejan la luz de una fuente en todas direcciones. Un haz diminuto de esa luz atraviesa la córnea, la pupila y el cristalino y llega a la retina, al fondo del ojo. La luz recorre unos 300.000 km por segundo, así que llega casi al instante.", "El globo ocular de un adulto mide solo unos 24 mm, más o menos como una uva grande."], ["La pupila: una ventana que cambia de tamaño", "La parte de color del ojo es el iris. El punto negro del centro es la pupila, que en realidad es un agujero. Con mucha luz, el iris hace la pupila más pequeña; a oscuras, la pupila se abre para dejar entrar más luz.", "El iris tiene dos músculos: uno en forma de anillo que cierra la pupila y otro en forma de radios que la abre. La pupila mide entre unos 2 y 8 mm, así que el área del agujero, y la luz que entra, puede cambiar unas 16 veces. Este reflejo es automático y rápido.", "La pupila se ve negra porque casi toda la luz que entra en el ojo se absorbe y muy poca vuelve a salir."], ["Enfocada en una imagen al revés", "La córnea transparente de delante y el cristalino detrás de la pupila desvían la luz y la juntan en una imagen diminuta sobre la retina. ¡Y esa imagen está al revés!", "La córnea hace unas dos terceras partes del enfoque (unas 40 de las 60 dioptrías del ojo) y el cristalino hace el resto. Para ver de cerca, el músculo ciliar se contrae, el cristalino se abomba y enfoca con más fuerza: es la acomodación. Como toda lente convergente, forma en la retina una imagen real e invertida.", "Los ojos de los niños enfocan de maravilla: muchos niños de 10 años ven nítido algo a solo 7 cm del ojo."], ["Células que atrapan la luz", "La retina recubre el fondo del ojo y tiene millones de células que detectan la luz. Los conos ven el color y los detalles con buena luz; los bastones son más sensibles y te ayudan a ver a oscuras. Convierten la luz en señales eléctricas.", "Cada retina tiene unos 120 millones de bastones y unos 6 millones de conos. Hay tres tipos de conos, más sensibles a la luz roja, verde y azul; el cerebro compara sus señales para crear todos los colores. Las señales viajan por el millón de fibras, más o menos, del nervio óptico hasta el cerebro.", "Donde el nervio sale del ojo no hay células que detecten la luz: es el punto ciego. El cerebro lo rellena y por eso no lo notas."], ["El cerebro construye la imagen", "Las señales viajan a la parte de atrás de la cabeza, a la zona visual del cerebro. El cerebro junta la información, te muestra el mundo del derecho y reconoce el árbol y la cometa. Tus dos ojos ven imágenes un poco distintas, y eso ayuda al cerebro a saber qué está cerca y qué lejos.", "La corteza visual está en el lóbulo occipital, en la parte de atrás de la cabeza. El cerebro no “da la vuelta” a una foto como un ordenador; desde muy pequeño aprende a entender las señales de la retina. Los ojos están separados unos 6 cm, así que las dos imágenes están algo desplazadas, y el cerebro usa ese desplazamiento para percibir la profundidad.", "Pon un dedo delante de la cara y cierra un ojo y luego el otro: el dedo parece saltar de un lado a otro."]], "jDist": "Distancia al árbol", "jAge": "Edad", "jEye": "Tipo de ojo", "jNormal": "Ojo normal", "jMyo": "Miopía (−2)", "jGlass": "Miopía + gafas", "jNeed": "Enfoque necesario", "jMax": "Máximo a esta edad", "jNear": "Punto nítido más cercano", "jRes": "Resultado", "jD": "dioptrías", "jSharp": "Nítido", "jBlur": "Borroso", "jSee": "lo que ves", "jYr": "años", "jRet": "retina", "jOk": "¡Nítido! El cristalino se abomba {a} dioptrías más y los rayos se juntan justo en la retina.", "jOk0": "Nítido sin enfocar de más: el árbol está lejos y el cristalino puede relajarse.", "jTooNear": "Borroso: el árbol está demasiado cerca. El cristalino ya está abombado al máximo, pero los rayos se juntan detrás de la retina. Aléjalo un poco.", "jTooFar": "Borroso: un ojo con miopía enfoca demasiado fuerte y los rayos se juntan delante de la retina. Prueba “Miopía + gafas”.", "jOld": " Con la edad el cristalino se vuelve más rígido y enfoca menos (presbicia o vista cansada).", "quiz": [["¿Por qué puedes ver un árbol?", ["Porque tus ojos le lanzan luz", "Porque la luz del árbol entra en tus ojos", "Porque el árbol hace un sonido"], 1, "El árbol refleja la luz del Sol y parte de ella entra en tu ojo.", "Pista: ¿verías el árbol en una habitación totalmente oscura?"], ["¿Qué hace la pupila a oscuras?", ["Se hace más pequeña", "Se abre más", "Cambia de color"], 1, "Se abre para dejar entrar más luz.", "Pista: a oscuras, ¿el ojo necesita más o menos luz?"], ["¿Cómo es la imagen en la retina?", ["Está al revés", "Del derecho y del mismo tamaño que el objeto", "No hay ninguna imagen"], 0, "Una lente convergente forma una imagen invertida; el cerebro te permite ver el mundo del derecho.", "Pista: vuelve a mirar la escena 3."], ["¿Qué células te permiten ver los colores?", ["Los conos", "Los bastones", "Las células de la piel"], 0, "Hay tres tipos de conos, sensibles al rojo, al verde y al azul.", "Pista: los bastones te ayudan a ver a oscuras."]]};
+const L="es";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+
+/* lab, reduced eye: power P = 60 + E + A - G dioptres (E myopia 2, G glasses 2), image space index 1.336,
+   retina at 1.336/60 m = 22.3 mm behind the lens. Needed accommodation = 1/d - E + G; maximum = max(0.5, 18.5 - 0.3 age). */
+{const c=[];for(let i=0;i<14;i++){const x=180+i*32;c.push(i%3===1?`<path d="M${x-8} 300 V250 L${x} 236 L${x+8} 250 V300Z" fill="#e0a35a"/>`:`<rect x="${x-6}" y="226" width="12" height="74" rx="5" fill="#9fb8d8"/>`)}document.getElementById("eyCells").innerHTML=c.join("")}
+const EY={ax:230,lens:408,ret:560,ex0:40,ex1:300,px:160/22.3};
+let eyT="n";
+const eyDist=()=>.05*Math.pow(120,+$("eyD").value/100);
+const eyFmtD=d=>d<1?Math.round(d*100)+" cm":num(d.toFixed(1))+" m";
+function eyDraw(){
+  const d=eyDist(),age=+$("eyA").value,E=eyT==="n"?0:2,G=eyT==="g"?2:0;
+  const Amax=Math.max(.5,18.5-.3*age),need=1/d-E+G,used=Math.min(Math.max(need,0),Amax),err=need-used;
+  const ok=Math.abs(err)<=.25;
+  const P=60+E+used-G,v=1.336/(P-1/d)*1000*EY.px;/* px behind lens */
+  const xf=EY.lens+v;
+  const xo=EY.ex1-(EY.ex1-EY.ex0)*Math.log(d/.05)/Math.log(120);
+  $("eyObj").setAttribute("transform",`translate(${xo.toFixed(1)} 0)`);
+  $("eyLens").setAttribute("rx",(8+used*1.1).toFixed(1));
+  $("eyGl").style.display=G?"":"none";
+  const h=30,top=EY.ax-60;
+  /* the object point is the tree top (60 px above the axis); rays aim at its image, mirrored below the axis */
+  const m=(xf-EY.lens)/(EY.lens-xo),yImg=EY.ax+60*m;
+  let r="";for(const yl of [EY.ax-h,EY.ax+h]){const k=(EY.ret-EY.lens)/(xf-EY.lens);const yr=yl+(yImg-yl)*k;r+=`<path d="M${xo.toFixed(1)} ${top} L${EY.lens} ${yl} L${EY.ret} ${yr.toFixed(1)}"/>`}
+  $("eyRays").innerHTML=r;
+  const k=(EY.ret-EY.lens)/(xf-EY.lens),y1=(EY.ax-h)+(yImg-(EY.ax-h))*k,y2=(EY.ax+h)+(yImg-(EY.ax+h))*k;
+  $("eyBlurBar").setAttribute("y1",Math.min(y1,y2).toFixed(1));$("eyBlurBar").setAttribute("y2",(Math.max(y1,y2)+.1).toFixed(1));
+  $("eyBlurS").setAttribute("stdDeviation",ok?0:Math.min(7,1+Math.abs(err)*2).toFixed(1));
+  $("eyDv").textContent=eyFmtD(d);$("eyAv").textContent=age+" "+T.jYr;
+  $("eyRn").textContent=num(Math.max(need,0).toFixed(1))+" "+T.jD;
+  $("eyRm").textContent=num(Amax.toFixed(1))+" "+T.jD;
+  $("eyRp").textContent=eyFmtD(1/(Amax+E-G));
+  $("eyRr").textContent=ok?T.jSharp:T.jBlur;
+  let st=ok?(need<.3?T.jOk0:T.jOk.replace("{a}",num(used.toFixed(1)))):(err>0?T.jTooNear:T.jTooFar);
+  if(err>0&&age>=40)st+=T.jOld;
+  $("eySt").textContent=st;
+}
+function LAB_INIT(){
+  for(const id of ["eyD","eyA"])$(id).addEventListener("input",eyDraw);
+  $("eyT").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;eyT=b.dataset.t;for(const x of $("eyT").children)x.setAttribute("aria-pressed",x===b);eyDraw()});
+  let drag=false;const svg=$("eyLab");
+  const mv=e=>{if(!drag)return;const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*600;const f=Math.max(0,Math.min(1,(EY.ex1-x)/(EY.ex1-EY.ex0)));$("eyD").value=Math.round(f*100);eyDraw();e.preventDefault()};
+  $("eyObj").addEventListener("pointerdown",e=>{drag=true;svg.setPointerCapture(e.pointerId);e.preventDefault()});
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",()=>{drag=false});
+  eyDraw();
+}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();r.setAttribute("width",(bb.width+(+r.getAttribute("height")>34?32:24)).toFixed(0))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "../../vi/co-the/mat-nhin-thay-the-nao.html", "en": "../../en/body/how-do-our-eyes-see.html", "es": "como-ven-nuestros-ojos.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>

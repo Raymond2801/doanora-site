@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do volcanoes erupt? | Wonder | Raymond Doan</title>
+<meta name="description" content="Deep underground, rock melts into magma with gas dissolved in it. As the magma rises, the weight on it drops, so the gas comes out as bubbles that swell and push the magma out: runny magma pours out as lava flows, sticky magma blasts apart into ash.">
+<link rel="canonical" href="https://doanora.com/kids/en/nature/how-do-volcanoes-erupt.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/nui-lua-phun-trao-the-nao.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/how-do-volcanoes-erupt.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/naturaleza/como-hace-erupcion-un-volcan.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour island volcano (nui-lua-nen.jpg); five scenes: magma rises, soda-bottle analogy, bubbles grow on the way up, runny magma (lava flows), sticky magma (ash column). LAB: water solubility s = c sqrt(P) wt% (c 0.28 basalt, 0.41 rhyolite), P = 0.1 + 24.5 h MPa, exsolved gas as ideal gas at magma temperature, bubble fraction phi = Vg/(Vg+Vm); fragmentation at phi = 75%. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(20px,2.2vw,26px)}
+@media(max-width:520px){.lab svg{max-width:none}}
+@keyframes nlGlow{from{opacity:.75}to{opacity:1}}
+.nl-glow{animation:nlGlow 1.2s ease-in-out infinite alternate}
+@keyframes nlGrow{from{transform:scale(.25)}to{transform:scale(2.6)}}
+.nl-grow{animation:nlGrow 4s linear infinite;transform-box:fill-box;transform-origin:center}
+.g3 g[data-p]:nth-of-type(2) .nl-grow{animation-delay:1.3s}.g3 g[data-p]:nth-of-type(3) .nl-grow{animation-delay:2.6s}
+@keyframes nlFlow{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+.nl-flow{stroke-dasharray:260;animation:nlFlow 5s ease-out both}
+@keyframes nlPuff{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.95}100%{transform:translate(var(--dx),-150px) scale(2.8);opacity:0}}
+.nl-puff{animation:nlPuff 3s ease-out infinite both;transform-box:fill-box;transform-origin:center}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">AI systems · Security</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html">Start</a>
+      <a href="../../../products.html">Products</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Arcade</a>
+      <a href="../index.html" aria-current="page">Wonder</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Language: English"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">EN</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Nature</span></a>
+    <a href="../body/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Body</span></a>
+    <a href="../space/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Space</span></a>
+    <a href="../tech/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tech</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Wonder</a> › <a href="index.html">Nature</a> › <span>How do volcanoes erupt?</span></div>
+  <div class="top">
+    <div>
+      <h1>How do volcanoes erupt?</h1>
+      <div class="meta"><span class="chip">Ages 8–16</span><span class="chip">6 min read</span><span class="chip">Nature</span></div>
+      <div class="lvl"><small>Reading level</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Basic 8–11</button><button type="button" data-lv="a" aria-pressed="false">Advanced 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>The one-line answer</b><span>Deep underground, rock melts into magma with gas dissolved in it. As the magma rises, the weight on it drops, so the gas comes out as bubbles that swell and push the magma out: runny magma pours out as lava flows, sticky magma blasts apart into ash.</span></p>
+  </div>
+
+  <section class="stage" aria-label="How do volcanoes erupt?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animation: magma rising under a volcano, a fizzy bottle bubbling, gas bubbles growing as they rise, lava flows, an explosive ash column">
+
+        <defs>
+          <linearGradient id="nlMag" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2521b"/><stop offset="1" stop-color="#f6a13a"/></linearGradient>
+          <path id="nlRise" d="M541 378 L606 190"/>
+          <path id="nlUp1" d="M440 452 C460 430 480 414 500 400"/>
+          <path id="nlUp2" d="M600 452 C590 430 580 418 570 404"/>
+          <path id="nlB1" d="M352 404 L352 104"/><path id="nlB2" d="M380 404 L380 104"/><path id="nlB3" d="M408 404 L408 104"/>
+          <path id="nlS1" d="M500 392 L500 212"/><path id="nlS2" d="M525 392 L525 212"/><path id="nlS3" d="M548 392 L548 212"/>
+          <path id="nlF1" d="M607 182 Q592 90 572 190"/><path id="nlF2" d="M607 182 Q612 70 630 186"/><path id="nlF3" d="M607 182 Q600 110 594 182"/>
+          <path id="nlR1" d="M607 175 Q520 40 470 230"/><path id="nlR2" d="M607 175 Q700 30 760 240"/><path id="nlR3" d="M607 175 Q560 60 520 260"/>
+        </defs>
+        <image href="../../assets/img/nui-lua-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+
+        <g class="sg g1">
+          <path d="M0 330 Q200 316 400 326 T800 322 V450 H0Z" fill="#5a3c2a" opacity=".93"/>
+          <ellipse class="nl-glow" cx="540" cy="390" rx="80" ry="22" fill="url(#nlMag)"/>
+          <path d="M534 380 L603 182 L611 182 L548 380Z" fill="url(#nlMag)"/>
+          <circle r="5" fill="#ffd27a" data-p="nlRise" data-d="3"/>
+          <circle r="5" fill="#ffd27a" data-p="nlRise" data-d="3" data-w="1.5"/>
+          <circle r="6" fill="#f6a13a" data-p="nlUp1" data-d="2.6"/>
+          <circle r="6" fill="#f6a13a" data-p="nlUp2" data-d="2.6" data-w="1.2"/>
+          <text class="capS" x="300" y="372" style="fill:#fffaf6;stroke:#5a3c2a">magma chamber →</text>
+          <text class="capS" x="150" y="410" style="fill:#ffd27a;stroke:#5a3c2a">700–1,200 °C</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Magma: melted rock</text>
+        </g>
+
+        <g class="sg g2">
+          <rect x="120" y="80" width="560" height="340" rx="20" fill="#fffaf6" opacity=".92"/>
+          <g transform="translate(270 0)">
+            <rect x="-14" y="136" width="28" height="16" rx="4" fill="#b7410e"/>
+            <path d="M-12 152 H12 V196 Q44 206 44 236 V378 Q44 392 30 392 H-30 Q-44 392 -44 378 V236 Q-44 206 -12 196Z" fill="#d8eef0" stroke="#28616c" stroke-width="3"/>
+            <path d="M-41 226 H41 V376 Q41 389 29 389 H-29 Q-41 389 -41 376Z" fill="#d89a4a" opacity=".85"/>
+          </g>
+          <g transform="translate(525 0)">
+            <rect x="34" y="112" width="28" height="16" rx="4" fill="#b7410e" transform="rotate(28 48 120)"/>
+            <path d="M-12 152 H12 V196 Q44 206 44 236 V378 Q44 392 30 392 H-30 Q-44 392 -44 378 V236 Q-44 206 -12 196Z" fill="#d8eef0" stroke="#28616c" stroke-width="3"/>
+            <path d="M-41 226 H41 V376 Q41 389 29 389 H-29 Q-41 389 -41 376Z" fill="#d89a4a" opacity=".85"/>
+          </g>
+          <g fill="#fffaf6" stroke="#8a5a20" stroke-width="1.5">
+            <circle r="5" data-p="nlS1" data-d="1.8"/><circle r="4" data-p="nlS2" data-d="1.5" data-w=".5"/><circle r="6" data-p="nlS3" data-d="2" data-w=".9"/>
+            <circle r="4" data-p="nlS1" data-d="1.8" data-w="1"/><circle r="5" data-p="nlS3" data-d="2" data-w="1.6"/>
+          </g>
+          <text class="capS" x="190" y="122">Cap on: gas stays dissolved</text>
+          <text class="capS" x="430" y="100">Cap off: the gas fizzes out</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Just like a fizzy drink</text>
+        </g>
+
+        <g class="sg g3">
+          <rect x="120" y="80" width="560" height="340" rx="20" fill="#3a2618" opacity=".93"/>
+          <rect x="330" y="100" width="100" height="310" fill="url(#nlMag)"/>
+          <line x1="300" y1="100" x2="460" y2="100" stroke="#a9d18e" stroke-width="5"/>
+          <g fill="#fffaf6" fill-opacity=".85" stroke="#8a3a10" stroke-width="1">
+            <g data-p="nlB1" data-d="4"><circle class="nl-grow" r="6"/></g>
+            <g data-p="nlB2" data-d="4" data-w="1.3"><circle class="nl-grow" r="6"/></g>
+            <g data-p="nlB3" data-d="4" data-w="2.6"><circle class="nl-grow" r="6"/></g>
+          </g>
+          <g class="capS" style="fill:#fffaf6;stroke:#3a2618"><text x="470" y="106">0 km — surface</text><text x="470" y="256">4 km</text><text x="470" y="408">8 km</text></g>
+          <path d="M260 390 V130" stroke="#f6a13a" stroke-width="4" marker-end="url(#nlArr)" fill="none"/>
+          <marker id="nlArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f6a13a"/></marker>
+          <text class="capS" x="150" y="250" style="fill:#fffaf6;stroke:#3a2618">bubbles keep growing</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">The higher it goes, the bigger the bubbles</text>
+        </g>
+
+        <g class="sg g4">
+          <circle class="nl-glow" cx="607" cy="182" r="18" fill="#f6a13a" opacity=".9"/>
+          <g fill="none" stroke="#e85a1b" stroke-width="8" stroke-linecap="round">
+            <path class="nl-flow" d="M602 186 C592 214 584 236 566 262 C552 282 540 292 528 304"/>
+            <path class="nl-flow" d="M613 186 C628 222 646 250 666 274 C680 290 694 298 706 306" style="animation-delay:.8s"/>
+          </g>
+          <g fill="#ffb347"><circle r="6" data-p="nlF1" data-d="1.4"/><circle r="5" data-p="nlF2" data-d="1.6" data-w=".4"/><circle r="5" data-p="nlF3" data-d="1.1" data-w=".7"/><circle r="4" data-p="nlF2" data-d="1.6" data-w="1.1"/></g>
+          <text class="capS" x="150" y="190">bubbles escape easily</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Runny magma: lava flows</text>
+        </g>
+
+        <g class="sg g5">
+          <g fill="#6e655c">
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:-20px"/>
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:18px;animation-delay:.5s"/>
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:-6px;animation-delay:1s"/>
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:26px;animation-delay:1.5s"/>
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:-30px;animation-delay:2s"/>
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:4px;animation-delay:2.5s"/>
+          </g>
+          <g fill="#3b2b22"><rect x="-4" y="-4" width="8" height="8" data-p="nlR1" data-d="1.8"/><rect x="-5" y="-5" width="10" height="9" data-p="nlR2" data-d="2" data-w=".6"/><rect x="-3" y="-3" width="7" height="7" data-p="nlR3" data-d="1.6" data-w="1.1"/></g>
+          <text class="capS" x="130" y="200">bubbles trapped, magma shatters into ash</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Sticky magma: it explodes</text>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Replay</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>Did you know?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Scene"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Back</button><button class="btn" id="next" type="button">Next</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Try it: bring magma up to the surface</h2>
+      <p>Pick a type of magma and how much water is dissolved in it, then drag the magma from 8 km down up to the surface. The column on the left is the magma pipe; the chart on the right shows how much of the volume is bubbles at each depth.</p>
+      <details>
+        <summary>A small experiment at home</summary>
+        <ol class="how"><li>Look at a fizzy drink with the cap on: hardly any bubbles. Open it very slowly over the sink and watch bubbles appear as the pressure drops.</li><li>Blow bubbles through a straw into a glass of water and a glass of honey or yoghurt: the bubbles struggle to escape from the thick one.</li><li>Find volcanoes near Australia on a map, for example in Indonesia, New Zealand and Australia’s own Heard Island.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Try it: bring magma up to the surface" id="nlLab" style="touch-action:none">
+        <defs><linearGradient id="nlLabMag" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c8461a"/><stop offset="1" stop-color="#f6a13a"/></linearGradient></defs>
+        <rect width="600" height="360" rx="18" fill="#3a2618"/>
+        <line x1="40" y1="30" x2="180" y2="30" stroke="#a9d18e" stroke-width="5"/>
+        <rect x="80" y="30" width="70" height="300" fill="url(#nlLabMag)"/>
+        <g id="nlBub" fill="#fffaf6" fill-opacity=".85"></g>
+        <g class="capS" style="fill:#fffaf6;stroke:#3a2618;font-size:13px"><text x="12" y="35">0 km</text><text x="12" y="185">4 km</text><text x="12" y="334">8 km</text><text x="160" y="24">surface</text></g>
+        <g id="nlMark" style="cursor:grab"><line x1="66" x2="164" stroke="#fffaf6" stroke-width="3"/><circle cx="164" r="12" fill="#fffaf6" stroke="#b7410e" stroke-width="3"/></g>
+        <g stroke="#fffaf6" stroke-opacity=".35"><line x1="220" y1="30" x2="220" y2="330"/><line x1="220" y1="330" x2="570" y2="330"/></g>
+        <g class="capS" style="fill:#fffaf6;stroke:#3a2618;font-size:13px"><text x="214" y="348" text-anchor="middle">0%</text><text x="570" y="348" text-anchor="end">100%</text><text x="300" y="348">share of volume that is bubbles</text></g>
+        <line x1="482.5" y1="30" x2="482.5" y2="330" stroke="#ffd27a" stroke-width="2" stroke-dasharray="6 6"/>
+        <text class="capS" x="476" y="48" text-anchor="end" style="fill:#ffd27a;stroke:#3a2618;font-size:13px">3/4: shatters</text>
+        <path id="nlCurve" fill="none" stroke="#f6a13a" stroke-width="4"/>
+        <circle id="nlDot" r="8" fill="#fffaf6" stroke="#b7410e" stroke-width="3"/>
+      </svg>
+      <div>
+        <div class="seg" role="group" id="nlType" style="margin-bottom:10px"><button type="button" data-t="b" aria-pressed="false">Runny magma (basalt)</button><button type="button" data-t="a" aria-pressed="true">Sticky magma (silica-rich)</button></div>
+        <label for="nlW" style="font-weight:600">Water dissolved in the magma: <span id="nlWv" class="mono"></span></label>
+        <input type="range" id="nlW" min="0.5" max="6" step="0.5" value="4">
+        <label for="nlH" style="font-weight:600">Depth of the magma: <span id="nlHv" class="mono"></span></label>
+        <input type="range" id="nlH" min="0" max="8" step="0.1" value="6" style="direction:rtl">
+        <div class="read">
+          <div><small>Pressure</small><strong id="nlRp"></strong></div>
+          <div><small>Gas released</small><strong id="nlRg"></strong></div>
+          <div><small>Bubbles</small><strong id="nlRf"></strong></div>
+          <div><small>Bubbles reach 3/4 at</small><strong id="nlRd"></strong></div>
+        </div>
+        <p class="state" id="nlSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Quick quiz</h2>
+    <p>No scores. If you miss, read the hint and try again.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>For parents and teachers</h2>
+    <div class="cols">
+      <div class="box"><h3>A bit deeper</h3><p>Two things decide how a volcano erupts: how much gas is dissolved in the magma and how viscous the magma is. Gas (mostly water) dissolves better at high pressure; as magma rises, the gas comes out and the bubbles expand. Runny basalt lets the gas escape, so it usually erupts effusively; viscous silica-rich magma holds the bubbles until it fragments and erupts explosively. The simulator uses a square-root solubility law, ideal gas and a 75% fragmentation threshold; it ignores gas leaking out while magma rises slowly, which is why in real life gas-poor sticky magma sometimes just oozes out as a lava dome.</p><h4>Sources we checked</h4><ul class="src"><li><a href="https://www.usgs.gov/faqs/how-do-volcanoes-erupt" rel="noopener">USGS: How do volcanoes erupt?</a></li><li><a href="https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm" rel="noopener">US National Park Service: Volcanic eruptions</a></li><li><a href="https://pubs.usgs.gov/fs/1997/fs113-97/" rel="noopener">USGS: The cataclysmic 1991 eruption of Mount Pinatubo</a></li></ul></div>
+      <div class="box"><h3>Questions to ask</h3><ul><li>Why doesn’t a fizzy drink have bubbles while the cap is on?</li><li>Which do you think is more dangerous for people far from the volcano, runny or sticky magma? Why?</li><li>How could volcanic ash high in the sky affect planes and the weather?</li></ul></div>
+      <div class="box"><h3>Related</h3><div class="rel"><a href="why-is-the-sea-salty.html"><span>Why is the sea salty?</span><small>read now</small></a><a href="why-does-it-rain.html"><span>Why does it rain?</span><small>read now</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Back to Wonder home</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html">Start</a><a href="../../../products.html">Products</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Arcade</a><a href="../index.html">Wonder</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Scene", "ok": "Correct!", "steps": [["Melted rock beneath your feet", "The deeper you go into the Earth, the hotter it gets. In some places rock melts into magma. Magma is lighter than the rock around it, so it slowly floats upwards and collects in a “magma chamber” a few kilometres down.", "Mantle rock partly melts when the pressure on it drops (under mid-ocean ridges and hotspots like Hawaii) or when water seeps in (at subduction zones such as Indonesia and Japan). Magma is less dense than solid rock, so it rises and pools in magma chambers, usually a few kilometres to more than 10 km deep.", "Lava comes out at about 700–1,200 °C, several times hotter than a baking oven."], ["Gas hiding in the magma", "Magma has gas dissolved in it, mostly water vapour, a bit like the fizz in a bottle of soft drink. Deep down, the rock above presses so hard that the gas stays completely dissolved, like a fizzy drink with the cap on: no bubbles.", "The amount of gas magma can hold goes up with pressure. At 5 km down, the weight of rock is about 120 million pascals, more than 1,000 times air pressure. Magma can hold up to a few percent of its weight as water; the main gases are water vapour, CO₂ and SO₂.", "Most of the gas that comes out of volcanoes is water vapour."], ["Taking the cap off", "As magma rises, the weight on it gets smaller, so the gas comes out as bubbles, just like when you open a bottle. The closer to the surface, the bigger the bubbles grow, pushing the magma up faster.", "When the pressure falls below the level the gas needs to stay dissolved, the extra gas comes out (degassing) and the bubbles expand following the gas laws: ten times less pressure makes a bubble about ten times bigger. Near the surface, gas can take up most of the volume of the mixture.", "Pumice is magma that froze while it was still full of bubbles. It can be so light that it floats on water."], ["Runny magma: lava flows", "If the magma is runny like warm honey, the bubbles rise and escape easily. The volcano erupts fairly gently: fountains of fire shoot up and glowing rivers of lava creep down the slopes.", "Basalt magma (about 50% silica) is about 1,100–1,200 °C and has a low viscosity, so gas separates from it easily. These effusive eruptions make lava fountains and lava flows, as at Kīlauea in Hawaii.", "Most lava flows are slow enough for people to walk away from; what they mainly destroy is houses and roads."], ["Sticky magma: it explodes", "If the magma is thick like toothpaste, the bubbles are trapped and can’t get out. They keep growing until the magma shatters into ash and rock that blasts into the sky as an ash column tens of kilometres high.", "Silica-rich magma (about 65–75%) is cooler and thousands of times or more stickier than basalt. When bubbles fill about three quarters of the volume, the magma shatters (fragments) and the gas and ash rush out at hundreds of metres per second, as at Mount St. Helens in the USA in 1980.", "In 1991 the ash column of Mount Pinatubo in the Philippines rose about 35 km, four times higher than Mount Everest."]], "jRunny": "Runny magma (basalt)", "jSticky": "Sticky magma (silica-rich)", "jWater": "Water dissolved in the magma", "jDepth": "Depth of the magma", "jKm": "km", "jP": "Pressure", "jAtm": "{n} × air pressure", "jGas": "Gas released", "jPhi": "Bubbles", "jFrag": "Bubbles reach 3/4 at", "jNone": "never", "jAxis": "share of volume that is bubbles", "jLine": "3/4: shatters", "jSurf": "surface", "jA0": "The pressure here is huge: the gas is still dissolved in the magma, no bubbles yet.", "jB1": "Bubbles are growing. The magma is runny, so they rise and escape bit by bit.", "jB2": "Bubbles fill more than 3/4, but the runny magma lets the gas escape: lava fountains and lava flows (an effusive eruption).", "jS1": "The bubbles are trapped in the sticky magma and keep growing; pressure inside is building up.", "jS2": "It shatters! Bubbles fill more than 3/4, so the sticky magma breaks into ash and rock and blasts out: an explosive eruption.", "quiz": [["What is magma?", ["Melted rock underground", "Boiling water underground", "Smoke from a bushfire"], 0, "Magma is melted rock; once it comes out at the surface it is called lava.", "Hint: it is 700–1,200 °C and freezes into rock."], ["Why do gas bubbles appear as magma rises?", ["Because the magma heats up", "Because the pressure drops, so the gas comes out", "Because wind blows into the mountain"], 1, "Just like opening a fizzy drink: less pressure, and the gas can’t stay dissolved.", "Hint: think about opening a bottle of soft drink."], ["Which magma is more likely to explode?", ["Runny magma", "Thick, sticky magma", "They are the same"], 1, "Sticky magma traps the bubbles until it shatters into ash.", "Hint: is it easier for bubbles to escape from water or from thick honey?"], ["Why can pumice float on water?", ["It is made of wood", "It is full of gas holes, so it is very light", "It is still hot"], 1, "Pumice is magma that froze while full of gas bubbles.", "Hint: what is inside pumice?"]]};
+const L="en";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+
+/* lab: P = 0.1 + 24.5 h MPa (rock 2500 kg/m3); dissolved water s = c sqrt(P) wt% (c 0.28 basalt, 0.41 rhyolite);
+   exsolved gas n = x/100/0.018 mol per kg melt, ideal gas at T (1423 K basalt, 1073 K rhyolite);
+   melt volume 1/rho (2700 / 2300 kg/m3); bubble fraction phi = Vg/(Vg+Vm). Fragmentation threshold 75%. */
+const NL={top:30,bot:330,max:8,gx0:220,gx1:570};
+let nlT="a";
+const nlFmt=v=>L==="en"?v.toLocaleString("en-US"):v.toLocaleString("de-DE");
+function nlCalc(h,w){const P=0.1+24.5*h,c=nlT==="a"?.41:.28,s=Math.min(w,c*Math.sqrt(P)),x=w-s,Tk=nlT==="a"?1073:1423,rho=nlT==="a"?2300:2700;
+  const Vg=x/100/0.018*8.314*Tk/(P*1e6),Vm=1/rho;return {P,x,phi:Vg/(Vg+Vm)}}
+const nlY=h=>NL.top+(NL.bot-NL.top)*h/NL.max;
+function nlDraw(){
+  const w=+$("nlW").value,h=+$("nlH").value,r=nlCalc(h,w);
+  let p="",hf=null;
+  for(let i=0;i<=160;i++){const hh=NL.max*i/160,q=nlCalc(hh,w);p+=(i?"L":"M")+(NL.gx0+(NL.gx1-NL.gx0)*q.phi).toFixed(1)+" "+nlY(hh).toFixed(1)}
+  for(let hh=NL.max;hh>=0;hh-=.01){if(nlCalc(hh,w).phi>=.75){hf=hh;break}}
+  $("nlCurve").setAttribute("d",p);
+  const y=nlY(h);$("nlMark").setAttribute("transform",`translate(0 ${y.toFixed(1)})`);
+  $("nlDot").setAttribute("cx",(NL.gx0+(NL.gx1-NL.gx0)*r.phi).toFixed(1));$("nlDot").setAttribute("cy",y.toFixed(1));
+  let b="";const rad=1.5+11*Math.sqrt(r.phi);
+  if(r.phi>.005)for(let i=0;i<7;i++){const by=y-34+i*11,bx=90+((i*37)%50);if(by>NL.top+4&&by<NL.bot-4)b+=`<circle cx="${bx}" cy="${by.toFixed(1)}" r="${Math.min(rad,10).toFixed(1)}"/>`}
+  $("nlBub").innerHTML=b;
+  $("nlWv").textContent=num(w.toFixed(1))+" %";$("nlHv").textContent=num(h.toFixed(1))+" "+T.jKm;
+  $("nlRp").textContent=T.jAtm.replace("{n}",nlFmt(Math.round(r.P/0.101325)));
+  $("nlRg").textContent=Math.round(100*r.x/w)+"%";
+  $("nlRf").textContent=Math.round(100*r.phi)+"%";
+  $("nlRd").textContent=hf===null?T.jNone:(hf<.05?"< 50 m":num(hf.toFixed(2))+" "+T.jKm);
+  let st;if(r.phi<.02)st=T.jA0;else if(nlT==="b")st=r.phi>=.75?T.jB2:T.jB1;else st=r.phi>=.75?T.jS2:T.jS1;
+  $("nlSt").textContent=st;
+}
+function LAB_INIT(){
+  for(const id of ["nlW","nlH"])$(id).addEventListener("input",nlDraw);
+  $("nlType").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;nlT=b.dataset.t;for(const x of $("nlType").children)x.setAttribute("aria-pressed",x===b);
+    $("nlW").value=nlT==="a"?4:1;nlDraw()});
+  let drag=false;const svg=$("nlLab");
+  const mv=e=>{if(!drag)return;const r=svg.getBoundingClientRect();const y=(e.clientY-r.top)/r.height*360;let h=(y-NL.top)/(NL.bot-NL.top)*NL.max;h=Math.max(0,Math.min(NL.max,h));$("nlH").value=h.toFixed(1);nlDraw();e.preventDefault()};
+  $("nlMark").addEventListener("pointerdown",e=>{drag=true;svg.setPointerCapture(e.pointerId);e.preventDefault()});
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",()=>{drag=false});
+  nlDraw();
+}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();r.setAttribute("width",(bb.width+(+r.getAttribute("height")>34?32:24)).toFixed(0))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "../../vi/thien-nhien/nui-lua-phun-trao-the-nao.html", "en": "how-do-volcanoes-erupt.html", "es": "../../es/naturaleza/como-hace-erupcion-un-volcan.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>
