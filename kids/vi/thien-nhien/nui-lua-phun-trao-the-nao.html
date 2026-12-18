@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Núi lửa phun trào thế nào? | Thắc mắc | Raymond Doan</title>
+<meta name="description" content="Sâu dưới đất, đá nóng chảy thành magma có hòa tan khí. Khi magma trồi lên, sức đè giảm nên khí tách ra thành bọt và nở to, đẩy magma phụt ra: magma loãng thì chảy thành dòng dung nham, magma đặc thì nổ tung thành tro.">
+<link rel="canonical" href="https://doanora.com/kids/vi/thien-nhien/nui-lua-phun-trao-the-nao.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/nui-lua-phun-trao-the-nao.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/how-do-volcanoes-erupt.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/naturaleza/como-hace-erupcion-un-volcan.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour island volcano (nui-lua-nen.jpg); five scenes: magma rises, soda-bottle analogy, bubbles grow on the way up, runny magma (lava flows), sticky magma (ash column). LAB: water solubility s = c sqrt(P) wt% (c 0.28 basalt, 0.41 rhyolite), P = 0.1 + 24.5 h MPa, exsolved gas as ideal gas at magma temperature, bubble fraction phi = Vg/(Vg+Vm); fragmentation at phi = 75%. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(20px,2.2vw,26px)}
+@media(max-width:520px){.lab svg{max-width:none}}
+@keyframes nlGlow{from{opacity:.75}to{opacity:1}}
+.nl-glow{animation:nlGlow 1.2s ease-in-out infinite alternate}
+@keyframes nlGrow{from{transform:scale(.25)}to{transform:scale(2.6)}}
+.nl-grow{animation:nlGrow 4s linear infinite;transform-box:fill-box;transform-origin:center}
+.g3 g[data-p]:nth-of-type(2) .nl-grow{animation-delay:1.3s}.g3 g[data-p]:nth-of-type(3) .nl-grow{animation-delay:2.6s}
+@keyframes nlFlow{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+.nl-flow{stroke-dasharray:260;animation:nlFlow 5s ease-out both}
+@keyframes nlPuff{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.95}100%{transform:translate(var(--dx),-150px) scale(2.8);opacity:0}}
+.nl-puff{animation:nlPuff 3s ease-out infinite both;transform-box:fill-box;transform-origin:center}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Hệ thống AI · Bảo mật</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html">Trang chủ</a>
+      <a href="../../../products.html">Sản phẩm</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Giải trí</a>
+      <a href="../index.html" aria-current="page">Thắc mắc</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Ngôn ngữ: Tiếng Việt"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">VI</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Trang chủ</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Thiên nhiên</span></a>
+    <a href="../co-the/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cơ thể</span></a>
+    <a href="../vu-tru/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Vũ trụ</span></a>
+    <a href="../cong-nghe/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Công nghệ</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Thắc mắc</a> › <a href="index.html">Thiên nhiên</a> › <span>Núi lửa phun trào thế nào?</span></div>
+  <div class="top">
+    <div>
+      <h1>Núi lửa phun trào thế nào?</h1>
+      <div class="meta"><span class="chip">8–16 tuổi</span><span class="chip">6 phút đọc</span><span class="chip">Thiên nhiên</span></div>
+      <div class="lvl"><small>Mức đọc</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Cơ bản 8–11</button><button type="button" data-lv="a" aria-pressed="false">Nâng cao 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>Trả lời một câu</b><span>Sâu dưới đất, đá nóng chảy thành magma có hòa tan khí. Khi magma trồi lên, sức đè giảm nên khí tách ra thành bọt và nở to, đẩy magma phụt ra: magma loãng thì chảy thành dòng dung nham, magma đặc thì nổ tung thành tro.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Núi lửa phun trào thế nào?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình động: magma trồi lên dưới núi lửa, chai nước ngọt sủi bọt, bọt khí nở to khi lên cao, dòng dung nham chảy, cột tro phun nổ">
+
+        <defs>
+          <linearGradient id="nlMag" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2521b"/><stop offset="1" stop-color="#f6a13a"/></linearGradient>
+          <path id="nlRise" d="M541 378 L606 190"/>
+          <path id="nlUp1" d="M440 452 C460 430 480 414 500 400"/>
+          <path id="nlUp2" d="M600 452 C590 430 580 418 570 404"/>
+          <path id="nlB1" d="M352 404 L352 104"/><path id="nlB2" d="M380 404 L380 104"/><path id="nlB3" d="M408 404 L408 104"/>
+          <path id="nlS1" d="M500 392 L500 212"/><path id="nlS2" d="M525 392 L525 212"/><path id="nlS3" d="M548 392 L548 212"/>
+          <path id="nlF1" d="M607 182 Q592 90 572 190"/><path id="nlF2" d="M607 182 Q612 70 630 186"/><path id="nlF3" d="M607 182 Q600 110 594 182"/>
+          <path id="nlR1" d="M607 175 Q520 40 470 230"/><path id="nlR2" d="M607 175 Q700 30 760 240"/><path id="nlR3" d="M607 175 Q560 60 520 260"/>
+        </defs>
+        <image href="../../assets/img/nui-lua-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+
+        <g class="sg g1">
+          <path d="M0 330 Q200 316 400 326 T800 322 V450 H0Z" fill="#5a3c2a" opacity=".93"/>
+          <ellipse class="nl-glow" cx="540" cy="390" rx="80" ry="22" fill="url(#nlMag)"/>
+          <path d="M534 380 L603 182 L611 182 L548 380Z" fill="url(#nlMag)"/>
+          <circle r="5" fill="#ffd27a" data-p="nlRise" data-d="3"/>
+          <circle r="5" fill="#ffd27a" data-p="nlRise" data-d="3" data-w="1.5"/>
+          <circle r="6" fill="#f6a13a" data-p="nlUp1" data-d="2.6"/>
+          <circle r="6" fill="#f6a13a" data-p="nlUp2" data-d="2.6" data-w="1.2"/>
+          <text class="capS" x="300" y="372" style="fill:#fffaf6;stroke:#5a3c2a">buồng magma →</text>
+          <text class="capS" x="150" y="410" style="fill:#ffd27a;stroke:#5a3c2a">700–1.200 °C</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Magma: đá nóng chảy</text>
+        </g>
+
+        <g class="sg g2">
+          <rect x="120" y="80" width="560" height="340" rx="20" fill="#fffaf6" opacity=".92"/>
+          <g transform="translate(270 0)">
+            <rect x="-14" y="136" width="28" height="16" rx="4" fill="#b7410e"/>
+            <path d="M-12 152 H12 V196 Q44 206 44 236 V378 Q44 392 30 392 H-30 Q-44 392 -44 378 V236 Q-44 206 -12 196Z" fill="#d8eef0" stroke="#28616c" stroke-width="3"/>
+            <path d="M-41 226 H41 V376 Q41 389 29 389 H-29 Q-41 389 -41 376Z" fill="#d89a4a" opacity=".85"/>
+          </g>
+          <g transform="translate(525 0)">
+            <rect x="34" y="112" width="28" height="16" rx="4" fill="#b7410e" transform="rotate(28 48 120)"/>
+            <path d="M-12 152 H12 V196 Q44 206 44 236 V378 Q44 392 30 392 H-30 Q-44 392 -44 378 V236 Q-44 206 -12 196Z" fill="#d8eef0" stroke="#28616c" stroke-width="3"/>
+            <path d="M-41 226 H41 V376 Q41 389 29 389 H-29 Q-41 389 -41 376Z" fill="#d89a4a" opacity=".85"/>
+          </g>
+          <g fill="#fffaf6" stroke="#8a5a20" stroke-width="1.5">
+            <circle r="5" data-p="nlS1" data-d="1.8"/><circle r="4" data-p="nlS2" data-d="1.5" data-w=".5"/><circle r="6" data-p="nlS3" data-d="2" data-w=".9"/>
+            <circle r="4" data-p="nlS1" data-d="1.8" data-w="1"/><circle r="5" data-p="nlS3" data-d="2" data-w="1.6"/>
+          </g>
+          <text class="capS" x="190" y="122">Đóng nắp: khí tan hết</text>
+          <text class="capS" x="430" y="100">Mở nắp: khí sủi bọt</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Giống chai nước có ga</text>
+        </g>
+
+        <g class="sg g3">
+          <rect x="120" y="80" width="560" height="340" rx="20" fill="#3a2618" opacity=".93"/>
+          <rect x="330" y="100" width="100" height="310" fill="url(#nlMag)"/>
+          <line x1="300" y1="100" x2="460" y2="100" stroke="#a9d18e" stroke-width="5"/>
+          <g fill="#fffaf6" fill-opacity=".85" stroke="#8a3a10" stroke-width="1">
+            <g data-p="nlB1" data-d="4"><circle class="nl-grow" r="6"/></g>
+            <g data-p="nlB2" data-d="4" data-w="1.3"><circle class="nl-grow" r="6"/></g>
+            <g data-p="nlB3" data-d="4" data-w="2.6"><circle class="nl-grow" r="6"/></g>
+          </g>
+          <g class="capS" style="fill:#fffaf6;stroke:#3a2618"><text x="470" y="106">0 km — mặt đất</text><text x="470" y="256">4 km</text><text x="470" y="408">8 km</text></g>
+          <path d="M260 390 V130" stroke="#f6a13a" stroke-width="4" marker-end="url(#nlArr)" fill="none"/>
+          <marker id="nlArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f6a13a"/></marker>
+          <text class="capS" x="150" y="250" style="fill:#fffaf6;stroke:#3a2618">bọt nở to dần</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Càng lên cao, bọt càng to</text>
+        </g>
+
+        <g class="sg g4">
+          <circle class="nl-glow" cx="607" cy="182" r="18" fill="#f6a13a" opacity=".9"/>
+          <g fill="none" stroke="#e85a1b" stroke-width="8" stroke-linecap="round">
+            <path class="nl-flow" d="M602 186 C592 214 584 236 566 262 C552 282 540 292 528 304"/>
+            <path class="nl-flow" d="M613 186 C628 222 646 250 666 274 C680 290 694 298 706 306" style="animation-delay:.8s"/>
+          </g>
+          <g fill="#ffb347"><circle r="6" data-p="nlF1" data-d="1.4"/><circle r="5" data-p="nlF2" data-d="1.6" data-w=".4"/><circle r="5" data-p="nlF3" data-d="1.1" data-w=".7"/><circle r="4" data-p="nlF2" data-d="1.6" data-w="1.1"/></g>
+          <text class="capS" x="150" y="190">bọt thoát ra dễ dàng</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Magma loãng: dung nham chảy</text>
+        </g>
+
+        <g class="sg g5">
+          <g fill="#6e655c">
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:-20px"/>
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:18px;animation-delay:.5s"/>
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:-6px;animation-delay:1s"/>
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:26px;animation-delay:1.5s"/>
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:-30px;animation-delay:2s"/>
+            <circle class="nl-puff" cx="607" cy="170" r="22" style="--dx:4px;animation-delay:2.5s"/>
+          </g>
+          <g fill="#3b2b22"><rect x="-4" y="-4" width="8" height="8" data-p="nlR1" data-d="1.8"/><rect x="-5" y="-5" width="10" height="9" data-p="nlR2" data-d="2" data-w=".6"/><rect x="-3" y="-3" width="7" height="7" data-p="nlR3" data-d="1.6" data-w="1.1"/></g>
+          <text class="capS" x="130" y="200">bọt bị nhốt, magma vỡ vụn thành tro</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Magma đặc: nổ tung</text>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Phát lại</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>Bạn có biết?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Cảnh"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Lùi</button><button class="btn" id="next" type="button">Tiếp</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Thử tự làm: đưa magma lên mặt đất</h2>
+      <p>Chọn loại magma và lượng nước hòa tan, rồi kéo magma từ độ sâu 8 km lên mặt đất. Cột bên trái là ống dẫn magma, biểu đồ bên phải cho biết bọt chiếm bao nhiêu phần thể tích ở mỗi độ sâu.</p>
+      <details>
+        <summary>Thí nghiệm nhỏ ở nhà</summary>
+        <ol class="how"><li>Lấy một chai nước có ga còn đóng nắp: thấy rất ít bọt. Mở nắp thật chậm trên bồn rửa và xem bọt hiện ra khi áp suất giảm.</li><li>Dùng ống hút thổi bong bóng vào một cốc nước và một cốc mật ong hoặc sữa chua: bọt trong chất đặc thoát ra khó hơn nhiều.</li><li>Tìm trên bản đồ các núi lửa gần Úc, ví dụ ở Indonesia, New Zealand và đảo Heard của Úc.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Thử tự làm: đưa magma lên mặt đất" id="nlLab" style="touch-action:none">
+        <defs><linearGradient id="nlLabMag" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c8461a"/><stop offset="1" stop-color="#f6a13a"/></linearGradient></defs>
+        <rect width="600" height="360" rx="18" fill="#3a2618"/>
+        <line x1="40" y1="30" x2="180" y2="30" stroke="#a9d18e" stroke-width="5"/>
+        <rect x="80" y="30" width="70" height="300" fill="url(#nlLabMag)"/>
+        <g id="nlBub" fill="#fffaf6" fill-opacity=".85"></g>
+        <g class="capS" style="fill:#fffaf6;stroke:#3a2618;font-size:13px"><text x="12" y="35">0 km</text><text x="12" y="185">4 km</text><text x="12" y="334">8 km</text><text x="160" y="24">mặt đất</text></g>
+        <g id="nlMark" style="cursor:grab"><line x1="66" x2="164" stroke="#fffaf6" stroke-width="3"/><circle cx="164" r="12" fill="#fffaf6" stroke="#b7410e" stroke-width="3"/></g>
+        <g stroke="#fffaf6" stroke-opacity=".35"><line x1="220" y1="30" x2="220" y2="330"/><line x1="220" y1="330" x2="570" y2="330"/></g>
+        <g class="capS" style="fill:#fffaf6;stroke:#3a2618;font-size:13px"><text x="214" y="348" text-anchor="middle">0%</text><text x="570" y="348" text-anchor="end">100%</text><text x="300" y="348">phần thể tích là bọt</text></g>
+        <line x1="482.5" y1="30" x2="482.5" y2="330" stroke="#ffd27a" stroke-width="2" stroke-dasharray="6 6"/>
+        <text class="capS" x="476" y="48" text-anchor="end" style="fill:#ffd27a;stroke:#3a2618;font-size:13px">3/4: vỡ vụn</text>
+        <path id="nlCurve" fill="none" stroke="#f6a13a" stroke-width="4"/>
+        <circle id="nlDot" r="8" fill="#fffaf6" stroke="#b7410e" stroke-width="3"/>
+      </svg>
+      <div>
+        <div class="seg" role="group" id="nlType" style="margin-bottom:10px"><button type="button" data-t="b" aria-pressed="false">Magma loãng (bazan)</button><button type="button" data-t="a" aria-pressed="true">Magma đặc (giàu silica)</button></div>
+        <label for="nlW" style="font-weight:600">Nước hòa tan trong magma: <span id="nlWv" class="mono"></span></label>
+        <input type="range" id="nlW" min="0.5" max="6" step="0.5" value="4">
+        <label for="nlH" style="font-weight:600">Độ sâu của magma: <span id="nlHv" class="mono"></span></label>
+        <input type="range" id="nlH" min="0" max="8" step="0.1" value="6" style="direction:rtl">
+        <div class="read">
+          <div><small>Sức đè</small><strong id="nlRp"></strong></div>
+          <div><small>Khí đã tách ra</small><strong id="nlRg"></strong></div>
+          <div><small>Bọt chiếm</small><strong id="nlRf"></strong></div>
+          <div><small>Bọt đạt 3/4 ở độ sâu</small><strong id="nlRd"></strong></div>
+        </div>
+        <p class="state" id="nlSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Đố vui</h2>
+    <p>Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Cho bố mẹ và thầy cô</h2>
+    <div class="cols">
+      <div class="box"><h3>Nói kỹ hơn</h3><p>Hai yếu tố quyết định kiểu phun là lượng khí hòa tan và độ nhớt của magma. Khí (chủ yếu là nước) tan trong magma nhiều hơn khi áp suất cao; khi magma trồi lên, khí tách ra và bọt giãn nở. Magma bazan loãng cho khí thoát dễ nên thường phun tràn; magma giàu silica nhớt giữ bọt lại cho tới khi vỡ vụn và phun nổ. Mô phỏng dùng quy luật hòa tan dạng căn bậc hai của áp suất, khí lý tưởng và ngưỡng vỡ vụn 75%; nó bỏ qua việc khí thoát dần khi magma đi lên chậm, vì vậy ngoài đời magma đặc nghèo khí đôi khi chỉ trồi lên thành vòm dung nham.</p><h4>Nguồn đã kiểm</h4><ul class="src"><li><a href="https://www.usgs.gov/faqs/how-do-volcanoes-erupt" rel="noopener">USGS: How do volcanoes erupt?</a></li><li><a href="https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm" rel="noopener">US National Park Service: Volcanic eruptions</a></li><li><a href="https://pubs.usgs.gov/fs/1997/fs113-97/" rel="noopener">USGS: The cataclysmic 1991 eruption of Mount Pinatubo</a></li></ul></div>
+      <div class="box"><h3>Câu hỏi để hỏi con</h3><ul><li>Vì sao chai nước có ga không có bọt khi còn đóng nắp?</li><li>Theo bạn, magma loãng hay magma đặc nguy hiểm hơn cho người ở xa núi lửa? Vì sao?</li><li>Tro núi lửa bay lên cao có thể ảnh hưởng tới máy bay và thời tiết thế nào?</li></ul></div>
+      <div class="box"><h3>Bài liên quan</h3><div class="rel"><a href="vi-sao-nuoc-bien-man.html"><span>Vì sao nước biển mặn?</span><small>đọc ngay</small></a><a href="vi-sao-troi-mua.html"><span>Vì sao trời mưa?</span><small>đọc ngay</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Về trang chủ Thắc mắc</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html">Trang chủ</a><a href="../../../products.html">Sản phẩm</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Giải trí</a><a href="../index.html">Thắc mắc</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Cảnh", "ok": "Chính xác!", "steps": [["Đá nóng chảy dưới chân bạn", "Càng xuống sâu trong lòng đất càng nóng. Ở một số nơi, đá nóng chảy thành magma. Magma nhẹ hơn đá xung quanh nên từ từ nổi lên và gom lại thành một “buồng magma” cách mặt đất vài km.", "Đá trong lớp phủ nóng chảy một phần khi áp suất giảm (dưới sống núi đại dương, ở điểm nóng như Hawaii) hoặc khi có nước thấm vào (ở vùng hút chìm như Indonesia, Nhật Bản). Magma kém đặc hơn đá rắn nên nổi lên và tích tụ trong buồng magma, thường ở độ sâu từ vài km đến hơn 10 km.", "Dung nham phun ra nóng khoảng 700–1.200 °C, nóng gấp mấy lần lò nướng bánh."], ["Khí trốn trong magma", "Magma có hòa tan khí, chủ yếu là hơi nước, giống ga trong chai nước ngọt. Ở dưới sâu, đá đè lên rất nặng nên khí bị ép tan hết, như chai nước ngọt còn đóng nắp: không thấy bọt.", "Lượng khí tan được trong magma tăng theo áp suất. Ở độ sâu 5 km, sức đè của đá khoảng 120 triệu pascal, hơn 1.000 lần áp suất không khí. Magma có thể chứa tới vài phần trăm khối lượng là nước; các khí chính là hơi nước, CO₂ và SO₂.", "Khí thoát ra từ núi lửa phần lớn là hơi nước."], ["Mở nắp chai", "Khi magma đi lên, sức đè giảm dần nên khí tách ra thành bọt, giống lúc bạn mở nắp chai. Càng lên gần mặt đất, bọt càng nở to và đẩy magma lên nhanh hơn.", "Khi áp suất tụt xuống dưới mức hòa tan, phần khí dư tách ra (tách khí) và bọt giãn nở theo định luật chất khí: áp suất giảm 10 lần thì thể tích bọt tăng khoảng 10 lần. Gần mặt đất, khí có thể chiếm phần lớn thể tích hỗn hợp.", "Đá bọt là magma đông cứng lại khi còn đầy bọt, nhẹ tới mức có thể nổi trên nước."], ["Magma loãng: dung nham chảy", "Nếu magma loãng như mật ong nóng, bọt nổi lên và thoát ra dễ dàng. Núi lửa phun khá êm: những vòi lửa bắn lên và dòng dung nham đỏ rực chảy từ từ xuống sườn núi.", "Magma bazan (khoảng 50% silica) nóng khoảng 1.100–1.200 °C và có độ nhớt thấp, nên bọt tách ra khỏi magma dễ. Kiểu phun tràn này tạo vòi dung nham và dòng dung nham, như ở núi lửa Kīlauea, Hawaii.", "Phần lớn dòng dung nham chảy chậm, người có thể đi bộ tránh xa; thứ bị phá hủy chủ yếu là nhà cửa và đường sá."], ["Magma đặc: nổ tung", "Nếu magma đặc quánh như kem đánh răng, bọt bị nhốt lại không thoát được. Bọt nở mãi tới khi magma vỡ vụn thành tro và đá, phụt lên trời thành cột tro cao hàng chục km.", "Magma giàu silica (khoảng 65–75%) nguội hơn và nhớt hơn bazan hàng nghìn lần trở lên. Khi bọt chiếm khoảng 3/4 thể tích, magma vỡ vụn (phân mảnh) và hỗn hợp khí cùng tro lao ra với tốc độ hàng trăm mét mỗi giây, như núi St. Helens (Mỹ) năm 1980.", "Năm 1991, cột tro của núi lửa Pinatubo ở Philippines cao khoảng 35 km, gấp 4 lần đỉnh Everest."]], "jRunny": "Magma loãng (bazan)", "jSticky": "Magma đặc (giàu silica)", "jWater": "Nước hòa tan trong magma", "jDepth": "Độ sâu của magma", "jKm": "km", "jP": "Sức đè", "jAtm": "{n} lần khí quyển", "jGas": "Khí đã tách ra", "jPhi": "Bọt chiếm", "jFrag": "Bọt đạt 3/4 ở độ sâu", "jNone": "không tới", "jAxis": "phần thể tích là bọt", "jLine": "3/4: vỡ vụn", "jSurf": "mặt đất", "jA0": "Ở đây sức đè rất lớn: khí vẫn tan hết trong magma, chưa có bọt.", "jB1": "Bọt đang nở. Magma loãng nên bọt nổi lên và thoát dần ra ngoài.", "jB2": "Bọt chiếm hơn 3/4 nhưng magma loãng để khí thoát ra: vòi dung nham và dòng dung nham (phun tràn).", "jS1": "Bọt bị nhốt trong magma đặc và nở dần, áp suất bên trong dồn lên.", "jS2": "Vỡ vụn! Bọt chiếm hơn 3/4, magma đặc vỡ thành tro và đá rồi phụt lên rất mạnh: phun nổ.", "quiz": [["Magma là gì?", ["Đá nóng chảy dưới lòng đất", "Nước sôi dưới đất", "Khói từ đám cháy rừng"], 0, "Magma là đá nóng chảy; khi phun ra mặt đất thì gọi là dung nham.", "Gợi ý: nó nóng 700–1.200 °C và đông lại thành đá."], ["Vì sao bọt khí xuất hiện khi magma đi lên?", ["Vì magma nóng lên", "Vì sức đè giảm nên khí tách ra", "Vì gió thổi vào trong núi"], 1, "Giống mở nắp chai nước có ga: áp suất giảm, khí không tan hết được nữa.", "Gợi ý: nghĩ tới lúc mở nắp chai nước ngọt."], ["Loại magma nào dễ gây phun nổ?", ["Magma loãng", "Magma đặc quánh", "Hai loại như nhau"], 1, "Magma đặc nhốt bọt lại cho tới khi vỡ vụn thành tro.", "Gợi ý: bọt thoát khỏi nước hay khỏi mật ong đặc dễ hơn?"], ["Vì sao đá bọt nổi được trên nước?", ["Vì nó làm bằng gỗ", "Vì nó đầy lỗ bọt khí nên rất nhẹ", "Vì nó còn nóng"], 1, "Đá bọt là magma đông lại khi còn đầy bọt khí.", "Gợi ý: bên trong đá bọt có gì?"]]};
+const L="vi";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+
+/* lab: P = 0.1 + 24.5 h MPa (rock 2500 kg/m3); dissolved water s = c sqrt(P) wt% (c 0.28 basalt, 0.41 rhyolite);
+   exsolved gas n = x/100/0.018 mol per kg melt, ideal gas at T (1423 K basalt, 1073 K rhyolite);
+   melt volume 1/rho (2700 / 2300 kg/m3); bubble fraction phi = Vg/(Vg+Vm). Fragmentation threshold 75%. */
+const NL={top:30,bot:330,max:8,gx0:220,gx1:570};
+let nlT="a";
+const nlFmt=v=>L==="en"?v.toLocaleString("en-US"):v.toLocaleString("de-DE");
+function nlCalc(h,w){const P=0.1+24.5*h,c=nlT==="a"?.41:.28,s=Math.min(w,c*Math.sqrt(P)),x=w-s,Tk=nlT==="a"?1073:1423,rho=nlT==="a"?2300:2700;
+  const Vg=x/100/0.018*8.314*Tk/(P*1e6),Vm=1/rho;return {P,x,phi:Vg/(Vg+Vm)}}
+const nlY=h=>NL.top+(NL.bot-NL.top)*h/NL.max;
+function nlDraw(){
+  const w=+$("nlW").value,h=+$("nlH").value,r=nlCalc(h,w);
+  let p="",hf=null;
+  for(let i=0;i<=160;i++){const hh=NL.max*i/160,q=nlCalc(hh,w);p+=(i?"L":"M")+(NL.gx0+(NL.gx1-NL.gx0)*q.phi).toFixed(1)+" "+nlY(hh).toFixed(1)}
+  for(let hh=NL.max;hh>=0;hh-=.01){if(nlCalc(hh,w).phi>=.75){hf=hh;break}}
+  $("nlCurve").setAttribute("d",p);
+  const y=nlY(h);$("nlMark").setAttribute("transform",`translate(0 ${y.toFixed(1)})`);
+  $("nlDot").setAttribute("cx",(NL.gx0+(NL.gx1-NL.gx0)*r.phi).toFixed(1));$("nlDot").setAttribute("cy",y.toFixed(1));
+  let b="";const rad=1.5+11*Math.sqrt(r.phi);
+  if(r.phi>.005)for(let i=0;i<7;i++){const by=y-34+i*11,bx=90+((i*37)%50);if(by>NL.top+4&&by<NL.bot-4)b+=`<circle cx="${bx}" cy="${by.toFixed(1)}" r="${Math.min(rad,10).toFixed(1)}"/>`}
+  $("nlBub").innerHTML=b;
+  $("nlWv").textContent=num(w.toFixed(1))+" %";$("nlHv").textContent=num(h.toFixed(1))+" "+T.jKm;
+  $("nlRp").textContent=T.jAtm.replace("{n}",nlFmt(Math.round(r.P/0.101325)));
+  $("nlRg").textContent=Math.round(100*r.x/w)+"%";
+  $("nlRf").textContent=Math.round(100*r.phi)+"%";
+  $("nlRd").textContent=hf===null?T.jNone:(hf<.05?"< 50 m":num(hf.toFixed(2))+" "+T.jKm);
+  let st;if(r.phi<.02)st=T.jA0;else if(nlT==="b")st=r.phi>=.75?T.jB2:T.jB1;else st=r.phi>=.75?T.jS2:T.jS1;
+  $("nlSt").textContent=st;
+}
+function LAB_INIT(){
+  for(const id of ["nlW","nlH"])$(id).addEventListener("input",nlDraw);
+  $("nlType").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;nlT=b.dataset.t;for(const x of $("nlType").children)x.setAttribute("aria-pressed",x===b);
+    $("nlW").value=nlT==="a"?4:1;nlDraw()});
+  let drag=false;const svg=$("nlLab");
+  const mv=e=>{if(!drag)return;const r=svg.getBoundingClientRect();const y=(e.clientY-r.top)/r.height*360;let h=(y-NL.top)/(NL.bot-NL.top)*NL.max;h=Math.max(0,Math.min(NL.max,h));$("nlH").value=h.toFixed(1);nlDraw();e.preventDefault()};
+  $("nlMark").addEventListener("pointerdown",e=>{drag=true;svg.setPointerCapture(e.pointerId);e.preventDefault()});
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",()=>{drag=false});
+  nlDraw();
+}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();r.setAttribute("width",(bb.width+(+r.getAttribute("height")>34?32:24)).toFixed(0))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "nui-lua-phun-trao-the-nao.html", "en": "../../en/nature/how-do-volcanoes-erupt.html", "es": "../../es/naturaleza/como-hace-erupcion-un-volcan.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vì sao có nhật thực và nguyệt thực? | Thắc mắc | Raymond Doan</title>
+<meta name="description" content="Nhật thực xảy ra khi Mặt Trăng đi vào giữa Mặt Trời và Trái Đất, che ánh nắng; nguyệt thực xảy ra khi Trái Đất ở giữa, phủ bóng lên Mặt Trăng. Vì quỹ đạo Mặt Trăng hơi nghiêng, ba thiên thể chỉ thẳng hàng đúng lúc vài lần mỗi năm.">
+<link rel="canonical" href="https://doanora.com/kids/vi/vu-tru/vi-sao-co-nhat-thuc-nguyet-thuc.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/vu-tru/vi-sao-co-nhat-thuc-nguyet-thuc.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/space/what-causes-eclipses.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/espacio/por-que-hay-eclipses.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour starry night over hills (nhat-thuc-nen.jpg); five scenes: Moon shadow on Earth, solar eclipse seen from the ground, the 400x coincidence, lunar eclipse, tilted orbit and nodes. LAB: Moon latitude beta = asin(sin 5.145 deg x sin(moon - node)); at new moon: central if |beta| < 0.9, partial if < 1.5; at full moon: total if < 0.45, partial if < 0.95, penumbral if < 1.5 (degrees, approximate). */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(20px,2.2vw,26px)}
+@media(max-width:520px){.lab svg{max-width:none}}
+@keyframes ntM1{from{transform:translate(0,-90px)}to{transform:translate(0,0)}}
+.nt-m1{animation:ntM1 2s ease-out both}
+@keyframes ntIn{from{opacity:0}to{opacity:1}}
+.nt-umb,.nt-spot,.nt-umbt{animation:ntIn .8s 2s both}
+.nt-pen{animation:ntIn .8s 1.8s both}
+@keyframes ntM2{0%{transform:translateX(-200px)}40%,60%{transform:translateX(0)}100%{transform:translateX(200px)}}
+.nt-m2{animation:ntM2 9s ease-in-out infinite}
+@keyframes ntCor{0%,36%{opacity:0}42%,58%{opacity:1}64%,100%{opacity:0}}
+.nt-cor,.nt-cort{animation:ntCor 9s ease-in-out infinite}
+@keyframes ntSky{0%,20%{opacity:.75}42%,58%{opacity:0}80%,100%{opacity:.75}}
+.nt-sky{animation:ntSky 9s ease-in-out infinite}
+.nt-lines{animation:ntIn 1s .3s both}
+@keyframes ntM4{0%{transform:translateY(-120px);fill:#e9e4d6}40%,60%{transform:translateY(0);fill:#b4442a}100%{transform:translateY(120px);fill:#e9e4d6}}
+.nt-m4{animation:ntM4 8s ease-in-out infinite}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Hệ thống AI · Bảo mật</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html">Trang chủ</a>
+      <a href="../../../products.html">Sản phẩm</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Giải trí</a>
+      <a href="../index.html" aria-current="page">Thắc mắc</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Ngôn ngữ: Tiếng Việt"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">VI</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Trang chủ</span></a>
+    <a href="../thien-nhien/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Thiên nhiên</span></a>
+    <a href="../co-the/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cơ thể</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Vũ trụ</span></a>
+    <a href="../cong-nghe/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Công nghệ</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Thắc mắc</a> › <a href="index.html">Vũ trụ</a> › <span>Vì sao có nhật thực và nguyệt thực?</span></div>
+  <div class="top">
+    <div>
+      <h1>Vì sao có nhật thực và nguyệt thực?</h1>
+      <div class="meta"><span class="chip">8–16 tuổi</span><span class="chip">6 phút đọc</span><span class="chip">Vũ trụ</span></div>
+      <div class="lvl"><small>Mức đọc</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Cơ bản 8–11</button><button type="button" data-lv="a" aria-pressed="false">Nâng cao 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>Trả lời một câu</b><span>Nhật thực xảy ra khi Mặt Trăng đi vào giữa Mặt Trời và Trái Đất, che ánh nắng; nguyệt thực xảy ra khi Trái Đất ở giữa, phủ bóng lên Mặt Trăng. Vì quỹ đạo Mặt Trăng hơi nghiêng, ba thiên thể chỉ thẳng hàng đúng lúc vài lần mỗi năm.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Vì sao có nhật thực và nguyệt thực?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình động: bóng Mặt Trăng rơi lên Trái Đất, nhật thực nhìn từ mặt đất, Mặt Trời to và xa gấp 400 lần, nguyệt thực đỏ, quỹ đạo nghiêng của Mặt Trăng">
+
+        <defs>
+          <radialGradient id="ntSun"><stop offset="0" stop-color="#fff3c0"/><stop offset=".7" stop-color="#f6c453"/><stop offset="1" stop-color="#f6a13a"/></radialGradient>
+          <radialGradient id="ntCor"><stop offset=".55" stop-color="#fffaf6" stop-opacity=".95"/><stop offset=".75" stop-color="#fffaf6" stop-opacity=".35"/><stop offset="1" stop-color="#fffaf6" stop-opacity="0"/></radialGradient>
+          <radialGradient id="ntEarth"><stop offset="0" stop-color="#6fb0d0"/><stop offset="1" stop-color="#2f6f90"/></radialGradient>
+          <path id="ntOrb" d="M578.2 224.9 L578.1 225.9 L577.5 226.9 L576.4 228.0 L574.9 229.2 L572.8 230.4 L570.3 231.7 L567.3 233.0 L563.9 234.4 L560.0 235.8 L555.6 237.2 L550.9 238.7 L545.7 240.2 L540.1 241.7 L534.1 243.3 L527.8 244.9 L521.1 246.5 L514.1 248.1 L506.8 249.7 L499.2 251.3 L491.3 252.9 L483.2 254.5 L474.8 256.1 L466.2 257.7 L457.5 259.2 L448.6 260.7 L439.5 262.2 L430.4 263.7 L421.1 265.1 L411.8 266.5 L402.5 267.8 L393.2 269.1 L383.9 270.3 L374.6 271.5 L365.4 272.6 L356.3 273.7 L347.3 274.7 L338.5 275.6 L329.8 276.5 L321.3 277.3 L313.0 278.0 L305.0 278.6 L297.3 279.1 L289.8 279.6 L282.6 280.0 L275.7 280.3 L269.2 280.5 L263.1 280.7 L257.3 280.7 L251.9 280.7 L246.9 280.6 L242.3 280.4 L238.2 280.1 L234.5 279.8 L231.2 279.3 L228.5 278.8 L226.2 278.2 L224.3 277.5 L223.0 276.8 L222.1 275.9 L221.8 275.1 L221.9 274.1 L222.5 273.1 L223.6 272.0 L225.1 270.8 L227.2 269.6 L229.7 268.3 L232.7 267.0 L236.1 265.6 L240.0 264.2 L244.4 262.8 L249.1 261.3 L254.3 259.8 L259.9 258.3 L265.9 256.7 L272.2 255.1 L278.9 253.5 L285.9 251.9 L293.2 250.3 L300.8 248.7 L308.7 247.1 L316.8 245.5 L325.2 243.9 L333.8 242.3 L342.5 240.8 L351.4 239.3 L360.5 237.8 L369.6 236.3 L378.9 234.9 L388.2 233.5 L397.5 232.2 L406.8 230.9 L416.1 229.7 L425.4 228.5 L434.6 227.4 L443.7 226.3 L452.7 225.3 L461.5 224.4 L470.2 223.5 L478.7 222.7 L487.0 222.0 L495.0 221.4 L502.7 220.9 L510.2 220.4 L517.4 220.0 L524.3 219.7 L530.8 219.5 L536.9 219.3 L542.7 219.3 L548.1 219.3 L553.1 219.4 L557.7 219.6 L561.8 219.9 L565.5 220.2 L568.8 220.7 L571.5 221.2 L573.8 221.8 L575.7 222.5 L577.0 223.2 L577.9 224.1 L578.2 224.9"/>
+        </defs>
+        <image href="../../assets/img/nhat-thuc-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+
+        <g class="sg g1">
+          <circle cx="150" cy="240" r="72" fill="url(#ntSun)"/>
+          <path class="nt-pen" d="M432 224 L622 176 L622 304 L432 256Z" fill="#0a1422" opacity=".45"/>
+          <path class="nt-umb" d="M432 226 L608 236 L608 244 L432 254Z" fill="#05090f"/>
+          <circle cx="640" cy="240" r="62" fill="url(#ntEarth)"/>
+          <circle class="nt-spot" cx="582" cy="240" r="8" fill="#05090f"/>
+          <circle class="nt-m1" cx="420" cy="240" r="15" fill="#d9d4c7" stroke="#9a9384" stroke-width="2"/>
+          <g class="capS" style="fill:#fffaf6;stroke:#14263a"><text x="112" y="340">Mặt Trời</text><text x="392" y="290">Mặt Trăng</text><text x="600" y="330">Trái Đất</text><text x="500" y="210" class="nt-umbt">bóng</text></g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Nhật thực: bóng Mặt Trăng</text>
+        </g>
+
+        <g class="sg g2">
+          <rect class="nt-sky" x="0" y="0" width="800" height="450" fill="#7fb6d6"/>
+          <circle class="nt-cor" cx="400" cy="220" r="150" fill="url(#ntCor)"/>
+          <circle cx="400" cy="220" r="80" fill="url(#ntSun)"/>
+          <circle class="nt-m2" cx="400" cy="220" r="82" fill="#121a26"/>
+          <text class="capS nt-cort" x="520" y="110" style="fill:#fffaf6;stroke:#14263a">vành nhật hoa</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Nhìn từ mặt đất</text>
+        </g>
+
+        <g class="sg g3">
+          <circle cx="150" cy="250" r="16" fill="#fffaf6" stroke="#28616c" stroke-width="3"/><circle cx="144" cy="250" r="6" fill="#28616c"/>
+          <g stroke="#f2c46b" stroke-width="2" stroke-dasharray="6 6" class="nt-lines"><line x1="158" y1="250" x2="680" y2="178"/><line x1="158" y1="250" x2="680" y2="322"/></g>
+          <circle cx="270" cy="250" r="16" fill="#d9d4c7" stroke="#9a9384" stroke-width="2"/>
+          <circle cx="620" cy="250" r="64" fill="url(#ntSun)"/>
+          <g class="capS" style="fill:#fffaf6;stroke:#14263a"><text x="196" y="300">Mặt Trăng: rộng 3.474 km</text><text x="460" y="350">Mặt Trời: rộng 1,39 triệu km</text><text x="300" y="160">≈ 400 × · trông to bằng nhau</text></g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">To hơn 400 lần, xa hơn 400 lần</text>
+        </g>
+
+        <g class="sg g4">
+          <circle cx="120" cy="240" r="60" fill="url(#ntSun)"/>
+          <path d="M380 190 L700 220 L700 260 L380 290Z" fill="#05090f" opacity=".75"/>
+          <circle cx="380" cy="240" r="50" fill="url(#ntEarth)"/>
+          <circle class="nt-m4" cx="600" cy="240" r="22" stroke="#9a9384" stroke-width="2"/>
+          <g class="capS" style="fill:#fffaf6;stroke:#14263a"><text x="440" y="180">bóng Trái Đất</text><text x="560" y="320">Mặt Trăng đỏ</text></g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Nguyệt thực: bóng Trái Đất</text>
+        </g>
+
+        <g class="sg g5">
+          <ellipse cx="400" cy="250" rx="230" ry="44" fill="#7fb6d6" opacity=".22"/>
+          <line x1="150" y1="250" x2="650" y2="250" stroke="#f2c46b" stroke-width="2" stroke-dasharray="6 6"/>
+          <circle cx="130" cy="250" r="26" fill="url(#ntSun)"/>
+          <use href="#ntOrb" fill="none" stroke="#d9d4c7" stroke-width="3"/>
+          <circle cx="400" cy="250" r="22" fill="url(#ntEarth)"/>
+          <g fill="#f6a13a"><circle cx="505.5" cy="250" r="7"/><circle cx="294.5" cy="250" r="7"/></g>
+          <circle r="11" fill="#d9d4c7" stroke="#9a9384" stroke-width="2" data-p="ntOrb" data-d="8"/>
+          <g class="capS" style="fill:#fffaf6;stroke:#14263a"><text x="470" y="290">điểm nút</text><text x="230" y="290">điểm nút</text><text x="290" y="180">quỹ đạo Mặt Trăng (độ nghiêng phóng đại)</text><text x="300" y="340" style="fill:#bfe0f0">mặt phẳng quỹ đạo Trái Đất</text></g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Quỹ đạo nghiêng khoảng 5°</text>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Phát lại</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>Bạn có biết?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Cảnh"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Lùi</button><button class="btn" id="next" type="button">Tiếp</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Thử tự làm: canh mùa thực</h2>
+      <p>Hình trên nhìn từ trên xuống, ánh nắng chiếu từ bên trái; hình dưới nhìn ngang, độ cao của Mặt Trăng được phóng đại. Kéo Mặt Trăng quanh quỹ đạo và xoay đường điểm nút (nó đổi hướng so với Mặt Trời theo mùa trong năm). Chỉ khi Mặt Trăng nằm trong dải sáng của hình dưới lúc trăng non hoặc trăng tròn thì mới có thực.</p>
+      <details>
+        <summary>Quan sát thật</summary>
+        <ol class="how"><li>Tra lịch nhật thực và nguyệt thực sắp tới ở nơi bạn sống trên trang của NASA hoặc timeanddate.</li><li>Xem nguyệt thực bằng mắt thường hoặc ống nhòm, vẽ màu Mặt Trăng mỗi 15 phút.</li><li>Làm “máy chiếu lỗ kim” bằng hai tấm bìa để xem nhật thực an toàn; không bao giờ nhìn thẳng Mặt Trời.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Thử tự làm: canh mùa thực" id="ntLab" style="touch-action:none">
+        <rect width="600" height="360" rx="18" fill="#14263a"/>
+        <g id="ntRays" stroke="#f2c46b" stroke-opacity=".3" stroke-width="2"></g>
+        <text class="capS" x="14" y="26" style="fill:#f2c46b;stroke:#14263a;font-size:13px">Mặt Trời →</text>
+        <text class="capS" x="586" y="26" text-anchor="end" style="fill:#fffaf6;stroke:#14263a;font-size:13px">nhìn từ trên xuống</text>
+        <circle cx="330" cy="125" r="95" fill="none" stroke="#fffaf6" stroke-opacity=".25" stroke-dasharray="4 6"/>
+        <path id="ntUp" fill="none" stroke="#7fbb9e" stroke-width="4"/>
+        <path id="ntDn" fill="none" stroke="#c06c47" stroke-width="4"/>
+        <line id="ntNl" stroke="#f6a13a" stroke-width="2" stroke-dasharray="6 5"/>
+        <circle id="ntNa" r="6" fill="#f6a13a"/><circle id="ntNd" r="6" fill="#14263a" stroke="#f6a13a" stroke-width="2"/>
+        <circle cx="330" cy="125" r="20" fill="#2f6f90"/><path d="M330 105 A20 20 0 0 1 330 145Z" fill="#000" opacity=".35"/>
+        <g id="ntM" style="cursor:grab"><circle r="24" fill="transparent"/><circle r="12" fill="#3a3a3a"/><path d="M0 -12 A12 12 0 0 0 0 12Z" fill="#e9e4d6"/></g>
+        <line x1="20" y1="252" x2="580" y2="252" stroke="#fffaf6" stroke-opacity=".2"/>
+        <text class="capS" x="586" y="272" text-anchor="end" style="fill:#fffaf6;stroke:#14263a;font-size:13px">nhìn ngang (độ cao phóng đại)</text>
+        <rect x="20" y="294" width="560" height="24" fill="#f2c46b" opacity=".18"/>
+        <line x1="20" y1="306" x2="580" y2="306" stroke="#f2c46b" stroke-opacity=".6" stroke-dasharray="4 6"/>
+        <circle cx="40" cy="306" r="14" fill="#f6c453"/>
+        <circle cx="330" cy="306" r="12" fill="#2f6f90"/>
+        <circle id="ntSm" r="9" fill="#d9d4c7"/>
+      </svg>
+      <div>
+        <label for="ntA" style="font-weight:600">Vị trí Mặt Trăng: <span id="ntAv" class="mono"></span></label>
+        <input type="range" id="ntA" min="0" max="359" step="1" value="0">
+        <label for="ntN" style="font-weight:600">Hướng đường điểm nút: <span id="ntNv" class="mono"></span></label>
+        <input type="range" id="ntN" min="0" max="179" step="1" value="40">
+        <div class="seg" role="group" style="margin:6px 0 12px"><button type="button" id="ntBn">Trăng non</button><button type="button" id="ntBf">Trăng tròn</button></div>
+        <div class="read">
+          <div><small>Pha trăng</small><strong id="ntRp"></strong></div>
+          <div><small>Độ cao so với mặt phẳng</small><strong id="ntRb"></strong></div>
+          <div style="grid-column:1/-1"><small>Kết quả</small><strong id="ntRr"></strong></div>
+        </div>
+        <p class="state" id="ntSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Đố vui</h2>
+    <p>Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Cho bố mẹ và thầy cô</h2>
+    <div class="cols">
+      <div class="box"><h3>Nói kỹ hơn</h3><p>Nhật thực cần trăng non, nguyệt thực cần trăng tròn, và cả hai cần Mặt Trăng ở gần một trong hai điểm nút của quỹ đạo nghiêng 5,1°. Đường điểm nút quay chậm trong 18,6 năm, nên mùa thực đến sớm hơn khoảng 19 ngày mỗi năm. Nhật thực toàn phần chỉ thấy được trong dải hẹp dưới vùng bóng tối, còn nguyệt thực thì cả nửa Trái Đất đang là đêm đều thấy. Ở Úc, nhật thực toàn phần tiếp theo là ngày 22/7/2028, đi qua vùng Kimberley (Tây Úc), Lãnh thổ Bắc Úc, Queensland và Sydney. Mô phỏng dùng các giới hạn gần đúng (độ cao Mặt Trăng dưới 1,5° cho nhật thực một phần, dưới 0,95° cho nguyệt thực một phần), không tính khoảng cách thay đổi của Mặt Trăng.</p><h4>Nguồn đã kiểm</h4><ul class="src"><li><a href="https://eclipse2017.nasa.gov/how-eclipses-work" rel="noopener">NASA: How eclipses work</a></li><li><a href="https://www.esa.int/Science_Exploration/Space_Science/How_we_predict_eclipses" rel="noopener">ESA: How we predict eclipses</a></li><li><a href="https://svs.gsfc.nasa.gov/4158" rel="noopener">NASA Scientific Visualization Studio: Lunar eclipses and the Moon’s orbit</a></li></ul></div>
+      <div class="box"><h3>Câu hỏi để hỏi con</h3><ul><li>Vì sao nhật thực toàn phần chỉ thấy ở một dải hẹp, còn nguyệt thực thì cả nửa Trái Đất thấy được?</li><li>Nếu quỹ đạo Mặt Trăng không nghiêng, mỗi năm sẽ có bao nhiêu lần nhật thực?</li><li>Khi xảy ra nhật thực, người đứng trên Mặt Trăng nhìn về Trái Đất sẽ thấy gì?</li></ul></div>
+      <div class="box"><h3>Bài liên quan</h3><div class="rel"><a href="mat-trang-thay-doi-hinh-dang.html"><span>Vì sao Mặt Trăng thay đổi hình dạng?</span><small>đọc ngay</small></a><a href="vi-sao-co-thuy-trieu.html"><span>Vì sao có thủy triều?</span><small>đọc ngay</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Về trang chủ Thắc mắc</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html">Trang chủ</a><a href="../../../products.html">Sản phẩm</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Giải trí</a><a href="../index.html">Thắc mắc</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Cảnh", "ok": "Chính xác!", "steps": [["Mặt Trăng che Mặt Trời", "Mặt Trăng quay quanh Trái Đất. Thỉnh thoảng nó đi đúng vào giữa Mặt Trời và Trái Đất. Bóng của Mặt Trăng rơi xuống Trái Đất, và ai đứng trong bóng sẽ thấy Mặt Trời bị che: đó là nhật thực.", "Nhật thực chỉ xảy ra vào ngày trăng non. Bóng Mặt Trăng có vùng bóng tối (umbra) hẹp, không rộng quá khoảng 270 km, nơi Mặt Trời bị che kín; và vùng bóng mờ (penumbra) rộng hàng nghìn km, nơi chỉ thấy nhật thực một phần. Bóng lướt trên mặt đất nhanh hơn 1.700 km/h.", "Không bao giờ nhìn thẳng vào Mặt Trời, kể cả khi bị che gần hết: phải dùng kính chuyên dụng để xem nhật thực."], ["Ban ngày bỗng tối", "Từ mặt đất, bạn thấy một “vết cắn” đen lấn dần vào Mặt Trời. Nếu bạn ở đúng đường đi của bóng tối, trời tối sầm trong vài phút, sao hiện ra, và quanh Mặt Trăng tỏa ra vầng sáng trắng gọi là vành nhật hoa.", "Pha toàn phần dài nhất khoảng 7,5 phút, thường chỉ 2–4 phút. Vành nhật hoa là lớp khí ngoài cùng của Mặt Trời, nóng hơn 1 triệu °C, bình thường bị ánh sáng chói lóa che mất. Nếu Mặt Trăng đang ở xa, nó trông hơi nhỏ hơn Mặt Trời và chừa lại một vòng lửa: nhật thực hình khuyên.", "Ngày 20/4/2023, người ở Exmouth (Tây Úc) được xem nhật thực toàn phần khoảng 1 phút."], ["Trùng hợp kỳ diệu", "Mặt Trời rộng hơn Mặt Trăng khoảng 400 lần, nhưng cũng ở xa hơn khoảng 400 lần. Vì thế trên bầu trời, hai vật trông to gần bằng nhau, và Mặt Trăng có thể che vừa khít Mặt Trời.", "Đường kính Mặt Trời khoảng 1,39 triệu km, Mặt Trăng 3.474 km (gấp khoảng 400 lần). Khoảng cách tới chúng là khoảng 150 triệu km và 384.400 km (gấp khoảng 390 lần). Cả hai đều chiếm góc khoảng nửa độ trên bầu trời. Quỹ đạo Mặt Trăng hơi dẹt nên có lúc nó che kín (toàn phần), có lúc không (hình khuyên).", "Mặt Trăng đang lùi xa Trái Đất khoảng 3,8 cm mỗi năm, nên sau hàng trăm triệu năm nữa sẽ không còn nhật thực toàn phần."], ["Nguyệt thực: Mặt Trăng đỏ", "Khi Trái Đất ở giữa Mặt Trời và Mặt Trăng, bóng Trái Đất phủ lên Mặt Trăng: đó là nguyệt thực. Mặt Trăng không biến mất mà chuyển sang màu đỏ cam.", "Nguyệt thực chỉ xảy ra vào đêm trăng tròn, và cả nửa Trái Đất đang là ban đêm đều xem được. Ánh nắng đi xuyên qua bầu khí quyển Trái Đất bị bẻ cong vào vùng bóng; ánh xanh bị tán xạ mất, còn lại ánh đỏ, như thể mọi bình minh và hoàng hôn trên Trái Đất cùng chiếu lên Mặt Trăng. Pha toàn phần có thể kéo dài tới khoảng 1 giờ 45 phút.", "Xem nguyệt thực bằng mắt thường hoàn toàn an toàn."], ["Vì sao không tháng nào cũng có?", "Tháng nào cũng có trăng non và trăng tròn, vậy sao không tháng nào cũng có nhật thực? Vì quỹ đạo Mặt Trăng hơi nghiêng, nên thường nó đi hơi cao hoặc hơi thấp hơn đường thẳng nối Mặt Trời và Trái Đất.", "Quỹ đạo Mặt Trăng nghiêng khoảng 5,1° so với mặt phẳng quỹ đạo Trái Đất, cắt mặt phẳng đó ở hai điểm nút. Chỉ khi trăng non hoặc trăng tròn rơi gần điểm nút mới có thực. Điều này xảy ra khoảng mỗi 173 ngày (gọi là mùa thực), nên mỗi năm có ít nhất 2 và nhiều nhất 5 lần nhật thực.", "Nhật thực và nguyệt thực thường đi thành cặp, cách nhau khoảng hai tuần."]], "jMoon": "Vị trí Mặt Trăng", "jNode": "Hướng đường điểm nút", "jNew": "Trăng non", "jFull": "Trăng tròn", "jPh": "Pha trăng", "jLat": "Độ cao so với mặt phẳng", "jRes": "Kết quả", "jTop": "nhìn từ trên xuống", "jSide": "nhìn ngang (độ cao phóng đại)", "jSun": "Mặt Trời", "jWax1": "Trăng lưỡi liềm đầu tháng", "jFQ": "Bán nguyệt đầu tháng", "jWax2": "Trăng khuyết đầu tháng", "jWan1": "Trăng khuyết cuối tháng", "jLQ": "Bán nguyệt cuối tháng", "jWan2": "Trăng lưỡi liềm cuối tháng", "jRTot": "Nhật thực toàn phần", "jRPart": "Nhật thực một phần", "jRLTot": "Nguyệt thực toàn phần", "jRLPart": "Nguyệt thực một phần", "jRPen": "Nguyệt thực nửa tối", "jRNone": "Không có thực", "jTot": "Mặt Trăng đi ngang ngay trước Mặt Trời: ở một dải hẹp trên Trái Đất có nhật thực toàn phần (hoặc hình khuyên nếu Mặt Trăng đang ở xa), xung quanh thấy một phần.", "jPart": "Trăng non gần điểm nút: Mặt Trăng chỉ che một phần Mặt Trời, nhìn từ vùng cực của Trái Đất.", "jMissS": "Trăng non nhưng đi phía trên hoặc phía dưới Mặt Trời: không có nhật thực tháng này.", "jLTot": "Mặt Trăng nằm trọn trong bóng tối của Trái Đất và chuyển màu đỏ cam: nguyệt thực toàn phần.", "jLPart": "Một phần Mặt Trăng đi vào bóng tối của Trái Đất: nguyệt thực một phần.", "jPen": "Mặt Trăng chỉ đi qua vùng bóng mờ: hơi tối đi một chút, rất khó nhận ra.", "jMissL": "Trăng tròn nhưng đi phía trên hoặc phía dưới bóng Trái Đất: không có nguyệt thực tháng này.", "jNo": "Mặt Trời, Trái Đất và Mặt Trăng chưa thẳng hàng (không phải trăng non hay trăng tròn), nên không thể có thực.", "quiz": [["Nhật thực xảy ra vào lúc nào?", ["Trăng non", "Trăng tròn", "Trăng bán nguyệt"], 0, "Lúc trăng non, Mặt Trăng ở giữa Mặt Trời và Trái Đất.", "Gợi ý: Mặt Trăng phải nằm giữa Mặt Trời và chúng ta."], ["Trong nguyệt thực, cái gì chắn ánh nắng chiếu tới Mặt Trăng?", ["Mây", "Trái Đất", "Mặt Trời"], 1, "Trái Đất ở giữa nên bóng của nó phủ lên Mặt Trăng.", "Gợi ý: bóng của ai rơi lên Mặt Trăng?"], ["Vì sao không phải tháng nào cũng có nhật thực?", ["Vì quỹ đạo Mặt Trăng hơi nghiêng", "Vì có tháng Mặt Trăng không quay", "Vì Mặt Trời tắt bớt"], 0, "Thường Mặt Trăng đi hơi cao hoặc hơi thấp so với Mặt Trời.", "Gợi ý: xem lại cảnh 5."], ["Có được nhìn thẳng nhật thực bằng mắt thường không?", ["Có, vì Mặt Trời bị che rồi", "Không, phải dùng kính chuyên dụng", "Có, nếu đeo kính râm"], 1, "Phần Mặt Trời còn lộ ra vẫn đủ làm hỏng mắt; kính râm không đủ an toàn.", "Gợi ý: kính râm có đủ bảo vệ mắt khi nhìn Mặt Trời không?"]]};
+const L="vi";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+
+/* lab: Sun to the left. Moon elongation a (0 = new moon, towards the Sun), ascending node direction n (from the Sun direction).
+   Moon latitude beta = asin(sin 5.145 deg * sin(a - n)). Limits (approximate, degrees): new moon |beta| < 0.9 central, < 1.5 partial;
+   full moon < 0.45 total, < 0.95 partial umbral, < 1.5 penumbral; eclipses only within 10 deg of new or full moon. */
+const NT={cx:330,cy:125,R:95,sy:306,k:8};
+const ntD=Math.PI/180;
+const ntPt=a=>[NT.cx-NT.R*Math.cos(a*ntD),NT.cy-NT.R*Math.sin(a*ntD)];
+function ntArc(a0,a1){let p="";for(let i=0;i<=60;i++){const q=ntPt(a0+(a1-a0)*i/60);p+=(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}return p}
+function ntDraw(){
+  const a=+$("ntA").value,n=+$("ntN").value;
+  const b=Math.asin(Math.sin(5.145*ntD)*Math.sin((a-n)*ntD))/ntD;
+  const m=ntPt(a);$("ntM").setAttribute("transform",`translate(${m[0].toFixed(1)} ${m[1].toFixed(1)})`);
+  $("ntUp").setAttribute("d",ntArc(n,n+180));$("ntDn").setAttribute("d",ntArc(n+180,n+360));
+  const p1=ntPt(n),p2=ntPt(n+180);
+  $("ntNl").setAttribute("x1",p1[0].toFixed(1));$("ntNl").setAttribute("y1",p1[1].toFixed(1));$("ntNl").setAttribute("x2",p2[0].toFixed(1));$("ntNl").setAttribute("y2",p2[1].toFixed(1));
+  $("ntNa").setAttribute("cx",p1[0].toFixed(1));$("ntNa").setAttribute("cy",p1[1].toFixed(1));$("ntNd").setAttribute("cx",p2[0].toFixed(1));$("ntNd").setAttribute("cy",p2[1].toFixed(1));
+  $("ntSm").setAttribute("cx",m[0].toFixed(1));$("ntSm").setAttribute("cy",(NT.sy-b*NT.k).toFixed(1));
+  const ph=Math.round(a/45)%8;
+  $("ntRp").textContent=[T.jNew,T.jWax1,T.jFQ,T.jWax2,T.jFull,T.jWan1,T.jLQ,T.jWan2][ph];
+  $("ntRb").textContent=(b>=0?"+":"−")+num(Math.abs(b).toFixed(1))+"°";
+  const ab=Math.abs(b),dn=Math.min(a,360-a),df=Math.abs(a-180);
+  let r,st;
+  if(dn<=10){if(ab<.9){r=T.jRTot;st=T.jTot}else if(ab<1.5){r=T.jRPart;st=T.jPart}else{r=T.jRNone;st=T.jMissS}}
+  else if(df<=10){if(ab<.45){r=T.jRLTot;st=T.jLTot}else if(ab<.95){r=T.jRLPart;st=T.jLPart}else if(ab<1.5){r=T.jRPen;st=T.jPen}else{r=T.jRNone;st=T.jMissL}}
+  else{r=T.jRNone;st=T.jNo}
+  $("ntRr").textContent=r;$("ntSt").textContent=st;
+  $("ntAv").textContent=a+"°";$("ntNv").textContent=n+"°";
+}
+function LAB_INIT(){
+  let ry="";for(let y=46;y<=236;y+=24)ry+=`<line x1="10" y1="${y}" x2="120" y2="${y}"/>`;$("ntRays").innerHTML=ry;
+  for(const id of ["ntA","ntN"])$(id).addEventListener("input",ntDraw);
+  $("ntBn").onclick=()=>{$("ntA").value=0;ntDraw()};$("ntBf").onclick=()=>{$("ntA").value=180;ntDraw()};
+  let drag=false;const svg=$("ntLab");
+  const mv=e=>{if(!drag)return;const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*600-NT.cx,y=(e.clientY-r.top)/r.height*360-NT.cy;
+    let deg=Math.round(Math.atan2(-y,-x)/ntD);deg=((deg%360)+360)%360;$("ntA").value=deg;ntDraw();e.preventDefault()};
+  $("ntM").addEventListener("pointerdown",e=>{drag=true;svg.setPointerCapture(e.pointerId);e.preventDefault()});
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",()=>{drag=false});
+  ntDraw();
+}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();r.setAttribute("width",(bb.width+(+r.getAttribute("height")>34?32:24)).toFixed(0))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "vi-sao-co-nhat-thuc-nguyet-thuc.html", "en": "../../en/space/what-causes-eclipses.html", "es": "../../es/espacio/por-que-hay-eclipses.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>
