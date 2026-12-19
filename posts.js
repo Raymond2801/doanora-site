@@ -37,6 +37,66 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "blog",
+    slug: "silence-is-not-safe-dead-mans-switch",
+    title: "Silence is not safe: how I find out when my AI assistant goes quiet",
+    date: "2026-12-19",
+    tag: "AI Security",
+    summary: "A system that fails loudly gets fixed, and one that fails quietly gets trusted. A heartbeat alarm that fires on silence is a cheap fix, and a running program is not the same as a working one.",
+    body: [
+      "Most security advice is about stopping bad things. A duller question matters just as much: when something important stops working, how long until you find out? In the OWASP Top 10, a widely used list of web application security risks, Security Logging and Monitoring Failures sits at number nine in the 2021 edition. OWASP's reasoning is blunt: without logging and monitoring, breaches cannot be detected. The same goes for plain failures, like a backup that quietly stopped last month.",
+      { "h": "The day my assistant looked dead and was not" },
+      "I run an AI assistant called Winston that I talk to on Telegram. On 12 September a short network outage hit, and afterwards Winston looked dead. Its calls to the Claude API were failing, and it gave me no retry and no error message, just silence. The program itself had never crashed. Even after the network was healthy again, the errors kept coming, because the long-running program was holding on to a connection that had gone bad. Only a restart cleared it.",
+      { "h": "A running program is not a working program" },
+      "That is the lesson I keep from it. A check that only asks whether the program is running would have stayed green the whole time. What I care about is whether the program is doing its job. Auto-recovery has to include the program noticing its own broken connection and replacing it, instead of waiting for the network to return and hoping.",
+      { "h": "The dead man's switch" },
+      "I already use a dead man's switch for Winston: a monitoring service called Healthchecks.io, with two checks set up. The idea is simple. The thing you want to watch sends a small \"I am alive\" ping on a schedule. The service stays quiet while pings arrive on time, and raises an alert when one does not, after a grace period you choose. The alarm comes from silence, so it still works when the thing you are watching has failed completely and cannot report anything.",
+      { "h": "What a small business can copy" },
+      "You do not need an AI assistant to use this idea. Any job that runs quietly in the background is a candidate: a backup, a scheduled export, a security scan, a sync between your online shop and your accounts. I would follow three rules. First, send the ping only at the end of the job, after the real work is done, so a job that starts and then fails does not look healthy. Second, choose a grace time that matches how late is too late, so small delays do not raise false alarms. Third, send the alert somewhere a person will actually see it, and write down who acts on it. Then test it once on purpose: stop the job and confirm the alert arrives.",
+      "Detection is the part of security that makes everything else visible. Watching logs and alerts is a large part of the security operations work I am aiming for after my Master of Commerce (Information Systems and Technology) at Curtin University, and I would rather learn it first on my own small systems, where a missed alarm costs me an evening and not a customer."
+    ],
+    sources: [
+      { "title": "OWASP Top 10:2021, A09 Security Logging and Monitoring Failures", "url": "https://top10.owasp.org/2021/A09_2021-Security_Logging_and_Monitoring_Failures/" },
+      { "title": "Healthchecks.io documentation", "url": "https://healthchecks.io/docs/" }
+    ],
+    tr: {
+      vi: {
+        title: "Im lặng không có nghĩa là an toàn: cách tôi biết khi trợ lý AI của mình ngừng hoạt động",
+        tag: "Bảo mật AI",
+        summary: "Hệ thống hỏng ầm ĩ thì được sửa, còn hệ thống hỏng trong im lặng thì vẫn được tin. Một báo động nhịp tim kêu khi mọi thứ im bặt là cách sửa rẻ tiền, và chương trình đang chạy không đồng nghĩa với chương trình đang làm việc.",
+        body: [
+          "Phần lớn lời khuyên về bảo mật nói về việc ngăn điều xấu. Một câu hỏi nhàm chán hơn cũng quan trọng không kém: khi một thứ quan trọng ngừng hoạt động, bao lâu sau bạn mới biết? Trong OWASP Top 10, danh sách các rủi ro bảo mật ứng dụng web được dùng rộng rãi, mục Security Logging and Monitoring Failures đứng thứ chín ở bản 2021. Lý lẽ của OWASP rất thẳng: thiếu ghi log và giám sát thì không thể phát hiện các vụ xâm nhập. Điều này cũng đúng với những lỗi thông thường, như một bản sao lưu đã âm thầm ngừng chạy từ tháng trước.",
+          { "h": "Ngày trợ lý của tôi trông như đã chết, nhưng không phải vậy" },
+          "Tôi chạy một trợ lý AI tên Winston và trò chuyện với nó qua Telegram. Ngày 12 tháng 9, một sự cố mạng ngắn xảy ra, và sau đó Winston trông như đã chết. Các lệnh gọi Claude API của nó đang thất bại, mà nó không thử lại và không báo lỗi cho tôi, chỉ im lặng. Bản thân chương trình chưa từng sập. Ngay cả khi mạng đã bình thường trở lại, lỗi vẫn tiếp tục xuất hiện, vì chương trình chạy liên tục đang giữ một kết nối đã hỏng. Chỉ khởi động lại mới xử lý được.",
+          { "h": "Chương trình đang chạy không phải là chương trình đang làm việc" },
+          "Đó là bài học tôi giữ lại. Một phép kiểm tra chỉ hỏi chương trình có đang chạy không sẽ báo xanh suốt thời gian đó. Điều tôi quan tâm là chương trình có đang làm đúng việc của nó không. Việc tự phục hồi phải bao gồm cả chuyện chương trình nhận ra kết nối hỏng của chính mình và thay nó, thay vì chờ mạng trở lại rồi hy vọng.",
+          { "h": "Công tắc người chết" },
+          "Tôi đã dùng một công tắc người chết (dead man's switch) cho Winston: một dịch vụ giám sát tên Healthchecks.io, với hai phép kiểm tra. Ý tưởng rất đơn giản. Thứ bạn muốn theo dõi gửi một tín hiệu nhỏ kiểu \"tôi vẫn sống\" theo lịch. Dịch vụ giữ im lặng khi tín hiệu đến đúng giờ, và phát cảnh báo khi một tín hiệu không đến, sau một khoảng gia hạn do bạn chọn. Cảnh báo đến từ sự im lặng, nên nó vẫn hoạt động khi thứ bạn theo dõi đã hỏng hoàn toàn và không thể báo cáo gì.",
+          { "h": "Doanh nghiệp nhỏ có thể làm theo điều gì" },
+          "Bạn không cần một trợ lý AI để dùng ý tưởng này. Bất kỳ công việc nào chạy lặng lẽ ở nền đều là ứng viên: bản sao lưu, bản xuất dữ liệu theo lịch, lượt quét bảo mật, việc đồng bộ giữa cửa hàng online và sổ kế toán của bạn. Tôi sẽ theo ba quy tắc. Thứ nhất, chỉ gửi tín hiệu ở cuối công việc, sau khi phần việc thật đã xong, để một công việc bắt đầu rồi thất bại không trông như khỏe mạnh. Thứ hai, chọn khoảng gia hạn khớp với mức trễ mà bạn coi là quá muộn, để những trễ nhỏ không gây báo động giả. Thứ ba, gửi cảnh báo đến nơi có người thật sự nhìn thấy, và ghi lại ai là người xử lý. Rồi thử một lần có chủ ý: dừng công việc lại và xác nhận cảnh báo đến nơi.",
+          "Phát hiện là phần của bảo mật giúp mọi thứ còn lại trở nên nhìn thấy được. Theo dõi log và cảnh báo là một phần lớn của công việc vận hành an ninh mà tôi đang hướng tới sau bằng Master of Commerce (Information Systems and Technology) tại Curtin University, và tôi muốn học nó trước trên các hệ thống nhỏ của chính mình, nơi một báo động bị bỏ lỡ chỉ tốn của tôi một buổi tối chứ không mất một khách hàng."
+        ]
+      },
+      es: {
+        title: "El silencio no es seguridad: cómo me entero cuando mi asistente de IA se queda callado",
+        tag: "Seguridad de IA",
+        summary: "Un sistema que falla con ruido se arregla, y uno que falla en silencio sigue mereciendo confianza. Una alarma de latido que suena ante el silencio es una solución barata, y un programa en ejecución no es lo mismo que un programa que funciona.",
+        body: [
+          "La mayor parte de los consejos de seguridad tratan de impedir que pasen cosas malas. Una pregunta más aburrida importa igual: cuando algo importante deja de funcionar, ¿cuánto tardas en enterarte? En el OWASP Top 10, una lista muy usada de riesgos de seguridad de aplicaciones web, Security Logging and Monitoring Failures ocupa el noveno lugar en la edición de 2021. El razonamiento de OWASP es directo: sin registro ni monitoreo, no se pueden detectar las brechas. Lo mismo vale para las fallas comunes, como una copia de seguridad que dejó de hacerse en silencio el mes pasado.",
+          { "h": "El día en que mi asistente parecía muerto y no lo estaba" },
+          "Uso un asistente de IA llamado Winston con el que hablo por Telegram. El 12 de septiembre hubo un corte breve de red, y después Winston parecía muerto. Sus llamadas a la API de Claude estaban fallando, y no hacía reintentos ni me mostraba ningún error, solo silencio. El programa en sí nunca se había caído. Incluso cuando la red volvió a estar sana, los errores seguían, porque el programa de larga duración mantenía una conexión que se había dañado. Solo reiniciarlo lo resolvió.",
+          { "h": "Un programa en ejecución no es un programa que funciona" },
+          "Esa es la lección que me quedo. Una verificación que solo pregunta si el programa está en ejecución habría seguido en verde todo el tiempo. Lo que me importa es si el programa está haciendo su trabajo. La recuperación automática tiene que incluir que el programa note su propia conexión dañada y la reemplace, en lugar de esperar a que la red vuelva y confiar en que todo se arregle.",
+          { "h": "El interruptor del hombre muerto" },
+          "Ya uso un interruptor del hombre muerto (dead man's switch) para Winston: un servicio de monitoreo llamado Healthchecks.io, con dos verificaciones configuradas. La idea es simple. Lo que quieres vigilar envía un pequeño ping de \"sigo vivo\" según un horario. El servicio se mantiene callado mientras los pings llegan a tiempo, y lanza una alerta cuando uno no llega, después de un periodo de gracia que tú eliges. La alarma nace del silencio, así que sigue funcionando cuando lo que vigilas ha fallado por completo y no puede informar nada.",
+          { "h": "Qué puede copiar un negocio pequeño" },
+          "No necesitas un asistente de IA para usar esta idea. Cualquier tarea que corra en silencio en segundo plano es candidata: una copia de seguridad, una exportación programada, un análisis de seguridad, una sincronización entre tu tienda en línea y tu contabilidad. Seguiría tres reglas. Primera, envía el ping solo al final de la tarea, cuando el trabajo real ya terminó, para que una tarea que arranca y luego falla no parezca sana. Segunda, elige un periodo de gracia que corresponda a lo que consideras demasiado tarde, para que los retrasos pequeños no provoquen falsas alarmas. Tercera, manda la alerta a un lugar donde una persona la vea de verdad, y anota quién actúa ante ella. Luego pruébalo una vez a propósito: detén la tarea y confirma que la alerta llega.",
+          "La detección es la parte de la seguridad que hace visible todo lo demás. Vigilar registros y alertas es gran parte del trabajo de operaciones de seguridad al que aspiro después de mi Master of Commerce (Information Systems and Technology) en Curtin University, y prefiero aprenderlo primero en mis propios sistemas pequeños, donde una alarma perdida me cuesta una noche y no un cliente."
+        ]
+      }
+    }
+  },
+  {
     type: "news",
     slug: "news-2026-12-19",
     title: "AI & ICT security news: week ending 19 Dec 2026",
