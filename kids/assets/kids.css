@@ -70,3 +70,18 @@
   .ktopic { min-height: 0; padding: 16px; }
   .kparents { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Search results under the home search box: every article, from all topics */
+.kres { margin-top: 12px; max-width: 34rem; }
+.kcount { margin: 0 0 8px; font-size: 0.95rem; color: var(--muted); }
+.kres ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.kres a { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px 14px 8px 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--fg); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+.kres a:hover, .kres a:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
+.kres a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.kres-pic { aspect-ratio: 16 / 10; border-radius: 10px; background: var(--bg) center / cover no-repeat; }
+.kres-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kres-body strong { font: 700 1.05rem/1.3 var(--font-display); }
+.kres-meta { font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+.kres-desc { font-size: 0.9rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 560px) { .kres a { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .kres a { transition: none; } }
