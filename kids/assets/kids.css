@@ -13,7 +13,7 @@
 
 .khero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; }
 .khero .lede { font-size: 1.15rem; }
-.khero svg { width: 100%; height: auto; display: block; border-radius: 20px; overflow: hidden; }
+.kcover { width: 100%; height: auto; display: block; border-radius: 20px; border: 1px solid var(--border, rgba(36,18,8,.12)); animation: kfloat 7s ease-in-out infinite alternate; }
 .ksearch { margin-top: 1.4em; display: flex; flex-direction: column; gap: 6px; max-width: 34rem; }
 .ksearch label { font-weight: 600; font-size: 0.95rem; }
 .ksearch input { font: inherit; min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--fg); }
@@ -52,25 +52,17 @@
 .kcrumbs a { color: inherit; }
 
 /* hero animation: a cloud that grows, rains, and a sun that pulses */
-.kh-cloud { transform-box: fill-box; transform-origin: center; animation: kgrow 6s ease-in-out infinite; }
-.kh-drop { animation: kfall 1.2s linear infinite; }
-.kh-sun { transform-box: fill-box; transform-origin: center; animation: kpulse 4s ease-in-out infinite alternate; }
-.kh-vap { opacity: 0; animation: krise 4s ease-in infinite; }
-@keyframes kgrow { 0%, 100% { transform: scale(0.92); } 50% { transform: scale(1.04); } }
-@keyframes kfall { from { transform: translateY(-8px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(70px); opacity: 0; } }
-@keyframes kpulse { to { transform: scale(1.12); } }
-@keyframes krise { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-80px); } }
+@keyframes kfloat { from { transform: translateY(0); } to { transform: translateY(-8px); } }
 @keyframes kbob { to { transform: translateY(-3px) rotate(-6deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .kh-cloud, .kh-drop, .kh-sun, .kh-vap, .ktopic:hover .kicon svg { animation: none !important; }
-  .kh-vap { opacity: 0.6; }
+  .kcover, .ktopic:hover .kicon svg { animation: none !important; }
   .ktopic, .karticle { transition: none; }
 }
 
 @media (max-width: 900px) {
   .kgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .khero { grid-template-columns: minmax(0, 1fr); }
-  .khero svg { max-width: 420px; }
+  .kcover { max-width: 420px; }
 }
 @media (max-width: 560px) {
   .kids { font-size: 17px; }
