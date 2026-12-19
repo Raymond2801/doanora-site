@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../styles.css">
-<link rel="stylesheet" href="../assets/kids.css?v=20261219">
+<link rel="stylesheet" href="../assets/kids.css?v=20261219b">
 </head>
 <body class="kids">
 
@@ -72,8 +72,9 @@
         <p class="lede">Grandes preguntas sobre el mundo que nos rodea, respondidas con imágenes en movimiento, un pequeño experimento para probar y unas preguntas de repaso. Para chicos de 8 a 16 años.</p>
         <div class="ksearch" role="search">
           <label for="kq">Busca una pregunta</label>
-          <input id="kq" type="search" placeholder="Por ejemplo: lluvia, arcoíris, nubes" autocomplete="off">
+          <input id="kq" type="search" aria-controls="kres" placeholder="Por ejemplo: lluvia, arcoíris, nubes" autocomplete="off">
         </div>
+        <div class="kres" id="kres" hidden><p class="kcount" aria-live="polite"></p><ol></ol></div>
         <p class="kempty" id="kempty" hidden>Todavía no hay nada que coincida. Prueba otra palabra.</p>
       </div>
       <div>
@@ -126,7 +127,7 @@
         <h2>Recién publicados</h2>
       </div></div>
       <div class="kgrid two">
-        <article class="karticle" data-find="Thiên nhiên núi lửa magma dung nham phun trào tro bọt khí volcano volcanoes erupt eruption lava magma ash">
+        <article class="karticle" data-find="Thiên nhiên núi lửa magma dung nham phun trào tro bọt khí volcano volcanoes erupt eruption lava magma ash volcán volcanes erupción lava magma ceniza">
           <div class="kpic" style="background-image:url('../assets/img/the-nui-lua.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="naturaleza/como-hace-erupcion-un-volcan.html">¿Cómo hace erupción un volcán?</a></h3>
@@ -134,7 +135,7 @@
             <div class="kchips"><span class="kchip">Naturaleza</span><span class="kchip">Básico + Avanzado</span><span class="kchip">6 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Cơ thể mắt nhìn con ngươi võng mạc thể thủy tinh cận thị eyes eye see sight vision pupil retina lens short-sighted">
+        <article class="karticle" data-find="Cơ thể mắt nhìn con ngươi võng mạc thể thủy tinh cận thị eyes eye see sight vision pupil retina lens short-sighted ojos ojo ver vista pupila retina lente miopía gafas">
           <div class="kpic" style="background-image:url('../assets/img/the-mat.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="cuerpo/como-ven-nuestros-ojos.html">¿Cómo ven nuestros ojos?</a></h3>
@@ -142,7 +143,7 @@
             <div class="kchips"><span class="kchip">Cuerpo</span><span class="kchip">Básico + Avanzado</span><span class="kchip">6 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Vũ trụ nhật thực nguyệt thực Mặt Trăng Mặt Trời bóng điểm nút eclipse eclipses solar lunar moon sun shadow">
+        <article class="karticle" data-find="Vũ trụ nhật thực nguyệt thực Mặt Trăng Mặt Trời bóng điểm nút eclipse eclipses solar lunar moon sun shadow eclipse eclipses solar lunar luna sol sombra">
           <div class="kpic" style="background-image:url('../assets/img/the-nhat-thuc.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="espacio/por-que-hay-eclipses.html">¿Por qué hay eclipses?</a></h3>
@@ -150,7 +151,7 @@
             <div class="kchips"><span class="kchip">Espacio</span><span class="kchip">Básico + Avanzado</span><span class="kchip">6 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Công nghệ GPS định vị vệ tinh bản đồ điện thoại đồng hồ nguyên tử GPS satellite location map phone atomic clock trilateration">
+        <article class="karticle" data-find="Công nghệ GPS định vị vệ tinh bản đồ điện thoại đồng hồ nguyên tử GPS satellite location map phone atomic clock trilateration GPS satélite ubicación mapa teléfono reloj atómico">
           <div class="kpic" style="background-image:url('../assets/img/the-gps.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="tecnologia/como-sabe-el-gps-donde-estas.html">¿Cómo sabe el GPS dónde estás?</a></h3>
@@ -158,7 +159,7 @@
             <div class="kchips"><span class="kchip">Tecnología</span><span class="kchip">Básico + Avanzado</span><span class="kchip">6 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Thiên nhiên biển mặn muối nước biển sông ruộng muối sea salty salt ocean river evaporation">
+        <article class="karticle" data-find="Thiên nhiên biển mặn muối nước biển sông ruộng muối sea salty salt ocean river evaporation mar salado sal océano río evaporación salinas">
           <div class="kpic" style="background-image:url('../assets/img/the-bien-man.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="naturaleza/por-que-el-mar-es-salado.html">¿Por qué el mar es salado?</a></h3>
@@ -166,7 +167,7 @@
             <div class="kchips"><span class="kchip">Naturaleza</span><span class="kchip">Básico + Avanzado</span><span class="kchip">6 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Cơ thể thở hô hấp phổi ôxy cơ hoành phế nang breathe breathing lungs oxygen diaphragm">
+        <article class="karticle" data-find="Cơ thể thở hô hấp phổi ôxy cơ hoành phế nang breathe breathing lungs oxygen diaphragm respirar respiración pulmones oxígeno diafragma">
           <div class="kpic" style="background-image:url('../assets/img/the-hoi-tho.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="cuerpo/por-que-respiramos.html">¿Por qué respiramos?</a></h3>
@@ -174,7 +175,7 @@
             <div class="kchips"><span class="kchip">Cuerpo</span><span class="kchip">Básico + Avanzado</span><span class="kchip">6 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Vũ trụ thủy triều Mặt Trăng nước lớn nước ròng triều cường tides moon high tide low tide spring tide">
+        <article class="karticle" data-find="Vũ trụ thủy triều Mặt Trăng nước lớn nước ròng triều cường tides moon high tide low tide spring tide mareas marea luna pleamar bajamar">
           <div class="kpic" style="background-image:url('../assets/img/the-thuy-trieu.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="espacio/por-que-hay-mareas.html">¿Por qué hay mareas?</a></h3>
@@ -182,7 +183,7 @@
             <div class="kchips"><span class="kchip">Espacio</span><span class="kchip">Básico + Avanzado</span><span class="kchip">6 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Công nghệ màn hình cảm ứng điện thoại chạm ngón tay điện dung touchscreen touch screen phone finger capacitive">
+        <article class="karticle" data-find="Công nghệ màn hình cảm ứng điện thoại chạm ngón tay điện dung touchscreen touch screen phone finger capacitive pantalla táctil teléfono dedo capacitiva">
           <div class="kpic" style="background-image:url('../assets/img/the-cam-ung.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="tecnologia/como-funciona-una-pantalla-tactil.html">¿Cómo sabe una pantalla táctil dónde tocas?</a></h3>
@@ -190,7 +191,7 @@
             <div class="kchips"><span class="kchip">Tecnología</span><span class="kchip">Básico + Avanzado</span><span class="kchip">6 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Tech AI artificial intelligence machine learning neural network học máy">
+        <article class="karticle" data-find="Tech AI artificial intelligence machine learning neural network học máy IA inteligencia artificial aprendizaje automático red neuronal gato perro mèo chó cat dog">
           <div class="kpic" style="background-image:url('../assets/img/the-ai.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="tecnologia/como-aprende-la-ia.html">¿Cómo aprende la IA?</a></h3>
@@ -198,7 +199,7 @@
             <div class="kchips"><span class="kchip">Tecnología</span><span class="kchip">Básico + Avanzado</span><span class="kchip">7 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Tech internet message packet router fibre cable network tin nhắn gói tin">
+        <article class="karticle" data-find="Tech internet message packet router fibre cable network tin nhắn gói tin internet mensaje paquetes router cable red">
           <div class="kpic" style="background-image:url('../assets/img/the-internet.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="tecnologia/como-viaja-un-mensaje-por-internet.html">¿Cómo viaja un mensaje por internet?</a></h3>
@@ -206,7 +207,7 @@
             <div class="kchips"><span class="kchip">Tecnología</span><span class="kchip">Básico + Avanzado</span><span class="kchip">6 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Space Moon phases crescent full moon Mặt Trăng">
+        <article class="karticle" data-find="Space Moon phases crescent full moon Mặt Trăng luna fases luna llena luna nueva moon phase full new">
           <div class="kpic" style="background-image:url('../assets/img/the-mat-trang.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="espacio/por-que-cambia-la-luna.html">¿Por qué cambia de forma la Luna?</a></h3>
@@ -214,7 +215,7 @@
             <div class="kchips"><span class="kchip">Espacio</span><span class="kchip">Básico + Avanzado</span><span class="kchip">6 min de lectura</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Space Earth day night seasons summer winter tilt axis bốn mùa">
+        <article class="karticle" data-find="Space Earth day night seasons summer winter tilt axis bốn mùa día noche estaciones verano invierno eje Tierra Sol">
           <div class="kpic" style="background-image:url('../assets/img/the-bon-mua.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="espacio/dia-noche-y-estaciones.html">¿Por qué hay día, noche y estaciones?</a></h3>
@@ -251,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/kids.js"></script>
+<script src="../assets/kids.js?v=20261219b"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../styles.css">
-<link rel="stylesheet" href="../assets/kids.css?v=20261219">
+<link rel="stylesheet" href="../assets/kids.css?v=20261219b">
 </head>
 <body class="kids">
 
@@ -72,8 +72,9 @@
         <p class="lede">Những câu hỏi lớn về thế giới quanh ta, trả lời bằng hình động, một thí nghiệm nhỏ để tự thử và vài câu đố vui. Dành cho bạn từ 8 đến 16 tuổi.</p>
         <div class="ksearch" role="search">
           <label for="kq">Tìm một câu hỏi</label>
-          <input id="kq" type="search" placeholder="Ví dụ: mưa, cầu vồng, mây" autocomplete="off">
+          <input id="kq" type="search" aria-controls="kres" placeholder="Ví dụ: mưa, cầu vồng, mây" autocomplete="off">
         </div>
+        <div class="kres" id="kres" hidden><p class="kcount" aria-live="polite"></p><ol></ol></div>
         <p class="kempty" id="kempty" hidden>Chưa có bài nào khớp. Thử một từ khác nhé.</p>
       </div>
       <div>
@@ -126,7 +127,7 @@
         <h2>Mới đăng</h2>
       </div></div>
       <div class="kgrid two">
-        <article class="karticle" data-find="Thiên nhiên núi lửa magma dung nham phun trào tro bọt khí volcano volcanoes erupt eruption lava magma ash">
+        <article class="karticle" data-find="Thiên nhiên núi lửa magma dung nham phun trào tro bọt khí volcano volcanoes erupt eruption lava magma ash volcán volcanes erupción lava magma ceniza">
           <div class="kpic" style="background-image:url('../assets/img/the-nui-lua.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="thien-nhien/nui-lua-phun-trao-the-nao.html">Núi lửa phun trào thế nào?</a></h3>
@@ -134,7 +135,7 @@
             <div class="kchips"><span class="kchip">Thiên nhiên</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">6 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Cơ thể mắt nhìn con ngươi võng mạc thể thủy tinh cận thị eyes eye see sight vision pupil retina lens short-sighted">
+        <article class="karticle" data-find="Cơ thể mắt nhìn con ngươi võng mạc thể thủy tinh cận thị eyes eye see sight vision pupil retina lens short-sighted ojos ojo ver vista pupila retina lente miopía gafas">
           <div class="kpic" style="background-image:url('../assets/img/the-mat.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="co-the/mat-nhin-thay-the-nao.html">Mắt nhìn thấy mọi thứ thế nào?</a></h3>
@@ -142,7 +143,7 @@
             <div class="kchips"><span class="kchip">Cơ thể</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">6 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Vũ trụ nhật thực nguyệt thực Mặt Trăng Mặt Trời bóng điểm nút eclipse eclipses solar lunar moon sun shadow">
+        <article class="karticle" data-find="Vũ trụ nhật thực nguyệt thực Mặt Trăng Mặt Trời bóng điểm nút eclipse eclipses solar lunar moon sun shadow eclipse eclipses solar lunar luna sol sombra">
           <div class="kpic" style="background-image:url('../assets/img/the-nhat-thuc.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="vu-tru/vi-sao-co-nhat-thuc-nguyet-thuc.html">Vì sao có nhật thực và nguyệt thực?</a></h3>
@@ -150,7 +151,7 @@
             <div class="kchips"><span class="kchip">Vũ trụ</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">6 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Công nghệ GPS định vị vệ tinh bản đồ điện thoại đồng hồ nguyên tử GPS satellite location map phone atomic clock trilateration">
+        <article class="karticle" data-find="Công nghệ GPS định vị vệ tinh bản đồ điện thoại đồng hồ nguyên tử GPS satellite location map phone atomic clock trilateration GPS satélite ubicación mapa teléfono reloj atómico">
           <div class="kpic" style="background-image:url('../assets/img/the-gps.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="cong-nghe/gps-biet-ban-o-dau.html">GPS biết bạn ở đâu bằng cách nào?</a></h3>
@@ -158,7 +159,7 @@
             <div class="kchips"><span class="kchip">Công nghệ</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">6 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Thiên nhiên biển mặn muối nước biển sông ruộng muối sea salty salt ocean river evaporation">
+        <article class="karticle" data-find="Thiên nhiên biển mặn muối nước biển sông ruộng muối sea salty salt ocean river evaporation mar salado sal océano río evaporación salinas">
           <div class="kpic" style="background-image:url('../assets/img/the-bien-man.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="thien-nhien/vi-sao-nuoc-bien-man.html">Vì sao nước biển mặn?</a></h3>
@@ -166,7 +167,7 @@
             <div class="kchips"><span class="kchip">Thiên nhiên</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">6 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Cơ thể thở hô hấp phổi ôxy cơ hoành phế nang breathe breathing lungs oxygen diaphragm">
+        <article class="karticle" data-find="Cơ thể thở hô hấp phổi ôxy cơ hoành phế nang breathe breathing lungs oxygen diaphragm respirar respiración pulmones oxígeno diafragma">
           <div class="kpic" style="background-image:url('../assets/img/the-hoi-tho.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="co-the/vi-sao-chung-ta-phai-tho.html">Vì sao chúng ta phải thở?</a></h3>
@@ -174,7 +175,7 @@
             <div class="kchips"><span class="kchip">Cơ thể</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">6 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Vũ trụ thủy triều Mặt Trăng nước lớn nước ròng triều cường tides moon high tide low tide spring tide">
+        <article class="karticle" data-find="Vũ trụ thủy triều Mặt Trăng nước lớn nước ròng triều cường tides moon high tide low tide spring tide mareas marea luna pleamar bajamar">
           <div class="kpic" style="background-image:url('../assets/img/the-thuy-trieu.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="vu-tru/vi-sao-co-thuy-trieu.html">Vì sao có thủy triều?</a></h3>
@@ -182,7 +183,7 @@
             <div class="kchips"><span class="kchip">Vũ trụ</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">6 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Công nghệ màn hình cảm ứng điện thoại chạm ngón tay điện dung touchscreen touch screen phone finger capacitive">
+        <article class="karticle" data-find="Công nghệ màn hình cảm ứng điện thoại chạm ngón tay điện dung touchscreen touch screen phone finger capacitive pantalla táctil teléfono dedo capacitiva">
           <div class="kpic" style="background-image:url('../assets/img/the-cam-ung.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="cong-nghe/man-hinh-cam-ung-hoat-dong-the-nao.html">Màn hình cảm ứng biết bạn chạm ở đâu?</a></h3>
@@ -190,7 +191,7 @@
             <div class="kchips"><span class="kchip">Công nghệ</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">6 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Công nghệ AI trí tuệ nhân tạo học máy mạng nơ-ron machine learning neural network">
+        <article class="karticle" data-find="Công nghệ AI trí tuệ nhân tạo học máy mạng nơ-ron machine learning neural network IA inteligencia artificial aprendizaje automático red neuronal gato perro mèo chó cat dog">
           <div class="kpic" style="background-image:url('../assets/img/the-ai.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="cong-nghe/ai-hoc-nhu-the-nao.html">AI học như thế nào?</a></h3>
@@ -198,7 +199,7 @@
             <div class="kchips"><span class="kchip">Công nghệ</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">7 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Công nghệ Internet tin nhắn gói tin bộ định tuyến cáp quang mạng internet message packet router cable">
+        <article class="karticle" data-find="Công nghệ Internet tin nhắn gói tin bộ định tuyến cáp quang mạng internet message packet router cable internet mensaje paquetes router cable red">
           <div class="kpic" style="background-image:url('../assets/img/the-internet.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="cong-nghe/internet-dua-tin-nhan-di-the-nao.html">Internet đưa tin nhắn đi thế nào?</a></h3>
@@ -206,7 +207,7 @@
             <div class="kchips"><span class="kchip">Công nghệ</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">6 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Vũ trụ Mặt Trăng trăng pha trăng non trăng tròn moon phases">
+        <article class="karticle" data-find="Vũ trụ Mặt Trăng trăng pha trăng non trăng tròn moon phases luna fases luna llena luna nueva moon phase full new">
           <div class="kpic" style="background-image:url('../assets/img/the-mat-trang.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="vu-tru/mat-trang-thay-doi-hinh-dang.html">Vì sao Mặt Trăng thay đổi hình dạng?</a></h3>
@@ -214,7 +215,7 @@
             <div class="kchips"><span class="kchip">Vũ trụ</span><span class="kchip">Cơ bản + Nâng cao</span><span class="kchip">6 phút đọc</span></div>
           </div>
         </article>
-        <article class="karticle" data-find="Vũ trụ Trái Đất ngày đêm bốn mùa mùa hè mùa đông trục nghiêng day night seasons">
+        <article class="karticle" data-find="Vũ trụ Trái Đất ngày đêm bốn mùa mùa hè mùa đông trục nghiêng day night seasons día noche estaciones verano invierno eje Tierra Sol">
           <div class="kpic" style="background-image:url('../assets/img/the-bon-mua.jpg')"></div>
           <div class="kbody">
             <h3><a class="hit" href="vu-tru/ngay-dem-bon-mua.html">Vì sao có ngày và đêm, có bốn mùa?</a></h3>
@@ -251,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/kids.js"></script>
+<script src="../assets/kids.js?v=20261219b"></script>
 </body>
 </html>
