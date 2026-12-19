@@ -38,6 +38,113 @@
 window.BLOG_POSTS = [
   {
     type: "news",
+    slug: "news-2026-12-19",
+    title: "AI & ICT security news: week ending 19 Dec 2026",
+    date: "2026-12-19",
+    tag: "Weekly digest",
+    summary: "A Cisco firewall flaw rated 10 out of 10, FortiWeb backdoor accounts that survive patching, and a VMware Tools flaw now linked to ransomware.",
+    body: [
+      "Three stories to act on this week, all about the equipment at the edge of your network. Cisco says a maximum-severity firewall flaw was being exploited in November, attackers are leaving extra administrator accounts on Fortinet FortiWeb devices that patching does not remove, and an older VMware Tools flaw is now listed by CISA as used in ransomware.",
+      { "h": "Cisco firewalls: a flaw rated 10 out of 10, exploited since November" },
+      {
+        "fig": "img/news-2026-12-19-1-vpn-firewall.svg", "size": [760, 300],
+        "alt": "A cloud, a brick wall firewall and a warning triangle"
+      },
+      "This week Cisco published an advisory for CVE-2026-131524, a flaw in the VPN web server of its Secure Firewall ASA and FTD software. It has the maximum severity score of 10.0. Cisco says a remote attacker with no login can send crafted web requests to crash the device or run code on it as root. It affects devices with the SSL VPN or the IKEv2 remote access VPN (client services) turned on, which are the features staff use to connect to the office network from outside. Cisco says it learned in November that the flaw was being exploited. It has not said who is behind the attacks, how many devices were hit or whether any firewalls were compromised.",
+      "Ask whoever looks after your firewall whether it is a Cisco ASA or FTD with remote VPN enabled. Cisco says there is no workaround, so those devices need a fixed release. Cisco says the fix shipped in releases from its September 2026 hardening advisory, so check your exact version with Cisco's Software Checker instead of assuming. Cisco also lists other SSL VPN flaws and points to a separate advisory for the fullest protection. An update does not remove someone who is already inside, so have an exposed, unpatched device checked for signs of compromise.",
+      { "h": "FortiWeb: patching does not remove the backdoor accounts" },
+      {
+        "fig": "img/news-2026-12-19-2-rogue-admin.svg", "size": [760, 300],
+        "alt": "A shield, a window showing two user icons and a document"
+      },
+      "Fortinet has fixed CVE-2026-142383 in FortiWeb, its web application firewall, which filters traffic in front of a website or web app. The flaw is a path traversal in the management screen, scores 9.8, and lets someone with no login send requests as an administrator. It affects FortiWeb 8.0.2 to 8.0.5, 7.6.5 to 7.6.9, 7.4.10 to 7.4.13 and 7.2.12. The fixed versions are 8.0.6, 7.6.10, 7.4.14 and 7.2.13 or later.",
+      "The security company Lava Security reports attacks on its test systems from 15 December, and BleepingComputer notes that Fortinet's own advisory does not say the flaw is being exploited. In what Lava saw, attackers created extra administrator accounts that stay in place after patching, copied the device configuration, which holds password hashes and other stored credentials, and changed settings to reach internal applications. If you run FortiWeb, update, then check the administrator list for accounts you do not recognise and take the management screen off the internet. If you find one, treat the stored passwords as stolen and change them, and reissue any certificate whose private key was on the device. Lava's report lists the account names and IP addresses to look for.",
+      { "h": "VMware Tools: an old flaw is now listed as used in ransomware" },
+      {
+        "fig": "img/news-2026-12-19-3-hypervisor-ransomware.svg", "size": [760, 300],
+        "alt": "A stack of servers, a gear and a closed padlock"
+      },
+      "CISA has updated its Known Exploited Vulnerabilities list to show that CVE-2023-20867, a flaw in VMware Tools, has been used in ransomware campaigns. The flaw is not new. VMware patched it in June 2023, and Mandiant earlier saw a Chinese espionage group use it. CISA's entry does not name a ransomware group or say how the flaw was used. It is not a way in: the attacker must already have administrator access to the VMware ESXi host, so it helps them after a break-in.",
+      "This matters only if your business runs its own VMware ESXi servers. If it does, make sure VMware Tools is updated and lock the host down: manage it through vCenter, keep SSH off except when troubleshooting, turn on lockdown mode and keep admin interfaces on a separate network. If a provider runs your VMware servers, ask them the same questions.",
+      { "h": "What this means for my products" },
+      "The SME Security Incident Response Runbook has a Key Contacts and Escalation List and an Incident Quick-Reference Guide that includes a compromised account, which helps when a firewall turns out to be exposed and you need to know who to call. The SME Vendor Risk Assessment Matrix lets you list up to 30 suppliers, including the company that manages your firewall and VPN, and score the risk of each. The SME Essential Eight Quick-Start Kit explains all eight protections in plain English and includes questions to ask your IT provider."
+    ],
+    sources: [
+      { "title": "The Hacker News: Cisco discloses actively exploited CVSS 10.0 VPN RCE flaw in ASA and FTD firewalls", "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html" },
+      { "title": "BleepingComputer: Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks", "url": "https://bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks" },
+      { "title": "The Hacker News: Hackers exploit critical FortiWeb flaw to plant admin backdoors that survive patching", "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html" },
+      { "title": "BleepingComputer: Hackers exploit critical FortiWeb flaw to create rogue admin accounts", "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" },
+      { "title": "BleepingComputer: CISA says VMware auth bypass flaw is now exploited in ransomware attacks", "url": "https://bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks" },
+      { "title": "SC Media: CISA warns of ransomware gangs exploiting VMware authentication bypass flaw", "url": "https://www.scworld.com/brief/cisa-warns-of-ransomware-gangs-exploiting-vmware-authentication-bypass-flaw" },
+      { "title": "Korben: Ransomware and VMware Tools, lock down ESXi first", "url": "https://korben.info/en/ransomware-vmware-tools-lock-down-esxi-first.html" }
+    ],
+    tr: {
+      vi: {
+        title: "Tin AI và an ninh ICT: tuần kết thúc ngày 19/12/2026",
+        tag: "Bản tin tuần",
+        summary: "Lỗ hổng tường lửa Cisco chấm 10 trên 10, tài khoản cửa hậu trên FortiWeb vẫn còn sau khi vá, và lỗ hổng VMware Tools nay được gắn với ransomware.",
+        body: [
+          "Ba tin cần hành động trong tuần này, đều về thiết bị ở rìa mạng của bạn. Cisco cho biết một lỗ hổng tường lửa ở mức nghiêm trọng tối đa đã bị khai thác từ tháng 11, kẻ tấn công để lại thêm tài khoản quản trị trên thiết bị Fortinet FortiWeb mà việc vá không xóa được, và một lỗ hổng VMware Tools cũ nay được CISA liệt kê là đã dùng trong ransomware.",
+          { "h": "Tường lửa Cisco: lỗ hổng chấm 10 trên 10, bị khai thác từ tháng 11" },
+          {
+            "fig": "img/news-2026-12-19-1-vpn-firewall.svg", "size": [760, 300],
+            "alt": "Một đám mây, một bức tường gạch đóng vai tường lửa và một tam giác cảnh báo"
+          },
+          "Tuần này Cisco công bố thông báo bảo mật cho CVE-2026-131524, một lỗ hổng ở máy chủ web của VPN trong phần mềm Secure Firewall ASA và FTD. Lỗ hổng đạt điểm nghiêm trọng tối đa là 10,0. Cisco cho biết kẻ tấn công từ xa, không cần đăng nhập, có thể gửi các yêu cầu web được chế tạo sẵn để làm thiết bị sập hoặc chạy mã trên đó với quyền root. Lỗ hổng ảnh hưởng đến thiết bị bật SSL VPN hoặc IKEv2 remote access VPN (client services), tức là các tính năng nhân viên dùng để kết nối vào mạng văn phòng từ bên ngoài. Cisco cho biết họ biết từ tháng 11 rằng lỗ hổng đang bị khai thác. Cisco chưa nói ai đứng sau các cuộc tấn công, bao nhiêu thiết bị bị trúng hay có tường lửa nào đã bị xâm nhập hay không.",
+          "Hãy hỏi người quản lý tường lửa của bạn xem đó có phải Cisco ASA hoặc FTD đang bật VPN truy cập từ xa không. Cisco cho biết không có cách tạm thời nào để né lỗi, nên các thiết bị đó cần lên bản đã sửa. Cisco nói bản sửa nằm trong các bản phát hành từ thông báo tăng cường bảo mật tháng 9/2026 của họ, vì vậy hãy kiểm tra đúng phiên bản của bạn bằng Software Checker của Cisco thay vì tự cho là đã ổn. Cisco cũng liệt kê các lỗ hổng SSL VPN khác và chỉ tới một thông báo riêng để được bảo vệ đầy đủ nhất. Cập nhật không đuổi được kẻ đã vào bên trong, nên hãy nhờ kiểm tra một thiết bị đang lộ ra ngoài mà chưa vá xem có dấu hiệu bị xâm nhập không.",
+          { "h": "FortiWeb: vá xong vẫn không xóa được tài khoản cửa hậu" },
+          {
+            "fig": "img/news-2026-12-19-2-rogue-admin.svg", "size": [760, 300],
+            "alt": "Một chiếc khiên, một cửa sổ có hai biểu tượng người dùng và một tài liệu"
+          },
+          "Fortinet đã sửa CVE-2026-142383 trong FortiWeb, tường lửa ứng dụng web của hãng, thứ lọc lưu lượng phía trước một website hoặc ứng dụng web. Lỗ hổng là dạng path traversal ở màn hình quản trị, đạt 9,8 điểm, cho phép người không cần đăng nhập gửi yêu cầu với tư cách quản trị viên. Lỗ hổng ảnh hưởng FortiWeb 8.0.2 đến 8.0.5, 7.6.5 đến 7.6.9, 7.4.10 đến 7.4.13 và 7.2.12. Các bản đã sửa là 8.0.6, 7.6.10, 7.4.14 và 7.2.13 trở lên.",
+          "Công ty bảo mật Lava Security báo cáo các cuộc tấn công vào hệ thống thử nghiệm của họ từ ngày 15 tháng 12, còn BleepingComputer lưu ý rằng thông báo của chính Fortinet không nói lỗ hổng đang bị khai thác. Theo những gì Lava quan sát được, kẻ tấn công tạo thêm tài khoản quản trị vẫn còn sau khi vá, sao chép cấu hình thiết bị, trong đó có mã băm mật khẩu và các thông tin xác thực khác được lưu, rồi đổi cài đặt để vào các ứng dụng nội bộ. Nếu bạn đang chạy FortiWeb, hãy cập nhật, sau đó kiểm tra danh sách quản trị viên xem có tài khoản lạ không và đưa màn hình quản trị ra khỏi internet. Nếu thấy một tài khoản như vậy, hãy coi các mật khẩu lưu trên thiết bị là đã bị lấy và đổi chúng, đồng thời cấp lại mọi chứng chỉ có khóa riêng nằm trên thiết bị. Báo cáo của Lava liệt kê tên tài khoản và địa chỉ IP cần tìm.",
+          { "h": "VMware Tools: lỗ hổng cũ nay được liệt kê là đã dùng trong ransomware" },
+          {
+            "fig": "img/news-2026-12-19-3-hypervisor-ransomware.svg", "size": [760, 300],
+            "alt": "Một chồng máy chủ, một bánh răng và một ổ khóa đã đóng"
+          },
+          "CISA đã cập nhật danh sách Known Exploited Vulnerabilities để cho thấy CVE-2023-20867, một lỗ hổng trong VMware Tools, đã được dùng trong các chiến dịch ransomware. Lỗ hổng này không mới. VMware đã vá từ tháng 6/2023, và Mandiant trước đó từng thấy một nhóm gián điệp Trung Quốc dùng nó. Mục của CISA không nêu tên nhóm ransomware nào hay cách lỗ hổng được dùng. Đây không phải đường vào: kẻ tấn công phải có sẵn quyền quản trị trên máy chủ VMware ESXi, nên nó chỉ giúp chúng sau khi đã đột nhập.",
+          "Chuyện này chỉ quan trọng nếu doanh nghiệp bạn tự chạy máy chủ VMware ESXi. Nếu có, hãy bảo đảm VMware Tools đã được cập nhật và siết chặt máy chủ: quản lý qua vCenter, tắt SSH trừ lúc cần xử lý sự cố, bật lockdown mode và đặt giao diện quản trị trên một mạng riêng. Nếu một nhà cung cấp vận hành máy chủ VMware cho bạn, hãy hỏi họ cùng những câu đó.",
+          { "h": "Điều này có nghĩa gì với các sản phẩm của tôi" },
+          "SME Security Incident Response Runbook có Danh sách liên hệ chính và quy trình báo lên cấp trên, cùng Hướng dẫn tham khảo nhanh có mục tài khoản bị xâm nhập, giúp ích khi một tường lửa hóa ra đang bị lộ và bạn cần biết gọi ai. SME Vendor Risk Assessment Matrix cho phép bạn liệt kê tới 30 nhà cung cấp, kể cả công ty quản lý tường lửa và VPN của bạn, và chấm rủi ro của từng bên. SME Essential Eight Quick-Start Kit giải thích cả tám biện pháp bảo vệ bằng ngôn ngữ dễ hiểu và có các câu hỏi để hỏi nhà cung cấp IT của bạn."
+        ]
+      },
+      es: {
+        title: "Noticias de IA y seguridad TIC: semana que termina el 19 de diciembre de 2026",
+        tag: "Resumen semanal",
+        summary: "Una falla de un firewall de Cisco calificada con 10 sobre 10, cuentas de puerta trasera en FortiWeb que sobreviven al parche y una falla de VMware Tools ahora vinculada con ransomware.",
+        body: [
+          "Tres noticias para actuar esta semana, todas sobre los equipos en el borde de tu red. Cisco dice que una falla de firewall de gravedad máxima estaba siendo explotada en noviembre, los atacantes dejan cuentas de administrador adicionales en equipos Fortinet FortiWeb que el parche no elimina, y una falla más antigua de VMware Tools figura ahora en la lista de CISA como usada en ransomware.",
+          { "h": "Firewalls de Cisco: una falla de 10 sobre 10, explotada desde noviembre" },
+          {
+            "fig": "img/news-2026-12-19-1-vpn-firewall.svg", "size": [760, 300],
+            "alt": "Una nube, un firewall con forma de muro de ladrillos y un triángulo de advertencia"
+          },
+          "Esta semana Cisco publicó un aviso para CVE-2026-131524, una falla en el servidor web de VPN de su software Secure Firewall ASA y FTD. Tiene la puntuación máxima de gravedad, 10,0. Cisco dice que un atacante remoto sin inicio de sesión puede enviar solicitudes web manipuladas para hacer caer el equipo o ejecutar código en él como root. Afecta a los equipos con SSL VPN o con la VPN de acceso remoto IKEv2 (client services) activadas, que son las funciones que usa el personal para conectarse a la red de la oficina desde fuera. Cisco dice que supo en noviembre que la falla estaba siendo explotada. No ha dicho quién está detrás de los ataques, cuántos equipos fueron afectados ni si algún firewall fue comprometido.",
+          "Pregunta a quien se encarga de tu firewall si es un Cisco ASA o FTD con la VPN de acceso remoto activada. Cisco dice que no hay una solución alternativa, así que esos equipos necesitan una versión corregida. Cisco dice que la corrección llegó en las versiones de su aviso de refuerzo de seguridad de septiembre de 2026, así que verifica tu versión exacta con el Software Checker de Cisco en lugar de suponerlo. Cisco también enumera otras fallas de SSL VPN y remite a un aviso aparte para la protección más completa. Una actualización no saca a quien ya está dentro, así que pide revisar si hay señales de compromiso en un equipo expuesto que no se haya actualizado.",
+          { "h": "FortiWeb: el parche no elimina las cuentas de puerta trasera" },
+          {
+            "fig": "img/news-2026-12-19-2-rogue-admin.svg", "size": [760, 300],
+            "alt": "Un escudo, una ventana con dos íconos de usuario y un documento"
+          },
+          "Fortinet corrigió CVE-2026-142383 en FortiWeb, su firewall de aplicaciones web, que filtra el tráfico delante de un sitio web o una aplicación web. La falla es un path traversal en la pantalla de administración, tiene 9,8 puntos y permite que alguien sin inicio de sesión envíe solicitudes como administrador. Afecta a FortiWeb 8.0.2 a 8.0.5, 7.6.5 a 7.6.9, 7.4.10 a 7.4.13 y 7.2.12. Las versiones corregidas son 8.0.6, 7.6.10, 7.4.14 y 7.2.13 o posteriores.",
+          "La empresa de seguridad Lava Security informa de ataques a sus sistemas de prueba desde el 15 de diciembre, y BleepingComputer señala que el aviso de Fortinet no dice que la falla esté siendo explotada. Según lo que vio Lava, los atacantes crearon cuentas de administrador adicionales que siguen ahí después del parche, copiaron la configuración del equipo, que contiene hashes de contraseñas y otras credenciales guardadas, y cambiaron ajustes para llegar a aplicaciones internas. Si usas FortiWeb, actualiza, luego revisa la lista de administradores en busca de cuentas que no reconozcas y saca la pantalla de administración de internet. Si encuentras una, considera robadas las contraseñas guardadas y cámbialas, y vuelve a emitir cualquier certificado cuya clave privada estuviera en el equipo. El informe de Lava enumera los nombres de cuenta y las direcciones IP que hay que buscar.",
+          { "h": "VMware Tools: una falla antigua figura ahora como usada en ransomware" },
+          {
+            "fig": "img/news-2026-12-19-3-hypervisor-ransomware.svg", "size": [760, 300],
+            "alt": "Una pila de servidores, un engranaje y un candado cerrado"
+          },
+          "CISA actualizó su lista de Known Exploited Vulnerabilities para indicar que CVE-2023-20867, una falla en VMware Tools, se ha usado en campañas de ransomware. La falla no es nueva. VMware la corrigió en junio de 2023, y Mandiant ya había visto antes a un grupo de espionaje chino usarla. La entrada de CISA no nombra a ningún grupo de ransomware ni dice cómo se usó la falla. No es una puerta de entrada: el atacante ya debe tener acceso de administrador al host VMware ESXi, así que le sirve después de una intrusión.",
+          "Esto importa solo si tu negocio ejecuta sus propios servidores VMware ESXi. Si es así, asegúrate de que VMware Tools esté actualizado y refuerza el host: adminístralo a través de vCenter, mantén SSH apagado salvo para resolver problemas, activa el lockdown mode y deja las interfaces de administración en una red aparte. Si un proveedor gestiona tus servidores VMware, hazle las mismas preguntas.",
+          { "h": "Qué significa esto para mis productos" },
+          "El SME Security Incident Response Runbook tiene una Lista de contactos clave y de escalamiento y una Guía de referencia rápida que incluye una cuenta comprometida, lo que ayuda cuando un firewall resulta estar expuesto y necesitas saber a quién llamar. El SME Vendor Risk Assessment Matrix te permite enumerar hasta 30 proveedores, incluida la empresa que administra tu firewall y tu VPN, y puntuar el riesgo de cada uno. El SME Essential Eight Quick-Start Kit explica las ocho protecciones en lenguaje sencillo e incluye preguntas para hacerle a tu proveedor de TI."
+        ]
+      }
+    }
+  },
+  {
+    type: "news",
     slug: "news-2026-12-16",
     title: "AI & ICT security news: week ending 16 Dec 2026",
     date: "2026-12-16",
