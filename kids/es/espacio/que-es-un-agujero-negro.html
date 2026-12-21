@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué es un agujero negro? | Asombro | Raymond Doan</title>
+<meta name="description" content="Un agujero negro es un lugar del espacio donde la gravedad es tan fuerte que nada puede escapar, ni siquiera la luz. Muchos nacen cuando una estrella muy pesada se queda sin combustible y se derrumba sobre sí misma.">
+<link rel="canonical" href="https://doanora.com/kids/es/espacio/que-es-un-agujero-negro.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/vu-tru/lo-den-la-gi.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/space/what-is-a-black-hole.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/espacio/que-es-un-agujero-negro.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour starry sky with nebulae (lo-den-nen.jpg); five scenes: a massive star, core collapse and supernova, event horizon bending light, glowing accretion disc, the Event Horizon Telescope image. LAB Schwarzschild radius r = 2GM/c^2 = 2.953 km per solar mass; escape speed v = c*sqrt(r_s/r); static clock rate sqrt(1 - r_s/r). */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(20px,2.2vw,26px)}
+@media(max-width:520px){.lab svg{max-width:none}}
+.capS.lt{fill:#fffaf6;stroke:#1b2147}
+@keyframes bhPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.bh-pulse{animation:bhPulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bhCol{0%{transform:scale(1)}40%,100%{transform:scale(.06)}}
+.bh-col{animation:bhCol 3s ease-in both;transform-box:fill-box;transform-origin:center}
+@keyframes bhNova{0%{transform:scale(1);opacity:0}10%{opacity:1}100%{transform:scale(14);opacity:0}}
+.bh-nova{animation:bhNova 2.2s 1.1s ease-out infinite both;transform-box:fill-box;transform-origin:center}
+@keyframes bhHz{0%,100%{opacity:.5}50%{opacity:1}}
+.bh-hz{animation:bhHz 1.6s ease-in-out infinite}
+@keyframes bhSpin{to{stroke-dashoffset:-107}}
+.bh-spin{stroke-dasharray:70 4 30 3;animation:bhSpin 1.6s linear infinite}
+@keyframes bhRing{0%,100%{opacity:.85}50%{opacity:1}}
+.bh-ring{animation:bhRing 2s ease-in-out infinite}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Sistemas IA · Seguridad</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="../../../index.html">Inicio</a>
+      <a href="../../../products.html">Productos</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Arcade</a>
+      <a href="../index.html" aria-current="page">Asombro</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">ES</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Asombro">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
+    <a href="../naturaleza/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Naturaleza</span></a>
+    <a href="../cuerpo/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cuerpo</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Espacio</span></a>
+    <a href="../tecnologia/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tecnología</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Asombro</a> › <a href="index.html">Espacio</a> › <span>¿Qué es un agujero negro?</span></div>
+  <div class="top">
+    <div>
+      <h1>¿Qué es un agujero negro?</h1>
+      <div class="meta"><span class="chip">8–16 años</span><span class="chip">6 min de lectura</span><span class="chip">Espacio</span></div>
+      <div class="lvl"><small>Nivel de lectura</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Básico 8–11</button><button type="button" data-lv="a" aria-pressed="false">Avanzado 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>La respuesta en una frase</b><span>Un agujero negro es un lugar del espacio donde la gravedad es tan fuerte que nada puede escapar, ni siquiera la luz. Muchos nacen cuando una estrella muy pesada se queda sin combustible y se derrumba sobre sí misma.</span></p>
+  </div>
+
+  <section class="stage" aria-label="¿Qué es un agujero negro?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animación: una estrella gigante, su núcleo que se derrumba y estalla como supernova, luz que se curva y es tragada alrededor de un agujero negro, un disco brillante de gas caliente, una imagen de agujero negro tomada con telescopios de toda la Tierra">
+
+        <defs>
+          <radialGradient id="bhStar"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#f08a3a"/></radialGradient>
+          <radialGradient id="bhGlow"><stop offset=".5" stop-color="#f6a13a" stop-opacity=".7"/><stop offset="1" stop-color="#f6a13a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="bhDisk" x1="0" x2="1"><stop offset="0" stop-color="#f08a3a"/><stop offset=".5" stop-color="#ffe3a0"/><stop offset="1" stop-color="#e0583a"/></linearGradient>
+          <filter id="bhBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+          <path id="bhR1" d="M120 120 C300 120 380 150 690 186"/>
+          <path id="bhR2" d="M120 206 C300 206 360 214 400 230"/>
+          <path id="bhR3" d="M120 262 C300 262 362 248 398 234"/>
+          <path id="bhR4" d="M120 340 C300 340 380 312 690 280"/>
+        </defs>
+        <image href="../../assets/img/lo-den-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+
+        <g class="sg g1">
+          <circle cx="420" cy="230" r="130" fill="url(#bhGlow)" opacity=".7"/>
+          <circle class="bh-pulse" cx="420" cy="230" r="95" fill="url(#bhStar)"/>
+          <circle cx="610" cy="300" r="9" fill="#ffd27a"/>
+          <text class="capS lt" x="610" y="330" text-anchor="middle">el Sol</text>
+          <rect x="270" y="342" width="300" height="32" rx="10" fill="#fffaf6" opacity=".92"/>
+          <text class="capS" x="420" y="363" text-anchor="middle">decenas de veces más pesada que el Sol</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Una estrella gigante</text>
+        </g>
+
+        <g class="sg g2">
+          <g fill="none" stroke="#ffd27a" stroke-width="6">
+            <circle class="bh-nova" cx="420" cy="230" r="20"/><circle class="bh-nova" cx="420" cy="230" r="20" style="animation-delay:.6s"/><circle class="bh-nova" cx="420" cy="230" r="20" style="animation-delay:1.2s"/>
+          </g>
+          <circle class="bh-col" cx="420" cy="230" r="95" fill="url(#bhStar)"/>
+          <circle cx="420" cy="230" r="8" fill="#141a33" stroke="#ffd27a" stroke-width="2"/>
+          <rect x="300" y="300" width="240" height="32" rx="10" fill="#fffaf6" opacity=".92"/>
+          <text class="capS" x="420" y="321" text-anchor="middle">el núcleo cae hacia dentro</text>
+          <rect x="530" y="100" width="150" height="32" rx="10" fill="#fffaf6" opacity=".92"/>
+          <text class="capS" x="605" y="121" text-anchor="middle">supernova</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">El núcleo se derrumba, la estrella estalla</text>
+        </g>
+
+        <g class="sg g3">
+          <g fill="none" stroke="#ffe3a0" stroke-width="2.5" stroke-dasharray="6 6" opacity=".8">
+            <use href="#bhR1"/><use href="#bhR2"/><use href="#bhR3"/><use href="#bhR4"/>
+          </g>
+          <circle r="6" fill="#fff6d8" data-p="bhR1" data-d="2.6"/><circle r="6" fill="#fff6d8" data-p="bhR2" data-d="2" data-w=".4"/>
+          <circle r="6" fill="#fff6d8" data-p="bhR3" data-d="2" data-w="1.1"/><circle r="6" fill="#fff6d8" data-p="bhR4" data-d="2.6" data-w=".8"/>
+          <circle cx="400" cy="232" r="48" fill="#06070d"/>
+          <circle class="bh-hz" cx="400" cy="232" r="52" fill="none" stroke="#f6a13a" stroke-width="3" stroke-dasharray="7 6"/>
+          <rect x="470" y="88" width="200" height="30" rx="10" fill="#fffaf6" opacity=".92"/>
+          <text class="capS" x="570" y="108" text-anchor="middle">lejos: solo se curva</text>
+          <rect x="130" y="282" width="210" height="30" rx="10" fill="#fffaf6" opacity=".92"/>
+          <text class="capS" x="235" y="302" text-anchor="middle">demasiado cerca: tragada</text>
+          <rect x="300" y="380" width="200" height="30" rx="10" fill="#fffaf6" opacity=".92"/>
+          <text class="capS" x="400" y="400" text-anchor="middle">horizonte de sucesos</text>
+          <path d="M400 380 L400 286" stroke="#fffaf6" stroke-width="2"/>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Ni la luz consigue salir</text>
+        </g>
+
+        <g class="sg g4">
+          <path class="bh-spin" d="M210 240 A190 34 0 0 1 590 240" stroke="url(#bhDisk)" stroke-width="20" fill="none"/>
+          <path d="M318 236 A84 92 0 0 1 482 236" stroke="#ffd27a" stroke-width="12" fill="none" filter="url(#bhBlur)"/>
+          <path d="M318 236 A84 92 0 0 1 482 236" stroke="#ffe3a0" stroke-width="5" fill="none"/>
+          <path d="M346 250 A56 40 0 0 0 454 250" stroke="#ffd27a" stroke-width="5" fill="none" opacity=".8"/>
+          <circle cx="400" cy="236" r="50" fill="#06070d"/>
+          <path class="bh-spin" d="M210 240 A190 34 0 0 0 590 240" stroke="url(#bhDisk)" stroke-width="22" fill="none"/>
+          <rect x="270" y="320" width="260" height="30" rx="10" fill="#fffaf6" opacity=".92"/>
+          <text class="capS" x="400" y="340" text-anchor="middle">gas a millones de grados</text>
+          <rect x="250" y="96" width="300" height="30" rx="10" fill="#fffaf6" opacity=".92"/>
+          <text class="capS" x="400" y="116" text-anchor="middle">la luz de detrás se curva hacia arriba</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Un disco brillante de gas caliente</text>
+        </g>
+
+        <g class="sg g5">
+          <circle cx="250" cy="250" r="82" fill="#3f78b0"/>
+          <path d="M200 196 C228 186 246 206 236 226 C226 246 196 236 192 216Z M262 262 C292 252 314 274 304 300 C292 322 262 312 258 290Z M286 196 C300 190 316 200 312 214 C306 222 290 216 286 206Z" fill="#7fbb9e"/>
+          <g fill="#fffaf6" stroke="#241208" stroke-width="1.5">
+            <path d="M178 216 l12 -12 l4 16z"/><path d="M236 170 l14 -8 l2 16z"/><path d="M310 196 l14 -2 l-6 15z"/><path d="M322 280 l14 4 l-10 11z"/><path d="M196 300 l8 -14 l8 13z"/>
+          </g>
+          <g stroke="#ffe3a0" stroke-width="1.5" stroke-dasharray="4 5" opacity=".8">
+            <line x1="190" y1="210" x2="520" y2="210"/><line x1="246" y1="168" x2="520" y2="200"/><line x1="318" y1="200" x2="520" y2="215"/><line x1="330" y1="284" x2="520" y2="235"/><line x1="204" y1="296" x2="520" y2="240"/>
+          </g>
+          <circle class="bh-ring" cx="570" cy="220" r="48" fill="none" stroke="#f6a13a" stroke-width="26" filter="url(#bhBlur)"/>
+          <circle cx="570" cy="220" r="48" fill="none" stroke="#ffd27a" stroke-width="8" opacity=".7" filter="url(#bhBlur)"/>
+          <circle cx="570" cy="220" r="30" fill="#06070d"/>
+          <rect x="140" y="350" width="220" height="30" rx="10" fill="#fffaf6" opacity=".92"/>
+          <text class="capS" x="250" y="370" text-anchor="middle">telescopios por toda la Tierra</text>
+          <rect x="500" y="300" width="140" height="30" rx="10" fill="#fffaf6" opacity=".92"/>
+          <text class="capS" x="570" y="320" text-anchor="middle">M87* (2019)</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">La primera imagen de un agujero negro</text>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Repetir</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>¿Sabías que…?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Escena"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Atrás</button><button class="btn" id="next" type="button">Siguiente</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Pruébalo: convierte algo en agujero negro</h2>
+      <p>Elige un objeto para ver cuánto habría que aplastarlo para formar un agujero negro. Luego acerca una nave y mira a qué velocidad tendría que volar para escapar y cuánto se atrasa su reloj. El simulador usa el radio de Schwarzschild r = 2GM/c² y la velocidad de escape v = c·√(r ÷ distancia).</p>
+      <details>
+        <summary>Pruébalo en casa</summary>
+        <ol class="how"><li>Tensa bien una sábana o una toalla, pon una pelota pesada en el centro y haz rodar una canica cerca: su camino se curva, como la luz cerca de un agujero negro.</li><li>Haz rodar la canica más despacio y más cerca de la pelota: ¿a partir de qué punto ya no puede escapar?</li><li>Busca las imágenes de los agujeros negros M87* (2019) y Sagitario A* (2022) y compáralas con la imagen de la tarjeta de este artículo.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 260" role="img" aria-label="Pruébalo: convierte algo en agujero negro" id="bhLab">
+        <defs><linearGradient id="bhLd" x1="0" x2="1"><stop offset="0" stop-color="#f08a3a"/><stop offset=".5" stop-color="#ffe3a0"/><stop offset="1" stop-color="#e0583a"/></linearGradient></defs>
+        <rect width="600" height="260" fill="#141a33"/>
+        <g id="bhSt" fill="#fffaf6"></g>
+        <ellipse cx="90" cy="130" rx="80" ry="14" fill="none" stroke="url(#bhLd)" stroke-width="8"/>
+        <circle cx="90" cy="130" r="52" fill="#06070d" stroke="#f6a13a" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M10 130 A80 14 0 0 0 170 130" fill="none" stroke="url(#bhLd)" stroke-width="9"/>
+        <g id="bhShip"></g>
+        <text class="capS lt" x="590" y="250" text-anchor="end" style="font-size:12px">distancias no a escala</text>
+      </svg>
+      <div>
+        <div class="seg" role="group" id="bhO" style="margin-bottom:10px"><button type="button" data-o="0" aria-pressed="false">Tierra</button><button type="button" data-o="1" aria-pressed="true">Sol</button><button type="button" data-o="2" aria-pressed="false">Agujero estelar</button><button type="button" data-o="3" aria-pressed="false">Sagitario A*</button><button type="button" data-o="4" aria-pressed="false">M87*</button></div>
+        <label for="bhK" style="font-weight:600">Distancia de la nave al centro: <span id="bhKv" class="mono"></span></label>
+        <input type="range" id="bhK" min="1" max="20" step="0.1" value="4">
+        <div class="read">
+          <div><small>Radio del horizonte</small><strong id="bhRr"></strong></div>
+          <div><small>Velocidad de escape</small><strong id="bhRv"></strong></div>
+          <div><small>1 hora en la nave equivale a</small><strong id="bhRt"></strong></div>
+        </div>
+        <p class="state" id="bhSt2" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Prueba rápida</h2>
+    <p>Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Para madres, padres y docentes</h2>
+    <div class="cols">
+      <div class="box"><h3>Un poco más a fondo</h3><p>Un agujero negro es una región del espacio-tiempo donde la velocidad de escape supera la de la luz. Los agujeros negros de masa estelar se forman cuando el núcleo de una estrella muy masiva se derrumba al agotarse su combustible, a menudo con una supernova; los supermasivos, de millones a miles de millones de masas solares, están en el centro de la mayoría de las galaxias grandes. El radio del horizonte crece en proporción a la masa: unos 2,95 km por masa solar. Se detectan por sus discos de acreción brillantes en rayos X, por el movimiento de las estrellas que los orbitan, por las ondas gravitacionales cuando dos se fusionan y, desde 2019, por imágenes directas del EHT. El simulador usa un agujero negro sin rotación (de Schwarzschild); la cifra del reloj es para una nave quieta a esa distancia, comparada con alguien muy lejos.</p><h4>Fuentes consultadas</h4><ul class="src"><li><a href="https://spaceplace.nasa.gov/black-holes/" rel="noopener">NASA Space Place: What is a black hole?</a></li><li><a href="https://science.nasa.gov/universe/black-holes/" rel="noopener">NASA Science: Black holes</a></li><li><a href="https://universe.nasa.gov/module/56" rel="noopener">NASA Universe: Essential black hole facts</a></li></ul></div>
+      <div class="box"><h3>Preguntas para conversar</h3><ul><li>Si los agujeros negros son completamente negros, ¿cómo los encuentran los científicos?</li><li>Si el Sol se convirtiera en un agujero negro de la misma masa, ¿se tragaría a la Tierra? ¿Por qué?</li><li>¿Por qué hicieron falta telescopios por toda la Tierra para fotografiar un agujero negro?</li></ul></div>
+      <div class="box"><h3>Relacionados</h3><div class="rel"><a href="por-que-hay-eclipses.html"><span>¿Por qué hay eclipses?</span><small>leer ahora</small></a><a href="por-que-hay-mareas.html"><span>¿Por qué hay mareas?</span><small>leer ahora</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Volver al inicio de Asombro</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Pie de página"><a href="../../../index.html">Inicio</a><a href="../../../products.html">Productos</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Arcade</a><a href="../index.html">Asombro</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Escena", "ok": "¡Correcto!", "steps": [["Una estrella gigante", "Las estrellas brillan quemando combustible en su núcleo. El empuje hacia fuera del núcleo caliente evita que la estrella sea aplastada por su propia gravedad. Las estrellas muy pesadas, decenas de veces más que el Sol, gastan su combustible rapidísimo y solo viven unos pocos millones de años.", "En el núcleo, la fusión nuclear convierte hidrógeno en helio y luego en elementos más pesados, hasta el hierro. La presión del calor y la luz equilibra la gravedad. Cuanto más pesada es la estrella, más caliente es su núcleo y más rápido arde: una estrella de 20 veces la masa del Sol vive unos 10 millones de años, y el Sol unos 10.000 millones.", "El Sol no es lo bastante pesado para convertirse en agujero negro; dentro de unos 5.000 millones de años será una enana blanca."], ["El núcleo se derrumba, la estrella estalla", "Cuando se acaba el combustible, ya nada frena la gravedad. El núcleo se derrumba hacia dentro en menos de un segundo, y las capas exteriores salen despedidas en una explosión brillantísima llamada supernova.", "Un núcleo de hierro ya no puede liberar más energía, así que se derrumba. Si lo que queda del núcleo tiene más de unas 3 veces la masa del Sol, nada detiene la compresión y se forma un agujero negro; un núcleo más ligero se queda en estrella de neutrones. Una supernova puede brillar más que toda su galaxia durante semanas.", "El hierro de tu sangre y el calcio de tus huesos se fabricaron dentro de estrellas mucho antes de que existiera la Tierra."], ["Ni la luz consigue salir", "Muchísima masa queda apretada en un espacio diminuto, así que la gravedad muy cerca es tremendamente fuerte. Alrededor del agujero negro hay un límite llamado horizonte de sucesos: lo que lo cruza ya no puede volver a salir, ni siquiera la luz. Por eso un agujero negro es negro.", "El radio del horizonte de sucesos (radio de Schwarzschild) es r = 2GM/c². Si aplastaras el Sol, ese radio sería de solo unos 3 km; si aplastaras la Tierra entera, de solo unos 9 mm. Un agujero negro no es una aspiradora: de lejos, su gravedad es igual que la de una estrella de la misma masa. Si el Sol se cambiara por un agujero negro de igual masa, la Tierra seguiría girando igual, ¡aunque todo quedaría oscuro y frío!", "Cerca de un agujero negro, la atracción en el lado cercano es tanto mayor que en el lejano que las cosas se estiran como fideos. Los científicos lo llaman en broma “espaguetización”."], ["Un disco brillante de gas caliente", "Un agujero negro no emite luz, pero el gas y el polvo que giran a su alrededor antes de caer se rozan, se calientan a millones de grados y brillan con fuerza. Gracias a esa luz los científicos encuentran agujeros negros.", "El disco de acreción gira muy rápido; el rozamiento y la compresión calientan el gas a millones de grados, así que emite incluso rayos X. La gravedad también curva el camino de la luz, por eso vemos la parte del disco que está detrás del agujero negro, curvada por encima y por debajo de la zona oscura. También se descubren agujeros negros observando estrellas que giran alrededor de algo invisible.", "El agujero negro conocido más cercano, Gaia BH1, está a unos 1.500 años luz: demasiado lejos para ser un peligro."], ["La primera imagen de un agujero negro", "En 2019, los científicos mostraron la primera imagen de la sombra de un agujero negro, en la galaxia M87. En 2022 fotografiaron el agujero negro del centro de nuestra Vía Láctea, llamado Sagitario A*.", "Para lograrlo, el Event Horizon Telescope (EHT) unió radiotelescopios de todo el mundo en un “telescopio” casi tan grande como la Tierra. La imagen muestra un anillo brillante de gas caliente alrededor de una zona oscura: la sombra del agujero negro. Sagitario A* tiene unos 4 millones de veces la masa del Sol; M87*, unos 6.500 millones de veces.", "La luz de la imagen de M87* viajó unos 55 millones de años hasta llegar a la Tierra."]], "jO0": "Tierra", "jO1": "Sol", "jO2": "Agujero estelar", "jO3": "Sagitario A*", "jO4": "M87*", "jN0": "La Tierra", "jN1": "El Sol", "jN2": "Un agujero negro de 10 soles", "jN3": "Sagitario A* (4 millones de soles)", "jN4": "M87* (6.500 millones de soles)", "jC0": "del tamaño de una canica", "jC1": "del tamaño de un pueblo pequeño", "jC2": "del tamaño de una gran ciudad", "jC3": "unas 17 veces el radio del Sol", "jC4": "unas 3 veces la órbita de Plutón", "jK": "Distancia de la nave al centro", "jKu": "× radio del horizonte", "jRs": "Radio del horizonte", "jVe": "Velocidad de escape", "jTd": "1 hora en la nave equivale a", "jMm": "mm", "jMt": "m", "jKmu": "km", "jMil": "millones de km", "jBil": "mil millones de km", "jC": "la velocidad de la luz", "jHr": "horas lejos", "jInf": "para siempre", "jScale": "distancias no a escala", "jShip": "nave", "jSt": "{o} tendría que aplastarse en una esfera de {r} de radio ({c}) para ser un agujero negro. Una nave a {k} veces ese radio del centro, es decir, a {d}, tendría que volar al {p} % de la velocidad de la luz para escapar, y cada hora en la nave equivale a {h} horas lejos de allí.", "jHor": "La nave está justo en el horizonte de sucesos: para escapar tendría que volar a la velocidad de la luz, y nada puede hacerlo. ¡Ya no hay vuelta atrás!", "quiz": [["¿Por qué un agujero negro se ve negro?", ["Porque está pintado de negro", "Porque la luz que cruza el horizonte de sucesos no puede volver a salir", "Porque está muy lejos"], 1, "Dentro del horizonte de sucesos la gravedad es tan fuerte que ni la luz escapa.", "Pista: recuerda el nombre del límite que rodea al agujero negro."], ["¿Se convertirá el Sol en un agujero negro?", ["Sí, dentro de unos 5.000 millones de años", "No, no es lo bastante pesado y será una enana blanca", "Sí, la semana que viene"], 1, "Solo las estrellas mucho más pesadas que el Sol dejan un núcleo capaz de derrumbarse en agujero negro.", "Pista: los agujeros negros estelares vienen de estrellas decenas de veces más pesadas que el Sol."], ["Si aplastaras la Tierra hasta hacerla agujero negro, ¿qué tamaño tendría?", ["El de una canica", "El de la Luna", "El de un campo de fútbol"], 0, "El radio del horizonte para la masa de la Tierra es de solo unos 9 mm.", "Pista: elige la Tierra en la actividad."], ["¿En qué año se mostró la primera imagen de un agujero negro?", ["1969", "2019", "2025"], 1, "En 2019, la de M87*; en 2022, la de Sagitario A*, en el centro de la Vía Láctea.", "Pista: no hace tanto."]]};
+const L="es";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+
+/* lab: r_s = 2GM/c^2 = 2.953 km per solar mass. Escape speed at r = k r_s: v = c/sqrt(k). Clock of a ship hovering at k r_s
+   runs at sqrt(1 - 1/k) of a far-away clock, so 1 hour on the ship = 1/sqrt(1 - 1/k) hours far away. */
+const LOC=L==="vi"?"vi-VN":L==="es"?"es-ES":"en-US";
+const sig=(v,n)=>v.toLocaleString(LOC,{maximumSignificantDigits:n});
+const BH={M:[3.003e-6,1,10,4e6,6.5e9],o:1};
+function bhLen(km){if(km<1e-3)return sig(km*1e6,2)+" "+T.jMm;if(km<1)return sig(km*1e3,3)+" "+T.jMt;if(km<1e6)return sig(km,3)+" "+T.jKmu;if(km<1e9)return sig(km/1e6,3)+" "+T.jMil;return sig(km/1e9,3)+" "+T.jBil}
+function bhDraw(){
+  const k=+$("bhK").value,o=BH.o,rs=2.953*BH.M[o],x=142+418*Math.log10(k)/Math.log10(20);
+  const v=1/Math.sqrt(k),h=k<=1.0001?Infinity:1/Math.sqrt(1-1/k),len=26+150*v;
+  $("bhShip").innerHTML=`<line x1="${x.toFixed(1)}" y1="130" x2="${Math.min(596,x+len).toFixed(1)}" y2="130" stroke="#7fbb9e" stroke-width="4" stroke-dasharray="6 5"/><path d="M${(x+14).toFixed(1)} 130 l-22 -11 l5 11 l-5 11z" fill="#fffaf6" stroke="#241208" stroke-width="1.5"/><text class="capS lt" x="${x.toFixed(1)}" y="108" text-anchor="middle" style="font-size:13px">${T.jShip}</text>`;
+  $("bhKv").textContent=k.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1})+" "+T.jKu;
+  $("bhRr").textContent=bhLen(rs);$("bhRv").textContent=Math.round(v*100)+"% c";
+  $("bhRt").textContent=h===Infinity?T.jInf:sig(h,3)+" "+T.jHr;
+  $("bhSt2").textContent=h===Infinity?T.jHor:T.jSt.replace("{o}",T["jN"+o]).replace("{r}",bhLen(rs)).replace("{c}",T["jC"+o]).replace("{k}",k.toLocaleString(LOC,{maximumFractionDigits:1}))
+    .replace("{d}",bhLen(rs*k)).replace("{p}",Math.round(v*100)).replace("{h}",sig(h,3));
+}
+function LAB_INIT(){
+  let st="";for(let i=0;i<60;i++){const a=Math.sin(i*12.9898)*43758.5453,b=Math.sin(i*78.233)*12345.678;st+=`<circle cx="${(Math.abs(a)%1*600).toFixed(0)}" cy="${(Math.abs(b)%1*260).toFixed(0)}" r="${i%5?1:1.8}" opacity=".7"/>`}
+  $("bhSt").innerHTML=st;
+  $("bhK").addEventListener("input",bhDraw);
+  $("bhO").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;BH.o=+b.dataset.o;for(const x of $("bhO").children)x.setAttribute("aria-pressed",x===b);bhDraw()});
+  bhDraw();
+}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();r.setAttribute("width",(bb.width+(+r.getAttribute("height")>34?32:24)).toFixed(0))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "../../vi/vu-tru/lo-den-la-gi.html", "en": "../../en/space/what-is-a-black-hole.html", "es": "que-es-un-agujero-negro.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>
