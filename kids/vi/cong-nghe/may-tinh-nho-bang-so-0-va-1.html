@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Máy tính ghi nhớ bằng số 0 và 1 thế nào? | Thắc mắc | Raymond Doan</title>
+<meta name="description" content="Máy tính ghi mọi thứ bằng hàng tỉ công tắc điện tí hon, mỗi cái chỉ có hai trạng thái: 1 (có điện) hoặc 0 (không có). Ghép 8 công tắc thành một byte là ghi được một con số, một chữ cái hay một phần màu của bức ảnh.">
+<link rel="canonical" href="https://doanora.com/kids/vi/cong-nghe/may-tinh-nho-bang-so-0-va-1.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/cong-nghe/may-tinh-nho-bang-so-0-va-1.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/tech/how-do-computers-remember.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/tecnologia/como-recuerdan-las-computadoras.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour study corner (may-tinh-nen.jpg); five scenes: bits as on/off switches, 8 bits = 1 byte (65 = A), a pixel as three bytes, DRAM capacitors leaking and refreshed, flash cells and a hard disk. LAB eight bits: value = sum of place values, ASCII for 32-126, UTF-8 bytes of a typed character via TextEncoder. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(20px,2.2vw,26px)}
+.btrow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.btrow button{min-height:64px;border-radius:12px;border:1px solid var(--line2);background:#ebe6de;font:800 22px var(--fd);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0}
+.btrow button small{font:500 11px var(--fb);color:var(--muted)}
+.btrow button[aria-pressed=true]{background:#ffd96a;border-color:#c99a2a;box-shadow:0 0 12px #ffe9a8}
+.btout{display:flex;gap:12px;margin-top:12px;align-items:stretch}
+.btchr{flex:1;min-height:64px;border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:center;font:800 40px var(--fd);color:var(--acc)}
+.btsw{width:64px;border-radius:12px;border:1px solid var(--line2)}
+.btin{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line2);padding:0 12px;font:600 20px var(--fb);background:var(--bg);color:var(--fg);margin-top:6px}
+.bt-blink .on,.bt-blink .one{animation:btOn var(--d) steps(1) infinite}
+.bt-blink .zero{animation:btOff var(--d) steps(1) infinite}
+@keyframes btOn{0%{opacity:1}50%{opacity:0}}
+@keyframes btOff{0%{opacity:0}50%{opacity:1}}
+.on{opacity:0}.lit .on{opacity:1}
+.lit{filter:drop-shadow(0 0 8px #ffd96a)}
+@keyframes btIn{0%,30%{opacity:0}100%{opacity:1}}
+.bt-in{animation:btIn 2.4s ease-out both}
+@keyframes btZoom{from{transform:scale(.2)}to{transform:scale(1)}}
+.bt-zoom{animation:btZoom 1.2s ease-out both;transform-box:fill-box;transform-origin:0 50%}
+@keyframes btLeak{0%{transform:scaleY(1)}90%{transform:scaleY(.45)}100%{transform:scaleY(1)}}
+.bt-leak{animation:btLeak 2s linear infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes btSweep{from{transform:translateX(0)}to{transform:translateX(360px)}}
+.bt-sweep{animation:btSweep 2s linear infinite}
+@keyframes btJig{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-2px)}75%{transform:translate(-2px,2px)}}
+.bt-jig circle{animation:btJig .5s linear infinite}
+.bt-jig circle:nth-child(2n){animation-delay:-.25s}
+@keyframes btDisk{to{stroke-dashoffset:-56}}
+.bt-disk{animation:btDisk .8s linear infinite}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Hệ thống AI · Bảo mật</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html">Trang chủ</a>
+      <a href="../../../products.html">Sản phẩm</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Giải trí</a>
+      <a href="../index.html" aria-current="page">Thắc mắc</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Ngôn ngữ: Tiếng Việt"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">VI</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Trang chủ</span></a>
+    <a href="../thien-nhien/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Thiên nhiên</span></a>
+    <a href="../co-the/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cơ thể</span></a>
+    <a href="../vu-tru/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Vũ trụ</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Công nghệ</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Thắc mắc</a> › <a href="index.html">Công nghệ</a> › <span>Máy tính ghi nhớ bằng số 0 và 1 thế nào?</span></div>
+  <div class="top">
+    <div>
+      <h1>Máy tính ghi nhớ bằng số 0 và 1 thế nào?</h1>
+      <div class="meta"><span class="chip">8–16 tuổi</span><span class="chip">6 phút đọc</span><span class="chip">Công nghệ</span></div>
+      <div class="lvl"><small>Mức đọc</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Cơ bản 8–11</button><button type="button" data-lv="a" aria-pressed="false">Nâng cao 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>Trả lời một câu</b><span>Máy tính ghi mọi thứ bằng hàng tỉ công tắc điện tí hon, mỗi cái chỉ có hai trạng thái: 1 (có điện) hoặc 0 (không có). Ghép 8 công tắc thành một byte là ghi được một con số, một chữ cái hay một phần màu của bức ảnh.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Máy tính ghi nhớ bằng số 0 và 1 thế nào?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình động: tám bóng đèn bật tắt thành số 0 và 1, tám bit ghép thành số 65 là chữ A, điểm ảnh là ba con số, tụ điện trong RAM rò điện và được nạp lại, ô nhớ flash nhốt electron và đĩa từ của ổ cứng">
+
+        <defs>
+          <radialGradient id="btGl"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+        </defs>
+        <image href="../../assets/img/may-tinh-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+
+        <g class="sg g1">
+          <rect x="150" y="150" width="440" height="120" rx="16" fill="#fffaf6" opacity=".75"/>
+          <g class="bt-blink" style="--d:1.30s"><g transform="translate(175 190)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap one" x="175" y="250" text-anchor="middle">1</text><text class="cap zero" x="175" y="250" text-anchor="middle">0</text></g><g class="bt-blink" style="--d:2.14s"><g transform="translate(230 190)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap one" x="230" y="250" text-anchor="middle">1</text><text class="cap zero" x="230" y="250" text-anchor="middle">0</text></g><g class="bt-blink" style="--d:2.98s"><g transform="translate(285 190)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap one" x="285" y="250" text-anchor="middle">1</text><text class="cap zero" x="285" y="250" text-anchor="middle">0</text></g><g class="bt-blink" style="--d:1.51s"><g transform="translate(340 190)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap one" x="340" y="250" text-anchor="middle">1</text><text class="cap zero" x="340" y="250" text-anchor="middle">0</text></g><g class="bt-blink" style="--d:2.35s"><g transform="translate(395 190)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap one" x="395" y="250" text-anchor="middle">1</text><text class="cap zero" x="395" y="250" text-anchor="middle">0</text></g><g class="bt-blink" style="--d:3.19s"><g transform="translate(450 190)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap one" x="450" y="250" text-anchor="middle">1</text><text class="cap zero" x="450" y="250" text-anchor="middle">0</text></g><g class="bt-blink" style="--d:1.72s"><g transform="translate(505 190)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap one" x="505" y="250" text-anchor="middle">1</text><text class="cap zero" x="505" y="250" text-anchor="middle">0</text></g><g class="bt-blink" style="--d:2.56s"><g transform="translate(560 190)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap one" x="560" y="250" text-anchor="middle">1</text><text class="cap zero" x="560" y="250" text-anchor="middle">0</text></g>
+          <rect x="230" y="296" width="290" height="70" rx="12" fill="#fffaf6" opacity=".92"/>
+          <text class="cap" x="375" y="325" text-anchor="middle">1 bit = 0 hoặc 1</text>
+          <text class="capS" x="375" y="353" text-anchor="middle">bật = 1 · tắt = 0</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Mọi thứ là bật hoặc tắt</text>
+        </g>
+
+        <g class="sg g2">
+          <rect x="150" y="120" width="440" height="140" rx="16" fill="#fffaf6" opacity=".85"/>
+          <text class="capS" x="370" y="114" text-anchor="middle" style="fill:#28616c">giá trị mỗi vị trí</text>
+          <text class="capS" x="175" y="148" text-anchor="middle" style="font-size:13px">128</text><g transform="translate(175 186)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap" x="175" y="244" text-anchor="middle">0</text><text class="capS" x="230" y="148" text-anchor="middle" style="font-size:13px">64</text><g transform="translate(230 186)" class="lit"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap" x="230" y="244" text-anchor="middle">1</text><text class="capS" x="285" y="148" text-anchor="middle" style="font-size:13px">32</text><g transform="translate(285 186)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap" x="285" y="244" text-anchor="middle">0</text><text class="capS" x="340" y="148" text-anchor="middle" style="font-size:13px">16</text><g transform="translate(340 186)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap" x="340" y="244" text-anchor="middle">0</text><text class="capS" x="395" y="148" text-anchor="middle" style="font-size:13px">8</text><g transform="translate(395 186)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap" x="395" y="244" text-anchor="middle">0</text><text class="capS" x="450" y="148" text-anchor="middle" style="font-size:13px">4</text><g transform="translate(450 186)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap" x="450" y="244" text-anchor="middle">0</text><text class="capS" x="505" y="148" text-anchor="middle" style="font-size:13px">2</text><g transform="translate(505 186)"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap" x="505" y="244" text-anchor="middle">0</text><text class="capS" x="560" y="148" text-anchor="middle" style="font-size:13px">1</text><g transform="translate(560 186)" class="lit"><circle r="18" fill="#d8d2c8" stroke="#8a7f70" stroke-width="2"/><circle class="on" r="18" fill="#ffd96a" stroke="#c99a2a" stroke-width="2"/><rect x="-8" y="16" width="16" height="10" rx="2" fill="#b49a6a"/></g><text class="cap" x="560" y="244" text-anchor="middle">1</text>
+          <g class="bt-in">
+            <rect x="170" y="280" width="400" height="100" rx="14" fill="#fffaf6" opacity=".95"/>
+            <text x="230" y="352" text-anchor="middle" style="font:800 64px var(--fd);fill:#b7410e">A</text>
+            <text class="cap" x="290" y="318">64 + 1 = 65</text>
+            <text class="capS" x="290" y="344">65 là mã của chữ “A”</text>
+            <text class="capS" x="290" y="368" style="fill:#28616c">8 bit có 256 kiểu bật tắt</text>
+          </g>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">8 bit ghép thành 1 byte</text>
+        </g>
+
+        <g class="sg g3">
+          <rect x="156" y="96" width="188" height="188" rx="10" fill="#fffaf6" opacity=".9"/>
+          <rect x="170" y="110" width="19" height="19" fill="#f3e4cf"/><rect x="190" y="110" width="19" height="19" fill="#f3e4cf"/><rect x="210" y="110" width="19" height="19" fill="#f3e4cf"/><rect x="230" y="110" width="19" height="19" fill="#f3e4cf"/><rect x="250" y="110" width="19" height="19" fill="#f3e4cf"/><rect x="270" y="110" width="19" height="19" fill="#f3e4cf"/><rect x="290" y="110" width="19" height="19" fill="#f3e4cf"/><rect x="310" y="110" width="19" height="19" fill="#f3e4cf"/><rect x="170" y="130" width="19" height="19" fill="#f3e4cf"/><rect x="190" y="130" width="19" height="19" fill="#b7410e"/><rect x="210" y="130" width="19" height="19" fill="#b7410e"/><rect x="230" y="130" width="19" height="19" fill="#f3e4cf"/><rect x="250" y="130" width="19" height="19" fill="#f3e4cf"/><rect x="270" y="130" width="19" height="19" fill="#b7410e"/><rect x="290" y="130" width="19" height="19" fill="#b7410e"/><rect x="310" y="130" width="19" height="19" fill="#f3e4cf"/><rect x="170" y="150" width="19" height="19" fill="#b7410e"/><rect x="190" y="150" width="19" height="19" fill="#b7410e"/><rect x="210" y="150" width="19" height="19" fill="#b7410e"/><rect x="230" y="150" width="19" height="19" fill="#b7410e"/><rect x="250" y="150" width="19" height="19" fill="#b7410e"/><rect x="270" y="150" width="19" height="19" fill="#b7410e"/><rect x="290" y="150" width="19" height="19" fill="#b7410e"/><rect x="310" y="150" width="19" height="19" fill="#b7410e"/><rect x="170" y="170" width="19" height="19" fill="#b7410e"/><rect x="190" y="170" width="19" height="19" fill="#b7410e"/><rect x="210" y="170" width="19" height="19" fill="#b7410e"/><rect x="230" y="170" width="19" height="19" fill="#b7410e"/><rect x="250" y="170" width="19" height="19" fill="#b7410e"/><rect x="270" y="170" width="19" height="19" fill="#b7410e"/><rect x="290" y="170" width="19" height="19" fill="#b7410e"/><rect x="310" y="170" width="19" height="19" fill="#b7410e"/><rect x="170" y="190" width="19" height="19" fill="#b7410e"/><rect x="190" y="190" width="19" height="19" fill="#b7410e"/><rect x="210" y="190" width="19" height="19" fill="#b7410e"/><rect x="230" y="190" width="19" height="19" fill="#b7410e"/><rect x="250" y="190" width="19" height="19" fill="#b7410e"/><rect x="270" y="190" width="19" height="19" fill="#b7410e"/><rect x="290" y="190" width="19" height="19" fill="#b7410e"/><rect x="310" y="190" width="19" height="19" fill="#b7410e"/><rect x="170" y="210" width="19" height="19" fill="#f3e4cf"/><rect x="190" y="210" width="19" height="19" fill="#b7410e"/><rect x="210" y="210" width="19" height="19" fill="#b7410e"/><rect x="230" y="210" width="19" height="19" fill="#b7410e"/><rect x="250" y="210" width="19" height="19" fill="#b7410e"/><rect x="270" y="210" width="19" height="19" fill="#b7410e"/><rect x="290" y="210" width="19" height="19" fill="#b7410e"/><rect x="310" y="210" width="19" height="19" fill="#f3e4cf"/><rect x="170" y="230" width="19" height="19" fill="#f3e4cf"/><rect x="190" y="230" width="19" height="19" fill="#f3e4cf"/><rect x="210" y="230" width="19" height="19" fill="#b7410e"/><rect x="230" y="230" width="19" height="19" fill="#b7410e"/><rect x="250" y="230" width="19" height="19" fill="#b7410e"/><rect x="270" y="230" width="19" height="19" fill="#b7410e"/><rect x="290" y="230" width="19" height="19" fill="#f3e4cf"/><rect x="310" y="230" width="19" height="19" fill="#f3e4cf"/><rect x="170" y="250" width="19" height="19" fill="#f3e4cf"/><rect x="190" y="250" width="19" height="19" fill="#f3e4cf"/><rect x="210" y="250" width="19" height="19" fill="#f3e4cf"/><rect x="230" y="250" width="19" height="19" fill="#b7410e"/><rect x="250" y="250" width="19" height="19" fill="#b7410e"/><rect x="270" y="250" width="19" height="19" fill="#f3e4cf"/><rect x="290" y="250" width="19" height="19" fill="#f3e4cf"/><rect x="310" y="250" width="19" height="19" fill="#f3e4cf"/>
+          <rect x="250" y="130" width="19" height="19" fill="none" stroke="#241208" stroke-width="3"/>
+          <path d="M269 130 L420 110 M269 149 L420 210" stroke="#241208" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect class="bt-zoom" x="420" y="110" width="100" height="100" fill="#b7410e" stroke="#241208" stroke-width="3"/>
+          <g class="bt-in">
+            <rect x="540" y="104" width="34" height="112" fill="#fffaf6" opacity=".9" rx="6"/>
+            <rect x="546" y="141" width="7" height="71" fill="#d33"/>
+            <rect x="554" y="187" width="7" height="25" fill="#3a3"/>
+            <rect x="562" y="207" width="7" height="5" fill="#36c"/>
+          </g>
+          <rect x="300" y="300" width="320" height="64" rx="12" fill="#fffaf6" opacity=".93"/>
+          <text class="cap" x="460" y="327" text-anchor="middle">mỗi điểm ảnh = 3 số</text>
+          <text class="capS" x="460" y="352" text-anchor="middle">đỏ 183 · xanh lá 65 · xanh dương 14</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Hình ảnh cũng là con số</text>
+        </g>
+
+        <g class="sg g4">
+          <rect x="156" y="104" width="420" height="210" rx="14" fill="#fffaf6" opacity=".85"/>
+          <rect x="176" y="120" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="179" y="123" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-0.0s"/><rect x="226" y="120" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="276" y="120" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="279" y="123" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-0.4s"/><rect x="326" y="120" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="329" y="123" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-0.6s"/><rect x="376" y="120" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="426" y="120" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="476" y="120" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="479" y="123" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-1.2s"/><rect x="526" y="120" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="529" y="123" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-1.4s"/><rect x="176" y="182" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="226" y="182" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="229" y="185" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-0.2s"/><rect x="276" y="182" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="279" y="185" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-0.4s"/><rect x="326" y="182" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="376" y="182" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="426" y="182" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="429" y="185" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-1.0s"/><rect x="476" y="182" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="479" y="185" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-1.2s"/><rect x="526" y="182" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="176" y="244" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="179" y="247" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-0.0s"/><rect x="226" y="244" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="229" y="247" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-0.2s"/><rect x="276" y="244" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="326" y="244" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="376" y="244" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="379" y="247" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-0.8s"/><rect x="426" y="244" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="429" y="247" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-1.0s"/><rect x="476" y="244" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="526" y="244" width="30" height="40" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect class="bt-leak" x="529" y="247" width="24" height="34" rx="2" fill="#5aa0c8" style="animation-delay:-1.4s"/>
+          <rect class="bt-sweep" x="166" y="110" width="40" height="198" rx="8" fill="#7fbb9e" opacity=".35"/>
+          <rect x="170" y="326" width="400" height="92" rx="12" fill="#fffaf6" opacity=".95"/>
+          <text class="capS" x="186" y="350">tụ điện: đầy = 1, rỗng = 0</text>
+          <text class="capS" x="186" y="376">điện rò dần → nạp lại liên tục</text>
+          <text class="capS" x="186" y="402" style="fill:#b7410e">tắt máy là quên sạch</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">RAM: bộ nhớ làm việc</text>
+        </g>
+
+        <g class="sg g5">
+          <rect x="140" y="96" width="250" height="250" rx="14" fill="#fffaf6" opacity=".92"/>
+          <rect x="160" y="270" width="210" height="50" rx="6" fill="#e7d4b8"/>
+          <rect x="175" y="262" width="40" height="14" fill="#c9a77a"/><rect x="315" y="262" width="40" height="14" fill="#c9a77a"/>
+          <rect x="205" y="236" width="120" height="22" rx="4" fill="#cfe3ea" stroke="#28616c" stroke-width="2"/>
+          <rect x="210" y="202" width="110" height="30" rx="4" fill="#f6d9a8" stroke="#b7410e" stroke-width="3"/>
+          <rect x="205" y="176" width="120" height="22" rx="4" fill="#cfe3ea" stroke="#28616c" stroke-width="2"/>
+          <rect x="210" y="140" width="110" height="32" rx="4" fill="#8a7f70"/>
+          <g class="bt-jig" fill="#28616c"><circle cx="232" cy="217" r="6"/><circle cx="256" cy="215" r="6"/><circle cx="280" cy="219" r="6"/><circle cx="302" cy="216" r="6"/></g>
+          <text class="capS" x="265" y="128" text-anchor="middle" style="font-size:13px">electron bị nhốt trong “lồng”</text>
+          <text class="capS" x="265" y="338" text-anchor="middle" style="font-size:13px;fill:#28616c">vẫn giữ khi tắt điện</text>
+          <rect x="420" y="96" width="250" height="250" rx="14" fill="#fffaf6" opacity=".92"/>
+          <circle cx="540" cy="222" r="96" fill="#c9ccd4" stroke="#6b6f7a" stroke-width="3"/>
+          <circle class="bt-disk" cx="540" cy="222" r="70" fill="none" stroke="#8a8f9c" stroke-width="10" stroke-dasharray="12 6 4 6"/>
+          <circle cx="540" cy="222" r="14" fill="#6b6f7a"/>
+          <path d="M650 120 L560 168" stroke="#241208" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="650" cy="120" r="9" fill="#241208"/>
+          <text class="capS" x="545" y="338" text-anchor="middle" style="font-size:13px">ổ cứng: nam châm tí hon</text>
+          <rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".9"/>
+          <text class="cap" x="134" y="51">Lưu lâu dài: SSD và ổ cứng</text>
+        </g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Phát lại</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>Bạn có biết?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Cảnh"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Lùi</button><button class="btn" id="next" type="button">Tiếp</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Thử tự làm: bật tắt 8 bit</h2>
+      <p>Bấm vào từng bóng để bật (1) hoặc tắt (0). Xem 8 bit đó là số mấy, là chữ gì theo bảng ASCII, và sáng cỡ nào nếu là một điểm ảnh xám. Hoặc gõ một chữ cái để xem máy tính lưu nó bằng những bit nào; thử cả chữ có dấu như “ă”.</p>
+      <details>
+        <summary>Thử ở nhà</summary>
+        <ol class="how"><li>Đếm bằng ngón tay theo hệ nhị phân: mỗi ngón là một bit (giơ = 1). Một bàn tay đếm được từ 0 tới 31.</li><li>Viết tên bạn bằng mã ASCII nhị phân trên giấy kẻ ô: ô tô màu là 1, ô trắng là 0, rồi đố bạn bè giải mã.</li><li>Phóng to thật to một bức ảnh trên máy tính cho tới khi thấy từng ô vuông điểm ảnh.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <div>
+        <p style="font-weight:600;margin:0 0 8px">8 bit (1 byte)</p>
+        <div class="btrow" id="btBits" role="group" aria-label="8 bit (1 byte)"></div>
+        <div class="btout"><div class="btchr" id="btChr" aria-hidden="true"></div><div class="btsw" id="btSw" aria-hidden="true"></div></div>
+      </div>
+      <div>
+        <label for="btIn" style="font-weight:600">Gõ một chữ</label>
+        <input type="text" id="btIn" maxlength="4" autocomplete="off" class="btin">
+        <div class="seg" style="margin:10px 0 12px"><button type="button" id="btZero">Tắt hết</button><button type="button" id="btInc">Cộng thêm 1</button></div>
+        <div class="read">
+          <div><small>Số</small><strong id="btRn"></strong></div>
+          <div><small>Chữ (ASCII)</small><strong id="btRc"></strong></div>
+          <div><small>Điểm ảnh xám</small><strong id="btRg"></strong></div>
+        </div>
+        <p class="state" id="btSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Đố vui</h2>
+    <p>Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Cho bố mẹ và thầy cô</h2>
+    <div class="cols">
+      <div class="box"><h3>Nói kỹ hơn</h3><p>Mọi dữ liệu số đều quy về bit: chữ được mã hóa bằng bảng mã (ASCII cho 128 ký tự cơ bản, Unicode với UTF-8 cho mọi chữ viết, kể cả tiếng Việt), ảnh là các điểm ảnh với ba giá trị màu, âm thanh là các mẫu đo áp suất. Bộ nhớ chia hai loại: bộ nhớ tạm (DRAM) nhanh nhưng mất dữ liệu khi mất điện vì tụ điện rò và phải làm tươi liên tục; bộ nhớ lâu dài (flash trong SSD, USB, thẻ nhớ; hay đĩa từ trong ổ cứng) giữ dữ liệu khi tắt máy. Phần tương tác cộng giá trị vị trí của 8 bit, tra bảng ASCII cho mã 32–126, và dùng bộ mã hóa UTF-8 của trình duyệt để tách chữ bạn gõ thành các byte thật.</p><h4>Nguồn đã kiểm</h4><ul class="src"><li><a href="https://web.stanford.edu/class/cs101/bits-bytes.html" rel="noopener">Stanford CS101: Bits and bytes</a></li><li><a href="https://www.unicode.org/standard/WhatIsUnicode.html" rel="noopener">Unicode Consortium: What is Unicode?</a></li></ul></div>
+      <div class="box"><h3>Câu hỏi để hỏi con</h3><ul><li>Vì sao khi mất điện đột ngột, bài đang làm mà chưa lưu lại bị mất?</li><li>Nếu chỉ có 1 bit, máy tính phân biệt được bao nhiêu thứ? Còn 3 bit?</li><li>Vì sao chữ tiếng Việt có dấu thường tốn nhiều byte hơn chữ không dấu?</li></ul></div>
+      <div class="box"><h3>Bài liên quan</h3><div class="rel"><a href="internet-dua-tin-nhan-di-the-nao.html"><span>Internet đưa tin nhắn đi thế nào?</span><small>đọc ngay</small></a><a href="ai-hoc-nhu-the-nao.html"><span>AI học như thế nào?</span><small>đọc ngay</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Về trang chủ Thắc mắc</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html">Trang chủ</a><a href="../../../products.html">Sản phẩm</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Giải trí</a><a href="../index.html">Thắc mắc</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Cảnh", "ok": "Chính xác!", "steps": [["Mọi thứ là bật hoặc tắt", "Bên trong máy tính có hàng tỉ công tắc điện tí hon gọi là bóng bán dẫn. Mỗi công tắc chỉ có hai trạng thái: có điện hoặc không có điện. Ta gọi một trạng thái là 1, trạng thái kia là 0. Một ô 0 hoặc 1 như vậy gọi là một bit.", "Dùng hai trạng thái vì chúng dễ phân biệt chắc chắn, kể cả khi điện áp dao động hay có nhiễu: mạch chỉ cần biết “cao” hay “thấp”. Một con chip điện thoại ngày nay chứa hàng chục tỉ bóng bán dẫn, mỗi cái còn nhỏ hơn nhiều loại virus.", "Chữ “bit” là viết tắt của binary digit, nghĩa là chữ số nhị phân."], ["8 bit ghép thành 1 byte", "Một bit chỉ có 2 khả năng. Ghép 8 bit thành 1 byte thì có tới 256 kiểu bật tắt khác nhau, đủ để ghi một số từ 0 đến 255. Mỗi vị trí có một giá trị: 128, 64, 32, 16, 8, 4, 2, 1. Cộng giá trị các bóng đang sáng là ra con số.", "Đây là hệ nhị phân (cơ số 2): mỗi vị trí bên trái gấp đôi vị trí bên phải, giống như trong hệ thập phân mỗi vị trí gấp 10. 01000001 = 64 + 1 = 65. Theo bảng mã ASCII, 65 là chữ “A” và 97 là “a”. Bảng Unicode ngày nay có hơn 150.000 ký tự, nên một chữ như “ă” cần 2 byte khi mã hóa bằng UTF-8.", "n bit có 2ⁿ kiểu: 8 bit có 256, 16 bit có 65.536, 32 bit có hơn 4 tỉ."], ["Hình ảnh cũng là con số", "Một bức ảnh được chia thành hàng triệu ô vuông nhỏ gọi là điểm ảnh (pixel). Mỗi điểm ảnh được ghi bằng 3 số: lượng đỏ, xanh lá và xanh dương, mỗi số từ 0 đến 255. Máy tính ghi 3 số đó bằng 3 byte.", "Trộn 3 màu ánh sáng, mỗi màu 256 mức, cho khoảng 16,7 triệu màu. Ảnh 12 megapixel chưa nén cần khoảng 36 triệu byte; định dạng JPEG nén lại còn vài triệu byte bằng cách bỏ bớt chi tiết mắt khó nhận ra. Âm thanh cũng vậy: micro đo áp suất không khí hàng chục nghìn lần mỗi giây và ghi mỗi lần thành một con số.", "Màu cam đất của trang này là (183, 65, 14): nhiều đỏ, ít xanh lá, rất ít xanh dương."], ["RAM: bộ nhớ làm việc", "Khi bạn mở một trò chơi, máy tính chép nó vào RAM để dùng thật nhanh. RAM ghi mỗi bit bằng một tụ điện nhỏ xíu: có điện tích là 1, không có là 0. Tắt máy thì điện tích mất hết, nên RAM quên sạch.", "Trong DRAM, mỗi bit gồm một tụ điện và một bóng bán dẫn. Điện tích rò ra dần, nên mạch phải đọc và nạp lại mọi ô liên tục, theo chuẩn là ít nhất mỗi 64 phần nghìn giây. RAM nhanh nhưng mất dữ liệu khi mất điện, vì thế cần bấm Lưu để chép sang bộ nhớ lâu dài.", "Điện thoại thường có vài tỉ byte (vài GB) RAM, tức hàng chục tỉ tụ điện tí hon."], ["Lưu lâu dài: SSD và ổ cứng", "Ảnh và bài tập của bạn được cất trong ổ SSD (bộ nhớ flash) hoặc ổ cứng. Flash nhốt electron trong một chiếc “lồng” cách điện, nên dữ liệu vẫn còn khi tắt máy. Ổ cứng thì ghi bit bằng những vùng nam châm siêu nhỏ quay về một trong hai hướng.", "Mỗi ô nhớ flash là một bóng bán dẫn có thêm một cổng nổi (hoặc lớp bẫy điện tích) bọc trong chất cách điện. Electron bị đẩy vào đó làm bóng bán dẫn khó bật hơn, và mạch đọc dựa vào đó để biết ô là 0 hay 1. Ổ cứng có đĩa quay hàng nghìn vòng mỗi phút, đầu đọc bay sát mặt đĩa để đọc hướng từ của từng vùng.", "Ổ USB và thẻ nhớ máy ảnh cũng là bộ nhớ flash."]], "jType": "Gõ một chữ", "jDec": "Số", "jChr": "Chữ (ASCII)", "jGray": "Điểm ảnh xám", "jZero": "Tắt hết", "jInc": "Cộng thêm 1", "jBits": "8 bit (1 byte)", "jNone": "—", "jSum": "{b} = {s} = {n}.", "jA": " Trong bảng ASCII, {n} là chữ “{c}”.", "jSp": " Trong bảng ASCII, {n} là dấu cách.", "jCt": " Trong bảng ASCII, {n} là một mã điều khiển, không in ra chữ nào.", "jDel": " Trong bảng ASCII, 127 là mã xóa (DEL), không in ra chữ nào.", "jHi": " Số này nằm ngoài bảng ASCII (0–127); trong UTF-8 nó chỉ là một phần của một ký tự nhiều byte.", "jGr": " Nếu là một điểm ảnh xám, nó sáng {p}%.", "jT1": "“{c}” có mã {n}, máy tính lưu nó bằng đúng 1 byte: {b}.", "jT2": "“{c}” cần {k} byte trong UTF-8: {bs}. Các bóng đang hiện byte đầu tiên.", "jBit": "bit", "quiz": [["Một bit có thể là gì?", ["Chỉ 0 hoặc 1", "Mọi số từ 0 đến 9", "Một chữ cái"], 0, "Bit là chữ số nhị phân: chỉ có hai giá trị, 0 hoặc 1.", "Gợi ý: một công tắc có mấy trạng thái?"], ["8 bit (1 byte) có bao nhiêu kiểu bật tắt khác nhau?", ["8", "16", "256"], 2, "2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256, ghi được các số từ 0 đến 255.", "Gợi ý: mỗi bit thêm vào làm số kiểu gấp đôi."], ["01000001 là số mấy?", ["65", "41", "2"], 0, "Bóng sáng ở vị trí 64 và 1, nên 64 + 1 = 65, cũng là mã của chữ “A”.", "Gợi ý: giá trị các vị trí là 128, 64, 32, 16, 8, 4, 2, 1."], ["Vì sao RAM quên sạch khi tắt máy?", ["Vì bit được giữ bằng điện tích trong tụ điện, mất điện là điện tích rò hết", "Vì RAM tự xóa để tiết kiệm chỗ", "Vì virus"], 0, "Tụ điện trong DRAM rò điện và phải được nạp lại liên tục; không có điện thì không nạp được.", "Gợi ý: nhớ những “chiếc cốc” điện tích bị rò."]]};
+const L="vi";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+
+/* lab: value = sum of place values (128..1) of the bits that are on; ASCII lookup for 32..126; a typed character is split
+   into its real UTF-8 bytes with TextEncoder and the first byte is shown on the bulbs. */
+const BT={v:65,typed:null};
+function btBin(v){return v.toString(2).padStart(8,"0")}
+function btDraw(){
+  const v=BT.v,b=btBin(v),parts=[];for(let i=0;i<8;i++)if(b[i]==="1")parts.push(String(128>>i));
+  for(const x of $("btBits").children){const i=+x.dataset.i,on=b[i]==="1";x.setAttribute("aria-pressed",on);x.firstChild.textContent=on?"1":"0"}
+  const ch=v>=33&&v<=126?String.fromCharCode(v):v===32?"␠":T.jNone;
+  $("btChr").textContent=v>=32&&v<=126?(v===32?"␠":String.fromCharCode(v)):"—";
+  $("btSw").style.background=`rgb(${v},${v},${v})`;
+  $("btRn").textContent=v;$("btRc").textContent=ch;$("btRg").textContent=Math.round(v/255*100)+"%";
+  let st;
+  if(BT.typed){const c=BT.typed,bytes=[...new TextEncoder().encode(c)];
+    st=bytes.length===1?T.jT1.replace("{c}",c).replace("{n}",v).replace("{b}",b):T.jT2.replace("{c}",c).replace("{k}",bytes.length).replace("{bs}",bytes.map(btBin).join(" "))}
+  else{st=T.jSum.replace("{b}",b).replace("{s}",parts.length?parts.join(" + "):"0").replace("{n}",v);
+    st+=v>=33&&v<=126?T.jA.replace("{n}",v).replace("{c}",String.fromCharCode(v)):v===32?T.jSp.replace("{n}",v):v<32?T.jCt.replace("{n}",v):v===127?T.jDel:T.jHi;
+    st+=T.jGr.replace("{p}",Math.round(v/255*100))}
+  $("btSt").textContent=st;
+}
+function LAB_INIT(){
+  $("btBits").innerHTML=[128,64,32,16,8,4,2,1].map((p,i)=>`<button type="button" data-i="${i}" aria-label="${T.jBit} ${p}"><span>0</span><small>${p}</small></button>`).join("");
+  $("btBits").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;BT.v^=(128>>+x.dataset.i);BT.typed=null;$("btIn").value="";btDraw()});
+  $("btZero").onclick=()=>{BT.v=0;BT.typed=null;$("btIn").value="";btDraw()};
+  $("btInc").onclick=()=>{BT.v=(BT.v+1)%256;BT.typed=null;$("btIn").value="";btDraw()};
+  $("btIn").addEventListener("input",()=>{const c=[...$("btIn").value].pop();if(!c){BT.typed=null;btDraw();return}
+    $("btIn").value=c;BT.typed=c;BT.v=new TextEncoder().encode(c)[0];btDraw()});
+  btDraw();
+}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();r.setAttribute("width",(bb.width+(+r.getAttribute("height")>34?32:24)).toFixed(0))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "may-tinh-nho-bang-so-0-va-1.html", "en": "../../en/tech/how-do-computers-remember.html", "es": "../../es/tecnologia/como-recuerdan-las-computadoras.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>
