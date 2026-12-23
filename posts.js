@@ -37,6 +37,115 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "news",
+    slug: "news-2026-12-23",
+    title: "AI & ICT security news: week ending 23 Dec 2026",
+    date: "2026-12-23",
+    tag: "Weekly digest",
+    summary: "A breach at a review and loyalty platform that hit dozens of Australian retailers, officials saying offshore criminals are behind this month's wave of attacks, and an Apple zero-day fixed in iOS 27.3.1.",
+    body: [
+      "Three stories this week. A breach at a company that many shops use for customer reviews has exposed shopper details across dozens of Australian retailers, Australian officials say this month's wave of attacks comes from offshore criminals who go for whatever is easiest, and Apple has fixed an iPhone flaw it says may have been used against specific people.",
+      { "h": "Yotpo breach: customer details can leak from a supplier you forgot about" },
+      {
+        "fig": "img/news-2026-12-23-1-vendor-leak.svg", "size": [760, 300],
+        "alt": "A browser window with a customer icon, a cloud and an envelope"
+      },
+      "Yotpo is a platform that retailers use to collect customer reviews and run loyalty programs. It says it learned of third-party claims about its data on 10 December, and that its investigation found a third party had gained unauthorised access to some internal data systems and downloaded data from them. Yotpo says the access was contained on 14 December. Retailers that have said they are affected include David Jones, Kmart, IKEA Australia, Kathmandu and Rip Curl. What was exposed differs by retailer: David Jones lists names and email addresses, while Kmart says names, email addresses, order numbers and product orders, and that phone numbers, addresses, passwords and payment details were not accessed. SmartCompany reports that some businesses that had stopped using Yotpo say old customer data was exposed too.",
+      "You do not need to be a big retailer for this to apply. Any outside service you use for reviews, email marketing, loyalty or bookings holds a copy of your customers' details, and a breach there is something you have to explain to your customers. Alpha-H warned its customers that the exposed details could be used in phishing, so expect messages that mention real purchases. List the outside services that hold customer details, ask each one what it keeps after you cancel and how it would tell you about a breach, and ask for old data to be deleted. If your customers could be affected, warn them to be careful with unexpected order or refund messages.",
+      { "h": "Australian officials: criminals offshore, picking whatever is easiest" },
+      {
+        "fig": "img/news-2026-12-23-2-offshore-criminals.svg", "size": [760, 300],
+        "alt": "A globe, a window with two doors and a key"
+      },
+      "Australian cyber security authorities said this week that the surge of attacks on businesses and institutions this month was carried out by criminal groups, not by governments. Abigail Bradshaw, quoted in reports, called the attackers well-resourced and capable cybercriminals based offshore, and said they are opportunistic and not aimed specifically at Australia. Reports name Woolworths, where records for about 14 million customers and members are reported to have been accessed, and a cyber incident at the Home Affairs department. Minister Tony Burke called the situation \"not a one-off\". Prime Minister Anthony Albanese said AI is making attacks more sophisticated, although one report says how much AI was involved in these attacks is unclear.",
+      "Opportunistic means the attacker goes for what is easiest to get into, and size is not the filter. The advice quoted from the Prime Minister is plain: use passkeys, turn on multi-factor authentication and keep software updated. Start with email and every admin account, because those open the most doors, and check that your business accounts have a second step before the holidays.",
+      { "h": "Apple: update iPhones and iPads to 27.3.1" },
+      {
+        "fig": "img/news-2026-12-23-3-phone-update.svg", "size": [760, 300],
+        "alt": "A bug, a phone and an upward arrow in a circle"
+      },
+      "Apple released iOS 27.3.1 and iPadOS 27.3.1, which fix CVE-2026-145459, a flaw in MobileBackup, the part of the system that handles backups. Apple says it knows of a report that the flaw may have been used in an extremely sophisticated attack against specific targeted individuals on iOS versions before 27.3. Apple has not shared any details of the attack. The flaw is credited to Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab. The same update also fixes a WebKit flaw that could expose a person's IP address even with Private Relay on, and a BoringSSL certificate checking flaw. Apple does not mention exploitation of those two.",
+      "Apple describes a narrow attack, but the update takes a few minutes. On every iPhone and iPad that touches work email or customer data, open Settings, then General, then Software Update, install 27.3.1 and switch on automatic updates. If your staff use their own phones for work, ask them to check their version number this week.",
+      { "h": "What this means for my products" },
+      "The SME Vendor Risk Assessment Matrix lets you list up to 30 suppliers, including the review, marketing and loyalty services that hold your customer data, and it comes with a Vendor Security Questionnaire, a Contract and Data Protection Checklist and a Vendor Offboarding Checklist. The SME Security Incident Response Runbook has first-step actions for phishing and a suspected data leak, plus a Key Contacts and Escalation List to fill in before you need it. The SME Essential Eight Quick-Start Kit explains the Australian Signals Directorate's Essential Eight in plain English and includes questions to ask your IT provider."
+    ],
+    sources: [
+      { "title": "SBS News: What is Yotpo? The data breach hitting Australian retailers", "url": "https://www.sbs.com.au/news/article/what-is-yotpo-australia-data-breaches/l9n34vacd" },
+      { "title": "SmartCompany: Yotpo breach exposes customer data for Rip Curl, Purebaby, Antler and more", "url": "https://smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/" },
+      { "title": "SmartCompany: IKEA joins Kmart, David Jones and more in Yotpo cyber breach", "url": "https://www.smartcompany.com.au/information-technology/ikea-australia-kmart-david-jones-yotpo-cyber-breach/" },
+      { "title": "ITPro: Australian retailers scramble as sector hit by more cyber attacks", "url": "https://www.itpro.com/cyber-resilience/cyber-attacks/australian-retailers-scramble-as-sector-hit-by-more-cyber-attacks" },
+      { "title": "RocketNews: Australia says criminal groups, not state actors, are behind a wave of cyberattacks", "url": "https://rocketnews.com/2026/12/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/" },
+      { "title": "Bytes Europe: Australia's spy agency blames opportunistic criminals for cyberattacks", "url": "https://www.byteseu.com/2605087/" },
+      { "title": "The Hacker News: Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks", "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" },
+      { "title": "SecurityWeek: Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack", "url": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/" },
+      { "title": "CyberScoop: Apple patches iPhone flaws, including one suspected in targeted attacks", "url": "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup" }
+    ],
+    tr: {
+      vi: {
+        title: "Tin AI và an ninh ICT: tuần kết thúc ngày 23/12/2026",
+        tag: "Bản tin tuần",
+        summary: "Vụ xâm nhập một nền tảng đánh giá và tích điểm khách hàng ảnh hưởng hàng chục nhà bán lẻ Úc, các quan chức cho biết tội phạm ở nước ngoài đứng sau làn sóng tấn công tháng này, và Apple vá lỗ hổng zero-day trong iOS 27.3.1.",
+        body: [
+          "Tuần này có ba tin. Một vụ xâm nhập vào công ty mà nhiều cửa hàng dùng để thu thập đánh giá của khách đã làm lộ thông tin người mua ở hàng chục nhà bán lẻ Úc, các quan chức Úc nói làn sóng tấn công tháng này đến từ tội phạm ở nước ngoài, chúng chọn mục tiêu nào dễ nhất, và Apple đã vá một lỗ hổng iPhone mà hãng cho biết có thể đã bị dùng để nhắm vào một số người cụ thể.",
+          { "h": "Vụ xâm nhập Yotpo: thông tin khách hàng có thể rò rỉ từ một nhà cung cấp bạn đã quên" },
+          {
+            "fig": "img/news-2026-12-23-1-vendor-leak.svg", "size": [760, 300],
+            "alt": "Một cửa sổ trình duyệt có biểu tượng khách hàng, một đám mây và một phong bì thư"
+          },
+          "Yotpo là nền tảng mà các nhà bán lẻ dùng để thu thập đánh giá của khách và chạy chương trình tích điểm. Công ty cho biết ngày 10/12 họ biết về những tuyên bố của bên thứ ba liên quan đến dữ liệu của mình, và cuộc điều tra cho thấy một bên thứ ba đã truy cập trái phép vào một số hệ thống dữ liệu nội bộ và tải dữ liệu về. Yotpo nói quyền truy cập này đã được ngăn chặn vào ngày 14/12. Các nhà bán lẻ tự nói họ bị ảnh hưởng gồm David Jones, Kmart, IKEA Australia, Kathmandu và Rip Curl. Dữ liệu bị lộ khác nhau theo từng nhà bán lẻ: David Jones nêu tên và địa chỉ email, còn Kmart nói là tên, địa chỉ email, mã đơn hàng và các sản phẩm đã đặt, và số điện thoại, địa chỉ, mật khẩu cùng thông tin thanh toán không bị truy cập. SmartCompany đưa tin một số doanh nghiệp đã ngừng dùng Yotpo nói dữ liệu khách hàng cũ của họ cũng bị lộ.",
+          "Bạn không cần là nhà bán lẻ lớn thì chuyện này mới liên quan. Mọi dịch vụ bên ngoài mà bạn dùng cho đánh giá, email marketing, tích điểm hay đặt lịch đều giữ một bản thông tin khách hàng của bạn, và nếu họ bị xâm nhập thì bạn là người phải giải thích với khách. Alpha-H đã cảnh báo khách rằng thông tin bị lộ có thể bị dùng để lừa đảo phishing, nên hãy chờ những tin nhắn nhắc đến các giao dịch mua có thật. Hãy lập danh sách các dịch vụ bên ngoài đang giữ thông tin khách hàng, hỏi từng nơi họ giữ gì sau khi bạn hủy dịch vụ và sẽ báo cho bạn thế nào nếu bị xâm nhập, và yêu cầu xóa dữ liệu cũ. Nếu khách của bạn có thể bị ảnh hưởng, hãy nhắc họ cẩn thận với các tin nhắn bất ngờ về đơn hàng hoặc hoàn tiền.",
+          { "h": "Quan chức Úc: tội phạm ở nước ngoài, chọn mục tiêu dễ nhất" },
+          {
+            "fig": "img/news-2026-12-23-2-offshore-criminals.svg", "size": [760, 300],
+            "alt": "Một quả địa cầu, một cửa sổ có hai cánh cửa và một chiếc chìa khóa"
+          },
+          "Các cơ quan an ninh mạng của Úc cho biết tuần này làn sóng tấn công nhằm vào doanh nghiệp và tổ chức trong tháng này do các nhóm tội phạm thực hiện, không phải chính phủ nào. Abigail Bradshaw, được các báo trích lời, gọi những kẻ tấn công là tội phạm mạng có nguồn lực và năng lực, đặt ở nước ngoài, và nói chúng cơ hội chủ nghĩa chứ không nhắm riêng vào nước Úc. Các báo nêu tên Woolworths, nơi hồ sơ của khoảng 14 triệu khách hàng và thành viên được cho là đã bị truy cập, và một sự cố mạng ở Bộ Nội vụ. Bộ trưởng Tony Burke nói tình hình này \"không phải một vụ đơn lẻ\". Thủ tướng Anthony Albanese nói AI đang làm các cuộc tấn công tinh vi hơn, dù một bài báo cho biết chưa rõ AI được dùng nhiều đến đâu trong các vụ này.",
+          "Cơ hội chủ nghĩa nghĩa là kẻ tấn công vào chỗ dễ vào nhất, và quy mô doanh nghiệp không phải bộ lọc. Lời khuyên được trích từ Thủ tướng rất đơn giản: dùng passkey, bật xác thực nhiều yếu tố và luôn cập nhật phần mềm. Hãy bắt đầu với email và mọi tài khoản quản trị, vì đó là những cửa mở ra nhiều thứ nhất, và kiểm tra các tài khoản doanh nghiệp đã có bước xác thực thứ hai trước kỳ nghỉ lễ.",
+          { "h": "Apple: cập nhật iPhone và iPad lên 27.3.1" },
+          {
+            "fig": "img/news-2026-12-23-3-phone-update.svg", "size": [760, 300],
+            "alt": "Một con bọ, một chiếc điện thoại và mũi tên hướng lên trong một vòng tròn"
+          },
+          "Apple phát hành iOS 27.3.1 và iPadOS 27.3.1, vá CVE-2026-145459, một lỗ hổng trong MobileBackup, phần của hệ thống xử lý sao lưu. Apple nói họ biết một báo cáo cho rằng lỗ hổng này có thể đã bị dùng trong một cuộc tấn công cực kỳ tinh vi nhắm vào một số cá nhân cụ thể, trên các phiên bản iOS trước 27.3. Apple chưa chia sẻ chi tiết nào về cuộc tấn công. Lỗ hổng được ghi công cho Maddie Stone của OpenAI và Bill Marczak của The Citizen Lab. Bản cập nhật này cũng vá một lỗ hổng WebKit có thể làm lộ địa chỉ IP của người dùng dù đã bật Private Relay, và một lỗ hổng kiểm tra chứng chỉ trong BoringSSL. Apple không nói hai lỗ hổng đó đã bị khai thác.",
+          "Apple mô tả một cuộc tấn công hẹp, nhưng cập nhật chỉ mất vài phút. Trên mọi iPhone và iPad dùng cho email công việc hoặc dữ liệu khách hàng, mở Cài đặt, rồi Cài đặt chung, rồi Cập nhật phần mềm, cài 27.3.1 và bật cập nhật tự động. Nếu nhân viên dùng điện thoại riêng để làm việc, hãy nhờ họ kiểm tra số phiên bản trong tuần này.",
+          { "h": "Điều này có nghĩa gì với các sản phẩm của tôi" },
+          "SME Vendor Risk Assessment Matrix cho bạn lập danh sách tới 30 nhà cung cấp, gồm cả các dịch vụ đánh giá, marketing và tích điểm đang giữ dữ liệu khách hàng, và đi kèm Vendor Security Questionnaire, Contract and Data Protection Checklist và Vendor Offboarding Checklist. SME Security Incident Response Runbook có các bước đầu tiên cho phishing và nghi ngờ rò rỉ dữ liệu, cùng Key Contacts and Escalation List để bạn điền sẵn trước khi cần. SME Essential Eight Quick-Start Kit giải thích bộ Essential Eight của Australian Signals Directorate bằng ngôn ngữ dễ hiểu và có sẵn các câu hỏi để bạn hỏi nhà cung cấp dịch vụ IT."
+        ]
+      },
+      es: {
+        title: "Noticias de IA y seguridad TIC: semana que termina el 23 de diciembre de 2026",
+        tag: "Resumen semanal",
+        summary: "Una filtración en una plataforma de reseñas y fidelización que afectó a decenas de minoristas australianos, funcionarios que dicen que delincuentes en el extranjero están detrás de la ola de ataques de este mes, y un zero-day de Apple corregido en iOS 27.3.1.",
+        body: [
+          "Tres noticias esta semana. Una filtración en una empresa que muchas tiendas usan para recoger reseñas de clientes ha expuesto datos de compradores en decenas de minoristas australianos, funcionarios australianos dicen que la ola de ataques de este mes viene de delincuentes en el extranjero que van por lo que les resulte más fácil, y Apple ha corregido una falla del iPhone que, según dice, pudo haberse usado contra personas concretas.",
+          { "h": "Filtración de Yotpo: los datos de tus clientes pueden escaparse por un proveedor que olvidaste" },
+          {
+            "fig": "img/news-2026-12-23-1-vendor-leak.svg", "size": [760, 300],
+            "alt": "Una ventana de navegador con un icono de cliente, una nube y un sobre"
+          },
+          "Yotpo es una plataforma que los minoristas usan para recoger reseñas de clientes y manejar programas de fidelización. La empresa dice que el 10 de diciembre supo de afirmaciones de terceros sobre sus datos, y que su investigación encontró que un tercero obtuvo acceso no autorizado a algunos sistemas internos de datos y descargó información de ellos. Yotpo dice que el acceso quedó contenido el 14 de diciembre. Los minoristas que han dicho que están afectados incluyen David Jones, Kmart, IKEA Australia, Kathmandu y Rip Curl. Lo que se expuso cambia según el minorista: David Jones indica nombres y correos electrónicos, mientras que Kmart habla de nombres, correos electrónicos, números de pedido y productos pedidos, y dice que no se accedió a teléfonos, direcciones, contraseñas ni datos de pago. SmartCompany informa que algunos negocios que ya habían dejado de usar Yotpo dicen que también se expusieron datos antiguos de sus clientes.",
+          "No hace falta ser un gran minorista para que esto te afecte. Cualquier servicio externo que uses para reseñas, correo de marketing, fidelización o reservas guarda una copia de los datos de tus clientes, y una filtración allí es algo que tú tienes que explicar a tus clientes. Alpha-H avisó a sus clientes de que los datos expuestos podrían usarse en phishing, así que espera mensajes que mencionen compras reales. Haz una lista de los servicios externos que guardan datos de clientes, pregunta a cada uno qué conserva después de que cancelas y cómo te avisaría de una filtración, y pide que borren los datos antiguos. Si tus clientes podrían estar afectados, avísales de que tengan cuidado con mensajes inesperados sobre pedidos o reembolsos.",
+          { "h": "Funcionarios australianos: delincuentes en el extranjero, que van por lo más fácil" },
+          {
+            "fig": "img/news-2026-12-23-2-offshore-criminals.svg", "size": [760, 300],
+            "alt": "Un globo terráqueo, una ventana con dos puertas y una llave"
+          },
+          "Las autoridades de ciberseguridad de Australia dijeron esta semana que la oleada de ataques de este mes contra empresas e instituciones la llevaron a cabo grupos criminales, no gobiernos. Abigail Bradshaw, citada en los reportes, describió a los atacantes como ciberdelincuentes con muchos recursos y capacidad, ubicados en el extranjero, y dijo que son oportunistas y que no apuntan específicamente a Australia. Los reportes nombran a Woolworths, donde se informa que se accedió a registros de unos 14 millones de clientes y miembros, y un incidente cibernético en el Departamento de Asuntos Internos. El ministro Tony Burke dijo que la situación \"no es un caso aislado\". El primer ministro Anthony Albanese dijo que la IA está haciendo los ataques más sofisticados, aunque un reporte señala que no está claro cuánta IA se usó en estos ataques.",
+          "Oportunista significa que el atacante va por lo que sea más fácil de abrir, y el tamaño no es el filtro. El consejo citado del primer ministro es sencillo: usa passkeys, activa la autenticación multifactor y mantén el software actualizado. Empieza por el correo y todas las cuentas de administrador, porque son las que abren más puertas, y comprueba que tus cuentas del negocio tengan un segundo paso antes de las fiestas.",
+          { "h": "Apple: actualiza iPhones y iPads a 27.3.1" },
+          {
+            "fig": "img/news-2026-12-23-3-phone-update.svg", "size": [760, 300],
+            "alt": "Un bicho, un teléfono y una flecha hacia arriba dentro de un círculo"
+          },
+          "Apple publicó iOS 27.3.1 e iPadOS 27.3.1, que corrigen CVE-2026-145459, una falla en MobileBackup, la parte del sistema que gestiona las copias de seguridad. Apple dice que conoce un reporte de que la falla pudo haberse usado en un ataque extremadamente sofisticado contra personas concretas, en versiones de iOS anteriores a 27.3. Apple no ha compartido detalles del ataque. La falla se atribuye a Maddie Stone de OpenAI y Bill Marczak de The Citizen Lab. La misma actualización corrige también una falla de WebKit que podía exponer la dirección IP de una persona incluso con Private Relay activado, y una falla de verificación de certificados en BoringSSL. Apple no menciona que esas dos se hayan explotado.",
+          "Apple describe un ataque acotado, pero la actualización toma unos minutos. En cada iPhone y iPad que toque el correo de trabajo o datos de clientes, abre Ajustes, luego General, luego Actualización de software, instala 27.3.1 y activa las actualizaciones automáticas. Si tu personal usa su propio teléfono para trabajar, pídeles que revisen su número de versión esta semana.",
+          { "h": "Qué significa esto para mis productos" },
+          "El SME Vendor Risk Assessment Matrix te permite listar hasta 30 proveedores, incluidos los servicios de reseñas, marketing y fidelización que guardan los datos de tus clientes, y trae un Vendor Security Questionnaire, un Contract and Data Protection Checklist y un Vendor Offboarding Checklist. El SME Security Incident Response Runbook tiene los primeros pasos para phishing y para una sospecha de fuga de datos, además de una Key Contacts and Escalation List que puedes llenar antes de necesitarla. El SME Essential Eight Quick-Start Kit explica el Essential Eight de la Australian Signals Directorate en lenguaje sencillo e incluye preguntas para hacerle a tu proveedor de TI."
+        ]
+      }
+    }
+  },
+  {
     type: "blog",
     slug: "silence-is-not-safe-dead-mans-switch",
     title: "Silence is not safe: how I find out when my AI assistant goes quiet",
