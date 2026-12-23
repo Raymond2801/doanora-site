@@ -191,7 +191,7 @@ noscript p { text-align: center; color: var(--muted); }
 
   <div class="picker" id="picker" role="group" aria-label="Choose a puzzle"></div>
 
-  <details class="how" id="how">
+  <details class="how" id="how" open>
     <summary>How to play</summary>
     <ol>
       <li>Each picture is hidden in the grid. The numbers beside every row and above every column tell you where to fill in squares.</li>
@@ -216,7 +216,6 @@ noscript p { text-align: center; color: var(--muted); }
 (function () {
   'use strict';
 
-  var STORE_KEY = 'rd-nonogram-v1';
   /* Every picture below has exactly one solution that can be found by logic alone (checked by a solver
      before it was added), so nobody ever needs to guess. '#' is a filled cell. */
   var PUZZLES = [
@@ -274,17 +273,13 @@ noscript p { text-align: center; color: var(--muted); }
     return true;
   }
 
-  /* ---------- saved progress ---------- */
-  var save = { solved: {}, cur: PUZZLES[0].id, grids: {} };
-  try {
-    var raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-    if (raw && typeof raw === 'object') {
-      if (raw.solved && typeof raw.solved === 'object') save.solved = raw.solved;
-      if (typeof raw.cur === 'string') save.cur = raw.cur;
-      if (raw.grids && typeof raw.grids === 'object') save.grids = raw.grids;
-    }
-  } catch (e) {}
-  function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(save)); } catch (e) {} }
+  /* ---------- progress, for this visit only ----------
+     Kept in memory so a player can move between puzzles. Nothing is stored on the device, because the
+     next visitor may be someone else. Progress saved by earlier versions is deleted, and a page that the
+     Back button brings back from memory is reloaded, as it would still show the last player's puzzles. */
+  var save = { solved: {}, grids: {} };
+  try { localStorage.removeItem('rd-nonogram-v1'); } catch (e) {}
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
   /* ---------- the puzzle in play ---------- */
   var P = null, N = 0, M = 0, grid = null, sol = null, rowClues = [], colClues = [], cells = [];
@@ -299,7 +294,6 @@ noscript p { text-align: center; color: var(--muted); }
 
   function loadPuzzle(index) {
     P = PUZZLES[index];
-    save.cur = P.id;
     N = P.rows.length; M = P.rows[0].length;
     sol = [];
     for (var y = 0; y < N; y++) { var row = []; for (var x = 0; x < M; x++) row.push(P.rows[y].charAt(x) === '#' ? 1 : 0); sol.push(row); }
@@ -432,7 +426,7 @@ noscript p { text-align: center; color: var(--muted); }
     if (c >= 0 && colClueEls[c]) colClueEls[c].className += ' hl';
   }
 
-  function remember() { save.grids[P.id] = Array.prototype.join.call(grid, ''); persist(); }
+  function remember() { save.grids[P.id] = Array.prototype.join.call(grid, ''); }
   function snap() {
     undoStack.push(new Uint8Array(grid));
     if (undoStack.length > 60) undoStack.shift();
@@ -443,7 +437,6 @@ noscript p { text-align: center; color: var(--muted); }
     solved = true;
     save.solved[P.id] = 1;
     save.grids[P.id] = Array.prototype.join.call(grid, '');
-    persist();
     for (var i = 0; i < grid.length; i++) if (grid[i] === 2) grid[i] = 0;
     refresh(false);
     var order = [];
@@ -585,7 +578,6 @@ noscript p { text-align: center; color: var(--muted); }
       resetBtn.textContent = 'Reset';
       save.solved[P.id] = 0; delete save.solved[P.id];
       delete save.grids[P.id];
-      persist();
       loadPuzzle(find(P.id));
       return;
     }
@@ -650,12 +642,8 @@ noscript p { text-align: center; color: var(--muted); }
     }
   });
 
-  /* ---------- how to play: open for new players ---------- */
-  var how = document.getElementById('how');
-  if (Object.keys(save.solved).length === 0 && how) how.open = true;
-
   /* ---------- go ---------- */
-  loadPuzzle(find(save.cur));
+  loadPuzzle(0);
   window.__nono = {
     puzzles: function () { return PUZZLES.length; },
     solution: function () { return sol.map(function (r) { return r.join(''); }); },
