@@ -18,6 +18,7 @@ window.I18N_UI.vi = {
   "arcade.adults.h": "Thư giãn",
   "arcade.adults.lede": "Bốn game pixel hoài cổ: để hơi thở chậm lại, để mắt bạn tinh hơn trước các chiêu lừa đảo, để cho cá koi ăn, hoặc để giải một bức tranh ô vuông.",
   "arcade.adults.note": "Bốn game này chỉ có bản tiếng Anh.",
+  "arcade.bit.desc": "Game giải đố lập trình cho trẻ từ 8 đến 15 tuổi. Xếp thẻ lệnh để dẫn robot Bit đi sửa từng bộ phận của một chiếc máy tính hỏng. Có 24 màn, chơi bằng tiếng Việt hoặc tiếng Anh.",
   "arcade.chip.adults": "Cho người lớn",
   "arcade.chip.kids": "Cho trẻ em",
   "arcade.chips": "Các mục của Giải trí",

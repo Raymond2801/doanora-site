@@ -48,8 +48,12 @@ with sync_playwright() as pw:
     ctx, p, errs = open_page(b, 'arcade.html')
     check(p.locator('a[href="zen-garden.html"]').count() >= 1 and p.locator('a[href="phishing-hunter.html"]').count() >= 1, 'arcade links to the adult games')
     check(p.locator('a[href="koi-pond.html"]').count() >= 1 and p.locator('a[href="nonogram.html"]').count() >= 1, 'arcade links to koi and nonogram')
-    check(p.locator('canvas.thumb').count() == 7, 'seven thumbnails')
+    check(all(p.locator('a[href^="https://raymond2801.github.io/%s/"]' % g).count() == 1 for g in ('math-kingdom', 'kokos-quest', 'robot-bit')), 'arcade links to the three kids games')
+    check(p.locator('canvas.thumb').count() == 8, 'eight thumbnails')
     ctx.close()
+    for lang, want in (('en', 'en'), ('vi', 'vi'), ('es', 'en')):
+        ctx, p, errs = open_page(b, 'arcade.html?lang=' + lang)
+        check(p.locator('a[href="https://raymond2801.github.io/robot-bit/?lang=%s"]' % want).count() == 1, 'the %s arcade opens Robot Bit in %s' % (lang, want)); ctx.close()
     for page, (state, start, old) in FRESH.items():
         ctx, p, errs = open_page(b, page)
         check(fresh(p, page), page + ': a new device starts fresh', p.evaluate(state))

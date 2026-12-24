@@ -19,6 +19,7 @@ window.I18N_UI.es = {
   "arcade.adults.h": "Desconecta",
   "arcade.adults.lede": "Cuatro juegos de píxeles retro: para bajar el ritmo de tu respiración, afinar tu ojo ante las estafas, dar de comer a unas carpas koi o resolver un puzle de imagen.",
   "arcade.adults.note": "Estos cuatro juegos están solo en inglés.",
+  "arcade.bit.desc": "Un puzle de programación para niños de 8 a 15 años. Ordena las tarjetas de instrucciones para guiar al robot Bit y reparar una computadora averiada, pieza a pieza. Son 24 niveles, en inglés o en vietnamita.",
   "arcade.chip.adults": "Para adultos",
   "arcade.chip.kids": "Para niños",
   "arcade.chips": "Secciones de Arcade",
