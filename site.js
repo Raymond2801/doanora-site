@@ -113,7 +113,7 @@
     if (p.cta) {
       var c = copyOf(p.cta);
       var tc = tr.cta && typeof tr.cta === 'object' ? tr.cta : {};
-      ['label', 'rowLabel', 'note'].forEach(function (k) {
+      ['label', 'rowLabel', 'url', 'note'].forEach(function (k) {
         if (p.cta[k] !== undefined) c[k] = pick(tc[k], p.cta[k], p);
       });
       out.cta = c;

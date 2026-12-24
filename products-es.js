@@ -2,7 +2,8 @@
    Same shape as products-data.js: every list has the same number of entries as the English one,
    and sections match the English sections one for one. A list that does not match is ignored and the
    English shows instead, so a half-finished edit never shows wrong content.
-   Product names, links, kind and audience are not here (names stay as on Gumroad).
+   Product names, links, kind and audience are not here (names stay as on Gumroad). Only a product whose
+   link is different in this language has it, as cta.url.
    {price} and {was} stand for the product's current prices.
    Plain text only. No dashes in the copy, same as the English. */
 window.I18N_PRODUCTS = window.I18N_PRODUCTS || {};
@@ -435,6 +436,55 @@ window.I18N_PRODUCTS.es = {
     ],
     cta: {
       label: "Jugar a Koko's Quest",
+      rowLabel: "Jugar",
+      note: "Abre el juego en una pestaña nueva."
+    }
+  },
+
+  "robot-bit": {
+    short: "Un puzle de programación para niños de 8 a 15 años.",
+    tagline: "Un puzle de programación para niños de 8 a 15 años que se juega en tu navegador. Abre la página y juega.",
+    row: "Un puzle de programación para niños de 8 a 15 años. Abre la página y juega.",
+    intro: [
+      "Robot Bit se juega en el navegador, así que no hay nada que instalar ni cuenta que crear. Una computadora se ha averiado. Los niños ordenan tarjetas de instrucciones para guiar al robot Bit por la placa de circuitos y repararla, pieza a pieza."
+    ],
+    sections: [
+      {
+        h: "Cómo se juega",
+        list: [
+          "Elige uno de los cuatro robots. Cada robot guarda su propio progreso, así que hermanos y amigos pueden compartir un mismo dispositivo.",
+          "Ordena las tarjetas, pulsa Run y mira cómo Bit las sigue una por una.",
+          "Repara seis partes de la computadora. Cada parte tiene tres niveles y un desafío, 24 en total.",
+          "Cada nivel tiene tres luces. Cuantas menos tarjetas uses, más luces se encienden.",
+          "Todos los niveles tienen pistas para cuando te atasques.",
+          "Juega en inglés o en vietnamita."
+        ]
+      },
+      {
+        h: "Qué practican los niños",
+        list: [
+          "Poner los pasos en el orden correcto",
+          "Encontrar y corregir errores",
+          "Repetir pasos en lugar de colocar otra vez las mismas tarjetas",
+          "Si pasa esto, entonces aquello, con tarjetas que solo funcionan en casillas de un color",
+          "Dividir una tarea grande en otras más pequeñas, con un paquete de instrucciones que se usa una y otra vez",
+          "Un paquete que se llama a sí mismo, la idea más difícil del juego"
+        ]
+      },
+      {
+        h: "Hecho con",
+        p: ["Un solo archivo HTML con JavaScript puro y Canvas. Sin frameworks y sin dependencias. Está alojado en GitHub Pages."]
+      }
+    ],
+    facts: [
+      ["Precio", "Gratis"],
+      ["Plataforma", "Cualquier navegador moderno"],
+      ["Edades", "De 8 a 15 años"],
+      ["Idiomas", "Inglés y vietnamita"],
+      ["Instalación", "Ninguna"]
+    ],
+    cta: {
+      label: "Jugar a Robot Bit",
       rowLabel: "Jugar",
       note: "Abre el juego en una pestaña nueva."
     }

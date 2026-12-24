@@ -1,5 +1,5 @@
-/* Vietnamese interface text. The keys match data-i18n / data-i18n-aria in the pages and the
-   S.t(key, English) calls in the scripts; the English is in the pages themselves.
+/* Vietnamese interface text. The keys match data-i18n / data-i18n-aria / data-i18n-href in the
+   pages and the S.t(key, English) calls in the scripts; the English is in the pages themselves.
    Plain text only: it is shown with textContent. No dashes in the copy, same as the English. */
 window.I18N_UI = window.I18N_UI || {};
 window.I18N_UI.vi = {
@@ -18,7 +18,6 @@ window.I18N_UI.vi = {
   "arcade.adults.h": "Thư giãn",
   "arcade.adults.lede": "Bốn game pixel hoài cổ: để hơi thở chậm lại, để mắt bạn tinh hơn trước các chiêu lừa đảo, để cho cá koi ăn, hoặc để giải một bức tranh ô vuông.",
   "arcade.adults.note": "Bốn game này chỉ có bản tiếng Anh.",
-  "arcade.bit.desc": "Game giải đố lập trình cho trẻ từ 8 đến 15 tuổi. Xếp thẻ lệnh để dẫn robot Bit đi sửa từng bộ phận của một chiếc máy tính hỏng. Có 24 màn, chơi bằng tiếng Việt hoặc tiếng Anh.",
   "arcade.chip.adults": "Cho người lớn",
   "arcade.chip.kids": "Cho trẻ em",
   "arcade.chips": "Các mục của Giải trí",
@@ -70,6 +69,7 @@ window.I18N_UI.vi = {
   "blogprev.open": "Mở blog →",
   "brand.sub": "Hệ thống AI · Bảo mật",
   "built.arcade": "Chơi trong khu Arcade →",
+  "built.bit": "Game giải đố lập trình cho trẻ từ 8 đến 15 tuổi. Xếp thẻ lệnh để dẫn robot Bit đi sửa từng bộ phận của một chiếc máy tính hỏng. Có 24 màn, chơi bằng tiếng Việt hoặc tiếng Anh.",
   "built.h": "Những gì tôi đã xây",
   "built.koko": "Một game platformer rèn kỹ năng đọc viết, xây dựng xoay quanh chương trình NAPLAN.",
   "built.math": "Một game thủ thành bằng toán học chạy ngay trên trình duyệt, do chính con trai tôi chơi thử. Không cần cài đặt, chỉ cần mở trang và chơi.",
@@ -105,6 +105,7 @@ window.I18N_UI.vi = {
   "kind:Telegram bot": "Bot Telegram",
   "kind:Template": "Mẫu",
   "lang.label": "Ngôn ngữ",
+  "link.robotbit": "https://raymond2801.github.io/robot-bit/?lang=vi",
   "nav.arcade": "Giải trí",
   "nav.kids": "Thắc mắc",
   "nav.blog": "Blog",

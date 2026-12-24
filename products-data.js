@@ -540,7 +540,7 @@ window.PRODUCTS = [
       url: "https://raymond2801.github.io/math-kingdom/",
       note: "Opens the game in a new tab."
     },
-    related: ["winston-build-guide", "deskmate"]
+    related: ["winston-build-guide", "deskmate", "robot-bit"]
   },
 
   {
@@ -583,7 +583,64 @@ window.PRODUCTS = [
       url: "https://raymond2801.github.io/kokos-quest/",
       note: "Opens the game in a new tab."
     },
-    related: ["math-kingdom", "winston-build-guide"]
+    related: ["math-kingdom", "winston-build-guide", "robot-bit"]
+  },
+
+  {
+    slug: "robot-bit",
+    name: "Robot Bit",
+    kind: "Browser game",
+    audience: "Personal",
+    status: "free",
+    price: "Free",
+    short: "A coding puzzle game for ages 8 to 15.",
+    tagline: "A coding puzzle game for ages 8 to 15 that runs in your browser. Open the page and play.",
+    row: "A coding puzzle game for ages 8 to 15. Open the page and play.",
+    intro: [
+      "Robot Bit runs in the browser, so there is nothing to install and no account to make. A computer has broken down. Children line up command cards to steer Bit the robot across the circuit board and repair it, part by part."
+    ],
+    sections: [
+      {
+        h: "How it plays",
+        list: [
+          "Choose one of four robots. Each robot keeps its own progress, so brothers, sisters and friends can share one device.",
+          "Line up the cards, press Run and watch Bit follow them one by one.",
+          "Repair six parts of the computer. Each part has three levels and a challenge, 24 in all.",
+          "Every level has three lights. The fewer cards you use, the more lights you turn on.",
+          "Every level has hints for when you are stuck.",
+          "Play in English or in Vietnamese."
+        ]
+      },
+      {
+        h: "What children practise",
+        list: [
+          "Putting steps in the right order",
+          "Finding and fixing mistakes",
+          "Repeating steps instead of laying the same cards again",
+          "If this, then that, with cards that only work on tiles of one colour",
+          "Breaking a big job into smaller ones, with a pack of commands to use again and again",
+          "A pack that calls itself, the hardest idea in the game"
+        ]
+      },
+      {
+        h: "Built with",
+        p: ["One HTML file with plain JavaScript and Canvas. No frameworks and no dependencies. It is hosted on GitHub Pages."]
+      }
+    ],
+    facts: [
+      ["Price", "Free"],
+      ["Platform", "Any modern browser"],
+      ["Ages", "8 to 15"],
+      ["Languages", "English and Vietnamese"],
+      ["Install", "None"]
+    ],
+    cta: {
+      label: "Play Robot Bit",
+      rowLabel: "Play",
+      url: "https://raymond2801.github.io/robot-bit/?lang=en",
+      note: "Opens the game in a new tab."
+    },
+    related: ["math-kingdom", "kokos-quest", "winston-build-guide"]
   },
 
   {

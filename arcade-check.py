@@ -1,6 +1,7 @@
 """Arcade check. Usage: python3 -I arcade-check.py SITE_DIR
-Checks nav on all pages at several widths/languages, the Arcade page, plays all four games, and makes
-sure every visit starts a fresh game: the next visitor on the same browser may be someone else."""
+Checks nav on all pages at several widths/languages, the Arcade page, every link to Robot Bit,
+plays all four games, and makes sure every visit starts a fresh game: the next visitor on the same
+browser may be someone else."""
 import os, sys
 from playwright.sync_api import sync_playwright
 SITE = os.path.abspath(sys.argv[1]); BASE = 'file://' + SITE + '/'
@@ -15,6 +16,9 @@ def open_page(b, rel, w=1280, h=900):
     p.on('console', lambda m: errs.append(m.text[:160]) if m.type == 'error' and 'Failed to load' not in m.text else None)
     p.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else r.abort())
     p.goto(BASE + rel); p.wait_for_timeout(200); return ctx, p, errs
+def address(page, lang):
+    page, _, slug = page.partition('#')
+    return page + ('' if lang == 'en' else '?lang=' + lang) + ('#' + slug if slug else '')
 # What each game must show when it opens, and the saves that versions before 2026-12-23 left on the device
 FRESH = {
     'zen-garden.html': ('[__zen.sandCount(), __zen.objects()]', [0, 0],
@@ -36,12 +40,11 @@ def check_reset(p, page, game):
     check(fresh(p, page), game + ': coming back with the Back button starts a fresh game')
 with sync_playwright() as pw:
     b = pw.chromium.launch()
-    pages = ['index.html', 'products.html', 'product.html#winston', 'blog.html', 'arcade.html']
+    pages = ['index.html', 'products.html', 'product.html#winston', 'product.html#robot-bit', 'blog.html', 'arcade.html']
     for lang in ('en', 'vi', 'es'):
         for w in (320, 375, 414, 768, 1280):
             for pg in pages:
-                rel = pg if lang == 'en' else (pg.split('#')[0] + '?lang=' + lang + ('#' + pg.split('#')[1] if '#' in pg else ''))
-                ctx, p, errs = open_page(b, rel, w)
+                ctx, p, errs = open_page(b, address(pg, lang), w)
                 ok = p.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                 check(ok and not errs, '%s %s %d: no overflow, no errors' % (lang, pg, w), errs[:1])
                 ctx.close()
@@ -52,8 +55,10 @@ with sync_playwright() as pw:
     check(p.locator('canvas.thumb').count() == 8, 'eight thumbnails')
     ctx.close()
     for lang, want in (('en', 'en'), ('vi', 'vi'), ('es', 'en')):
-        ctx, p, errs = open_page(b, 'arcade.html?lang=' + lang)
-        check(p.locator('a[href="https://raymond2801.github.io/robot-bit/?lang=%s"]' % want).count() == 1, 'the %s arcade opens Robot Bit in %s' % (lang, want)); ctx.close()
+        for pg, links in (('arcade.html', 1), ('index.html', 1), ('products.html', 1), ('product.html#robot-bit', 2)):
+            ctx, p, errs = open_page(b, address(pg, lang))
+            found = p.eval_on_selector_all('a[href*="/robot-bit/"]', 'all => all.map(a => a.href)')
+            check(found == ['https://raymond2801.github.io/robot-bit/?lang=' + want] * links, '%s %s opens Robot Bit in %s' % (lang, pg, want), found if len(found) != links else ''); ctx.close()
     for page, (state, start, old) in FRESH.items():
         ctx, p, errs = open_page(b, page)
         check(fresh(p, page), page + ': a new device starts fresh', p.evaluate(state))
