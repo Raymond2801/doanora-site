@@ -1,7 +1,7 @@
 """Arcade check. Usage: python3 -I arcade-check.py SITE_DIR
-Checks nav on all pages at several widths/languages, the Arcade page, every link to Robot Bit,
-plays all four games, and makes sure every visit starts a fresh game: the next visitor on the same
-browser may be someone else."""
+Checks nav on all pages at several widths/languages, the Arcade page and its pictures, every link to
+Robot Bit, plays all four games, and makes sure every visit starts a fresh game: the next visitor on
+the same browser may be someone else."""
 import os, sys
 from playwright.sync_api import sync_playwright
 SITE = os.path.abspath(sys.argv[1]); BASE = 'file://' + SITE + '/'
@@ -52,7 +52,10 @@ with sync_playwright() as pw:
     check(p.locator('a[href="zen-garden.html"]').count() >= 1 and p.locator('a[href="phishing-hunter.html"]').count() >= 1, 'arcade links to the adult games')
     check(p.locator('a[href="koi-pond.html"]').count() >= 1 and p.locator('a[href="nonogram.html"]').count() >= 1, 'arcade links to koi and nonogram')
     check(all(p.locator('a[href^="https://raymond2801.github.io/%s/"]' % g).count() == 1 for g in ('math-kingdom', 'kokos-quest', 'robot-bit')), 'arcade links to the three kids games')
-    check(p.locator('canvas.thumb').count() == 8, 'eight thumbnails')
+    # Pictures further down load only when they come near the screen, so scroll to each one
+    pics = p.evaluate('''async () => { const out = []; for (const i of document.querySelectorAll('.game-card img.thumb')) {
+        i.scrollIntoView(); await i.decode().catch(() => 0); out.push([i.getAttribute('src'), i.naturalWidth / i.naturalHeight]); } return out; }''')
+    check(len({src for src, ratio in pics}) == 8 and all(ratio == 1.6 for src, ratio in pics), 'eight different game pictures, and all of them load', pics if len(pics) != 8 else '')
     ctx.close()
     for lang, want in (('en', 'en'), ('vi', 'vi'), ('es', 'en')):
         for pg, links in (('arcade.html', 1), ('index.html', 1), ('products.html', 1), ('product.html#robot-bit', 2)):

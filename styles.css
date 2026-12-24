@@ -990,11 +990,10 @@ footer.site-footer nav a:hover { color: var(--fg); }
   width: 100%;
   height: auto;
   aspect-ratio: 8 / 5;
+  object-fit: cover;
   border-radius: 10px;
   border: 1px solid var(--border-strong);
   background: var(--surface-2);
-  image-rendering: crisp-edges;
-  image-rendering: pixelated;
 }
 .note.english-only { margin: 1.4rem 0 0; }
 @media (prefers-reduced-motion: reduce) {
