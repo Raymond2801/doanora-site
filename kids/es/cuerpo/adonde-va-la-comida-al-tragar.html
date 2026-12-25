@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Adónde va la comida al tragar? | Asombro | Raymond Doan</title>
+<meta name="description" content="La comida recorre un tubo largo: boca, esófago, estómago, intestino delgado e intestino grueso. Por el camino el cuerpo la tritura, pasa los nutrientes y el agua a la sangre y expulsa lo que sobra.">
+<link rel="canonical" href="https://doanora.com/kids/es/cuerpo/adonde-va-la-comida-al-tragar.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/co-the/thuc-an-di-dau-sau-khi-nuot.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/body/where-does-food-go-after-you-swallow.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/cuerpo/adonde-va-la-comida-al-tragar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour kitchen table (tieu-hoa-nen.jpg); five scenes: chewing with saliva, muscle wave in the oesophagus, churning stomach, villi absorbing nutrients, large intestine taking water back. LAB one mouthful followed along the tract on a time slider (average times: mouth seconds, oesophagus ~10 s, stomach + small intestine ~6 h, large intestine ~36 h). */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(19px,2.1vw,25px)}
+.lab label{font-weight:600;display:block;margin-top:8px}
+@media(max-width:520px){.lab svg{max-width:none}}
+
+@keyframes thUp{50%{transform:translateY(34px)}}.th-up{animation:thUp 1.1s ease-in-out infinite}
+@keyframes thDn{50%{transform:translateY(-30px)}}.th-dn{animation:thDn 1.1s ease-in-out infinite}
+@keyframes thFo{50%{transform:scale(1.1,.72)}}.th-food{animation:thFo 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes thDr{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translateY(52px)}}.th-dr{animation:thDr 1.7s ease-in infinite both}
+@keyframes thHl{50%{opacity:.25}}.th-hl{animation:thHl 1.4s ease-in-out infinite}
+@keyframes thCh{0%,100%{transform:none}33%{transform:scale(1.03,.95) skewX(-3deg)}66%{transform:scale(.96,1.04) skewX(3deg)}}.th-churn{animation:thCh 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes thMix{0%,100%{transform:none}25%{transform:translate(16px,-10px) rotate(14deg)}50%{transform:translate(0,12px) rotate(0)}75%{transform:translate(-16px,2px) rotate(-14deg)}}.th-mix{animation:thMix 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes thAbs{0%{opacity:0;transform:none}15%{opacity:1}70%{opacity:1;transform:translate(var(--dx),80px) scale(.7)}100%{opacity:0;transform:translate(var(--dx),150px) scale(.4)}}.th-abs{animation:thAbs 3.2s ease-in infinite both;transform-box:fill-box;transform-origin:center}
+@keyframes thWa{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translateY(-96px)}}.th-wat{animation:thWa 2.6s ease-out infinite both}
+@keyframes thBa{50%{transform:rotate(24deg) translateX(4px)}}.th-bac{animation:thBa 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Sistemas IA · Seguridad</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="../../../index.html">Inicio</a>
+      <a href="../../../products.html">Productos</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Arcade</a>
+      <a href="../index.html" aria-current="page">Asombro</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">ES</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Asombro">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
+    <a href="../naturaleza/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Naturaleza</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cuerpo</span></a>
+    <a href="../espacio/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Espacio</span></a>
+    <a href="../tecnologia/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tecnología</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Asombro</a> › <a href="index.html">Cuerpo</a> › <span>¿Adónde va la comida al tragar?</span></div>
+  <div class="top">
+    <div>
+      <h1>¿Adónde va la comida al tragar?</h1>
+      <div class="meta"><span class="chip">8–16 años</span><span class="chip">6 min de lectura</span><span class="chip">Cuerpo</span></div>
+      <div class="lvl"><small>Nivel de lectura</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Básico 8–11</button><button type="button" data-lv="a" aria-pressed="false">Avanzado 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>La respuesta en una frase</b><span>La comida recorre un tubo largo: boca, esófago, estómago, intestino delgado e intestino grueso. Por el camino el cuerpo la tritura, pasa los nutrientes y el agua a la sangre y expulsa lo que sobra.</span></p>
+  </div>
+
+  <section class="stage" aria-label="¿Adónde va la comida al tragar?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animación: dientes que mastican con saliva, el esófago que empuja la comida, el estómago que mezcla, las vellosidades del intestino delgado que absorben nutrientes, el intestino grueso que recupera agua">
+<image href="../../assets/img/tieu-hoa-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+<defs><path id="thP2" d="M300 96 V390"/><path id="thP4" d="M130 150 C260 130 400 172 560 146"/>
+<path id="thP5" d="M196 350 C184 270 186 200 200 176 C220 156 460 156 484 178 C500 206 500 270 488 320 C470 356 372 330 350 372 V410"/></defs>
+<g class="sg g1">
+  <ellipse cx="368" cy="238" rx="172" ry="142" fill="#d9786a" stroke="#a04a40" stroke-width="10"/><ellipse cx="368" cy="238" rx="150" ry="120" fill="#7a2f2c"/>
+  <path d="M262 312 C300 268 436 268 474 312 C440 360 296 360 262 312Z" fill="#e58f86"/>
+  <g class="th-food"><circle cx="340" cy="244" r="20" fill="#c23b2e"/><circle cx="374" cy="252" r="17" fill="#f0dfae"/><circle cx="402" cy="240" r="19" fill="#c23b2e"/><circle cx="360" cy="228" r="13" fill="#f0dfae"/></g>
+  <g class="th-up"><rect x="236" y="150" width="31" height="30" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="269" y="150" width="31" height="34" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="302" y="150" width="31" height="40" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="335" y="150" width="31" height="42" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="368" y="150" width="31" height="42" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="401" y="150" width="31" height="40" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="434" y="150" width="31" height="34" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="467" y="150" width="31" height="30" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/></g><g class="th-dn"><rect x="236" y="300" width="31" height="30" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="269" y="296" width="31" height="34" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="302" y="290" width="31" height="40" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="335" y="288" width="31" height="42" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="368" y="288" width="31" height="42" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="401" y="290" width="31" height="40" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="434" y="296" width="31" height="34" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/><rect x="467" y="300" width="31" height="30" rx="9" fill="#fffef8" stroke="#c9b9a4" stroke-width="2"/></g>
+  <g fill="#8cc5de" stroke="#fffaf6" stroke-width="1.5"><path class="th-dr" d="M296 206 c8 12 8 20 0 20 c-8 0 -8 -8 0 -20z"/><path class="th-dr" style="animation-delay:.5s" d="M438 206 c8 12 8 20 0 20 c-8 0 -8 -8 0 -20z"/><path class="th-dr" style="animation-delay:1s" d="M368 196 c8 12 8 20 0 20 c-8 0 -8 -8 0 -20z"/></g>
+<rect class="cbg" data-cx="210" x="140" y="392" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="210" y="412" text-anchor="middle">saliva</text><path d="M216 392 L290 230" stroke="#fffaf6" stroke-width="2.5"/><rect class="cbg" data-cx="400" x="330" y="392" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="412" text-anchor="middle">los dientes trituran</text><g transform="translate(570 84) scale(.62)"><rect x="18" y="-14" width="164" height="286" rx="26" fill="#fffaf6" opacity=".93"/><g class="th-tract" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 18 V80" stroke="#8a3f3a" stroke-width="14"/><path d="M100 18 V80" stroke="#eda79c" stroke-width="10"/>
+  <path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#8a3f3a" stroke-width="19"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#d98577" stroke-width="15"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#eeb0a3" stroke-width="7" stroke-dasharray="1 11"/>
+  <path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#8a3f3a" stroke-width="11.5"/><path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#f3c0b5" stroke-width="8.5"/>
+  <path d="M95 78 L106 78 C108 90 114 86 126 80 C154 68 170 102 154 128 C138 150 106 146 88 134 C82 131 80 134 80 144 L69 144 C68 126 78 120 90 124 C106 130 114 118 106 104 C100 96 95 92 95 78Z" fill="#e79486" stroke="#8a3f3a" stroke-width="2"/><path d="M104 242 V258" stroke="#8a3f3a" stroke-width="15"/><path d="M104 242 V256" stroke="#d98577" stroke-width="11"/>
+  <ellipse cx="100" cy="14" rx="17" ry="9" fill="#b7483f" stroke="#8a3f3a" stroke-width="2"/></g><g class="th-hl" fill="none" stroke="#28616c" stroke-width="6"><circle cx="100" cy="14" r="24"/></g></g><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Boca: masticar y mezclar</text></g>
+<g class="sg g2">
+  <path id="thW" d="" fill="#e79486" stroke="#8a3f3a" stroke-width="4"/><path id="thW2" d="" fill="#7a2f2c"/>
+  <ellipse id="thBo" cx="300" cy="120" rx="30" ry="36" fill="#d8a24a" stroke="#8a5a24" stroke-width="3"/>
+  <g id="thAr" fill="#28616c"><path d="M196 -8 h36 v-10 l22 18 l-22 18 v-10 h-36z"/><path d="M404 -8 h-36 v-10 l-22 18 l22 18 v-10 h36z"/></g>
+  <g id="thL1"><rect class="cbg" data-cx="480" x="410" y="-15" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="480" y="5" text-anchor="middle">los músculos aprietan arriba</text></g><g id="thL2"><rect class="cbg" data-cx="420" x="350" y="-15" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="420" y="5" text-anchor="middle">bola de comida</text></g><g transform="translate(570 84) scale(.62)"><rect x="18" y="-14" width="164" height="286" rx="26" fill="#fffaf6" opacity=".93"/><g class="th-tract" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 18 V80" stroke="#8a3f3a" stroke-width="14"/><path d="M100 18 V80" stroke="#eda79c" stroke-width="10"/>
+  <path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#8a3f3a" stroke-width="19"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#d98577" stroke-width="15"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#eeb0a3" stroke-width="7" stroke-dasharray="1 11"/>
+  <path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#8a3f3a" stroke-width="11.5"/><path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#f3c0b5" stroke-width="8.5"/>
+  <path d="M95 78 L106 78 C108 90 114 86 126 80 C154 68 170 102 154 128 C138 150 106 146 88 134 C82 131 80 134 80 144 L69 144 C68 126 78 120 90 124 C106 130 114 118 106 104 C100 96 95 92 95 78Z" fill="#e79486" stroke="#8a3f3a" stroke-width="2"/><path d="M104 242 V258" stroke="#8a3f3a" stroke-width="15"/><path d="M104 242 V256" stroke="#d98577" stroke-width="11"/>
+  <ellipse cx="100" cy="14" rx="17" ry="9" fill="#b7483f" stroke="#8a3f3a" stroke-width="2"/></g><g class="th-hl" fill="none" stroke="#28616c" stroke-width="6"><rect x="82" y="22" width="36" height="58" rx="16"/></g></g><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Esófago: empujar hacia abajo</text></g>
+<g class="sg g3"><g class="th-churn"><g transform="translate(-10 -118) scale(3.1)"><path d="M95 78 L106 78 C108 90 114 86 126 80 C154 68 170 102 154 128 C138 150 106 146 88 134 C82 131 80 134 80 144 L69 144 C68 126 78 120 90 124 C106 130 114 118 106 104 C100 96 95 92 95 78Z" fill="#e79486" stroke="#8a3f3a" stroke-width="2.4"/><path d="M108 116 C118 108 132 116 156 104 C158 126 144 138 124 138 C110 138 98 132 90 128 C100 128 106 122 108 116Z" fill="#d8b04a"/></g></g>
+  <g class="th-mix"><circle cx="356" cy="262" r="11" fill="#c23b2e"/><circle cx="400" cy="250" r="9" fill="#5f9e4a"/><circle cx="430" cy="268" r="12" fill="#f0dfae"/><circle cx="380" cy="286" r="9" fill="#c23b2e"/><circle cx="420" cy="292" r="8" fill="#5f9e4a"/></g>
+  <g fill="#b9d86a" stroke="#fffaf6" stroke-width="1.5"><path class="th-dr" style="animation-delay:0.0s" d="M380 158 c8 12 8 20 0 20 c-8 0 -8 -8 0 -20z"/><path class="th-dr" style="animation-delay:0.35s" d="M420 150 c8 12 8 20 0 20 c-8 0 -8 -8 0 -20z"/><path class="th-dr" style="animation-delay:0.7s" d="M452 172 c8 12 8 20 0 20 c-8 0 -8 -8 0 -20z"/></g>
+<rect class="cbg" data-cx="230" x="160" y="120" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="230" y="140" text-anchor="middle">ácido y enzimas</text><path d="M300 140 L372 168" stroke="#241208" stroke-width="2"/><rect class="cbg" data-cx="400" x="330" y="362" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="382" text-anchor="middle">paredes musculosas</text><g transform="translate(570 84) scale(.62)"><rect x="18" y="-14" width="164" height="286" rx="26" fill="#fffaf6" opacity=".93"/><g class="th-tract" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 18 V80" stroke="#8a3f3a" stroke-width="14"/><path d="M100 18 V80" stroke="#eda79c" stroke-width="10"/>
+  <path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#8a3f3a" stroke-width="19"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#d98577" stroke-width="15"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#eeb0a3" stroke-width="7" stroke-dasharray="1 11"/>
+  <path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#8a3f3a" stroke-width="11.5"/><path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#f3c0b5" stroke-width="8.5"/>
+  <path d="M95 78 L106 78 C108 90 114 86 126 80 C154 68 170 102 154 128 C138 150 106 146 88 134 C82 131 80 134 80 144 L69 144 C68 126 78 120 90 124 C106 130 114 118 106 104 C100 96 95 92 95 78Z" fill="#e79486" stroke="#8a3f3a" stroke-width="2"/><path d="M104 242 V258" stroke="#8a3f3a" stroke-width="15"/><path d="M104 242 V256" stroke="#d98577" stroke-width="11"/>
+  <ellipse cx="100" cy="14" rx="17" ry="9" fill="#b7483f" stroke="#8a3f3a" stroke-width="2"/></g><g class="th-hl" fill="none" stroke="#28616c" stroke-width="6"><circle cx="124" cy="110" r="48"/></g></g><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Estómago: la mezcladora</text></g>
+<g class="sg g4"><rect x="100" y="100" width="470" height="240" rx="18" fill="#fbe3d6" stroke="#8a3f3a" stroke-width="3"/><g transform="translate(150 0)"><path d="M0 330 V236 C0 206 40 206 40 236 V330Z" fill="#eda79c" stroke="#8a3f3a" stroke-width="2.5"/><path d="M12 330 V240 C12 226 28 226 28 240 V330" fill="none" stroke="#c0302c" stroke-width="5"/></g><g transform="translate(212 0)"><path d="M0 330 V236 C0 206 40 206 40 236 V330Z" fill="#eda79c" stroke="#8a3f3a" stroke-width="2.5"/><path d="M12 330 V240 C12 226 28 226 28 240 V330" fill="none" stroke="#c0302c" stroke-width="5"/></g><g transform="translate(274 0)"><path d="M0 330 V236 C0 206 40 206 40 236 V330Z" fill="#eda79c" stroke="#8a3f3a" stroke-width="2.5"/><path d="M12 330 V240 C12 226 28 226 28 240 V330" fill="none" stroke="#c0302c" stroke-width="5"/></g><g transform="translate(336 0)"><path d="M0 330 V236 C0 206 40 206 40 236 V330Z" fill="#eda79c" stroke="#8a3f3a" stroke-width="2.5"/><path d="M12 330 V240 C12 226 28 226 28 240 V330" fill="none" stroke="#c0302c" stroke-width="5"/></g><g transform="translate(398 0)"><path d="M0 330 V236 C0 206 40 206 40 236 V330Z" fill="#eda79c" stroke="#8a3f3a" stroke-width="2.5"/><path d="M12 330 V240 C12 226 28 226 28 240 V330" fill="none" stroke="#c0302c" stroke-width="5"/></g><g transform="translate(460 0)"><path d="M0 330 V236 C0 206 40 206 40 236 V330Z" fill="#eda79c" stroke="#8a3f3a" stroke-width="2.5"/><path d="M12 330 V240 C12 226 28 226 28 240 V330" fill="none" stroke="#c0302c" stroke-width="5"/></g><g transform="translate(522 0)"><path d="M0 330 V236 C0 206 40 206 40 236 V330Z" fill="#eda79c" stroke="#8a3f3a" stroke-width="2.5"/><path d="M12 330 V240 C12 226 28 226 28 240 V330" fill="none" stroke="#c0302c" stroke-width="5"/></g><rect x="102" y="322" width="466" height="22" fill="#c0302c"/>
+  <circle r="9" fill="#d8b04a" stroke="#8a5a24" data-p="thP4" data-d="4"/><circle r="9" fill="#d8b04a" stroke="#8a5a24" data-p="thP4" data-d="4" data-w="2"/>
+<circle class="th-abs" cx="190" cy="170" r="7" fill="#f2b92e" stroke="#241208" stroke-opacity=".35" style="animation-delay:0.00s;--dx:-20px"/><circle class="th-abs" cx="210" cy="182" r="7" fill="#5f9e4a" stroke="#241208" stroke-opacity=".35" style="animation-delay:0.45s;--dx:22px"/><circle class="th-abs" cx="314" cy="194" r="7" fill="#4c94bd" stroke="#241208" stroke-opacity=".35" style="animation-delay:0.90s;--dx:-20px"/><circle class="th-abs" cx="334" cy="170" r="7" fill="#f2b92e" stroke="#241208" stroke-opacity=".35" style="animation-delay:1.35s;--dx:22px"/><circle class="th-abs" cx="438" cy="182" r="7" fill="#e07a3a" stroke="#241208" stroke-opacity=".35" style="animation-delay:1.80s;--dx:-20px"/><circle class="th-abs" cx="458" cy="194" r="7" fill="#5f9e4a" stroke="#241208" stroke-opacity=".35" style="animation-delay:2.25s;--dx:22px"/><circle class="th-abs" cx="562" cy="170" r="7" fill="#4c94bd" stroke="#241208" stroke-opacity=".35" style="animation-delay:2.70s;--dx:-20px"/><rect class="cbg" data-cx="200" x="130" y="356" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="200" y="376" text-anchor="middle">vellosidades</text><path d="M196 356 L180 282" stroke="#241208" stroke-width="2"/><rect class="cbg" data-cx="420" x="350" y="356" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="420" y="376" text-anchor="middle">a la sangre</text><path d="M420 356 V340" stroke="#241208" stroke-width="2"/><g transform="translate(570 84) scale(.62)"><rect x="18" y="-14" width="164" height="286" rx="26" fill="#fffaf6" opacity=".93"/><g class="th-tract" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 18 V80" stroke="#8a3f3a" stroke-width="14"/><path d="M100 18 V80" stroke="#eda79c" stroke-width="10"/>
+  <path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#8a3f3a" stroke-width="19"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#d98577" stroke-width="15"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#eeb0a3" stroke-width="7" stroke-dasharray="1 11"/>
+  <path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#8a3f3a" stroke-width="11.5"/><path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#f3c0b5" stroke-width="8.5"/>
+  <path d="M95 78 L106 78 C108 90 114 86 126 80 C154 68 170 102 154 128 C138 150 106 146 88 134 C82 131 80 134 80 144 L69 144 C68 126 78 120 90 124 C106 130 114 118 106 104 C100 96 95 92 95 78Z" fill="#e79486" stroke="#8a3f3a" stroke-width="2"/><path d="M104 242 V258" stroke="#8a3f3a" stroke-width="15"/><path d="M104 242 V256" stroke="#d98577" stroke-width="11"/>
+  <ellipse cx="100" cy="14" rx="17" ry="9" fill="#b7483f" stroke="#8a3f3a" stroke-width="2"/></g><g class="th-hl" fill="none" stroke="#28616c" stroke-width="6"><rect x="62" y="150" width="86" height="82" rx="24"/></g></g><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Intestino delgado: absorber</text></g>
+<g class="sg g5"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#thP5" stroke="#8a3f3a" stroke-width="58"/><use href="#thP5" stroke="#e79486" stroke-width="52"/><use href="#thP5" stroke="#f6cfc6" stroke-width="30"/><use href="#thP5" stroke="#d98577" stroke-width="54" stroke-dasharray="3 40" stroke-linecap="butt" opacity=".8"/></g>
+  <g fill="#8a5a34"><circle r="13" data-p="thP5" data-d="8"/><circle r="13" data-p="thP5" data-d="8" data-w="2.6"/><circle r="13" data-p="thP5" data-d="8" data-w="5.2"/></g>
+  <g fill="#4c94bd" stroke="#fffaf6" stroke-width="1.5"><path class="th-wat" style="animation-delay:0.0s" d="M262 192 c9 13 9 22 0 22 c-9 0 -9 -9 0 -22z"/><path class="th-wat" style="animation-delay:0.4s" d="M320 192 c9 13 9 22 0 22 c-9 0 -9 -9 0 -22z"/><path class="th-wat" style="animation-delay:0.8s" d="M380 192 c9 13 9 22 0 22 c-9 0 -9 -9 0 -22z"/><path class="th-wat" style="animation-delay:1.2s" d="M436 192 c9 13 9 22 0 22 c-9 0 -9 -9 0 -22z"/></g>
+  <g fill="#5f9e4a" stroke="#2f5a24" stroke-width="1.5"><rect class="th-bac" style="animation-delay:0.0s" x="182" y="250" width="20" height="9" rx="4.5"/><rect class="th-bac" style="animation-delay:0.2s" x="190" y="290" width="20" height="9" rx="4.5"/><rect class="th-bac" style="animation-delay:0.4s" x="480" y="236" width="20" height="9" rx="4.5"/><rect class="th-bac" style="animation-delay:0.6s" x="484" y="276" width="20" height="9" rx="4.5"/><rect class="th-bac" style="animation-delay:0.8s" x="180" y="210" width="20" height="9" rx="4.5"/></g>
+<rect class="cbg" data-cx="342" x="272" y="240" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="342" y="260" text-anchor="middle">el agua vuelve al cuerpo</text><rect class="cbg" data-cx="330" x="260" y="292" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="330" y="312" text-anchor="middle">bacterias útiles</text><path d="M250 306 L212 296" stroke="#241208" stroke-width="2"/><rect class="cbg" data-cx="430" x="360" y="392" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="430" y="412" text-anchor="middle">fuera</text><g transform="translate(570 84) scale(.62)"><rect x="18" y="-14" width="164" height="286" rx="26" fill="#fffaf6" opacity=".93"/><g class="th-tract" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 18 V80" stroke="#8a3f3a" stroke-width="14"/><path d="M100 18 V80" stroke="#eda79c" stroke-width="10"/>
+  <path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#8a3f3a" stroke-width="19"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#d98577" stroke-width="15"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#eeb0a3" stroke-width="7" stroke-dasharray="1 11"/>
+  <path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#8a3f3a" stroke-width="11.5"/><path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#f3c0b5" stroke-width="8.5"/>
+  <path d="M95 78 L106 78 C108 90 114 86 126 80 C154 68 170 102 154 128 C138 150 106 146 88 134 C82 131 80 134 80 144 L69 144 C68 126 78 120 90 124 C106 130 114 118 106 104 C100 96 95 92 95 78Z" fill="#e79486" stroke="#8a3f3a" stroke-width="2"/><path d="M104 242 V258" stroke="#8a3f3a" stroke-width="15"/><path d="M104 242 V256" stroke="#d98577" stroke-width="11"/>
+  <ellipse cx="100" cy="14" rx="17" ry="9" fill="#b7483f" stroke="#8a3f3a" stroke-width="2"/></g><g class="th-hl" fill="none" stroke="#28616c" stroke-width="6"><rect x="38" y="146" width="126" height="114" rx="28"/></g></g><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Intestino grueso: ahorrar agua</text></g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Repetir</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>¿Sabías que…?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Escena"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Atrás</button><button class="btn" id="next" type="button">Siguiente</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Pruébalo: sigue un bocado</h2>
+      <p>Elige un alimento y mueve el control del tiempo. El punto de color muestra dónde está el bocado y el texto explica qué le pasa. Los tiempos son promedios; cada persona y cada comida son distintas.</p>
+      <details>
+        <summary>Pruébalo en casa</summary>
+        <ol class="how"><li>Mete unos trozos de galleta y un poco de agua en una bolsa con cierre y aprieta suavemente durante 1 minuto. Eso hace tu estómago.</li><li>Mete una pelotita en un calcetín largo y muévela solo apretando por detrás. Eso es el peristaltismo.</li><li>Mide 6 metros de cuerda en el suelo e intenta enrollarla en un cuenco. ¡Eso mide el intestino delgado de un adulto!</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 270" role="img" aria-label="Pruébalo: sigue un bocado"><defs>
+        <path id="thM0" d="M100 14 V20"/><path id="thM1" d="M100 20 V82"/><path id="thM2" d="M100 82 C104 104 146 92 142 112 C138 136 100 136 84 128 C76 128 74 134 74 142"/><path id="thM3" d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224"/><path id="thM4" d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242"/><path id="thM5" d="M104 242 V262"/></defs>
+        <rect width="600" height="270" fill="#efe6d8"/><path d="M70 0 C70 40 60 44 30 52 C10 58 6 90 6 130 V270 H194 V130 C194 90 190 58 170 52 C140 44 130 40 130 0Z" fill="#fbe3d6" transform="translate(60 0)"/>
+        <g transform="translate(60 0)"><g class="th-tract" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 18 V80" stroke="#8a3f3a" stroke-width="14"/><path d="M100 18 V80" stroke="#eda79c" stroke-width="10"/>
+  <path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#8a3f3a" stroke-width="19"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#d98577" stroke-width="15"/><path d="M58 222 C50 200 52 178 54 164 C56 154 80 158 100 160 C124 162 146 152 150 164 C154 184 152 208 146 224 C138 238 112 228 104 242" stroke="#eeb0a3" stroke-width="7" stroke-dasharray="1 11"/>
+  <path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#8a3f3a" stroke-width="11.5"/><path d="M74 142 C72 158 80 168 92 170 C116 172 128 164 136 174 C142 186 120 188 104 186 C84 184 70 184 72 194 C76 204 104 198 122 200 C140 202 136 214 118 214 C98 214 82 206 74 214 C70 222 84 226 94 224" stroke="#f3c0b5" stroke-width="8.5"/>
+  <path d="M95 78 L106 78 C108 90 114 86 126 80 C154 68 170 102 154 128 C138 150 106 146 88 134 C82 131 80 134 80 144 L69 144 C68 126 78 120 90 124 C106 130 114 118 106 104 C100 96 95 92 95 78Z" fill="#e79486" stroke="#8a3f3a" stroke-width="2"/><path d="M104 242 V258" stroke="#8a3f3a" stroke-width="15"/><path d="M104 242 V256" stroke="#d98577" stroke-width="11"/>
+  <ellipse cx="100" cy="14" rx="17" ry="9" fill="#b7483f" stroke="#8a3f3a" stroke-width="2"/></g><circle id="thD" r="9" stroke="#fffaf6" stroke-width="3"/></g>
+        <g id="thList"></g></svg>
+      <div>
+        <small>Alimento</small><div class="seg" role="group" id="thF"><button type="button" data-o="0" aria-pressed="true">Pan</button><button type="button" data-o="1" aria-pressed="false">Huevo</button><button type="button" data-o="2" aria-pressed="false">Mantequilla</button><button type="button" data-o="3" aria-pressed="false">Piel de manzana</button></div>
+        <label for="thT">Tiempo desde el mordisco: <span id="thTv" class="mono"></span></label><input type="range" id="thT" min="0" max="100" step="1" value="0">
+        <div class="read"><div><small>Ahora está en</small><strong id="thRp"></strong></div><div><small>Nutriente principal</small><strong id="thRn"></strong></div><div><small>Se convierte en</small><strong id="thRb"></strong></div></div>
+        <p class="state" id="thSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Prueba rápida</h2>
+    <p>Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Para madres, padres y docentes</h2>
+    <div class="cols">
+      <div class="box"><h3>Un poco más a fondo</h3><p>El tubo digestivo es un conducto muscular continuo, ayudado por el hígado, la vesícula y el páncreas. La digestión mecánica (masticar, mezclar) reduce el tamaño de la comida; la química (ácido, enzimas, bilis) corta las moléculas grandes en otras que se pueden absorber. La mayoría de los nutrientes y del agua se absorbe en el intestino delgado; el grueso recupera más agua. De media, la comida tarda unas 6 horas en pasar por el estómago y el intestino delgado, y hasta 36 o 48 horas en el grueso, pero varía mucho entre personas. Los momentos del simulador son ilustraciones basadas en esos promedios. Si un niño tiene dolor de barriga persistente o sangre en las heces, consulta al médico.</p><h4>Fuentes consultadas</h4><ul class="src"><li><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works" rel="noopener">NIDDK (NIH): Your digestive system and how it works</a></li><li><a href="https://www.mayoclinic.org/digestive-system/expert-answers/faq-20058340" rel="noopener">Mayo Clinic: Digestion, how long does it take?</a></li><li><a href="https://open.lib.umn.edu/humanbiology2e/chapter/4-3-the-digestive-system/" rel="noopener">University of Minnesota, Human Biology: The digestive system</a></li></ul></div>
+      <div class="box"><h3>Preguntas para conversar</h3><ul><li>¿Por qué masticar bien le facilita el trabajo a la barriga?</li><li>¿Podrías tragar haciendo el pino? ¿Por qué?</li><li>¿Qué hemos comido hoy con mucha fibra para nuestras bacterias útiles?</li></ul></div>
+      <div class="box"><h3>Relacionados</h3><div class="rel"><a href="por-que-respiramos.html"><span>¿Por qué respiramos?</span><small>leer ahora</small></a><a href="como-bombea-sangre-el-corazon.html"><span>¿Cómo bombea sangre el corazón?</span><small>leer ahora</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Volver al inicio de Asombro</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Pie de página"><a href="../../../index.html">Inicio</a><a href="../../../products.html">Productos</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Arcade</a><a href="../index.html">Asombro</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Escena", "ok": "¡Correcto!", "steps": [["Boca: masticar y mezclar", "La digestión empieza con el primer mordisco. Los dientes trituran la comida y la saliva la vuelve blanda y resbaladiza. La lengua forma una bola fácil de tragar.", "La saliva contiene la enzima amilasa, que empieza a cortar el almidón en azúcares. Masticar bien crea además más superficie para que trabajen las enzimas. Al tragar, una pequeña tapa llamada epiglotis cubre la vía del aire para que la comida no se vaya por el camino equivocado.", "Si masticas mucho rato arroz o pan, notarás un sabor un poco dulce. ¡Es azúcar que acaba de fabricar tu saliva!"], ["Esófago: empujar hacia abajo", "La comida no cae sin más. El esófago es un tubo de músculo: aprieta por encima de la bola de comida y se relaja por debajo, así que la empuja como la pasta de dientes en su tubo.", "Esa onda de contracciones se llama peristaltismo. Funciona sola, sin que lo pienses, y lleva la comida sólida al estómago en unos 5 a 10 segundos. Un anillo muscular al final se abre para dejarla pasar y luego se cierra para que el ácido no suba.", "Gracias al peristaltismo, los astronautas pueden tragar aunque floten sin peso."], ["Estómago: la mezcladora", "El estómago es una bolsa de músculo que se estira. Aprieta una y otra vez y mezcla la comida con un jugo ácido hasta formar una especie de sopa espesa. Después la deja pasar al intestino poco a poco.", "El jugo gástrico tiene ácido clorhídrico, con un pH de alrededor de 2. Mata muchos microbios y ayuda a la enzima pepsina a cortar las proteínas. Esa sopa espesa se llama quimo. La comida grasa se queda más tiempo en el estómago.", "El estómago no se digiere a sí mismo porque una capa gruesa de moco protege su pared."], ["Intestino delgado: absorber", "Aquí ocurre lo más importante. En un adulto, el intestino delgado mide unos 6 metros y está enrollado en el vientre. Sus paredes tienen millones de “dedos” diminutos llamados vellosidades, que absorben los nutrientes y los pasan a la sangre.", "El páncreas envía enzimas y la bilis, que fabrica el hígado, separa la grasa en gotitas. El almidón se convierte en azúcares simples, las proteínas en aminoácidos y las grasas en ácidos grasos y glicerol. Los azúcares y aminoácidos van por la sangre al hígado; la mayoría de las grasas pasa primero a los vasos linfáticos. Pliegues, vellosidades y microvellosidades amplían la superficie hasta varias decenas de metros cuadrados.", "Se llama “delgado”, pero es unas 4 veces más largo que el grueso. Solo es más estrecho."], ["Intestino grueso: ahorrar agua", "Lo que queda, sobre todo fibra y agua, pasa al intestino grueso, que devuelve agua al cuerpo. Aquí viven billones de bacterias útiles que se alimentan de la fibra. El resto se convierte en caca y sale del cuerpo.", "El intestino grueso mide aproximadamente entre 1,5 y 1,8 metros. Sus bacterias fermentan la fibra y producen ácidos grasos de cadena corta que alimentan la pared intestinal, además de vitamina K; el gas que generan son los pedos. Es donde la comida pasa más tiempo: puede tardar hasta 36 o 48 horas.", "La caca es marrón porque las bacterias transforman los pigmentos de la bilis."]], "jP0": "Boca", "jP1": "Esófago", "jP2": "Estómago", "jP3": "Intestino delgado", "jP4": "Intestino grueso", "jP5": "Fuera", "jN0": "Almidón", "jN1": "Proteína", "jN2": "Grasa", "jN3": "Fibra", "jB0": "azúcares", "jB1": "aminoácidos", "jB2": "ácidos grasos", "jB3": "comida de bacterias", "jS": "segundos", "jM": "minutos", "jH": "horas", "jAp": "unos", "jX": [["Los dientes trituran el pan y la amilasa de la saliva ya empieza a cortar el almidón en azúcares.", "El peristaltismo empuja la bola de pan hasta el estómago.", "El pan se hace puré. El ácido detiene la amilasa de la saliva, así que el almidón debe esperar al intestino delgado.", "Las enzimas del páncreas y del intestino terminan de cortar el almidón en azúcares simples. Pasan por las vellosidades a la sangre y te dan energía.", "Casi todo el almidón se ha absorbido. Solo queda algo de fibra y agua.", "Sale la parte que el cuerpo no puede usar."], ["Los dientes trituran el huevo. Aquí todavía no se cortan sus proteínas.", "El peristaltismo empuja la bola de huevo hasta el estómago.", "El ácido despliega las proteínas y la enzima pepsina empieza a cortarlas en trozos más cortos.", "Las enzimas del páncreas y del intestino terminan el trabajo y producen aminoácidos. Pasan a la sangre para construir músculo, piel y mucho más.", "Casi toda la proteína se ha absorbido.", "Sale la parte que el cuerpo no puede usar."], ["La mantequilla se derrite con el calor de la boca. La grasa apenas se ha cortado.", "El peristaltismo empuja la mantequilla junto con el resto de la comida.", "La grasa hace que el estómago se vacíe más despacio, por eso te sientes lleno más tiempo.", "La bilis separa la grasa en gotitas para que la enzima lipasa la corte en ácidos grasos. La mayoría pasa a los vasos linfáticos antes de llegar a la sangre.", "Casi toda la grasa se ha absorbido.", "Sale la parte que el cuerpo no puede usar."], ["Los dientes trituran la piel de la manzana, pero la saliva no puede cortar la fibra.", "El peristaltismo empuja los trocitos de piel hasta el estómago.", "La piel se mezcla bien, pero el ácido y las enzimas humanas no pueden digerir la fibra.", "Se absorben vitaminas y azúcares de la manzana, mientras la fibra sigue casi intacta.", "¡Fiesta de bacterias! Fermentan parte de la fibra. El resto retiene agua y hace que la caca sea blanda y fácil de expulsar.", "Sale la fibra que queda. Ha ayudado a que el intestino funcione bien."]], "quiz": [["¿Dónde entra en el cuerpo la mayoría de los nutrientes?", ["En el estómago", "En el intestino delgado", "En el intestino grueso"], 1, "Lo hacen los millones de vellosidades del intestino delgado.", "Pista: vuelve a mirar la escena 4."], ["¿Por qué los astronautas pueden tragar sin peso?", ["El esófago aprieta y empuja la comida", "Beben mucha agua", "Su comida es magnética"], 0, "El peristaltismo es una onda de músculos, así que no necesita la gravedad.", "Pista: piensa en un tubo de pasta de dientes."], ["¿Qué ayuda a digerir la bilis?", ["El agua", "La fibra", "La grasa"], 2, "La bilis separa la grasa en gotitas para que las enzimas la corten mejor.", "Pista: elige Mantequilla en el simulador y mira el intestino delgado."], ["¿Dónde suele pasar más tiempo la comida?", ["En la boca", "En el estómago", "En el intestino grueso"], 2, "Puede estar hasta 36 o 48 horas en el intestino grueso.", "Pista: mueve el control del tiempo y fíjate."]]};
+const L="es";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+const LOC=L==="vi"?"vi-VN":L==="es"?"es-ES":"en-US";
+const press=(g,b)=>{for(const x of g.children)x.setAttribute("aria-pressed",x===b)};
+
+/* scene 2: a squeeze wave closes the tube just above the food ball and moves down with it */
+function SCENE_TICK(s,t){
+  if(s!==2)return;
+  const y=RM?230:86+((t*62)%330);
+  const w=(v,a)=>{const d=v-y;return a-26*Math.exp(-Math.pow((d+58)/30,2))+16*Math.exp(-Math.pow((d-2)/34,2))};
+  const tube=a=>{let l="",r="";for(let v=80;v<=450;v+=8){const h=Math.max(a>40?18:2,w(v,a));l+=`${v===80?"M":"L"}${(300-h).toFixed(1)} ${v} `;r=`L${(300+h).toFixed(1)} ${v} `+r}return l+r+"Z"};
+  $("thW").setAttribute("d",tube(46));$("thW2").setAttribute("d",tube(24));
+  $("thBo").setAttribute("cy",y.toFixed(1));
+  const ay=Math.max(96,y-58);$("thAr").setAttribute("transform",`translate(0 ${ay.toFixed(1)})`);
+  $("thL1").setAttribute("transform",`translate(0 ${ay.toFixed(1)})`);$("thL2").setAttribute("transform",`translate(0 ${Math.max(140,y+8).toFixed(1)})`);
+}
+/* lab: slider position -> place and elapsed time, piecewise, from average transit times */
+const TH={o:0,seg:[[0,10,2,30],[10,18,30,40],[18,45,40,10800],[45,70,10800,21600],[70,97,21600,151200],[97,100,151200,158400]],col:["#e0a83a","#f2efe2","#f6e27a","#c23b2e"]};
+function thTime(s){const f=v=>v.toLocaleString(LOC,{maximumFractionDigits:1});if(s<60)return Math.round(s)+" "+T.jS;if(s<5400)return T.jAp+" "+Math.round(s/60)+" "+T.jM;return T.jAp+" "+f(s<36000?Math.round(s/1800)/2:Math.round(s/3600))+" "+T.jH}
+function thDraw(){
+  const v=+$("thT").value,k=TH.seg.findIndex((g,i)=>v<g[1]||i===5),g=TH.seg[k],f=(v-g[0])/(g[1]-g[0]);
+  const sec=k===2?g[2]*Math.pow(g[3]/g[2],f):g[2]+(g[3]-g[2])*f;
+  const p=document.getElementById("thM"+k),q=p.getPointAtLength(p.getTotalLength()*f);
+  $("thD").setAttribute("cx",q.x);$("thD").setAttribute("cy",q.y);$("thD").setAttribute("fill",TH.col[TH.o]);
+  $("thList").innerHTML=[0,1,2,3,4,5].map(i=>`<circle cx="306" cy="${26+i*44}" r="9" fill="${i<k?"#7fbb9e":i===k?"#b7410e":"#fffaf6"}" stroke="#241208" stroke-opacity=".4"/>${i<5?`<path d="M306 ${37+i*44} V${59+i*44}" stroke="#241208" stroke-opacity=".35" stroke-width="2"/>`:""}<text class="capS" x="328" y="${33+i*44}" style="font-size:20px;${i===k?"fill:#b7410e;font-weight:700":""}">${T["jP"+i]}</text>`).join("");
+  $("thTv").textContent=thTime(sec);$("thRp").textContent=T["jP"+k];$("thRn").textContent=T["jN"+TH.o];$("thRb").textContent=T["jB"+TH.o];
+  $("thSt").textContent=T.jX[TH.o][k];
+}
+function LAB_INIT(){$("thT").addEventListener("input",thDraw);
+  $("thF").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;TH.o=+b.dataset.o;press($("thF"),b);thDraw()});thDraw()}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();const w=bb.width+(+r.getAttribute("height")>34?32:24);r.setAttribute("width",w.toFixed(0));if(r.dataset.cx)r.setAttribute("x",(+r.dataset.cx-w/2).toFixed(1))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "../../vi/co-the/thuc-an-di-dau-sau-khi-nuot.html", "en": "../../en/body/where-does-food-go-after-you-swallow.html", "es": "adonde-va-la-comida-al-tragar.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>
