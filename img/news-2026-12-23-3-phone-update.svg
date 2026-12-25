@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+<ellipse cx="130" cy="150" rx="42" ry="56" fill="#b7410e" fill-opacity="0.35" stroke="#b7410e" stroke-width="7"/>
+<line x1="130" y1="94" x2="130" y2="206" stroke="#b7410e" stroke-width="5"/>
+<line x1="88" y1="120" x2="52" y2="100" stroke="#b7410e" stroke-width="6" stroke-linecap="round"/>
+<line x1="88" y1="150" x2="50" y2="150" stroke="#b7410e" stroke-width="6" stroke-linecap="round"/>
+<line x1="88" y1="180" x2="52" y2="200" stroke="#b7410e" stroke-width="6" stroke-linecap="round"/>
+<line x1="172" y1="120" x2="208" y2="100" stroke="#b7410e" stroke-width="6" stroke-linecap="round"/>
+<line x1="172" y1="150" x2="210" y2="150" stroke="#b7410e" stroke-width="6" stroke-linecap="round"/>
+<line x1="172" y1="180" x2="208" y2="200" stroke="#b7410e" stroke-width="6" stroke-linecap="round"/>
+<line x1="236" y1="150" x2="300" y2="150" stroke="#857261" stroke-width="5" stroke-dasharray="8 8"/>
+<rect x="318" y="40" width="130" height="220" rx="22" fill="#f6f1ea" stroke="#241208" stroke-width="6"/>
+<line x1="360" y1="64" x2="406" y2="64" stroke="#857261" stroke-width="6" stroke-linecap="round"/>
+<circle cx="383" cy="150" r="26" fill="#28616c" fill-opacity="0.25" stroke="#28616c" stroke-width="6"/>
+<line x1="466" y1="150" x2="548" y2="150" stroke="#857261" stroke-width="5" stroke-dasharray="8 8"/>
+<circle cx="632" cy="150" r="80" fill="#7fbb9e" fill-opacity="0.35" stroke="#28616c" stroke-width="8"/>
+<polygon points="632,100 672,148 646,148 646,200 618,200 618,148 592,148" fill="#28616c"/>
+</svg>
