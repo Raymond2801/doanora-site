@@ -2,7 +2,8 @@
    Same shape as products-data.js: every list has the same number of entries as the English one,
    and sections match the English sections one for one. A list that does not match is ignored and the
    English shows instead, so a half-finished edit never shows wrong content.
-   Product names, links, kind and audience are not here (names stay as on Gumroad).
+   Product names, links, kind and audience are not here (names stay as on Gumroad). Only a product whose
+   link is different in this language has it, as cta.url.
    {price} and {was} stand for the product's current prices.
    Plain text only. No dashes in the copy, same as the English. */
 window.I18N_PRODUCTS = window.I18N_PRODUCTS || {};
@@ -436,6 +437,56 @@ window.I18N_PRODUCTS.vi = {
     cta: {
       label: "Chơi Koko's Quest",
       rowLabel: "Chơi",
+      note: "Mở game trong một tab mới."
+    }
+  },
+
+  "robot-bit": {
+    short: "Game giải đố lập trình cho trẻ từ 8 đến 15 tuổi.",
+    tagline: "Game giải đố lập trình cho trẻ từ 8 đến 15 tuổi, chạy ngay trên trình duyệt của bạn. Mở trang và chơi.",
+    row: "Game giải đố lập trình cho trẻ từ 8 đến 15 tuổi. Mở trang và chơi.",
+    intro: [
+      "Robot Bit chạy ngay trên trình duyệt, nên không cần cài đặt gì và không cần tạo tài khoản. Một chiếc máy tính bị hỏng. Bé xếp thẻ lệnh để dẫn robot Bit đi trên bo mạch và sửa lại từng bộ phận."
+    ],
+    sections: [
+      {
+        h: "Cách chơi",
+        list: [
+          "Chọn một trong bốn robot. Mỗi robot giữ phần chơi riêng, nên anh chị em hay bạn bè dùng chung một máy vẫn được.",
+          "Xếp thẻ, bấm Chạy rồi xem Bit làm theo từng thẻ một.",
+          "Sửa sáu bộ phận của máy tính. Mỗi bộ phận có ba màn và một thử thách, tổng cộng 24 màn.",
+          "Mỗi màn có ba đèn. Dùng càng ít thẻ thì càng nhiều đèn sáng.",
+          "Màn nào cũng có gợi ý cho lúc bí.",
+          "Chơi bằng tiếng Việt hoặc tiếng Anh."
+        ]
+      },
+      {
+        h: "Bé tập được gì",
+        list: [
+          "Xếp các bước theo đúng thứ tự",
+          "Tìm và sửa lỗi sai",
+          "Lặp lại các bước thay vì xếp lại cùng những thẻ đó",
+          "Nếu thế này thì làm thế kia, với những thẻ chỉ chạy trên ô đúng màu",
+          "Chia một việc lớn thành việc nhỏ, với gói lệnh dùng đi dùng lại được",
+          "Gói lệnh tự gọi chính nó, ý khó nhất trong game"
+        ]
+      },
+      {
+        h: "Được xây bằng",
+        p: ["Một tệp HTML với JavaScript thuần và Canvas. Không dùng framework và không có thư viện phụ thuộc. Game được lưu trữ trên GitHub Pages."]
+      }
+    ],
+    facts: [
+      ["Giá", "Miễn phí"],
+      ["Nền tảng", "Mọi trình duyệt hiện đại"],
+      ["Độ tuổi", "8 đến 15"],
+      ["Ngôn ngữ", "Tiếng Anh và tiếng Việt"],
+      ["Cài đặt", "Không cần"]
+    ],
+    cta: {
+      label: "Chơi Robot Bit",
+      rowLabel: "Chơi",
+      url: "https://raymond2801.github.io/robot-bit/?lang=vi",
       note: "Mở game trong một tab mới."
     }
   },

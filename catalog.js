@@ -41,6 +41,7 @@
   function card(p) {
     var soon = p.status === 'soon';
     var art = english(S.el('article', 'feature' + (soon ? ' soon' : '')), p);
+    art.appendChild(cover('img/cover-' + p.slug + '.svg', 640, 400));
     var top = S.el('div', 'card-top');
     top.appendChild(S.el('span', 'tag', S.kindText(p) + ' ' + S.dot + ' ' + S.audienceText(p)));
     top.appendChild(S.el('span', soon ? 'status' : 'price', S.priceText(p)));
@@ -58,6 +59,35 @@
     }
     foot.appendChild(hidden(S.el('span', 'more', detailsText())));
     art.appendChild(foot);
+    return art;
+  }
+
+  /* The picture on a card. A product that has no picture yet shows its words only. */
+  function cover(src, w, h) {
+    var img = S.el('img', 'cover');
+    img.addEventListener('error', function () { img.remove(); });
+    img.src = src;
+    img.alt = '';
+    img.width = w;
+    img.height = h;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    return img;
+  }
+
+  /* A game on the home page: its picture, its name, one line, and the link to play. */
+  function game(p) {
+    var art = english(S.el('article', 'pic-card game'), p);
+    art.appendChild(cover('img/home-' + p.slug + '.webp', 720, 450));
+    var a = S.el('a', 'hit', p.name);
+    a.href = S.safeUrl(p.cta && p.cta.url) || href(p.slug);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    var h3 = S.el('h3');
+    h3.appendChild(a);
+    art.appendChild(h3);
+    art.appendChild(S.el('p', null, p.short || ''));
+    art.appendChild(hidden(S.el('span', 'more', S.t('built.play', 'Play it ' + ARROW_R))));
     return art;
   }
 
@@ -91,6 +121,7 @@
     var which = host.getAttribute('data-catalog');
     var items = S.products().filter(function (p) {
       if (which === 'featured') return p.featured === true;
+      if (which === 'games') return p.kind === 'Browser game';
       return p.audience === (which === 'sme' ? 'SME' : 'Personal');
     });
     host.textContent = '';
@@ -106,7 +137,7 @@
       }
       return;
     }
-    items.forEach(function (p) { host.appendChild(which === 'featured' ? card(p) : row(p)); });
+    items.forEach(function (p) { host.appendChild(which === 'featured' ? card(p) : which === 'games' ? game(p) : row(p)); });
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-catalog]'), fill);

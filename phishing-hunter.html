@@ -257,7 +257,6 @@ noscript p { text-align: center; color: var(--muted); }
   'use strict';
 
   var ROUNDS = 10;
-  var STORE_KEY = 'rd-phishing-hunter-v1';
 
   /* Every brand, person and address below is made up. The ".example" ending is reserved for examples
      and cannot belong to a real site. A message is phishing when "phish" is true. "flag" names the parts
@@ -548,9 +547,14 @@ noscript p { text-align: center; color: var(--muted); }
   var menubar = document.getElementById('menubar');
 
   var S = { round: 0, score: 0, streak: 0, bestStreak: 0, correct: 0, deck: [], answered: false, open: false };
+
+  /* ---------- a fresh game on every visit ----------
+     The best score counts the rounds of this visit only. Nothing is stored on the device, because the
+     next visitor may be someone else. The score saved by earlier versions is deleted, and a page that the
+     Back button brings back from memory is reloaded, as it would still show the last player's round. */
   var best = 0;
-  try { best = parseInt(localStorage.getItem(STORE_KEY), 10) || 0; } catch (e) {}
-  function saveBest() { try { localStorage.setItem(STORE_KEY, String(best)); } catch (e) {} }
+  try { localStorage.removeItem('rd-phishing-hunter-v1'); } catch (e) {}
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
   /* ---------- the little fish ---------- */
   var FISH = [
@@ -667,7 +671,6 @@ noscript p { text-align: center; color: var(--muted); }
     go.type = 'button';
     go.addEventListener('click', startGame);
     body.appendChild(go);
-    if (best > 0) body.appendChild(el('p', 'was', 'Best score: ' + best));
     win.appendChild(body);
     desk.appendChild(win);
     go.focus();
@@ -821,7 +824,7 @@ noscript p { text-align: center; color: var(--muted); }
   function showResult() {
     S.open = false;
     sfx.end();
-    if (S.score > best) { best = S.score; saveBest(); }
+    if (S.score > best) best = S.score;
     updateMenubar();
     clearDesk();
     var rank = RANKS.filter(function (r) { return S.correct >= r[0]; })[0];

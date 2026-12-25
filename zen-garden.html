@@ -159,7 +159,6 @@ noscript p { text-align: center; color: var(--muted); }
   var HORIZ = 36;                                /* where the far mountains meet the land */
   var MAX_OBJECTS = 40;
   var CYCLE_SECONDS = 240;
-  var STORE_KEY = 'rd-zen-garden-v2';
 
   var canvas = document.getElementById('garden');
   var ctx = canvas.getContext('2d');
@@ -455,8 +454,6 @@ noscript p { text-align: center; color: var(--muted); }
   }
   /* ---------- objects ---------- */
   var objs = [];
-  var KIND = { stone: 's', pine: 'p', lantern: 'l' };
-  var KIND_BACK = { s: 'stone', p: 'pine', l: 'lantern' };
   function spriteOf(o) { return o.t === 'stone' ? STONES[o.v] : o.t === 'pine' ? PINE : LANTERN; }
   function halfWidth(o) { return Math.floor(spriteOf(o)[0].length / 2); }
   function heightOf(o) { return spriteOf(o).length; }
@@ -504,74 +501,14 @@ noscript p { text-align: center; color: var(--muted); }
     sand.set(u.s);
     objs = u.o;
     undoBtn.disabled = undoStack.length === 0;
-    dirty();
   }
 
-  /* ---------- saving ---------- */
-  var saveTimer = 0;
-  function pack() {
-    var bytes = new Uint8Array(Math.ceil(sand.length / 4));
-    for (var i = 0; i < sand.length; i++) bytes[i >> 2] |= (sand[i] & 3) << ((i & 3) * 2);
-    var s = '';
-    for (var j = 0; j < bytes.length; j++) s += String.fromCharCode(bytes[j]);
-    return btoa(s);
-  }
-  function unpack(str) {
-    var bin = atob(str);
-    if (bin.length !== Math.ceil(sand.length / 4)) return false;
-    for (var i = 0; i < sand.length; i++) sand[i] = Math.min(2, (bin.charCodeAt(i >> 2) >> ((i & 3) * 2)) & 3);
-    return true;
-  }
-  function save() {
-    try {
-      var data = { v: 2, s: pack(), o: objs.map(function (o) { return [KIND[o.t], o.x, o.y, o.v]; }) };
-      localStorage.setItem(STORE_KEY, JSON.stringify(data));
-    } catch (e) {}
-  }
-  function dirty() {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(save, 700);
-  }
-  function load() {
-    try {
-      var raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return false;
-      var d = JSON.parse(raw);
-      if (!d || d.v !== 2 || typeof d.s !== 'string' || !Array.isArray(d.o)) return false;
-      if (!unpack(d.s)) return false;
-      objs = [];
-      d.o.slice(0, MAX_OBJECTS).forEach(function (r) {
-        if (!Array.isArray(r) || !KIND_BACK[r[0]]) return;
-        var x = +r[1], y = +r[2], v = +r[3] || 0;
-        if (!isFinite(x) || !isFinite(y)) return;
-        var kind = KIND_BACK[r[0]];
-        if (kind === 'stone') v = clamp(Math.round(v), 0, STONES.length - 1);
-        objs.push({ t: kind, x: clamp(Math.round(x), FX0, FX1), y: clamp(Math.round(y), FY0, FY1), v: v });
-      });
-      return true;
-    } catch (e) { return false; }
-  }
-  window.addEventListener('pagehide', function () { if (saveTimer) { clearTimeout(saveTimer); save(); } });
-
-  /* A garden to start from, so the first visit is not an empty box. */
-  function starterGarden() {
-    var i, k;
-    for (k = 0; k < 3; k++) {
-      var y0 = FY0 + 15 + k * 19;
-      for (i = 0; i <= 98; i += 0.5) {
-        var x = FX0 + 5 + i;
-        var yy = y0 + Math.sin(i / 8 + k * 0.9) * 3;
-        var slope = Math.cos(i / 8 + k * 0.9) * 3 / 8;
-        var len = Math.sqrt(1 + slope * slope);
-        stampRake(x, yy, 1 / len, slope / len);
-      }
-    }
-    addObject('stone', 140, 74, 0);
-    addObject('stone', 158, 84, 1);
-    addObject('stone', 124, 90, 2);
-    addObject('pine', 160, 66, 0);
-    addObject('lantern', 120, 66, 0);
-  }
+  /* ---------- a fresh garden on every visit ----------
+     Nothing is stored on the device, because the next visitor may be someone else. Gardens saved by
+     earlier versions are deleted, and a page that the Back button brings back from memory is reloaded,
+     as it would still show the last garden. */
+  try { localStorage.removeItem('rd-zen-garden-v1'); localStorage.removeItem('rd-zen-garden-v2'); } catch (e) {}
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
   /* ---------- the far scenery, painted once ---------- */
   var landBuf = new Uint8ClampedArray(W * H * 4);
@@ -947,7 +884,6 @@ noscript p { text-align: center; color: var(--muted); }
     for (var s = 0; s <= len; s += 0.5) stampRake(last.x + ux * s, last.y + uy * s, dir.x, dir.y);
     last = { x: p.x, y: p.y };
     sfx.rake(len);
-    dirty();
   }
 
   function useTool(p, isStart) {
@@ -959,14 +895,12 @@ noscript p { text-align: center; color: var(--muted); }
       var hit = removeAt(p.x, p.y);
       clearEllipse(p.x, p.y, eraseSize, eraseSize);
       if (hit) sfx.erase();
-      dirty();
     } else if (isStart) {
       snap();
       var v = 0;
       if (tool === 'stone') { v = stoneCycle % STONES.length; stoneCycle++; }
       addObject(tool, p.x, p.y, v);
       sfx.place(tool);
-      dirty();
     }
   }
 
@@ -1026,7 +960,7 @@ noscript p { text-align: center; color: var(--muted); }
     timeMode = (timeMode + 1) % TIME_MODES.length;
     timeBtn.textContent = 'Time: ' + TIME_MODES[timeMode][1];
   });
-  document.getElementById('smooth').addEventListener('click', function () { snap(); sand.fill(0); dirty(); });
+  document.getElementById('smooth').addEventListener('click', function () { snap(); sand.fill(0); });
   var clearBtn = document.getElementById('clear');
   var clearTimer = 0;
   clearBtn.addEventListener('click', function () {
@@ -1035,7 +969,7 @@ noscript p { text-align: center; color: var(--muted); }
       clearBtn.removeAttribute('data-sure');
       clearBtn.textContent = 'Clear all';
       snap();
-      sand.fill(0); objs = []; dirty();
+      sand.fill(0); objs = [];
       return;
     }
     clearBtn.setAttribute('data-sure', '1');
@@ -1195,7 +1129,6 @@ noscript p { text-align: center; color: var(--muted); }
   fit();
 
   /* ---------- go ---------- */
-  if (!load()) starterGarden();
   var lastFrame = 0;
   var lastMs = 0;
   function frame(ms) {

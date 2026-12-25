@@ -1,11 +1,16 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Raymond Doan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script src="i18n.js"></script>
-
+</head>
+<body class="home">
 <header class="site-nav">
   <div class="wrap nav-inner">
     <a class="brand" href="index.html">
@@ -35,17 +40,152 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="home.eyebrow">AI + security for small teams</p>
-      <h1>Raymond Doan</h1>
-      <p class="role" data-i18n="home.role">AI Systems Builder &middot; Pursuing IT Security</p>
-      <p class="lede" data-i18n="home.lede">I build AI and security tools for small businesses, run them in production myself first, then package what works as guides and ready-to-run bots.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="products.html" data-i18n="home.btn.products">View products</a>
-        <a class="btn btn-ghost" href="blog.html" data-i18n="home.btn.blog">Read the blog</a>
+  <section class="hero home-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow" data-i18n="home.who">Raymond Doan &middot; Perth, Australia</p>
+        <h1><span data-i18n="home.h1a">AI and security</span> <span data-i18n="home.h1b">for small teams</span></h1>
+        <p class="lede" data-i18n="home.lede">I build AI and security tools for small businesses, run them in production myself first, then package what works as guides and ready-to-run bots.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="products.html" data-i18n="home.btn.products">View products</a>
+          <a class="btn btn-ghost" href="blog.html" data-i18n="home.btn.blog">Read the blog</a>
+        </div>
       </div>
-      <figure class="hero-art" aria-hidden="true">
+      <div class="demo" role="group" aria-label="Sample chat with Winston" data-i18n-aria="demo.label">
+        <span class="demo-sun" aria-hidden="true"></span>
+        <div class="demo-bot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" class="winston" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="wBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9531c"/><stop offset="1" stop-color="#a5390b"/></linearGradient>
+    <linearGradient id="wHead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf6"/><stop offset="1" stop-color="#e8d9c3"/></linearGradient>
+    <linearGradient id="wFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4a53"/><stop offset="1" stop-color="#28616c"/></linearGradient>
+    <clipPath id="wHeadClip"><rect x="72" y="70" width="216" height="158" rx="50"/></clipPath>
+    <clipPath id="wBodyClip"><path d="M66 380 L66 324 C66 276 104 250 180 250 C256 250 294 276 294 324 L294 380 Z"/></clipPath>
+  </defs>
+  <path d="M150 220 L150 262 C160 270 200 270 210 262 L210 220 Z" fill="#c06c47" stroke="#241208" stroke-width="7"/>
+  <path d="M150 230 L210 230 L210 246 L150 246 Z" fill="#8f3a14"/>
+  <g class="w-body" stroke="#241208" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M66 380 L66 324 C66 276 104 250 180 250 C256 250 294 276 294 324 L294 380 Z" fill="#28616c"/>
+    <g clip-path="url(#wBodyClip)" stroke="none"><path d="M230 240 L310 240 L310 390 L252 390 C262 340 258 280 230 240 Z" fill="#1c4a53"/><path d="M132 246 L228 246 L206 390 L154 390 Z" fill="#fffaf6"/><path d="M206 246 L228 246 L206 390 L190 390 Z" fill="#e8d9c3"/></g>
+    <path d="M132 253 L160 380 M228 253 L200 380" fill="none" stroke-width="5"/>
+    <path d="M66 380 L66 324 C66 276 104 250 180 250 C256 250 294 276 294 324 L294 380" fill="none"/>
+    <circle cx="180" cy="322" r="5" fill="#241208" stroke="none"/><circle cx="180" cy="352" r="5" fill="#241208" stroke="none"/>
+    <path d="M180 270 L134 246 C126 242 120 248 120 256 L120 286 C120 294 126 300 134 296 Z" fill="url(#wBody)"/>
+    <path d="M180 270 L226 246 C234 242 240 248 240 256 L240 286 C240 294 234 300 226 296 Z" fill="url(#wBody)"/>
+    <rect x="166" y="254" width="28" height="33" rx="9" fill="#c9531c"/>
+  </g>
+  <g class="w-head" stroke="#241208" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M180 70 L180 40" fill="none"/><circle class="w-lamp" cx="180" cy="28" r="14" fill="#c9531c"/>
+    <rect x="50" y="122" width="34" height="58" rx="14" fill="#c06c47"/><rect x="276" y="122" width="34" height="58" rx="14" fill="#a5390b"/>
+    <rect x="72" y="70" width="216" height="158" rx="50" fill="url(#wHead)"/>
+    <path d="M252 60 C276 110 268 190 232 236 L300 236 L300 60 Z" fill="#d9c5a9" stroke="none" clip-path="url(#wHeadClip)"/>
+    <rect x="72" y="70" width="216" height="158" rx="50" fill="none"/>
+    <rect x="98" y="96" width="164" height="84" rx="32" fill="url(#wFace)"/>
+    <path d="M117 119 C120 111 128 106 138 106" fill="none" stroke="#7fbb9e" stroke-width="6"/>
+    <g class="w-eyes" stroke="none" fill="#fffaf6"><rect x="134" y="120" width="20" height="34" rx="10"/><rect x="206" y="120" width="20" height="34" rx="10"/></g>
+    <path d="M170 215 C175 220 185 220 190 215" fill="none" stroke-width="5"/>
+    <path d="M142 206 C146 194 168 188 180 197 C192 188 214 194 218 206 C206 200 196 211 180 204 C164 211 154 200 142 206 Z" fill="#241208" stroke-width="3"/>
+  </g>
+</svg></div>
+        <div class="demo-card">
+          <p class="demo-top"><span class="demo-face"><svg viewBox="40 6 280 230" aria-hidden="true" focusable="false"> <g class="w-head" stroke="#241208" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"> <path d="M180 70 L180 40" fill="none"/><circle class="w-lamp" cx="180" cy="28" r="14" fill="#c9531c"/> <rect x="50" y="122" width="34" height="58" rx="14" fill="#c06c47"/><rect x="276" y="122" width="34" height="58" rx="14" fill="#a5390b"/> <rect x="72" y="70" width="216" height="158" rx="50" fill="url(#wHead)"/> <path d="M252 60 C276 110 268 190 232 236 L300 236 L300 60 Z" fill="#d9c5a9" stroke="none" clip-path="url(#wHeadClip)"/> <rect x="72" y="70" width="216" height="158" rx="50" fill="none"/> <rect x="98" y="96" width="164" height="84" rx="32" fill="url(#wFace)"/> <path d="M117 119 C120 111 128 106 138 106" fill="none" stroke="#7fbb9e" stroke-width="6"/> <g class="w-eyes" stroke="none" fill="#fffaf6"><rect x="134" y="120" width="20" height="34" rx="10"/><rect x="206" y="120" width="20" height="34" rx="10"/></g> <path d="M170 215 C175 220 185 220 190 215" fill="none" stroke-width="5"/> <path d="M142 206 C146 194 168 188 180 197 C192 188 214 194 218 206 C206 200 196 211 180 204 C164 211 154 200 142 206 Z" fill="#241208" stroke-width="3"/> </g> </svg></span><b>Winston</b><span class="demo-tag" data-i18n="demo.tag">sample chat</span></p>
+          <div class="demo-log" role="log">
+            <p class="me" data-i18n="demo.a.q">Morning briefing</p>
+            <p data-i18n="demo.a.1">Good morning. 31 degrees and sunny in Perth.</p>
+            <p data-i18n="demo.a.2">Two things today: stock count at 9:30 and the accountant at 2pm.</p>
+            <p data-i18n="demo.a.3">In the news: a new firewall flaw. Time to update yours.</p>
+          </div>
+          <div class="demo-asks">
+            <button type="button" data-ask="a" aria-pressed="true" data-i18n="demo.a.q">Morning briefing</button>
+            <button type="button" data-ask="b" aria-pressed="false" data-i18n="demo.b.q">Sum up my email</button>
+            <button type="button" data-ask="c" aria-pressed="false" data-i18n="demo.c.q">Find the shop lease</button>
+          </div>
+        </div>
+        <p class="demo-note"><a class="link-arrow" href="product.html#winston-build-guide" data-i18n="demo.build">Build your own Winston &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="gradient-rule"></div>
+          <h2 data-i18n="featured.h">Featured products</h2>
+          <p class="lede" data-i18n="featured.lede">Built for my own use first, then packaged for sale.</p>
+        </div>
+        <a class="section-link" href="products.html" data-i18n="featured.all">All products &rarr;</a>
+      </div>
+      <div class="grid-3 swipe" data-catalog="featured"></div>
+    </div>
+  </section>
+
+  <section id="kids" class="teal-band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="arcade.kids.h">Learn by playing</h2>
+          <p class="lede" data-i18n="arcade.kids.lede">Learning games and picture explainers for school-age kids, free in the browser.</p>
+        </div>
+        <a class="section-link" href="arcade.html" data-i18n="built.arcade">Play in the Arcade &rarr;</a>
+      </div>
+      <div class="grid-3 swipe" data-catalog="games"></div>
+      <div class="section-head sub">
+        <h3 data-i18n="wonder.h">Big questions, answered with pictures</h3>
+        <a class="section-link" href="kids/en/index.html" data-i18n-href="wonder.all.href" data-i18n="arcade.why.go">Open Wonder &rarr;</a>
+      </div>
+      <div class="grid-4 swipe">
+          <a class="pic-card" href="kids/en/nature/how-do-volcanoes-erupt.html" data-i18n-href="wonder.volcano.href"><img src="img/home-nui-lua.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><span data-i18n="wonder.volcano">How do volcanoes erupt?</span></a>
+          <a class="pic-card" href="kids/en/body/how-do-our-eyes-see.html" data-i18n-href="wonder.eye.href"><img src="img/home-mat.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><span data-i18n="wonder.eye">How do our eyes see?</span></a>
+          <a class="pic-card" href="kids/en/space/what-is-a-black-hole.html" data-i18n-href="wonder.hole.href"><img src="img/home-lo-den.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><span data-i18n="wonder.hole">What is a black hole?</span></a>
+          <a class="pic-card" href="kids/en/tech/how-does-gps-know-where-you-are.html" data-i18n-href="wonder.gps.href"><img src="img/home-gps.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><span data-i18n="wonder.gps">How does GPS know where you are?</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog-preview">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="gradient-rule"></div>
+          <h2 data-i18n="blogprev.h">From the blog</h2>
+        </div>
+        <a class="section-link" href="blog.html" data-i18n="blogprev.open">Open the blog &rarr;</a>
+      </div>
+      <div class="blog-grid">
+        <div id="preview-blog"></div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3 data-i18n="type.news">AI &amp; ICT security news</h3>
+            <a href="blog.html#news" data-i18n="blogprev.allnews">All news &rarr;</a>
+          </div>
+          <div id="preview-news"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="band">
+    <div class="wrap about">
+      <div>
+        <div class="gradient-rule"></div>
+        <h2 data-i18n="about.h">Who's behind this</h2>
+        <p data-i18n="about.p1">I'm Raymond, 2IC (Deputy Store Manager) at Macpac Perth. I completed a Master of Commerce (major in Information Systems and Technology) at Curtin University in Perth, and I'm working toward a move into IT security.</p>
+        <p data-i18n="about.p2">Everything on this site comes out of that path. I build a tool to solve a real problem first, then turn it into something other small teams and operators can use.</p>
+      </div>
+      <dl class="glance">
+        <div><dt data-i18n="about.k.role">Role</dt><dd data-i18n="about.v.role">2IC, Macpac Perth</dd></div>
+        <div><dt data-i18n="about.k.study">Study</dt><dd data-i18n="about.v.study">Master of Commerce, major in Information Systems and Technology, Curtin University, Perth (completed)</dd></div>
+        <div><dt data-i18n="about.k.based">Based</dt><dd data-i18n="about.v.based">Perth, Australia</dd></div>
+        <div><dt data-i18n="about.k.building">Building</dt><dd data-i18n="about.v.building">AI tools and security templates for small teams</dd></div>
+      </dl>
+    </div>
+    <div class="wrap">
+      <article class="card winston-card">
+        <div>
+          <div class="card-top"><h3>Winston</h3><span class="tag" data-i18n="built.tag.core">Core project</span></div>
+          <p data-i18n="built.winston">A multi-agent automation system that runs my own admin work. It reads and replies to email, searches files, delegates tasks between agents, and reports back over Telegram. Built from the ground up and running in production, not a demo.</p>
+        </div>
+        <figure class="hero-art" aria-hidden="true">
         <svg viewBox="0 0 400 400" focusable="false">
           <defs>
             <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
@@ -101,112 +241,7 @@
         </svg>
         <figcaption class="art-caption" data-i18n="art.caption">Winston: one hub, specialist agents</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section id="about" class="band">
-    <div class="wrap about">
-      <div>
-        <div class="gradient-rule"></div>
-        <h2 data-i18n="about.h">Who's behind this</h2>
-        <p data-i18n="about.p1">I'm Raymond, 2IC (Deputy Store Manager) at Macpac Perth. I completed a Master of Commerce (major in Information Systems and Technology) at Curtin University in Perth, and I'm working toward a move into IT security.</p>
-        <p data-i18n="about.p2">Everything on this site comes out of that path. I build a tool to solve a real problem first, then turn it into something other small teams and operators can use.</p>
-      </div>
-      <dl class="glance">
-        <div><dt data-i18n="about.k.role">Role</dt><dd data-i18n="about.v.role">2IC, Macpac Perth</dd></div>
-        <div><dt data-i18n="about.k.study">Study</dt><dd data-i18n="about.v.study">Master of Commerce, major in Information Systems and Technology, Curtin University, Perth (completed)</dd></div>
-        <div><dt data-i18n="about.k.based">Based</dt><dd data-i18n="about.v.based">Perth, Australia</dd></div>
-        <div><dt data-i18n="about.k.building">Building</dt><dd data-i18n="about.v.building">AI tools and security templates for small teams</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="built">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="gradient-rule"></div>
-          <h2 data-i18n="built.h">What I've built</h2>
-        </div>
-        <a class="section-link" href="arcade.html" data-i18n="built.arcade">Play in the Arcade &rarr;</a>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-top">
-            <h3>Winston</h3>
-            <span class="tag" data-i18n="built.tag.core">Core project</span>
-          </div>
-          <p data-i18n="built.winston">A multi-agent automation system that runs my own admin work. It reads and replies to email, searches files, delegates tasks between agents, and reports back over Telegram. Built from the ground up and running in production, not a demo.</p>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <h3>Math Kingdom</h3>
-            <span class="tag" data-i18n="built.tag.game">Browser game</span>
-          </div>
-          <p data-i18n="built.math">A browser-based math tower-defense game, playtested by my own son. No installs, just open the page and play.</p>
-          <div class="card-foot"><a class="card-link" href="https://raymond2801.github.io/math-kingdom/" target="_blank" rel="noopener" data-i18n="built.play">Play it &rarr;</a></div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <h3>Koko's Quest</h3>
-            <span class="tag" data-i18n="built.tag.game">Browser game</span>
-          </div>
-          <p data-i18n="built.koko">A literacy platformer built around the NAPLAN curriculum.</p>
-          <div class="card-foot"><a class="card-link" href="https://raymond2801.github.io/kokos-quest/" target="_blank" rel="noopener" data-i18n="built.play">Play it &rarr;</a></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="featured" class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="gradient-rule"></div>
-          <h2 data-i18n="featured.h">Featured products</h2>
-          <p class="lede" data-i18n="featured.lede">Built for my own use first, then packaged for sale.</p>
-        </div>
-        <a class="section-link" href="products.html" data-i18n="featured.all">All products &rarr;</a>
-      </div>
-      <div class="grid-3" data-catalog="featured"></div>
-    </div>
-  </section>
-
-  <section id="blog-preview">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="gradient-rule"></div>
-          <h2 data-i18n="blogprev.h">From the blog</h2>
-        </div>
-        <a class="section-link" href="blog.html" data-i18n="blogprev.open">Open the blog &rarr;</a>
-      </div>
-      <div class="split">
-        <div class="panel">
-          <div class="panel-head">
-            <h3 data-i18n="type.blog">Personal blog</h3>
-            <a href="blog.html#personal" data-i18n="blogprev.allposts">All posts &rarr;</a>
-          </div>
-          <div id="preview-blog">
-            <div class="empty-state">
-              <p class="eyebrow" data-i18n="blogprev.blog.e">First post in progress</p>
-              <p data-i18n="blogprev.blog.p">Weekly notes from building AI tools and learning security in practice start here soon.</p>
-            </div>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="panel-head">
-            <h3 data-i18n="type.news">AI &amp; ICT security news</h3>
-            <a href="blog.html#news" data-i18n="blogprev.allnews">All news &rarr;</a>
-          </div>
-          <div id="preview-news">
-            <div class="empty-state">
-              <p class="eyebrow" data-i18n="blogprev.news.e">First digest in progress</p>
-              <p data-i18n="blogprev.news.p">A weekly digest of worldwide AI and ICT security news, with sources, starts here soon.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      </article>
     </div>
   </section>
 </main>
@@ -237,17 +272,53 @@
 (function () {
   var S = window.Site;
   if (!S) return;
-  var posts = S.allPosts();
-  ['blog', 'news'].forEach(function (type) {
-    var host = document.getElementById('preview-' + type);
-    if (!host) return;
-    var items = posts.filter(function (p) { return S.typeOf(p) === type; }).slice(0, 3);
-    if (!items.length) return;
-    host.textContent = '';
-    items.forEach(function (p) { host.appendChild(S.postRow(p, true)); });
+
+  /* the sample chat with Winston: each button shows its own question and answers */
+  var CHAT = {
+    a: [
+      S.t('demo.a.q', 'Morning briefing'),
+      S.t('demo.a.1', 'Good morning. 31 degrees and sunny in Perth.'),
+      S.t('demo.a.2', 'Two things today: stock count at 9:30 and the accountant at 2pm.'),
+      S.t('demo.a.3', 'In the news: a new firewall flaw. Time to update yours.')
+    ],
+    b: [
+      S.t('demo.b.q', 'Sum up my email'),
+      S.t('demo.b.1', 'Three emails need a reply.'),
+      S.t('demo.b.2', "The urgent one is a supplier asking about Friday's delivery."),
+      S.t('demo.b.3', 'Shall I reply for you?')
+    ],
+    c: [
+      S.t('demo.c.q', 'Find the shop lease'),
+      S.t('demo.c.1', 'Found it, on your external drive.'),
+      S.t('demo.c.2', 'Shop-lease-2026.pdf'),
+      S.t('demo.c.3', 'Need it now? I can send a screenshot to your iPhone.')
+    ]
+  };
+  var log = document.querySelector('.demo-log');
+  var asks = Array.prototype.slice.call(document.querySelectorAll('[data-ask]'));
+  asks.forEach(function (button) {
+    button.addEventListener('click', function () {
+      /* a shorter answer keeps the height of the one before it, so the page below does not move */
+      log.style.minHeight = log.offsetHeight + 'px';
+      log.textContent = '';
+      CHAT[button.getAttribute('data-ask')].forEach(function (text, i) {
+        log.appendChild(S.el('p', i === 0 ? 'me' : /\.pdf$/.test(text) ? 'file' : null, text));
+      });
+      asks.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+    });
   });
+  window.addEventListener('resize', function () { log.style.minHeight = ''; });
+
+  /* the newest posts: one card and two short rows from the blog, four digests from the news */
+  function show(type, count, make) {
+    var host = document.getElementById('preview-' + type);
+    S.allPosts().filter(function (p) { return S.typeOf(p) === type; }).slice(0, count)
+      .forEach(function (p, i) { host.appendChild(make(p, i)); });
+  }
+  show('blog', 3, function (p, i) { return S.postRow(p, i === 0 ? 'card' : 'compact'); });
+  show('news', 4, S.newsRow);
 })();
 </script>
 
-
-</body></html>
+</body>
+</html>

@@ -149,7 +149,6 @@ noscript p { text-align: center; color: var(--muted); }
   /* ---------- sizes ---------- */
   var W = 192, H = 124;
   var PCX = 96, PCY = 62, PRX = 84, PRY = 51;      /* the pond: centre and radii of a wobbly oval */
-  var STORE_KEY = 'rd-koi-pond-v1';
   var MAX_FOOD = 14;
   var CYCLE_SECONDS = 240;
 
@@ -855,21 +854,19 @@ noscript p { text-align: center; color: var(--muted); }
   koiBtn.addEventListener('click', function () {
     setKoi(koiCount >= 9 ? 3 : koiCount + 1);
     koiBtn.textContent = 'Koi: ' + koiCount;
-    save();
   });
   var timeBtn = document.getElementById('time');
   timeBtn.addEventListener('click', function () {
     timeMode = (timeMode + 1) % TIME_MODES.length;
     timeBtn.textContent = 'Time: ' + TIME_MODES[timeMode][1];
   });
-  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, n: koiCount })); } catch (e) {} }
-  function load() {
-    try {
-      var d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-      if (d && d.v === 1 && isFinite(+d.n)) return clamp(Math.round(+d.n), 3, 9);
-    } catch (e) {}
-    return 5;
-  }
+
+  /* ---------- a fresh pond on every visit ----------
+     Nothing is stored on the device, because the next visitor may be someone else. The number of koi
+     saved by earlier versions is deleted, and a page that the Back button brings back from memory is
+     reloaded, as it would still show the last pond. */
+  try { localStorage.removeItem('rd-koi-pond-v1'); } catch (e) {}
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
   /* ---------- sound (off until asked) ---------- */
   var audio = { ctx: null, master: null, noise: null, on: false, timer: 0 };
@@ -996,7 +993,7 @@ noscript p { text-align: center; color: var(--muted); }
   fit();
 
   /* ---------- go ---------- */
-  setKoi(load());
+  setKoi(koiCount);
   koiBtn.textContent = 'Koi: ' + koiCount;
   var lastFrame = 0, lastMs = 0;
   function frame(ms) {

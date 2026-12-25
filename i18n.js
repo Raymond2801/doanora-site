@@ -11,6 +11,10 @@
    A string that has no translation simply shows in English, so a missing translation never breaks a page.
 
    Static text in the pages carries data-i18n="key" (its text) or data-i18n-aria="key" (its aria-label).
+   A link with its own address in some languages carries data-i18n-href="key" (its href).
+   The addresses in use are named here, in the form the text checker looks for:
+     t('link.robotbit') t('wonder.all.href') t('wonder.volcano.href') t('wonder.eye.href')
+     t('wonder.hole.href') t('wonder.gps.href')
    Scripts ask for text with I18n.t(key, englishText). Changing language saves the choice and reloads
    the page. Everything is set with textContent, never innerHTML. */
 (function () {
@@ -106,6 +110,12 @@
       n = nodes[i];
       v = d[n.getAttribute('data-i18n-aria')];
       if (typeof v === 'string' && v) n.setAttribute('aria-label', v);
+    }
+    nodes = document.querySelectorAll('[data-i18n-href]');
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i];
+      v = d[n.getAttribute('data-i18n-href')];
+      if (typeof v === 'string' && v) n.setAttribute('href', v);
     }
   }
 
