@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Por qué las hojas cambian de color? | Asombro | Raymond Doan</title>
+<meta name="description" content="En otoño, muchos árboles dejan de reponer la clorofila verde de sus hojas. El verde se apaga y deja ver amarillos y naranjas que ya estaban ahí, y algunos árboles fabrican además un color rojo.">
+<link rel="canonical" href="https://doanora.com/kids/es/naturaleza/por-que-las-hojas-cambian-de-color.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/vi-sao-la-cay-doi-mau.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/why-do-leaves-change-colour.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/naturaleza/por-que-las-hojas-cambian-de-color.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour autumn meadow (la-cay-nen.jpg); five scenes: green leaf factory, shorter days, chlorophyll breaks down and yellow shows, red anthocyanin is made, the leaf falls. LAB simplified pigment model: leaf colour = light left after chlorophyll, carotenoids and anthocyanins absorb. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(19px,2.1vw,25px)}
+.lab label{font-weight:600;display:block;margin-top:8px}
+@media(max-width:520px){.lab svg{max-width:none}}
+
+@keyframes laSun{50%{transform:scale(1.08)}}.la-sun{animation:laSun 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes laGY{0%,15%{fill:#5f9e4a}100%{fill:#edbf3d}}.la-gy{animation:laGY 4.5s linear both}
+@keyframes laGone{0%,20%{opacity:1;transform:none}100%{opacity:0;transform:translateY(26px) scale(.3)}}.la-gone{animation:laGone 2.6s ease-in both;transform-box:fill-box;transform-origin:center}
+@keyframes laYR{0%,15%{fill:#edbf3d}60%{fill:#df7a2c}100%{fill:#c0302c}}.la-yr{animation:laYR 4.5s linear both}
+@keyframes laIn{from{opacity:0;transform:scale(.2)}}.la-in{animation:laIn .7s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes laFall{0%,18%{transform:none}35%{transform:translate(-34px,50px) rotate(16deg)}60%{transform:translate(30px,100px) rotate(-18deg)}85%,100%{transform:translate(-6px,150px) rotate(24deg)}}.la-fall{animation:laFall 5s ease-in-out both}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Sistemas IA · Seguridad</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="../../../index.html">Inicio</a>
+      <a href="../../../products.html">Productos</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Arcade</a>
+      <a href="../index.html" aria-current="page">Asombro</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">ES</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Asombro">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Naturaleza</span></a>
+    <a href="../cuerpo/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cuerpo</span></a>
+    <a href="../espacio/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Espacio</span></a>
+    <a href="../tecnologia/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tecnología</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Asombro</a> › <a href="index.html">Naturaleza</a> › <span>¿Por qué las hojas cambian de color?</span></div>
+  <div class="top">
+    <div>
+      <h1>¿Por qué las hojas cambian de color?</h1>
+      <div class="meta"><span class="chip">8–16 años</span><span class="chip">6 min de lectura</span><span class="chip">Naturaleza</span></div>
+      <div class="lvl"><small>Nivel de lectura</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Básico 8–11</button><button type="button" data-lv="a" aria-pressed="false">Avanzado 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>La respuesta en una frase</b><span>En otoño, muchos árboles dejan de reponer la clorofila verde de sus hojas. El verde se apaga y deja ver amarillos y naranjas que ya estaban ahí, y algunos árboles fabrican además un color rojo.</span></p>
+  </div>
+
+  <section class="stage" aria-label="¿Por qué las hojas cambian de color?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animación: una hoja verde que fabrica azúcar con la luz, días más cortos en otoño, el verde que se apaga y deja ver el amarillo, la hoja que fabrica rojo, la hoja que cae de la rama">
+<image href="../../assets/img/la-cay-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+<defs><path id="laP1" d="M610 128 L446 214"/><path id="laP2" d="M400 420 L400 250"/><path id="laP3" d="M392 250 C380 330 350 380 250 392"/>
+<path id="laP5" d="M150 330 A250 235 0 0 1 650 330"/><path id="laP6" d="M240 330 A160 120 0 0 1 560 330"/></defs>
+<g class="sg g1"><circle cx="640" cy="110" r="50" fill="#ffd27a" opacity=".35"/><circle class="la-sun" cx="640" cy="110" r="34" fill="#f6b13a"/>
+  <g stroke="#f6b13a" stroke-width="3" stroke-dasharray="7 7" opacity=".8"><path d="M606 126 L462 200"/><path d="M612 140 L470 236"/><path d="M600 112 L446 168"/></g>
+  <g transform="translate(400 226)"><path class="" d="M0 -120 C46 -92 78 -40 70 14 C64 58 32 88 0 104 C-32 88 -64 58 -70 14 C-78 -40 -46 -92 0 -120Z" fill="#5f9e4a" stroke="#241208" stroke-opacity=".35" stroke-width="2"/><g fill="none" stroke="#241208" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"><path d="M0 -104 V150" stroke-width="5"/><path d="M0 -60 L34 -82 M0 -60 L-34 -82 M0 -20 L54 -48 M0 -20 L-54 -48 M0 22 L56 -4 M0 22 L-56 -4 M0 60 L40 40 M0 60 L-40 40"/></g></g>
+  <circle r="7" fill="#ffd27a" stroke="#b7410e" data-p="laP1" data-d="1.6"/><circle r="7" fill="#ffd27a" stroke="#b7410e" data-p="laP1" data-d="1.6" data-w=".8"/>
+  <circle r="7" fill="#4c94bd" stroke="#fffaf6" data-p="laP2" data-d="2.4"/><circle r="7" fill="#4c94bd" stroke="#fffaf6" data-p="laP2" data-d="2.4" data-w="1.2"/>
+  <rect x="-7" y="-7" width="14" height="14" rx="3" fill="#fffaf6" stroke="#b7410e" stroke-width="2" data-p="laP3" data-d="2.6" data-w=".8"/><rect x="-7" y="-7" width="14" height="14" rx="3" fill="#fffaf6" stroke="#b7410e" stroke-width="2" data-p="laP3" data-d="2.6" data-w="2.1"/>
+<rect class="cbg" data-cx="620" x="550" y="176" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="620" y="196" text-anchor="middle">luz del Sol</text><rect class="cbg" data-cx="470" x="400" y="384" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="470" y="404" text-anchor="middle">agua</text><rect class="cbg" data-cx="206" x="136" y="340" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="206" y="360" text-anchor="middle">azúcar</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Una fábrica verde</text></g>
+<g class="sg g2">
+  <use href="#laP5" fill="none" stroke="#f6b13a" stroke-width="4" stroke-dasharray="9 8"/><use href="#laP6" fill="none" stroke="#b7410e" stroke-width="4" stroke-dasharray="9 8"/>
+  <circle r="22" fill="#f6b13a" stroke="#fffaf6" stroke-width="3" data-p="laP5" data-d="6"/><circle r="18" fill="#e07a3a" stroke="#fffaf6" stroke-width="3" data-p="laP6" data-d="3.6"/>
+  <line x1="120" y1="330" x2="680" y2="330" stroke="#241208" stroke-opacity=".5" stroke-width="3"/>
+  <path d="M392 330 V286 H408 V330Z" fill="#7a5236"/><circle cx="400" cy="266" r="34" fill="#8fae55"/><circle cx="378" cy="278" r="20" fill="#c9a83c"/><circle cx="424" cy="278" r="20" fill="#c9a83c"/>
+<rect class="cbg" data-cx="400" x="330" y="126" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="146" text-anchor="middle">verano: día largo</text><rect class="cbg" data-cx="400" x="330" y="350" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="370" text-anchor="middle">otoño: día corto</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Los días se acortan</text></g>
+<g class="sg g3"><g transform="translate(400 236)"><path class="la-gy" d="M0 -120 C46 -92 78 -40 70 14 C64 58 32 88 0 104 C-32 88 -64 58 -70 14 C-78 -40 -46 -92 0 -120Z" fill="#5f9e4a" stroke="#241208" stroke-opacity=".35" stroke-width="2"/><g fill="none" stroke="#241208" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"><path d="M0 -104 V150" stroke-width="5"/><path d="M0 -60 L34 -82 M0 -60 L-34 -82 M0 -20 L54 -48 M0 -20 L-54 -48 M0 22 L56 -4 M0 22 L-56 -4 M0 60 L40 40 M0 60 L-40 40"/></g><circle class="" cx="-14" cy="-30" r="6" fill="#f2b92e" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.00s"/><circle class="" cx="42" cy="-8" r="6" fill="#f2b92e" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.18s"/><circle class="" cx="-38" cy="24" r="6" fill="#f2b92e" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.36s"/><circle class="" cx="12" cy="52" r="6" fill="#f2b92e" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.54s"/><circle class="" cx="22" cy="-66" r="6" fill="#f2b92e" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.72s"/><circle class="" cx="-28" cy="-70" r="6" fill="#f2b92e" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.90s"/><circle class="la-gone" cx="-30" cy="-50" r="6" fill="#3f7f35" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.00s"/><circle class="la-gone" cx="28" cy="-34" r="6" fill="#3f7f35" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.18s"/><circle class="la-gone" cx="-44" cy="0" r="6" fill="#3f7f35" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.36s"/><circle class="la-gone" cx="20" cy="4" r="6" fill="#3f7f35" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.54s"/><circle class="la-gone" cx="-20" cy="40" r="6" fill="#3f7f35" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.72s"/><circle class="la-gone" cx="36" cy="34" r="6" fill="#3f7f35" stroke="#241208" stroke-opacity=".3" style="animation-delay:0.90s"/><circle class="la-gone" cx="0" cy="-78" r="6" fill="#3f7f35" stroke="#241208" stroke-opacity=".3" style="animation-delay:1.08s"/><circle class="la-gone" cx="-8" cy="74" r="6" fill="#3f7f35" stroke="#241208" stroke-opacity=".3" style="animation-delay:1.26s"/></g>
+<rect class="cbg" data-cx="220" x="150" y="130" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="220" y="150" text-anchor="middle">la clorofila se rompe</text><rect class="cbg" data-cx="580" x="510" y="270" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="580" y="290" text-anchor="middle">el amarillo se queda</text><path d="M292 158 L352 192 M510 284 L446 268" stroke="#241208" stroke-width="2" fill="none"/><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Se va el verde, aparece el amarillo</text></g>
+<g class="sg g4"><circle cx="210" cy="140" r="44" fill="#ffd27a" opacity=".35"/><circle class="la-sun" cx="210" cy="140" r="28" fill="#f6b13a"/><path d="M606 104 a34 34 0 1 0 26 54 a28 28 0 0 1 -26 -54z" fill="#28616c"/>
+  <g transform="translate(400 236)"><path class="la-yr" d="M0 -120 C46 -92 78 -40 70 14 C64 58 32 88 0 104 C-32 88 -64 58 -70 14 C-78 -40 -46 -92 0 -120Z" fill="#e8b83a" stroke="#241208" stroke-opacity=".35" stroke-width="2"/><g fill="none" stroke="#241208" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"><path d="M0 -104 V150" stroke-width="5"/><path d="M0 -60 L34 -82 M0 -60 L-34 -82 M0 -20 L54 -48 M0 -20 L-54 -48 M0 22 L56 -4 M0 22 L-56 -4 M0 60 L40 40 M0 60 L-40 40"/></g><rect class="la-in" x="-36" y="-56" width="12" height="12" rx="3" fill="#fffaf6" stroke="#b7410e" stroke-width="2" style="animation-delay:0.0s"/><rect class="la-in" x="22" y="-40" width="12" height="12" rx="3" fill="#fffaf6" stroke="#b7410e" stroke-width="2" style="animation-delay:0.2s"/><rect class="la-in" x="-50" y="-6" width="12" height="12" rx="3" fill="#fffaf6" stroke="#b7410e" stroke-width="2" style="animation-delay:0.4s"/><rect class="la-in" x="14" y="-2" width="12" height="12" rx="3" fill="#fffaf6" stroke="#b7410e" stroke-width="2" style="animation-delay:0.6s"/><rect class="la-in" x="-26" y="34" width="12" height="12" rx="3" fill="#fffaf6" stroke="#b7410e" stroke-width="2" style="animation-delay:0.8s"/><rect class="la-in" x="30" y="28" width="12" height="12" rx="3" fill="#fffaf6" stroke="#b7410e" stroke-width="2" style="animation-delay:1.0s"/><rect class="la-in" x="-6" y="-84" width="12" height="12" rx="3" fill="#fffaf6" stroke="#b7410e" stroke-width="2" style="animation-delay:1.2s"/></g>
+<rect class="cbg" data-cx="210" x="140" y="190" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="210" y="210" text-anchor="middle">días de sol</text><rect class="cbg" data-cx="606" x="536" y="190" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="606" y="210" text-anchor="middle">noches frescas</text><rect class="cbg" data-cx="400" x="330" y="388" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="408" text-anchor="middle">azúcar atrapado en la hoja</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">La hoja fabrica rojo</text></g>
+<g class="sg g5">
+  <path d="M0 122 C240 106 420 128 800 98 L800 124 C420 156 240 138 0 154Z" fill="#7a5236"/>
+  <path d="M388 136 L412 136 L409 160 L391 160Z" fill="#7a5236"/><path d="M389 161 H411" stroke="#f0d9a8" stroke-width="6"/>
+  <g transform="translate(400 164)"><g class="la-fall"><path d="M0 0 V30" stroke="#a5502c" stroke-width="8"/><g transform="translate(0 100) scale(.62) rotate(180)"><path d="M0 -120 C46 -92 78 -40 70 14 C64 58 32 88 0 104 C-32 88 -64 58 -70 14 C-78 -40 -46 -92 0 -120Z" fill="#c8452a" stroke="#241208" stroke-opacity=".35" stroke-width="2"/><g transform="translate(0 0)"><g fill="none" stroke="#241208" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"><path d="M0 -104 V112" stroke-width="5"/><path d="M0 -60 L34 -82 M0 -60 L-34 -82 M0 -20 L54 -48 M0 -20 L-54 -48 M0 22 L56 -4 M0 22 L-56 -4 M0 60 L40 40 M0 60 L-40 40"/></g></g></g></g></g>
+  <g transform="translate(600 140)"><circle r="8" cy="0" fill="#f0d9a8" stroke="#5a3a24" stroke-width="3"/></g>
+  <g transform="translate(200 392) rotate(74) scale(.24)"><path class="" d="M0 -120 C46 -92 78 -40 70 14 C64 58 32 88 0 104 C-32 88 -64 58 -70 14 C-78 -40 -46 -92 0 -120Z" fill="#e0932e" stroke="#241208" stroke-opacity=".35" stroke-width="2"/><g fill="none" stroke="#241208" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"><path d="M0 -104 V150" stroke-width="5"/><path d="M0 -60 L34 -82 M0 -60 L-34 -82 M0 -20 L54 -48 M0 -20 L-54 -48 M0 22 L56 -4 M0 22 L-56 -4 M0 60 L40 40 M0 60 L-40 40"/></g></g><g transform="translate(300 408) rotate(-68) scale(.22)"><path class="" d="M0 -120 C46 -92 78 -40 70 14 C64 58 32 88 0 104 C-32 88 -64 58 -70 14 C-78 -40 -46 -92 0 -120Z" fill="#c8452a" stroke="#241208" stroke-opacity=".35" stroke-width="2"/><g fill="none" stroke="#241208" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"><path d="M0 -104 V150" stroke-width="5"/><path d="M0 -60 L34 -82 M0 -60 L-34 -82 M0 -20 L54 -48 M0 -20 L-54 -48 M0 22 L56 -4 M0 22 L-56 -4 M0 60 L40 40 M0 60 L-40 40"/></g></g><g transform="translate(540 402) rotate(80) scale(.24)"><path class="" d="M0 -120 C46 -92 78 -40 70 14 C64 58 32 88 0 104 C-32 88 -64 58 -70 14 C-78 -40 -46 -92 0 -120Z" fill="#e8b83a" stroke="#241208" stroke-opacity=".35" stroke-width="2"/><g fill="none" stroke="#241208" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"><path d="M0 -104 V150" stroke-width="5"/><path d="M0 -60 L34 -82 M0 -60 L-34 -82 M0 -20 L54 -48 M0 -20 L-54 -48 M0 22 L56 -4 M0 22 L-56 -4 M0 60 L40 40 M0 60 L-40 40"/></g></g>
+<rect class="cbg" data-cx="250" x="180" y="172" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="250" y="192" text-anchor="middle">capa de separación</text><path d="M322 184 L386 163" stroke="#241208" stroke-width="2"/><rect class="cbg" data-cx="596" x="526" y="166" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="596" y="186" text-anchor="middle">cicatriz sellada</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">La hoja cae</text></g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Repetir</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>¿Sabías que…?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Escena"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Atrás</button><button class="btn" id="next" type="button">Siguiente</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Pruébalo: mezcla tu propio otoño</h2>
+      <p>Elige un árbol y cambia las semanas de otoño que han pasado, lo frescas que son las noches y el sol que hace de día. Mira cómo suben y bajan los tres pigmentos y cambia el color de la hoja. Es un modelo sencillo que muestra bien las tendencias, no medidas de un árbol real.</p>
+      <details>
+        <summary>Pruébalo en casa</summary>
+        <ol class="how"><li>Rompe unas hojas verdes (sirven las espinacas), ponlas en un vaso y pide a un adulto que las cubra con alcohol de farmacia. Lejos del fuego y en un lugar ventilado.</li><li>Corta una tira de filtro de café, cuélgala para que un extremo toque el alcohol y espera alrededor de una hora.</li><li>Los pigmentos suben por el papel a distinta velocidad. ¿Ves el amarillo que se escondía detrás del verde?</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 260" role="img" aria-label="Pruébalo: mezcla tu propio otoño"><rect width="600" height="260" fill="#efe6d8"/>
+        <g transform="translate(150 128) scale(.84)"><path id="laL" d="M0 -120 C46 -92 78 -40 70 14 C64 58 32 88 0 104 C-32 88 -64 58 -70 14 C-78 -40 -46 -92 0 -120Z"/><g fill="none" stroke="#241208" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"><path d="M0 -104 V150" stroke-width="5"/><path d="M0 -60 L34 -82 M0 -60 L-34 -82 M0 -20 L54 -48 M0 -20 L-54 -48 M0 22 L56 -4 M0 22 L-56 -4 M0 60 L40 40 M0 60 L-40 40"/></g></g><text class="capS" x="318" y="58" style="font-size:15px">Clorofila (verde)</text><rect x="318" y="68" width="250" height="20" rx="10" fill="#fffaf6" stroke="#241208" stroke-opacity=".25"/><rect id="laB0" x="318" y="68" width="0" height="20" rx="10" fill="#5f9e4a"/><text class="capS" x="318" y="124" style="font-size:15px">Carotenoides (amarillo)</text><rect x="318" y="134" width="250" height="20" rx="10" fill="#fffaf6" stroke="#241208" stroke-opacity=".25"/><rect id="laB1" x="318" y="134" width="0" height="20" rx="10" fill="#f2b92e"/><text class="capS" x="318" y="190" style="font-size:15px">Antocianina (rojo)</text><rect x="318" y="200" width="250" height="20" rx="10" fill="#fffaf6" stroke="#241208" stroke-opacity=".25"/><rect id="laB2" x="318" y="200" width="0" height="20" rx="10" fill="#b8232f"/></svg>
+      <div>
+        <small>Árbol</small><div class="seg" role="group" id="laT"><button type="button" data-o="0" aria-pressed="false">Abedul</button><button type="button" data-o="1" aria-pressed="true">Arce rojo</button></div>
+        <label for="laW">Semanas de otoño: <span id="laWv" class="mono"></span></label><input type="range" id="laW" min="0" max="10" step="1" value="1">
+        <label for="laN">Temperatura de noche: <span id="laNv" class="mono"></span></label><input type="range" id="laN" min="-4" max="16" step="1" value="5">
+        <label for="laS">Sol durante el día: <span id="laSv" class="mono"></span></label><input type="range" id="laS" min="0" max="100" step="5" value="80">
+        <div class="read"><div><small>Color de la hoja</small><strong id="laC"></strong></div></div>
+        <p class="state" id="laSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Prueba rápida</h2>
+    <p>Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Para madres, padres y docentes</h2>
+    <div class="cols">
+      <div class="box"><h3>Un poco más a fondo</h3><p>El cambio de color es la parte visible de un cierre controlado: el árbol recupera nutrientes y luego suelta la hoja. Las noches más largas son la señal principal; la temperatura, el sol y el agua deciden la intensidad. Los carotenoides amarillos y naranjas ya estaban y aparecen al descomponerse la clorofila, mientras que la mayor parte de la antocianina roja se fabrica en otoño. Los marrones finales se deben a los taninos. Por qué los árboles gastan energía en el rojo sigue siendo tema de debate científico.</p><h4>Fuentes consultadas</h4><ul class="src"><li><a href="https://extension.psu.edu/the-science-behind-autumn-leaf-color" rel="noopener">Penn State Extension: The science behind autumn leaf color</a></li><li><a href="https://www.noaa.gov/stories/cool-autumn-weather-reveals-nature-s-true-hues" rel="noopener">NOAA: Cool autumn weather reveals nature’s true hues</a></li><li><a href="https://www.fs.usda.gov/visit/fall-colors/science-of-fall-colors" rel="noopener">USDA Forest Service: Science of fall colors</a></li></ul></div>
+      <div class="box"><h3>Preguntas para conversar</h3><ul><li>¿Dónde se escondía el amarillo todo el verano?</li><li>¿Por qué el árbol se guía por la duración de la noche y no por la temperatura?</li><li>¿Qué árboles de nuestro barrio cambian de color y en qué mes?</li></ul></div>
+      <div class="box"><h3>Relacionados</h3><div class="rel"><a href="por-que-el-cielo-es-azul.html"><span>¿Por qué el cielo es azul?</span><small>leer ahora</small></a><a href="../espacio/dia-noche-y-estaciones.html"><span>¿Por qué hay día, noche y estaciones?</span><small>leer ahora</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Volver al inicio de Asombro</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Pie de página"><a href="../../../index.html">Inicio</a><a href="../../../products.html">Productos</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Arcade</a><a href="../index.html">Asombro</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Escena", "ok": "¡Correcto!", "steps": [["Una fábrica verde", "Cada hoja es una pequeña fábrica de alimento. La clorofila verde atrapa la luz del Sol, y la hoja usa esa energía para convertir agua y dióxido de carbono en azúcar para el árbol. Hay tanta clorofila que la hoja se ve verde.", "La clorofila absorbe mucho la luz roja y la azul, mientras que más luz verde se refleja o la atraviesa, y por eso vemos verde. Es la fotosíntesis: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂. El sol va rompiendo la clorofila, así que durante todo el verano el árbol tiene que reponerla.", "La mayor parte del oxígeno que respiras lo han producido plantas, algas y bacterias que hacen la fotosíntesis en el agua."], ["Los días se acortan", "En otoño los días se acortan y las noches se alargan. El árbol lo nota y se prepara para descansar en invierno: deja de cuidar sus hojas y recupera las sustancias valiosas hacia las ramas, el tronco y las raíces.", "La duración de la noche es la señal más fiable, porque cambia igual cada año, mientras que el tiempo es caprichoso. El árbol recupera buena parte del nitrógeno y del fósforo de las hojas antes de soltarlas y los guarda para la primavera.", "En el hemisferio sur, por ejemplo en Perth (Australia) o en Argentina, el otoño va de marzo a mayo o junio."], ["Se va el verde, aparece el amarillo", "El árbol deja de fabricar clorofila nueva y la vieja se rompe. El verde se apaga y aparecen el amarillo y el naranja. ¡Esos colores ya estaban en la hoja, solo que el verde los tapaba!", "Los amarillos y naranjas vienen de los carotenoides, la misma familia de pigmentos que da color a las zanahorias. Durante el verano ayudan a la hoja a captar luz y la protegen del sol fuerte. Duran más que la clorofila, por eso quedan cuando esta se descompone.", "La yema del huevo es amarilla por los carotenoides que ha comido la gallina."], ["La hoja fabrica rojo", "El rojo es distinto: muchos árboles solo lo fabrican en otoño. Cuando el azúcar queda atrapado en la hoja y hace sol, la hoja produce un pigmento rojo violáceo. Los días de sol y las noches frescas sin heladas dan los rojos más vivos.", "Ese pigmento es la antocianina, que también está en los arándanos y en la col lombarda. El sol ayuda a fabricar más azúcar y las noches frescas dificultan que salga de la hoja. Muchos científicos creen que la antocianina hace de protector solar mientras el árbol recupera sus nutrientes, pero todavía investigan la razón exacta.", "En Vietnam, el almendro tropical también enrojece antes de perder las hojas, normalmente en invierno."], ["La hoja cae", "Donde el tallito de la hoja se une a la rama, el árbol forma una capa especial de células que deja que la hoja se suelte. Basta una brisa, y la herida ya está sellada. Las hojas caídas se pudren y devuelven nutrientes al suelo.", "Cuando la hoja envía menos hormona auxina a su tallito, las células de la capa de abscisión empiezan a separarse y en el lado de la rama crece una capa protectora. Soltar las hojas ahorra agua cuando el suelo está frío y ayuda a que la nieve no rompa las ramas.", "Los pinos siguen verdes en invierno: sus agujas finas tienen una capa gruesa de cera y pierden poca agua."]], "jWk": "semanas", "jCg": "Verde", "jCyg": "Verde amarillento", "jCy": "Amarillo", "jCo": "Naranja", "jCr": "Rojo", "jCb": "Marrón", "jS_g": "Todavía hay mucha clorofila, así que tapa los otros colores. El amarillo ya está ahí, pero aún no se ve.", "jS_yg": "El árbol ha dejado de reponer la clorofila. El verde se apaga y empieza a asomar el amarillo.", "jS_y": "Casi no queda clorofila y permanecen los carotenoides, así que la hoja es amarilla.", "jS_b1": "El abedul casi no fabrica antocianina, por eso no enrojece aunque haga sol y las noches sean frescas.", "jS_y1": "Este arce puede fabricar rojo, pero con días nublados o noches cálidas hay poca antocianina. ¡Prueba con más sol y noches más frescas!", "jS_o": "Un poco de antocianina roja mezclada con carotenoides amarillos da una hoja naranja.", "jS_r": "Los días de sol producen mucho azúcar y las noches frescas lo retienen en la hoja: se forma mucha antocianina y la hoja se pone roja.", "jS_f": "Las noches son demasiado frías y la hoja se ha helado. Sus células mueren pronto, se pone marrón y cae antes de lucir sus colores.", "jS_e": "Al final del otoño todos los pigmentos se descomponen. Quedan los taninos marrones y la hoja está lista para caer.", "quiz": [["¿De dónde sale el amarillo de las hojas de otoño?", ["El Sol las tiñe", "Ya estaba, tapado por el verde", "El rocío las vuelve amarillas"], 1, "Cuando la clorofila se descompone, se ven los carotenoides amarillos.", "Pista: vuelve a mirar la escena 3."], ["¿Qué tiempo da los rojos más vivos?", ["Nublado y cálido", "Una helada muy fuerte", "Días de sol y noches frescas sin heladas"], 2, "El sol ayuda a fabricar azúcar y las noches frescas lo retienen para formar antocianina.", "Pista: prueba los controles de arriba."], ["¿Cuál es la señal principal que anuncia el otoño al árbol?", ["Las noches más largas", "Las aves que se van", "La lluvia"], 0, "La duración de la noche cambia igual cada año, así que es muy fiable.", "Pista: vuelve a mirar la escena 2."], ["¿Por qué los pinos siguen verdes en invierno?", ["No tienen clorofila", "Sus agujas finas y con cera pierden poca agua", "Hibernan bajo tierra"], 1, "Las agujas conservan bien el agua, así que el árbol no necesita soltarlas todas.", "Pista: ¿en qué se diferencia una aguja de pino de una hoja de arce?"]]};
+const L="es";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+const LOC=L==="vi"?"vi-VN":L==="es"?"es-ES":"en-US";
+const press=(g,b)=>{for(const x of g.children)x.setAttribute("aria-pressed",x===b)};
+
+/* lab: simplified pigment model (0..1). Chlorophyll falls as autumn goes on, carotenoids last longer, anthocyanin (maple only) grows with
+   sunshine x cool-but-frost-free nights while chlorophyll drops. Leaf colour = pale leaf light x what each pigment lets through. */
+const LA={o:1};
+function laDraw(){
+  const w=+$("laW").value,n=+$("laN").value,s=+$("laS").value/100;
+  const frost=n<0&&w>=1,old=w>=9;
+  let g=1/(1+Math.exp((w-3.4)*1.35)),y=.62*(w>5?1-(w-5)*.09:1);
+  const cool=Math.max(0,Math.min(1,(15-n)/10));
+  let r=LA.o?Math.min(1,1.15*s*cool*(1-g)*(w>=1?1:0)):.02*(1-g);
+  if(frost){g*=.25;y*=.4;r*=.3}
+  const br=frost?.85:old?(w-8)*.42:0;
+  const m=(b,f)=>b*Math.pow(f[0],g)*Math.pow(f[1],y)*Math.pow(f[2],r);
+  let c=[m(240,[.36,1,.84]),m(222,[.64,.84,.2]),m(175,[.24,.2,.3])];
+  const B=[126,84,48];c=c.map((v,i)=>Math.round(v*(1-br)+B[i]*br));
+  $("laL").setAttribute("fill",`rgb(${c})`);
+  [g,y,r].forEach((v,i)=>$("laB"+i).setAttribute("width",(250*v).toFixed(0)));
+  const k=frost?"f":old?"e":g>.7?"g":g>.3&&r<.35?"yg":r>.55?"r":r>.24?"o":"y";
+  $("laC").textContent=T[{f:"jCb",e:"jCb",g:"jCg",yg:"jCyg",r:"jCr",o:"jCo",y:"jCy"}[k]];
+  $("laSt").textContent=T["jS_"+k]+(k==="y"?" "+(LA.o?T.jS_y1:T.jS_b1):"");
+  $("laWv").textContent=w+" "+T.jWk;$("laNv").textContent=n.toLocaleString(LOC)+" °C";$("laSv").textContent=Math.round(s*100)+"%";
+}
+function LAB_INIT(){for(const i of ["laW","laN","laS"])$(i).addEventListener("input",laDraw);
+  $("laT").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LA.o=+b.dataset.o;press($("laT"),b);laDraw()});laDraw()}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();const w=bb.width+(+r.getAttribute("height")>34?32:24);r.setAttribute("width",w.toFixed(0));if(r.dataset.cx)r.setAttribute("x",(+r.dataset.cx-w/2).toFixed(1))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "../../vi/thien-nhien/vi-sao-la-cay-doi-mau.html", "en": "../../en/nature/why-do-leaves-change-colour.html", "es": "por-que-las-hojas-cambian-de-color.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>
