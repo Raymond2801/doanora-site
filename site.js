@@ -158,9 +158,10 @@
   }
 
   function localizePost(post) {
-    if (I.lang === 'en') return post;
     var tr = post.tr && post.tr[I.lang];
     var out = copyOf(post);
+    out.subject = post.tag; /* the English tag, which picks the picture of a post that has none */
+    if (I.lang === 'en') return out;
     if (!tr || typeof tr !== 'object' || !tr.title || !sameBody(tr.body, post.body)) {
       out.untranslated = true;
       return out;
@@ -357,16 +358,70 @@
     return /^https?:\/\//i.test(s) ? s : null;
   }
 
-  function postRow(post, compact) {
-    var row = el('div', 'post-row' + (compact ? ' compact' : ''));
+  /* ---------- posts in a list ---------- */
+
+  /* The picture that stands for a post: the first one in its text, else a picture for its subject. Lists use
+     its small copy, name-s.webp (see posts.js); without one they show the full size file. */
+  var SUBJECT_PICTURES = { 'AI Security': 'ai-security', 'Security lessons': 'lesson', 'Weekly digest': 'digest', 'Analysis': 'analysis', 'Build log': 'build-log' };
+
+  function pictureNode(post, big) {
+    var fig = (post.body || []).filter(function (b) { return kindOf(b) === 'fig'; })[0];
+    var full = (fig && safeImage(fig.fig)) || 'img/topic-' + (SUBJECT_PICTURES[post.subject] || 'digest') + '.webp';
+    /* an svg is a diagram on a clear background: it is shown whole, a painted picture fills its frame */
+    var img = el('img', 'post-pic' + (/\.svg$/i.test(full) ? ' diagram' : ''));
+    img.alt = '';
+    img.width = big ? 1280 : 480;
+    img.height = big ? 720 : 270;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    if (!big) img.addEventListener('error', function () { img.src = full; }, { once: true });
+    img.src = big ? full : full.replace(/\.webp$/i, '-s.webp');
+    return img;
+  }
+
+  function rowNode(post, cls) {
+    var row = el('div', 'post-row ' + cls);
     if (post.untranslated && I.lang !== 'en') row.setAttribute('lang', 'en');
-    row.appendChild(el('p', 'meta', formatDate(post.date) + (post.tag ? '  ' + DOT + '  ' + post.tag : '')));
+    return row;
+  }
+
+  function titleNode(post) {
     var h3 = el('h3');
-    var a = el('a', null, post.title);
+    var a = el('a', 'hit', post.title);
     a.href = 'post.html#' + encodeURIComponent(post.slug);
     h3.appendChild(a);
-    row.appendChild(h3);
+    return h3;
+  }
+
+  /* look: none for the blog page, "compact" for a short row, "card" for a card with its picture on top. */
+  function postRow(post, look) {
+    var card = look === 'card';
+    var row = rowNode(post, card ? 'post-card' : 'with-pic' + (look === 'compact' ? ' compact' : ''));
+    row.appendChild(pictureNode(post, card));
+    row.appendChild(el('p', 'meta', formatDate(post.date) + (post.tag ? '  ' + DOT + '  ' + post.tag : '')));
+    row.appendChild(titleNode(post));
     if (post.summary) row.appendChild(el('p', 'summary', post.summary));
+    return row;
+  }
+
+  /* A digest on the home page: its date as a calendar leaf, and what is in it. The titles differ only by
+     their date, so the leaf and the summary are what shows, and the title is there for screen readers. */
+  function newsRow(post) {
+    var row = rowNode(post, 'news-row');
+    var d = new Date(post.date + 'T00:00:00');
+    var leaf = el('time', 'meta leaf');
+    leaf.setAttribute('datetime', post.date);
+    leaf.appendChild(el('b', null, String(d.getDate())));
+    leaf.appendChild(document.createTextNode(' '));
+    leaf.appendChild(el('span', null, d.toLocaleDateString(I.locale || 'en-AU', { month: 'short' })));
+    row.appendChild(leaf);
+    var h3 = titleNode(post);
+    row.appendChild(h3);
+    if (post.summary) {
+      h3.firstChild.textContent = '';
+      h3.firstChild.appendChild(el('span', 'sr-only', post.title));
+      row.appendChild(el('p', 'summary', post.summary));
+    }
     return row;
   }
 
@@ -392,6 +447,7 @@
     el: el,
     safeUrl: safeUrl,
     postRow: postRow,
+    newsRow: newsRow,
     bodyNode: bodyNode,
     emptyState: emptyState,
     dot: DOT

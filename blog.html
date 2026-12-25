@@ -112,7 +112,7 @@
     if (!items.length) {
       list.appendChild(S.emptyState(empties[t][0], empties[t][1]));
     } else {
-      items.forEach(function (p) { list.appendChild(S.postRow(p, false)); });
+      items.forEach(function (p) { list.appendChild(S.postRow(p)); });
     }
   });
 
