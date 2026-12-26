@@ -1167,6 +1167,7 @@ html[lang="vi"] .home-hero h1 { line-height: 1.14; }
 html[lang="vi"] .me-hero h1 { line-height: 1.18; }
 .me-hero .lede { margin-bottom: 0.7em; }
 .me-hero .ask { margin: 0; max-width: 46ch; font-size: 1.1rem; font-weight: 600; text-wrap: balance; }
+.nb { white-space: nowrap; }
 .me-pic { margin: 0; overflow: hidden; border: 3px solid var(--fg); border-radius: 22px; box-shadow: 0 20px 36px -22px rgba(36, 18, 8, 0.55); }
 .me-pic img { display: block; width: 100%; height: auto; }
 
