@@ -39,6 +39,66 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "blog",
+    slug: "retiring-an-old-device-is-a-security-job",
+    title: "The old laptop that came back to life: retiring a device is a security job",
+    date: "2026-12-26",
+    tag: "Security lessons",
+    summary: "A device you stopped using still has its logins and its scheduled jobs, so retiring it needs a short checklist, not just a drawer.",
+    body: [
+      "The laptop nobody is watching is the one from last year. It sits in a drawer or on a shelf, nobody patches it, and nobody remembers what it was allowed to do. That is why retiring a device is a security job, and not just tidying up.",
+      {
+        "fig": "img/retiring-old-device.webp", "size": [1280, 720],
+        "alt": "A small robot pulls the plug of an old laptop that is still glowing on a dusty shelf under cobwebs"
+      },
+      "I learned this on my own setup. When I moved my personal AI assistant from an old laptop to a new one on 31 July, I ran the move as a seven-phase checklist, and I put the steps in an order that made sure only one copy of the system could be running at any time. Even so, after a reboot the old laptop restarted its own scheduled start-up jobs, and a second copy of the system came back to life. I fixed it by permanently disabling those jobs on the old machine.",
+      "The lesson is not about my assistant. A device you have stopped using still has the logins, saved passwords and scheduled jobs it had the day before. If it can still start something by itself, it can still reach whatever that something could reach. Nobody is looking at it, so nobody would notice.",
+      "The frameworks treat this as basic housekeeping. The CIS Critical Security Controls start with inventory and control of enterprise assets: know every device you have, so you can find the unauthorised and unmanaged ones and remove or fix them. For the data left on the machine, NIST publishes guidelines for media sanitization, most recently SP 800-88 Rev. 2 in September 2025, which help an organisation choose how to clear and dispose of media based on how sensitive the information is.",
+      "For a small business, a short retirement list is enough. Write down every device you own. Mark one as retired only when you have signed it out of your accounts (email, cloud storage, password manager), turned off anything that starts by itself, checked that the new device really does the old one's job, and then wiped it properly and written down the date. I would add one more check a week later, because mine only showed up after a reboot.",
+      "This is also the kind of control I would expect to own in a GRC role: a list, an owner, an end date, and a record that someone checked. It takes a spreadsheet and about ten minutes per device, and it closes a door that is easy to leave open."
+    ],
+    sources: [
+      { "title": "NIST: SP 800-88 Rev. 2, Guidelines for Media Sanitization", "url": "https://csrc.nist.gov/pubs/SP/800/88/r2/final" },
+      { "title": "CIS: Critical Security Control 1, Inventory and Control of Enterprise Assets", "url": "https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets" }
+    ],
+    tr: {
+      vi: {
+        title: "Chiếc laptop cũ sống lại: cho một thiết bị nghỉ hưu cũng là việc của an ninh thông tin",
+        tag: "Bài học bảo mật",
+        summary: "Thiết bị bạn đã ngừng dùng vẫn giữ các tài khoản đăng nhập và các tác vụ chạy theo lịch của nó, nên cho nó nghỉ hưu cần một danh sách kiểm tra ngắn chứ không chỉ cất vào ngăn kéo.",
+        body: [
+          "Chiếc laptop không ai để mắt tới là chiếc của năm ngoái. Nó nằm trong ngăn kéo hay trên giá, không ai cập nhật, và không ai nhớ nó từng được phép làm gì. Vì vậy cho một thiết bị nghỉ hưu là việc của an ninh thông tin, không chỉ là dọn dẹp.",
+          {
+            "fig": "img/retiring-old-device.webp", "size": [1280, 720],
+            "alt": "Một chú robot nhỏ rút phích cắm của chiếc laptop cũ vẫn còn sáng trên giá bụi bặm dưới những mạng nhện"
+          },
+          "Tôi học được điều này từ chính hệ thống của mình. Ngày 31/7, khi chuyển trợ lý AI cá nhân từ chiếc laptop cũ sang chiếc mới, tôi làm việc đó theo một danh sách bảy giai đoạn, và sắp thứ tự các bước sao cho tại mọi thời điểm chỉ có một bản của hệ thống đang chạy. Dù vậy, sau một lần khởi động lại, chiếc laptop cũ tự chạy lại các tác vụ khởi động theo lịch của nó, và một bản thứ hai của hệ thống sống lại. Tôi sửa bằng cách tắt vĩnh viễn các tác vụ đó trên máy cũ.",
+          "Bài học không nằm ở trợ lý của tôi. Một thiết bị bạn đã ngừng dùng vẫn giữ các tài khoản đăng nhập, mật khẩu đã lưu và tác vụ theo lịch như hôm trước. Nếu nó vẫn có thể tự khởi động một thứ gì đó, thì nó vẫn với tới được mọi thứ mà thứ đó từng với tới. Không ai nhìn vào nó, nên cũng không ai nhận ra.",
+          "Các khung tiêu chuẩn coi đây là việc dọn dẹp cơ bản. Bộ CIS Critical Security Controls bắt đầu bằng kiểm kê và kiểm soát tài sản của tổ chức: biết mọi thiết bị mình có, để tìm ra những thiết bị trái phép hay không được quản lý rồi gỡ bỏ hoặc xử lý. Với dữ liệu còn lại trên máy, NIST có hướng dẫn về làm sạch phương tiện lưu trữ (media sanitization), bản mới nhất là SP 800-88 Rev. 2 tháng 9/2025, giúp một tổ chức chọn cách xóa và thải bỏ phương tiện lưu trữ tùy theo mức độ nhạy cảm của thông tin.",
+          "Với doanh nghiệp nhỏ, một danh sách nghỉ hưu ngắn là đủ. Ghi lại mọi thiết bị bạn sở hữu. Chỉ đánh dấu một thiết bị là đã nghỉ hưu khi bạn đã đăng xuất nó khỏi các tài khoản (email, lưu trữ đám mây, trình quản lý mật khẩu), tắt mọi thứ tự khởi động, kiểm tra rằng thiết bị mới thật sự làm được việc của thiết bị cũ, rồi xóa sạch đúng cách và ghi lại ngày làm. Tôi sẽ thêm một lần kiểm tra nữa sau một tuần, vì lỗi của tôi chỉ lộ ra sau một lần khởi động lại.",
+          "Đây cũng là loại biện pháp kiểm soát mà tôi mong được phụ trách trong một vai trò GRC: một danh sách, một người chịu trách nhiệm, một ngày kết thúc, và một bản ghi cho thấy có người đã kiểm tra. Chỉ cần một bảng tính và khoảng mười phút cho mỗi thiết bị, và nó đóng lại một cánh cửa rất dễ bị bỏ ngỏ."
+        ]
+      },
+      es: {
+        title: "El portátil viejo que volvió a la vida: retirar un dispositivo también es un trabajo de seguridad",
+        tag: "Lecciones de seguridad",
+        summary: "Un dispositivo que dejaste de usar sigue teniendo sus inicios de sesión y sus tareas programadas, así que retirarlo necesita una lista corta, no solo un cajón.",
+        body: [
+          "El portátil que nadie vigila es el del año pasado. Está en un cajón o en un estante, nadie lo actualiza y nadie recuerda qué tenía permitido hacer. Por eso retirar un dispositivo es un trabajo de seguridad, y no solo ordenar.",
+          {
+            "fig": "img/retiring-old-device.webp", "size": [1280, 720],
+            "alt": "Un robot pequeño desenchufa un portátil viejo que sigue encendido en un estante polvoriento bajo telarañas"
+          },
+          "Lo aprendí con mi propio sistema. Cuando pasé mi asistente personal de IA de un portátil viejo a uno nuevo el 31 de julio, hice el cambio con una lista de siete fases, y puse los pasos en un orden que garantizaba que solo pudiera estar funcionando una copia del sistema a la vez. Aun así, tras un reinicio el portátil viejo volvió a ejecutar sus propias tareas programadas de arranque, y una segunda copia del sistema volvió a la vida. Lo arreglé desactivando de forma permanente esas tareas en la máquina vieja.",
+          "La lección no es sobre mi asistente. Un dispositivo que dejaste de usar sigue teniendo los inicios de sesión, las contraseñas guardadas y las tareas programadas que tenía el día anterior. Si todavía puede iniciar algo por sí solo, todavía puede llegar a todo lo que ese algo podía alcanzar. Nadie lo mira, así que nadie lo notaría.",
+          "Los marcos de referencia lo tratan como una tarea básica de orden. Los CIS Critical Security Controls empiezan con el inventario y control de los activos de la empresa: conoce cada dispositivo que tienes, para poder encontrar los no autorizados y no gestionados y eliminarlos o corregirlos. Para los datos que quedan en la máquina, NIST publica guías de saneamiento de medios (media sanitization), la más reciente es la SP 800-88 Rev. 2 de septiembre de 2025, que ayudan a una organización a elegir cómo borrar y desechar los medios según lo sensible que sea la información.",
+          "Para una pequeña empresa basta una lista corta de retiro. Anota cada dispositivo que tienes. Márcalo como retirado solo cuando lo hayas cerrado en tus cuentas (correo, almacenamiento en la nube, gestor de contraseñas), hayas apagado todo lo que se inicia solo, hayas comprobado que el dispositivo nuevo realmente hace el trabajo del viejo, y luego lo hayas borrado bien y anotado la fecha. Yo añadiría una comprobación más una semana después, porque lo mío solo apareció tras un reinicio.",
+          "Este es también el tipo de control que esperaría tener a mi cargo en un puesto de GRC: una lista, un responsable, una fecha de cierre y un registro de que alguien lo comprobó. Basta una hoja de cálculo y unos diez minutos por dispositivo, y cierra una puerta que es fácil dejar abierta."
+        ]
+      }
+    }
+  },
+  {
     type: "news",
     slug: "news-2026-12-26",
     title: "AI & ICT security news: week ending 26 Dec 2026",
