@@ -120,6 +120,9 @@ a:focus-visible, button:focus-visible {
   margin: 0 0 1em;
 }
 .eyebrow::before { content: "//"; color: var(--muted); }
+/* the name at the top of the start page leads down to the about section */
+.eyebrow a { padding-block: 0.7em; margin-block: -0.7em; color: inherit; text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; }
 
 .tag {
   font-family: var(--font-mono);
@@ -1130,6 +1133,9 @@ html[lang="vi"] .home-hero h1 { line-height: 1.14; }
   .grid-4.swipe > * { flex-basis: min(62%, 250px); }
 }
 @media (max-width: 560px) {
+  /* about: the two buttons share one row, or stack at full width when they do not fit */
+  .about .btn-row { gap: 10px; }
+  .about .btn { flex: 1 1 auto; justify-content: center; padding-inline: 1em; }
   .demo { padding-top: 148px; }
   .demo-bot { width: 172px; margin-left: -86px; top: 10px; }
   .demo { margin-top: 12px; }
