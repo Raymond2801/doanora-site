@@ -120,6 +120,9 @@ a:focus-visible, button:focus-visible {
   margin: 0 0 1em;
 }
 .eyebrow::before { content: "//"; color: var(--muted); }
+/* the name at the top of the start page leads down to the about section */
+.eyebrow a { padding-block: 0.7em; margin-block: -0.7em; color: inherit; text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; }
 
 .tag {
   font-family: var(--font-mono);
@@ -242,18 +245,18 @@ header.site-nav::before {
   margin-top: 4px;
   white-space: nowrap;
 }
-/* Five menu links (with Wonder / Thắc mắc / Asombro) share one row with the brand, the language
-   button and the shop button inside the 1000px-wide page, so the links are a little tighter than
-   the buttons and the menu takes the free space between the brand and the buttons. */
-nav.links { display: flex; align-items: center; justify-content: center; gap: 2px; flex: 1 1 auto; min-width: 0; }
+/* Six menu links (with Wonder / Thắc mắc / Asombro and About) share one row with the brand, the language
+   button and the shop button inside the 1000px-wide page, so the links are tighter than the buttons
+   and the menu takes the free space between the brand and the buttons. */
+nav.links { display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-width: 0; }
 nav.links a {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
-  padding: 0.55em 0.75em;
+  padding: 0.55em 0.55em;
   border-radius: 999px;
   border: 1px solid transparent;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
@@ -894,8 +897,8 @@ footer.site-footer nav a { color: var(--muted); text-decoration: none; font-size
 footer.site-footer nav a:hover { color: var(--fg); }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1000px) {
-  /* nav: brand and CTA on the first row; the three links and the language button on the second.
+@media (max-width: 1040px) {
+  /* nav: brand and CTA on the first row; the links and the language button on the second.
      The ::before is an invisible full-width item that forces the line break. */
   .nav-inner { flex-wrap: wrap; gap: 8px 12px; padding-block: 8px; }
   .nav-inner::before { content: ""; order: 3; flex: 0 0 100%; height: 0; }
@@ -905,10 +908,10 @@ footer.site-footer nav a:hover { color: var(--fg); }
   nav.links a { flex: 1 1 auto; text-align: center; padding: 0.5em 0.4em; }
   .lang-switch { order: 5; }
 }
-@media (min-width: 701px) and (max-width: 1000px) {
+@media (min-width: 701px) and (max-width: 1040px) {
   /* tablets: the links keep their natural width, grouped on the left, with the language button at the right */
-  nav.links a { flex: 0 0 auto; padding: 0.55em 1.15em; }
-  nav.links { gap: 6px; justify-content: flex-start; }
+  nav.links a { flex: 0 0 auto; padding: 0.55em 0.9em; }
+  nav.links { gap: 4px; justify-content: flex-start; }
 }
 @media (max-width: 860px) {
   .grid-3, .split, .about { grid-template-columns: minmax(0, 1fr); }
@@ -941,8 +944,10 @@ footer.site-footer nav a:hover { color: var(--fg); }
   .related { padding-block: 44px 48px; margin-top: 40px; }
 }
 @media (max-width: 700px) {
-  /* phones and small tablets: five menu links (with Kids) need the whole second row, so the language button moves
-     up beside the shop button; on the narrowest screens the links may wrap to a third row */
+  /* phones and small tablets: the menu links need the whole second row, so the language button moves
+     up beside the shop button. The logo already leads to the start page, so its link leaves the row and
+     the other five keep a readable size; on the narrowest screens they may wrap to a third row */
+  nav.links a:first-child { display: none; }
   .lang-switch { order: 2; }
   nav.links { flex: 1 1 100%; flex-wrap: wrap; justify-content: space-between; gap: 2px; }
   nav.links a { font-size: 0.95rem; padding: 0.5em 0.5em; }
@@ -1130,6 +1135,9 @@ html[lang="vi"] .home-hero h1 { line-height: 1.14; }
   .grid-4.swipe > * { flex-basis: min(62%, 250px); }
 }
 @media (max-width: 560px) {
+  /* about: the two buttons share one row, or stack at full width when they do not fit */
+  .about .btn-row { gap: 10px; }
+  .about .btn { flex: 1 1 auto; justify-content: center; padding-inline: 1em; }
   .demo { padding-top: 148px; }
   .demo-bot { width: 172px; margin-left: -86px; top: 10px; }
   .demo { margin-top: 12px; }
@@ -1148,3 +1156,80 @@ html[lang="vi"] .home-hero h1 { line-height: 1.14; }
 @media (min-width: 401px) and (max-width: 470px) { nav.links a { font-size: 0.875rem; padding: 0.5em 0.4em; } }
 @media (max-width: 374px) { nav.links a { font-size: 0.8125rem; } }
 @media (prefers-reduced-motion: reduce) { .pic-card, .post-card { transition: none; } .pic-card:hover, .post-card:hover { transform: none; } }
+
+/* =============================================================
+   About page: who Raymond is, his path as a walking trail, the
+   security he runs on his own systems, study and what he built.
+   ============================================================= */
+.me-hero { padding-block: 52px 64px; }
+.me-hero h1 { font-size: clamp(2.1rem, 3.9vw, 2.85rem); line-height: 1.12; margin-bottom: 0.45em; }
+.me-hero h1 span { display: block; }
+html[lang="vi"] .me-hero h1 { line-height: 1.18; }
+.me-hero .lede { margin-bottom: 0.7em; }
+.me-hero .ask { margin: 0; max-width: 46ch; font-size: 1.1rem; font-weight: 600; text-wrap: balance; }
+.me-pic { margin: 0; overflow: hidden; border: 3px solid var(--fg); border-radius: 22px; box-shadow: 0 20px 36px -22px rgba(36, 18, 8, 0.55); }
+.me-pic img { display: block; width: 100%; height: auto; }
+
+/* two columns with the same split in every section, so the page keeps one vertical line */
+.me-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px 64px; align-items: start; }
+.me-side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 124px); }
+.me-side p { margin-bottom: 1.1em; }
+
+/* the trail: a dashed line from stop to stop, a flame dot where he is now, a flag on the stop still to come.
+   From now on the line is double: the shop by day and security after hours run side by side */
+.trail { list-style: none; margin: 0; padding: 4px 0 0; }
+.trail li { position: relative; padding: 0 0 32px 46px; }
+.trail li:last-child { padding-bottom: 0; }
+.trail li::before { content: ""; position: absolute; left: 9px; top: 28px; bottom: 0; width: 3px; border-radius: 2px; background: linear-gradient(to bottom, var(--surface-2) 0 9px, transparent 9px) 0 0 / 3px 16px no-repeat round; }
+.trail li.now::before { left: 5px; width: 11px; background: linear-gradient(to bottom, var(--surface-2) 0 9px, transparent 9px) 0 0 / 3px 16px no-repeat round, linear-gradient(to bottom, var(--accent) 0 9px, transparent 9px) 100% 0 / 3px 16px no-repeat round; }
+.trail li:last-child::before { display: none; }
+.trail li::after { content: ""; position: absolute; left: 1px; top: 4px; width: 19px; height: 19px; border: 3px solid var(--fg); border-radius: 50%; background: var(--pop); }
+.trail li.now::after { background: var(--accent); }
+.trail li.next::after { display: none; }
+.trail .flag { position: absolute; left: 5px; top: -3px; }
+.trail .place { margin: 0 0 0.15em; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+.trail h3 { margin: 0 0 0.3em; font-size: 1.25rem; }
+.trail p { margin: 0; }
+.trail p + p { margin-top: 0.35em; }
+
+/* cards on the teal band: each one leads to its post */
+#security .section-head { margin-bottom: 1.8em; }
+#security .pic-card p { padding-bottom: 4px; }
+
+.study + .study { margin-top: 1.4em; padding-top: 1.4em; border-top: 1px solid var(--border-strong); }
+.study h3 { margin: 0 0 0.3em; font-size: 1.15rem; }
+.study p { margin: 0; }
+.study p + p { margin-top: 0.5em; color: var(--muted); }
+.made { list-style: none; margin: 0; padding: 0; }
+.made li { position: relative; padding-block: 16px; border-top: 1px solid var(--border-strong); }
+.made li:first-child { padding-top: 0; border-top: 0; }
+.made li:last-child { padding-bottom: 0; }
+.made h3 { margin: 0 0 0.2em; font-size: 1.15rem; color: var(--accent); }
+.made li:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.made .hit::after { border-radius: 8px; }
+.made p { margin: 0; color: var(--muted); }
+
+.contact { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
+.contact > div { flex: 1 1 24rem; }
+.contact h2 { margin-bottom: 0.25em; }
+.contact p { margin: 0; }
+.contact .btn { flex: none; }
+#contact { padding-block: 48px; }
+.about-page footer.site-footer { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .me-hero { padding-block: 36px 44px; }
+  .me-split { grid-template-columns: minmax(0, 1fr); }
+  .me-side { position: static; }
+}
+@media (min-width: 561px) and (max-width: 860px) {
+  /* tablets: the picture sits beside the words, so three cards do not fill three screens */
+  #security .pic-card { display: grid; grid-template-columns: 44% minmax(0, 1fr); grid-template-rows: auto auto 1fr; padding-bottom: 0; }
+  #security .cover { grid-row: 1 / span 3; height: 100%; aspect-ratio: auto; margin: 0; }
+  #security .pic-card h3 { padding-top: 20px; }
+  #security .pic-card .more { align-self: end; padding-bottom: 20px; }
+}
+@media (max-width: 560px) {
+  .me-hero .btn { flex: 1 1 auto; justify-content: center; }
+  .contact .btn { width: 100%; justify-content: center; }
+}

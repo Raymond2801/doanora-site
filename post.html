@@ -23,6 +23,7 @@
     </a>
     <nav class="links" aria-label="Main" data-i18n-aria="nav.main">
       <a href="index.html" data-i18n="nav.start">Start</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
       <a href="products.html" data-i18n="nav.products">Products</a>
       <a href="blog.html" aria-current="page" data-i18n="nav.blog">Blog</a>
       <a href="arcade.html" data-i18n="nav.arcade">Arcade</a>
@@ -58,6 +59,7 @@
     <p data-i18n="foot.line">Raymond Doan &middot; Perth, Australia</p>
     <nav aria-label="Footer" data-i18n-aria="foot.nav">
       <a href="index.html" data-i18n="nav.start">Start</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
       <a href="products.html" data-i18n="nav.products">Products</a>
       <a href="blog.html" data-i18n="nav.blog">Blog</a>
       <a href="arcade.html" data-i18n="nav.arcade">Arcade</a>
@@ -87,6 +89,8 @@
 
   var slug = '';
   try { slug = decodeURIComponent((location.hash || '').replace(/^#/, '')); } catch (e) {}
+  /* the About me post is now a page of its own; old links to it still lead there */
+  if (slug === 'about-me') { location.replace('about.html' + location.search); return; }
   var post = S.allPosts().filter(function (p) { return p.slug === slug; })[0];
   if (!post) { showNotFound(); return; }
 
