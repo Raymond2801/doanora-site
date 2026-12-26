@@ -40,6 +40,116 @@
 window.BLOG_POSTS = [
   {
     type: "news",
+    slug: "news-2026-12-26",
+    title: "AI & ICT security news: week ending 26 Dec 2026",
+    date: "2026-12-26",
+    tag: "Weekly digest",
+    summary: "PaperCut print servers under attack with the fix not due until 28 December, a Quantum CatDV flaw that lets attackers create their own administrator, and a large Samba file-sharing security release.",
+    body: [
+      "Three stories this week. PaperCut says attackers are going after its NG and MF print management servers and the fix is not out yet, a flaw in Quantum CatDV Server is being used to create administrator accounts, and the Samba file-sharing software has had a large security release.",
+      { "h": "PaperCut: block internet access to your print server until the fix lands" },
+      {
+        "fig": "img/news-2026-12-26-1-print-server.webp", "size": [1280, 720],
+        "alt": "A burglar climbs a ladder to an open window beside an office printer while a red alarm lamp flashes above the window"
+      },
+      "On 24 December PaperCut said it is aware of targeted exploitation of its NG and MF print management servers that can be reached from the internet. It says attackers are chaining several flaws together, and it has not published CVE numbers or technical details. PaperCut also says complex AI generated multi-step attacks are being developed and used, and that the timing was likely chosen to take advantage of thin holiday staffing. It says it was told about the activity by security intelligence groups and by Anthropic's security research lab.",
+      "The fixed versions, 26.0.8 and 25.0.15, are due at 23:00 UTC on 28 December, which is 7am on 29 December in Perth. PaperCut says versions 26.0.7 and 25.0.14 do not contain all of those fixes, and that version 24 and older will not get a fix, so those customers need to move to version 26 first. PaperCut Hive, Pocket, Mobility Print and Print Deploy are not affected. Until the fix is out, check your firewall rules, port forwarding and reverse proxies, and block public internet access to the server. PaperCut says a proxy in front of the server does not protect it on its own, and that changing the port or hiding the address will not help. Look for unfamiliar admin accounts, unknown plugin files, a missing or shortened server.log and unexplained restarts. If you find signs of a break-in, PaperCut advises wiping the application server and rebuilding it from a clean backup made before the intrusion.",
+      { "h": "Quantum CatDV: patching does not remove an admin account the attacker already made" },
+      {
+        "fig": "img/news-2026-12-26-2-spare-admin.webp", "size": [1280, 720],
+        "alt": "A burglar files a spare golden key at a small workbench while the front door behind him has a freshly repaired lock"
+      },
+      "If your business runs Quantum CatDV Server, versions before 10.8.1 have CVE-2026-156441, a flaw scored 9.1 out of 10 that lets a remote attacker with no login create an administrator account and sign in with it. A second flaw, CVE-2026-156442, is an SQL injection scored 7.7 that needs the attacker to be signed in already. Quantum says both were used in a confirmed security incident at one customer running version 10.8.0. The reports I read do not say how many other customers were affected. The US cyber agency CISA added both flaws to its list of exploited vulnerabilities on 23 December, with a 26 December deadline for US federal agencies.",
+      "The fix is version 10.8.1. Patching does not remove an account an attacker has already created, so after you upgrade, compare your administrator accounts with the ones you approved, and check the logs for new accounts, permission changes and sign-ins. Keep a record of anything unfamiliar before you delete it, and end its active sessions. Until you can upgrade, restrict network access to CatDV with a firewall or VPN.",
+      { "h": "Samba: update file-sharing servers and check your signing setting first" },
+      {
+        "fig": "img/news-2026-12-26-3-file-share.webp", "size": [1280, 720],
+        "alt": "A small robot fits a shiny new lock on a tall shared filing cabinet that sits in a hatch between two rooms"
+      },
+      "Samba is free file-sharing software that many offices run on Linux file servers and network storage. On 10 December the Samba team released versions 4.25.3, 4.24.10 and 4.23.14, which fix seven flaws. The most serious, CVE-2026-120972, is scored 9.8. When a client signs in again on an existing SMB session, Samba does not check that it is the same user, so an attacker who starts from an anonymous session and has a captured Kerberos ticket or a live NTLM login to relay can end up acting as another user. If that user is an administrator, it can lead to running code. Another flaw, CVE-2026-110538, scored 8.8, affects Samba running as an Active Directory domain controller and lets a low-privilege account add itself to Domain Admins. The reports I read say no exploitation in the wild has been seen.",
+      "Ask whoever looks after your file server or storage device whether it runs Samba and which version, and if the software comes from a vendor, ask when their fixed update ships. One more thing to check before upgrading: the release removes AES-128-GMAC signing (CVE-2026-126983), and one report warns that if your smb.conf pins that as the only signing algorithm, connections will fail after the upgrade. Leave that setting unset, or run testparm and correct the config first.",
+      { "h": "What this means for my products" },
+      "The SME Security Incident Response Runbook covers detecting, containing and recovering from a security incident and comes with forms to record it, which is what you want ready if you find an account nobody created. The SME Essential Eight Quick-Start Kit puts the Australian Signals Directorate's Essential Eight into plain English with a self-assessment workbook and a 90-day plan, and patching is part of that list."
+    ],
+    sources: [
+      { "title": "The Hacker News: PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers", "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" },
+      { "title": "Junglewise: PaperCut says NG and MF servers are under attack, patches due 28 December", "url": "https://junglewise.com/news/papercut-says-ng-and-mf-servers-are-under-attack-patches-due-28-december" },
+      { "title": "Startup Fortune: PaperCut urges customers to pull servers offline as AI-built attacks hit", "url": "https://startupfortune.com/papercut-urges-customers-to-pull-servers-offline-as-ai-built-attacks-hit/" },
+      { "title": "Cyber Security News: Quantum CatDV zero-day exploited", "url": "https://cybersecuritynews.com/quantum-catdv-zero-day-exploited/amp/" },
+      { "title": "Security Online: CatDV zero-day CVE-2026-156441 exploited", "url": "https://securityonline.info/catdv-zero-day-cve-2026-156441-exploited/" },
+      { "title": "Daily Security Review: Quantum CatDV Zero-Day CVE-2026-156441 Exploited to Create Admins", "url": "https://dailysecurityreview.com/resources/quantum-catdv-zero-day-cve-2026-156441-exploited-to-create-admins/" },
+      { "title": "HBS: This Week in Cybersecurity, December 24th 2026", "url": "https://hbs.net/cybersecurity-weekly/this-week-in-cybersecurity-december-24th-2026" },
+      { "title": "Corgea: Samba 4.25.3 release, AD domain takeover and SMB reauth flaws", "url": "https://corgea.com/research/samba-4-25-3-ad-domain-takeover-smb-reauth-cve-2026-110538-december-2026/" },
+      { "title": "LinuxCompatible: Samba 4.25.3, 4.24.10 and 4.23.14 security update", "url": "https://www.linuxcompatible.org/story/samba-4253-42410-and-42314-security-update-fixes-critical-domaintakeover-and-sessionhijack-flaws/" },
+      { "title": "Daily Security Review: Samba 4.25.3 fixes CVSS 9.8 SMB session hijack CVE-2026-120972", "url": "https://dailysecurityreview.com/resources/samba-4-25-3-fixes-cvss-9-8-smb-session-hijack-cve-2026-120972/" }
+    ],
+    tr: {
+      vi: {
+        title: "Tin AI và an ninh ICT: tuần kết thúc ngày 26/12/2026",
+        tag: "Bản tin tuần",
+        summary: "Máy chủ in PaperCut đang bị tấn công trong khi bản vá chưa ra tới ngày 28/12, một lỗ hổng ở Quantum CatDV cho phép kẻ tấn công tự tạo tài khoản quản trị, và một bản phát hành bảo mật lớn của phần mềm chia sẻ tệp Samba.",
+        body: [
+          "Tuần này có ba tin. PaperCut nói kẻ tấn công đang nhắm vào các máy chủ quản lý in NG và MF của hãng khi bản vá chưa ra, một lỗ hổng trong Quantum CatDV Server đang được dùng để tạo tài khoản quản trị, và phần mềm chia sẻ tệp Samba vừa có một bản phát hành bảo mật lớn.",
+          { "h": "PaperCut: chặn truy cập internet tới máy chủ in cho tới khi có bản vá" },
+          {
+            "fig": "img/news-2026-12-26-1-print-server.webp", "size": [1280, 720],
+            "alt": "Tên trộm leo thang tới cửa sổ đang mở cạnh một chiếc máy in văn phòng trong lúc đèn báo động màu đỏ phía trên cửa sổ nhấp nháy"
+          },
+          "Ngày 24/12, PaperCut cho biết họ biết có hoạt động khai thác có chủ đích nhằm vào các máy chủ quản lý in NG và MF có thể truy cập từ internet. Hãng nói kẻ tấn công đang nối nhiều lỗ hổng với nhau, và hãng chưa công bố số CVE hay chi tiết kỹ thuật. PaperCut cũng nói các cuộc tấn công nhiều bước phức tạp do AI tạo ra đang được phát triển và sử dụng, và thời điểm này nhiều khả năng được chọn để tận dụng lúc nhân sự ngày lễ mỏng. Hãng cho biết họ được các nhóm tình báo an ninh và phòng nghiên cứu an ninh của Anthropic báo về hoạt động này.",
+          "Các phiên bản đã sửa, 26.0.8 và 25.0.15, dự kiến phát hành lúc 23:00 UTC ngày 28/12, tức 7 giờ sáng ngày 29/12 ở Perth. PaperCut nói các phiên bản 26.0.7 và 25.0.14 chưa có đủ các bản sửa đó, còn phiên bản 24 trở về trước sẽ không có bản sửa, nên những khách hàng này cần lên phiên bản 26 trước. PaperCut Hive, Pocket, Mobility Print và Print Deploy không bị ảnh hưởng. Trong lúc chờ bản vá, hãy kiểm tra quy tắc tường lửa, chuyển tiếp cổng và reverse proxy, rồi chặn truy cập internet công khai tới máy chủ. PaperCut nói đặt proxy phía trước thì bản thân nó chưa đủ bảo vệ, và đổi cổng hay giấu địa chỉ cũng không giúp được gì. Hãy tìm tài khoản quản trị lạ, tệp plugin không rõ nguồn gốc, tệp server.log bị mất hoặc bị cắt ngắn, và các lần khởi động lại không rõ lý do. Nếu thấy dấu hiệu bị xâm nhập, PaperCut khuyên xóa sạch máy chủ ứng dụng và dựng lại từ bản sao lưu sạch tạo trước khi bị xâm nhập.",
+          { "h": "Quantum CatDV: vá lỗi không xóa được tài khoản quản trị mà kẻ tấn công đã tạo" },
+          {
+            "fig": "img/news-2026-12-26-2-spare-admin.webp", "size": [1280, 720],
+            "alt": "Tên trộm giũa một chiếc chìa khóa vàng dự phòng trên bàn làm việc nhỏ, trong khi cánh cửa chính phía sau anh ta vừa được sửa ổ khóa mới"
+          },
+          "Nếu doanh nghiệp bạn chạy Quantum CatDV Server, các phiên bản trước 10.8.1 có CVE-2026-156441, một lỗ hổng chấm 9,1 trên 10 cho phép kẻ tấn công từ xa, không cần đăng nhập, tạo tài khoản quản trị rồi đăng nhập bằng tài khoản đó. Lỗ hổng thứ hai, CVE-2026-156442, là lỗi SQL injection chấm 7,7 và đòi hỏi kẻ tấn công đã đăng nhập sẵn. Quantum nói cả hai đã được dùng trong một sự cố an ninh được xác nhận tại một khách hàng chạy phiên bản 10.8.0. Các bài báo tôi đọc không nói có bao nhiêu khách hàng khác bị ảnh hưởng. Cơ quan an ninh mạng Mỹ CISA đã thêm cả hai lỗ hổng vào danh sách lỗ hổng đang bị khai thác ngày 23/12, với hạn chót 26/12 cho các cơ quan liên bang Mỹ.",
+          "Bản sửa là phiên bản 10.8.1. Vá lỗi không xóa được tài khoản mà kẻ tấn công đã tạo, nên sau khi nâng cấp, hãy so sánh danh sách tài khoản quản trị với những tài khoản bạn đã duyệt, và kiểm tra nhật ký để tìm tài khoản mới, thay đổi quyền và các lần đăng nhập. Hãy lưu lại bằng chứng về mọi thứ lạ trước khi xóa, và kết thúc các phiên đang hoạt động của nó. Trước khi nâng cấp được, hãy hạn chế truy cập mạng tới CatDV bằng tường lửa hoặc VPN.",
+          { "h": "Samba: cập nhật máy chủ chia sẻ tệp và kiểm tra thiết lập chữ ký trước" },
+          {
+            "fig": "img/news-2026-12-26-3-file-share.webp", "size": [1280, 720],
+            "alt": "Một chú robot nhỏ lắp ổ khóa mới sáng bóng lên chiếc tủ hồ sơ cao dùng chung, đặt ở ô cửa thông giữa hai căn phòng"
+          },
+          "Samba là phần mềm chia sẻ tệp miễn phí mà nhiều văn phòng chạy trên máy chủ tệp Linux và thiết bị lưu trữ mạng. Ngày 10/12, nhóm Samba phát hành các phiên bản 4.25.3, 4.24.10 và 4.23.14, sửa bảy lỗ hổng. Lỗ hổng nghiêm trọng nhất, CVE-2026-120972, chấm 9,8. Khi một máy khách đăng nhập lại trên một phiên SMB đang có, Samba không kiểm tra đó có phải cùng một người dùng hay không, nên kẻ tấn công bắt đầu từ một phiên ẩn danh và có vé Kerberos đã bắt được hoặc một phiên đăng nhập NTLM đang chạy để chuyển tiếp thì có thể trở thành người dùng khác. Nếu người dùng đó là quản trị viên, điều này có thể dẫn tới chạy mã tùy ý. Một lỗ hổng khác, CVE-2026-110538, chấm 8,8, ảnh hưởng Samba chạy làm bộ điều khiển miền Active Directory và cho phép một tài khoản quyền thấp tự thêm mình vào Domain Admins. Các bài báo tôi đọc nói chưa thấy khai thác ngoài thực tế.",
+          "Hãy hỏi người quản lý máy chủ tệp hoặc thiết bị lưu trữ của bạn xem nó có chạy Samba không và phiên bản nào, và nếu phần mềm đến từ nhà cung cấp thì hỏi khi nào họ phát hành bản cập nhật đã sửa. Còn một điều cần kiểm tra trước khi nâng cấp: bản phát hành gỡ bỏ chữ ký AES-128-GMAC (CVE-2026-126983), và một bài báo cảnh báo rằng nếu smb.conf của bạn ghim đây là thuật toán ký duy nhất thì các kết nối sẽ lỗi sau khi nâng cấp. Hãy để trống thiết lập đó, hoặc chạy testparm và sửa cấu hình trước.",
+          { "h": "Điều này có nghĩa gì với các sản phẩm của tôi" },
+          "SME Security Incident Response Runbook bao gồm việc phát hiện, ngăn chặn và khôi phục sau một sự cố an ninh, kèm các biểu mẫu để ghi lại, đây là thứ bạn muốn có sẵn khi phát hiện một tài khoản mà không ai tạo. SME Essential Eight Quick-Start Kit chuyển bộ Essential Eight của Cơ quan Tín hiệu Úc (Australian Signals Directorate) sang ngôn ngữ dễ hiểu, kèm bảng tự đánh giá và kế hoạch 90 ngày, và việc vá lỗi nằm trong danh sách đó."
+        ]
+      },
+      es: {
+        title: "Noticias de IA y seguridad TIC: semana que termina el 26 de diciembre de 2026",
+        tag: "Resumen semanal",
+        summary: "Servidores de impresión PaperCut bajo ataque con la corrección prevista recién para el 28 de diciembre, una falla de Quantum CatDV que permite a los atacantes crear su propio administrador, y una gran actualización de seguridad de Samba, el software para compartir archivos.",
+        body: [
+          "Tres noticias esta semana. PaperCut dice que los atacantes van por sus servidores de gestión de impresión NG y MF y que la corrección aún no ha salido, una falla en Quantum CatDV Server se está usando para crear cuentas de administrador, y el software para compartir archivos Samba acaba de tener una gran actualización de seguridad.",
+          { "h": "PaperCut: bloquea el acceso desde internet a tu servidor de impresión hasta que llegue la corrección" },
+          {
+            "fig": "img/news-2026-12-26-1-print-server.webp", "size": [1280, 720],
+            "alt": "Un ladrón sube por una escalera hasta una ventana abierta junto a una impresora de oficina mientras una luz de alarma roja parpadea sobre la ventana"
+          },
+          "El 24 de diciembre PaperCut dijo que tiene conocimiento de una explotación dirigida de sus servidores de gestión de impresión NG y MF que son accesibles desde internet. Dice que los atacantes están encadenando varias fallas, y no ha publicado números CVE ni detalles técnicos. PaperCut también dice que se están desarrollando y usando ataques complejos de varios pasos generados con IA, y que el momento se eligió probablemente para aprovechar el poco personal de las fiestas. Dice que le avisaron de la actividad grupos de inteligencia de seguridad y el laboratorio de investigación de seguridad de Anthropic.",
+          "Las versiones corregidas, 26.0.8 y 25.0.15, están previstas para las 23:00 UTC del 28 de diciembre, que son las 7 de la mañana del 29 de diciembre en Perth. PaperCut dice que las versiones 26.0.7 y 25.0.14 no incluyen todas esas correcciones, y que la versión 24 y las anteriores no recibirán corrección, así que esos clientes primero deben pasar a la versión 26. PaperCut Hive, Pocket, Mobility Print y Print Deploy no están afectados. Hasta que salga la corrección, revisa las reglas del firewall, el reenvío de puertos y los proxies inversos, y bloquea el acceso público desde internet al servidor. PaperCut dice que un proxy delante del servidor no lo protege por sí solo, y que cambiar el puerto u ocultar la dirección no ayuda. Busca cuentas de administrador desconocidas, archivos de plugins que no reconozcas, un server.log que falte o esté recortado y reinicios sin explicación. Si encuentras señales de intrusión, PaperCut aconseja borrar el servidor de aplicación y reconstruirlo desde una copia de seguridad limpia hecha antes de la intrusión.",
+          { "h": "Quantum CatDV: parchar no elimina una cuenta de administrador que el atacante ya creó" },
+          {
+            "fig": "img/news-2026-12-26-2-spare-admin.webp", "size": [1280, 720],
+            "alt": "Un ladrón lima una llave dorada de repuesto en una pequeña mesa de trabajo, mientras la puerta principal detrás de él tiene una cerradura recién reparada"
+          },
+          "Si tu negocio usa Quantum CatDV Server, las versiones anteriores a la 10.8.1 tienen CVE-2026-156441, una falla con puntuación de 9,1 sobre 10 que permite a un atacante remoto, sin iniciar sesión, crear una cuenta de administrador e ingresar con ella. Una segunda falla, CVE-2026-156442, es una inyección SQL con puntuación de 7,7 que exige que el atacante ya haya iniciado sesión. Quantum dice que ambas se usaron en un incidente de seguridad confirmado en un cliente con la versión 10.8.0. Los reportes que leí no dicen cuántos otros clientes resultaron afectados. La agencia de ciberseguridad de Estados Unidos, CISA, agregó ambas fallas a su lista de vulnerabilidades explotadas el 23 de diciembre, con plazo hasta el 26 de diciembre para las agencias federales de ese país.",
+          "La corrección es la versión 10.8.1. Parchar no elimina una cuenta que el atacante ya creó, así que después de actualizar, compara tus cuentas de administrador con las que autorizaste, y revisa los registros para encontrar cuentas nuevas, cambios de permisos e inicios de sesión. Guarda un registro de todo lo desconocido antes de borrarlo, y cierra sus sesiones activas. Hasta que puedas actualizar, restringe el acceso de red a CatDV con un firewall o una VPN.",
+          { "h": "Samba: actualiza los servidores de archivos y revisa antes tu configuración de firma" },
+          {
+            "fig": "img/news-2026-12-26-3-file-share.webp", "size": [1280, 720],
+            "alt": "Un robot pequeño instala una cerradura nueva y brillante en un archivador alto compartido que está en una ventanilla entre dos habitaciones"
+          },
+          "Samba es un software gratuito para compartir archivos que muchas oficinas usan en servidores de archivos Linux y en almacenamiento en red. El 10 de diciembre el equipo de Samba publicó las versiones 4.25.3, 4.24.10 y 4.23.14, que corrigen siete fallas. La más grave, CVE-2026-120972, tiene puntuación de 9,8. Cuando un cliente vuelve a iniciar sesión en una sesión SMB existente, Samba no comprueba que sea el mismo usuario, así que un atacante que empieza desde una sesión anónima y tiene un ticket Kerberos capturado o un inicio de sesión NTLM en curso para retransmitir puede terminar actuando como otro usuario. Si ese usuario es administrador, puede llevar a ejecutar código. Otra falla, CVE-2026-110538, con puntuación de 8,8, afecta a Samba cuando funciona como controlador de dominio de Active Directory y permite que una cuenta con pocos privilegios se agregue a Domain Admins. Los reportes que leí dicen que no se ha visto explotación en la práctica.",
+          "Pregunta a quien se encarga de tu servidor de archivos o de tu dispositivo de almacenamiento si usa Samba y qué versión, y si el software viene de un proveedor, pregunta cuándo sale su actualización corregida. Algo más que revisar antes de actualizar: la versión elimina la firma AES-128-GMAC (CVE-2026-126983), y un reporte advierte que si tu smb.conf la fija como único algoritmo de firma, las conexiones fallarán tras la actualización. Deja esa opción sin definir, o ejecuta testparm y corrige la configuración primero.",
+          { "h": "Qué significa esto para mis productos" },
+          "El SME Security Incident Response Runbook cubre cómo detectar, contener y recuperarte de un incidente de seguridad e incluye formularios para registrarlo, que es lo que quieres tener a mano si encuentras una cuenta que nadie creó. El SME Essential Eight Quick-Start Kit explica en lenguaje sencillo el Essential Eight de la Australian Signals Directorate, con un libro de autoevaluación y un plan de 90 días, y parchar forma parte de esa lista."
+        ]
+      }
+    }
+  },
+  {
+    type: "news",
     slug: "news-2026-12-23",
     title: "AI & ICT security news: week ending 23 Dec 2026",
     date: "2026-12-23",
