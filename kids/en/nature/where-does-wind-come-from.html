@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does wind come from? | Wonder | Raymond Doan</title>
+<meta name="description" content="Wind is air on the move. The Sun warms different places by different amounts, which makes air pressure higher in some places than others, and air flows from high pressure to low pressure.">
+<link rel="canonical" href="https://doanora.com/kids/en/nature/where-does-wind-come-from.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/thien-nhien/gio-tu-dau-ra.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/nature/where-does-wind-come-from.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/naturaleza/de-donde-viene-el-viento.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour coast (gio-nen.jpg); five scenes: sun heating land faster than sea, sea breeze loop, high to low pressure, trade winds and westerlies on the turning Earth, wind at work. LAB sea and land breeze over 24 hours from land and sea temperature. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(19px,2.1vw,25px)}
+.lab label{font-weight:600;display:block;margin-top:8px}
+@media(max-width:520px){.lab svg{max-width:none}.lab svg .capS{font-size:20px}}
+
+@keyframes giFl{to{stroke-dashoffset:-48}}.gi-fl{animation:giFl 1.2s linear infinite}
+@keyframes giPu{50%{transform:scale(1.18)}}.gi-pu{animation:giPu 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes giRay{to{stroke-dashoffset:-26}}.gi-ray path{animation:giRay 1s linear infinite}
+@keyframes giHot{50%{opacity:.55}}.gi-hot{animation:giHot 1.8s ease-in-out infinite}
+@keyframes giT1{from{transform:scaleY(.3)}to{transform:scaleY(.38)}}.gi-t1{animation:giT1 3.5s ease-out both;transform-box:fill-box;transform-origin:bottom}
+@keyframes giT2{from{transform:scaleY(.3)}to{transform:scaleY(.88)}}.gi-t2{animation:giT2 3.5s ease-out both;transform-box:fill-box;transform-origin:bottom}
+@keyframes giJ{0%,100%{transform:none}25%{transform:translate(4px,-3px)}50%{transform:translate(-3px,-4px)}75%{transform:translate(-4px,3px)}}.gi-j{animation:giJ .9s linear infinite}
+@keyframes giGo{0%{transform:none;opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateX(160px);opacity:0}}.gi-go{animation:giGo 1.7s linear infinite both}
+@keyframes giLand{0%,100%{transform:translateX(-8px)}50%{transform:translateX(12px)}}.gi-land{animation:giLand 9s ease-in-out infinite}
+@keyframes giTb{to{transform:rotate(360deg)}}.gi-tb{animation:giTb 5s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes giWs{0%{transform:translateX(-70px);opacity:0}40%{opacity:.9}100%{transform:translateX(120px);opacity:0}}.gi-ws path{animation:giWs 2.2s linear infinite both}.gi-ws path:nth-child(2){animation-delay:.6s}.gi-ws path:nth-child(3){animation-delay:1.2s}
+@keyframes giBo{from{transform:translateX(-30px)}to{transform:translateX(60px)}}.gi-bo{animation:giBo 6s ease-in-out infinite alternate}
+@keyframes giRk{50%{transform:rotate(4deg)}}.gi-rk{animation:giRk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+#giA path{animation:giFl .9s linear infinite}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">AI systems · Security</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html">Start</a>
+      <a href="../../../about.html">About</a>
+      <a href="../../../products.html">Products</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Arcade</a>
+      <a href="../index.html" aria-current="page">Wonder</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Language: English"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">EN</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Nature</span></a>
+    <a href="../body/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Body</span></a>
+    <a href="../space/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Space</span></a>
+    <a href="../tech/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tech</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Wonder</a> › <a href="index.html">Nature</a> › <span>Where does wind come from?</span></div>
+  <div class="top">
+    <div>
+      <h1>Where does wind come from?</h1>
+      <div class="meta"><span class="chip">Ages 8–16</span><span class="chip">6 min read</span><span class="chip">Nature</span></div>
+      <div class="lvl"><small>Reading level</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Basic 8–11</button><button type="button" data-lv="a" aria-pressed="false">Advanced 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>The one-line answer</b><span>Wind is air on the move. The Sun warms different places by different amounts, which makes air pressure higher in some places than others, and air flows from high pressure to low pressure.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Where does wind come from?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animation: the Sun warming land faster than sea, warm air rising while cool sea air flows in, air moving from high to low pressure, winds curving because the Earth spins, wind pushing a boat and turning turbines">
+<image href="../../assets/img/gio-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+<defs><radialGradient id="giSun"><stop offset="0" stop-color="#fff6d8"/><stop offset=".6" stop-color="#ffd27a"/><stop offset="1" stop-color="#f6a13a"/></radialGradient>
+<radialGradient id="giGl" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#8cc5de"/><stop offset="1" stop-color="#3f78b0"/></radialGradient>
+<radialGradient id="giHot"><stop offset="0" stop-color="#e8743a" stop-opacity=".75"/><stop offset="1" stop-color="#e8743a" stop-opacity="0"/></radialGradient>
+<clipPath id="giC"><circle cx="400" cy="238" r="166"/></clipPath></defs>
+<g class="sg g1">
+  <circle class="gi-pu" cx="440" cy="92" r="50" fill="#f6a13a" opacity=".3"/><circle cx="440" cy="92" r="32" fill="url(#giSun)"/>
+  <g class="gi-ray" stroke="#f6a13a" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12"><path d="M400 116 L262 220"/><path d="M416 132 L318 276"/><path d="M460 134 L508 276"/><path d="M478 118 L545 210"/></g>
+  <ellipse class="gi-hot" cx="600" cy="372" rx="170" ry="52" fill="url(#giHot)"/>
+<g transform="translate(230 292)"><rect x="-13" y="-112" width="26" height="124" rx="13" fill="#fffaf6" stroke="#241208" stroke-width="2.5"/><circle cy="18" r="21" fill="#fffaf6" stroke="#241208" stroke-width="2.5"/><circle cy="18" r="14" fill="#4c94bd"/><rect class="gi-t1" x="-6" y="-98" width="12" height="112" fill="#4c94bd"/><path d="M14 -90 h10 M14 -66 h7 M14 -42 h10 M14 -18 h7" stroke="#241208" stroke-width="2"/></g><g transform="translate(580 296)"><rect x="-13" y="-112" width="26" height="124" rx="13" fill="#fffaf6" stroke="#241208" stroke-width="2.5"/><circle cy="18" r="21" fill="#fffaf6" stroke="#241208" stroke-width="2.5"/><circle cy="18" r="14" fill="#c23b2e"/><rect class="gi-t2" x="-6" y="-98" width="12" height="112" fill="#c23b2e"/><path d="M14 -90 h10 M14 -66 h7 M14 -42 h10 M14 -18 h7" stroke="#241208" stroke-width="2"/></g><rect class="cbg" data-cx="230" x="160" y="340" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="230" y="360" text-anchor="middle">sea: warms slowly</text><rect class="cbg" data-cx="570" x="500" y="342" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="570" y="362" text-anchor="middle">land: heats up fast</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Uneven warming</text></g>
+<g class="sg g2"><ellipse class="gi-hot" cx="600" cy="372" rx="170" ry="46" fill="url(#giHot)"/>
+<path class="gi-fl" d="M170 274 H520" fill="none" stroke="#28616c" stroke-width="7" stroke-linecap="round" stroke-dasharray="26 22" style="animation-duration:1.1s"/><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#28616c" transform="translate(546 274) rotate(0)"/><path class="gi-fl" d="M596 270 C612 230 612 190 598 156" fill="none" stroke="#c23b2e" stroke-width="7" stroke-linecap="round" stroke-dasharray="26 22" style="animation-duration:1.2s"/><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#c23b2e" transform="translate(592 142) rotate(-102)"/><path class="gi-fl" d="M550 112 H250" fill="none" stroke="#c06c47" stroke-width="7" stroke-linecap="round" stroke-dasharray="26 22" style="animation-duration:1.6s"/><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#c06c47" transform="translate(226 112) rotate(180)"/><path class="gi-fl" d="M172 130 C152 170 150 200 158 232" fill="none" stroke="#4c94bd" stroke-width="7" stroke-linecap="round" stroke-dasharray="26 22" style="animation-duration:1.6s"/><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#4c94bd" transform="translate(161 246) rotate(80)"/><rect class="cbg" data-cx="350" x="280" y="290" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="350" y="310" text-anchor="middle">cool sea breeze</text><rect class="cbg" data-cx="596" x="526" y="296" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="596" y="316" text-anchor="middle">warm air rises</text><rect class="cbg" data-cx="394" x="324" y="128" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="394" y="148" text-anchor="middle">return flow up high</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Warm air up, cool air in</text></g>
+<g class="sg g3">
+  <rect x="120" y="110" width="200" height="190" rx="18" fill="#28616c" opacity=".2"/><rect x="480" y="110" width="200" height="190" rx="18" fill="#c06c47" opacity=".2"/>
+  <g fill="#28616c"><circle class="gi-j" style="animation-delay:-1.69s" cx="174" cy="139" r="5.5"/><circle class="gi-j" style="animation-delay:-1.25s" cx="202" cy="148" r="5.5"/><circle class="gi-j" style="animation-delay:-1.24s" cx="144" cy="189" r="5.5"/><circle class="gi-j" style="animation-delay:-0.04s" cx="294" cy="255" r="5.5"/><circle class="gi-j" style="animation-delay:-1.47s" cx="267" cy="159" r="5.5"/><circle class="gi-j" style="animation-delay:-0.07s" cx="226" cy="168" r="5.5"/><circle class="gi-j" style="animation-delay:-0.96s" cx="170" cy="276" r="5.5"/><circle class="gi-j" style="animation-delay:-0.29s" cx="278" cy="256" r="5.5"/><circle class="gi-j" style="animation-delay:-0.72s" cx="187" cy="226" r="5.5"/><circle class="gi-j" style="animation-delay:-1.78s" cx="261" cy="264" r="5.5"/><circle class="gi-j" style="animation-delay:-1.50s" cx="287" cy="136" r="5.5"/><circle class="gi-j" style="animation-delay:-1.63s" cx="239" cy="234" r="5.5"/><circle class="gi-j" style="animation-delay:-0.60s" cx="221" cy="152" r="5.5"/><circle class="gi-j" style="animation-delay:-0.78s" cx="215" cy="137" r="5.5"/><circle class="gi-j" style="animation-delay:-1.21s" cx="292" cy="217" r="5.5"/><circle class="gi-j" style="animation-delay:-0.07s" cx="221" cy="191" r="5.5"/><circle class="gi-j" style="animation-delay:-0.82s" cx="237" cy="194" r="5.5"/><circle class="gi-j" style="animation-delay:-1.95s" cx="160" cy="173" r="5.5"/><circle class="gi-j" style="animation-delay:-1.51s" cx="275" cy="129" r="5.5"/><circle class="gi-j" style="animation-delay:-1.73s" cx="140" cy="226" r="5.5"/><circle class="gi-j" style="animation-delay:-0.60s" cx="181" cy="211" r="5.5"/><circle class="gi-j" style="animation-delay:-1.38s" cx="308" cy="154" r="5.5"/><circle class="gi-j" style="animation-delay:-1.58s" cx="243" cy="168" r="5.5"/><circle class="gi-j" style="animation-delay:-1.41s" cx="195" cy="246" r="5.5"/><circle class="gi-j" style="animation-delay:-0.87s" cx="143" cy="160" r="5.5"/><circle class="gi-j" style="animation-delay:-0.35s" cx="267" cy="224" r="5.5"/><circle class="gi-j" style="animation-delay:-0.04s" cx="174" cy="177" r="5.5"/><circle class="gi-j" style="animation-delay:-1.77s" cx="163" cy="198" r="5.5"/><circle class="gi-j" style="animation-delay:-1.86s" cx="290" cy="280" r="5.5"/><circle class="gi-j" style="animation-delay:-0.55s" cx="261" cy="281" r="5.5"/><circle class="gi-j" style="animation-delay:-1.51s" cx="204" cy="279" r="5.5"/><circle class="gi-j" style="animation-delay:-0.81s" cx="241" cy="258" r="5.5"/><circle class="gi-j" style="animation-delay:-1.26s" cx="184" cy="154" r="5.5"/><circle class="gi-j" style="animation-delay:-1.68s" cx="190" cy="124" r="5.5"/><circle class="gi-j" style="animation-delay:-0.64s" cx="270" cy="182" r="5.5"/><circle class="gi-j" style="animation-delay:-1.24s" cx="305" cy="192" r="5.5"/><circle class="gi-j" style="animation-delay:-0.51s" cx="251" cy="147" r="5.5"/><circle class="gi-j" style="animation-delay:-1.02s" cx="139" cy="203" r="5.5"/><circle class="gi-j" style="animation-delay:-0.06s" cx="154" cy="210" r="5.5"/><circle class="gi-j" style="animation-delay:-0.53s" cx="278" cy="205" r="5.5"/><circle class="gi-j" style="animation-delay:-0.57s" cx="157" cy="131" r="5.5"/><circle class="gi-j" style="animation-delay:-1.83s" cx="250" cy="129" r="5.5"/><circle class="gi-j" style="animation-delay:-0.26s" cx="302" cy="233" r="5.5"/><circle class="gi-j" style="animation-delay:-1.52s" cx="244" cy="216" r="5.5"/><circle class="gi-j" style="animation-delay:-0.17s" cx="170" cy="123" r="5.5"/><circle class="gi-j" style="animation-delay:-1.97s" cx="294" cy="124" r="5.5"/><circle class="gi-j" style="animation-delay:-0.33s" cx="287" cy="155" r="5.5"/><circle class="gi-j" style="animation-delay:-0.18s" cx="215" cy="209" r="5.5"/><circle class="gi-j" style="animation-delay:-0.42s" cx="137" cy="128" r="5.5"/><circle class="gi-j" style="animation-delay:-1.87s" cx="134" cy="261" r="5.5"/><circle class="gi-j" style="animation-delay:-1.34s" cx="302" cy="138" r="5.5"/><circle class="gi-j" style="animation-delay:-1.78s" cx="208" cy="264" r="5.5"/><circle class="gi-j" style="animation-delay:-1.00s" cx="185" cy="261" r="5.5"/><circle class="gi-j" style="animation-delay:-0.23s" cx="227" cy="272" r="5.5"/><circle class="gi-j" style="animation-delay:-0.68s" cx="218" cy="241" r="5.5"/><circle class="gi-j" style="animation-delay:-0.91s" cx="147" cy="146" r="5.5"/><circle class="gi-j" style="animation-delay:-1.98s" cx="291" cy="184" r="5.5"/><circle class="gi-j" style="animation-delay:-0.33s" cx="233" cy="180" r="5.5"/><circle class="gi-j" style="animation-delay:-0.49s" cx="164" cy="231" r="5.5"/><circle class="gi-j" style="animation-delay:-1.69s" cx="189" cy="172" r="5.5"/><circle class="gi-j" style="animation-delay:-0.23s" cx="251" cy="246" r="5.5"/><circle class="gi-j" style="animation-delay:-1.94s" cx="185" cy="276" r="5.5"/><circle class="gi-j" style="animation-delay:-0.59s" cx="203" cy="221" r="5.5"/><circle class="gi-j" style="animation-delay:-1.13s" cx="290" cy="239" r="5.5"/><circle class="gi-j" style="animation-delay:-1.32s" cx="307" cy="271" r="5.5"/><circle class="gi-j" style="animation-delay:-1.81s" cx="202" cy="189" r="5.5"/><circle class="gi-j" style="animation-delay:-0.15s" cx="276" cy="169" r="5.5"/><circle class="gi-j" style="animation-delay:-1.69s" cx="204" cy="124" r="5.5"/><circle class="gi-j" style="animation-delay:-0.36s" cx="144" cy="284" r="5.5"/><circle class="gi-j" style="animation-delay:-1.44s" cx="161" cy="253" r="5.5"/><circle class="gi-j" style="animation-delay:-0.05s" cx="247" cy="280" r="5.5"/><circle class="gi-j" style="animation-delay:-1.53s" cx="279" cy="270" r="5.5"/><circle class="gi-j" style="animation-delay:-0.36s" cx="146" cy="240" r="5.5"/><circle class="gi-j" style="animation-delay:-0.41s" cx="222" cy="122" r="5.5"/></g><g fill="#c06c47"><circle class="gi-j" style="animation-delay:-1.46s" cx="500" cy="177" r="5.5"/><circle class="gi-j" style="animation-delay:-1.88s" cx="550" cy="283" r="5.5"/><circle class="gi-j" style="animation-delay:-0.99s" cx="598" cy="183" r="5.5"/><circle class="gi-j" style="animation-delay:-0.08s" cx="664" cy="152" r="5.5"/><circle class="gi-j" style="animation-delay:-0.61s" cx="531" cy="279" r="5.5"/><circle class="gi-j" style="animation-delay:-1.44s" cx="658" cy="235" r="5.5"/><circle class="gi-j" style="animation-delay:-0.79s" cx="662" cy="133" r="5.5"/><circle class="gi-j" style="animation-delay:-0.28s" cx="609" cy="261" r="5.5"/><circle class="gi-j" style="animation-delay:-0.75s" cx="512" cy="156" r="5.5"/><circle class="gi-j" style="animation-delay:-0.93s" cx="518" cy="202" r="5.5"/><circle class="gi-j" style="animation-delay:-0.71s" cx="588" cy="212" r="5.5"/><circle class="gi-j" style="animation-delay:-0.89s" cx="556" cy="244" r="5.5"/><circle class="gi-j" style="animation-delay:-0.27s" cx="638" cy="247" r="5.5"/><circle class="gi-j" style="animation-delay:-0.06s" cx="532" cy="163" r="5.5"/><circle class="gi-j" style="animation-delay:-1.57s" cx="593" cy="156" r="5.5"/><circle class="gi-j" style="animation-delay:-1.46s" cx="531" cy="128" r="5.5"/><circle class="gi-j" style="animation-delay:-0.84s" cx="527" cy="258" r="5.5"/></g>
+  <g fill="#28616c"><circle class="gi-go" style="animation-delay:0.00s" cx="322" cy="150" r="5.5"/><circle class="gi-go" style="animation-delay:0.23s" cx="322" cy="236" r="5.5"/><circle class="gi-go" style="animation-delay:0.46s" cx="322" cy="182" r="5.5"/><circle class="gi-go" style="animation-delay:0.69s" cx="322" cy="270" r="5.5"/><circle class="gi-go" style="animation-delay:0.92s" cx="322" cy="214" r="5.5"/><circle class="gi-go" style="animation-delay:1.15s" cx="322" cy="164" r="5.5"/><circle class="gi-go" style="animation-delay:1.38s" cx="322" cy="252" r="5.5"/></g>
+<path class="gi-fl" d="M338 206 H440" fill="none" stroke="#b7410e" stroke-width="9" stroke-linecap="round" stroke-dasharray="26 22" style="animation-duration:0.8s"/><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#b7410e" transform="translate(464 206) rotate(0)"/><rect class="cbg" data-cx="220" x="150" y="314" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="220" y="334" text-anchor="middle">high: crowded</text><rect class="cbg" data-cx="580" x="510" y="314" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="580" y="334" text-anchor="middle">low: more space</text><rect class="cbg" data-cx="400" x="330" y="112" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="132" text-anchor="middle">wind</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">From high to low pressure</text></g>
+<g class="sg g4"><rect width="800" height="450" fill="#101a3a" opacity=".78"/><circle cx="400" cy="238" r="178" fill="#8cc5de" opacity=".25"/><circle cx="400" cy="238" r="166" fill="url(#giGl)"/>
+  <g clip-path="url(#giC)"><g fill="#7fbb9e" class="gi-land"><path d="M300 90 C350 80 392 96 384 130 C410 150 372 176 350 168 C330 190 312 160 290 150 C276 120 280 100 300 90Z"/><path d="M366 214 C410 206 440 236 420 270 C416 310 396 350 380 346 C368 316 340 262 366 214Z"/><path d="M470 130 C520 110 560 150 540 190 C560 230 520 280 500 256 C480 216 446 170 470 130Z"/></g>
+  <rect x="230" y="236" width="340" height="4" fill="#f6a13a"/><path d="M230 155 H570 M230 321 H570" stroke="#fffaf6" stroke-width="1.6" stroke-dasharray="6 7" opacity=".7"/></g>
+<path d="M352 162 C340 192 318 212 296 222" fill="none" stroke="#fffaf6" stroke-width="9" stroke-linecap="round"/><path class="gi-fl" d="M352 162 C340 192 318 212 296 222" fill="none" stroke="#b7410e" stroke-width="5" stroke-dasharray="16 8" style="animation-duration:1.4s"/><g transform="translate(291 224) rotate(156) scale(.62)"><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#b7410e"/></g><path d="M514 162 C502 192 480 212 458 222" fill="none" stroke="#fffaf6" stroke-width="9" stroke-linecap="round"/><path class="gi-fl" d="M514 162 C502 192 480 212 458 222" fill="none" stroke="#b7410e" stroke-width="5" stroke-dasharray="16 8" style="animation-duration:1.4s"/><g transform="translate(453 224) rotate(156) scale(.62)"><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#b7410e"/></g><path d="M352 314 C340 284 318 264 296 254" fill="none" stroke="#fffaf6" stroke-width="9" stroke-linecap="round"/><path class="gi-fl" d="M352 314 C340 284 318 264 296 254" fill="none" stroke="#b7410e" stroke-width="5" stroke-dasharray="16 8" style="animation-duration:1.4s"/><g transform="translate(291 252) rotate(204) scale(.62)"><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#b7410e"/></g><path d="M514 314 C502 284 480 264 458 254" fill="none" stroke="#fffaf6" stroke-width="9" stroke-linecap="round"/><path class="gi-fl" d="M514 314 C502 284 480 264 458 254" fill="none" stroke="#b7410e" stroke-width="5" stroke-dasharray="16 8" style="animation-duration:1.4s"/><g transform="translate(453 252) rotate(204) scale(.62)"><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#b7410e"/></g><path d="M320 148 C332 126 352 112 374 106" fill="none" stroke="#fffaf6" stroke-width="9" stroke-linecap="round"/><path class="gi-fl" d="M320 148 C332 126 352 112 374 106" fill="none" stroke="#c9a23a" stroke-width="5" stroke-dasharray="16 8" style="animation-duration:1.4s"/><g transform="translate(380 104) rotate(-18) scale(.62)"><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#c9a23a"/></g><path d="M424 148 C436 126 456 112 478 106" fill="none" stroke="#fffaf6" stroke-width="9" stroke-linecap="round"/><path class="gi-fl" d="M424 148 C436 126 456 112 478 106" fill="none" stroke="#c9a23a" stroke-width="5" stroke-dasharray="16 8" style="animation-duration:1.4s"/><g transform="translate(484 104) rotate(-18) scale(.62)"><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#c9a23a"/></g><path d="M320 328 C332 350 352 364 374 370" fill="none" stroke="#fffaf6" stroke-width="9" stroke-linecap="round"/><path class="gi-fl" d="M320 328 C332 350 352 364 374 370" fill="none" stroke="#c9a23a" stroke-width="5" stroke-dasharray="16 8" style="animation-duration:1.4s"/><g transform="translate(380 372) rotate(18) scale(.62)"><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#c9a23a"/></g><path d="M424 328 C436 350 456 364 478 370" fill="none" stroke="#fffaf6" stroke-width="9" stroke-linecap="round"/><path class="gi-fl" d="M424 328 C436 350 456 364 478 370" fill="none" stroke="#c9a23a" stroke-width="5" stroke-dasharray="16 8" style="animation-duration:1.4s"/><g transform="translate(484 372) rotate(18) scale(.62)"><path d="M-16 -15 L16 0 L-16 15 L-9 0Z" stroke="#fffaf6" stroke-width="2.5" stroke-linejoin="round" fill="#c9a23a"/></g><path d="M566 122 L500 116 M584 198 L520 194" stroke="#fffaf6" stroke-width="2"/><rect class="cbg" data-cx="625" x="555" y="106" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="625" y="126" text-anchor="middle">westerlies</text><rect class="cbg" data-cx="638" x="568" y="182" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="638" y="202" text-anchor="middle">trade winds</text><rect class="cbg" data-cx="178" x="108" y="223" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="178" y="243" text-anchor="middle">equator</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">A spinning Earth bends wind</text></g>
+<g class="sg g5"><g class="gi-ws" stroke="#fffaf6" stroke-width="5" stroke-linecap="round" fill="none"><path d="M120 130 H250"/><path d="M200 180 H380"/><path d="M330 110 H470"/><path d="M150 230 H260"/></g>
+  <g stroke="#28616c" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".55" class="gi-ws"><path d="M130 150 H290"/><path d="M300 200 H440"/><path d="M370 140 H500"/></g>
+<g transform="translate(560 196) scale(0.86)" fill="#fffaf6" stroke="#6b5847" stroke-width="1.6"><path d="M-4 0 L-7 150 H7 L4 0Z"/><g class="gi-tb" style="animation-duration:5s"><path d="M-4 0 C-9 -24 -3 -62 1 -78 C6 -50 7 -22 4 0Z" transform="rotate(0)"/><path d="M-4 0 C-9 -24 -3 -62 1 -78 C6 -50 7 -22 4 0Z" transform="rotate(120)"/><path d="M-4 0 C-9 -24 -3 -62 1 -78 C6 -50 7 -22 4 0Z" transform="rotate(240)"/><circle r="80" fill="none" stroke="none"/></g><circle r="7" fill="#b7410e"/></g><g transform="translate(664 214) scale(0.7)" fill="#fffaf6" stroke="#6b5847" stroke-width="1.6"><path d="M-4 0 L-7 150 H7 L4 0Z"/><g class="gi-tb" style="animation-duration:4s"><path d="M-4 0 C-9 -24 -3 -62 1 -78 C6 -50 7 -22 4 0Z" transform="rotate(0)"/><path d="M-4 0 C-9 -24 -3 -62 1 -78 C6 -50 7 -22 4 0Z" transform="rotate(120)"/><path d="M-4 0 C-9 -24 -3 -62 1 -78 C6 -50 7 -22 4 0Z" transform="rotate(240)"/><circle r="80" fill="none" stroke="none"/></g><circle r="7" fill="#b7410e"/></g>
+  <g class="gi-bo"><g class="gi-rk"><path d="M168 322 H258 L244 344 H184Z" fill="#b7410e" stroke="#241208" stroke-width="2"/><path d="M210 322 V222" stroke="#241208" stroke-width="3.5"/><path d="M214 226 C262 250 268 290 256 314 H214Z" fill="#fffaf6" stroke="#6b5847" stroke-width="2"/><path d="M206 236 C196 270 186 298 172 314 H206Z" fill="#f6d9a0" stroke="#6b5847" stroke-width="2"/></g></g>
+<rect class="cbg" data-cx="232" x="162" y="366" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="232" y="386" text-anchor="middle">pushes sailing boats</text><rect class="cbg" data-cx="540" x="470" y="345" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="540" y="365" text-anchor="middle">turns turbines for electricity</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Wind at work</text></g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Replay</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>Did you know?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Scene"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Back</button><button class="btn" id="next" type="button">Next</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Try it: change the wind at the beach</h2>
+      <p>Drag the time of day and choose sunny or cloudy. The simulator works out the land temperature, compares it with the sea and shows which way the wind blows. Can you find the moments when the wind turns around?</p>
+      <details>
+        <summary>Try it at home</summary>
+        <ol class="how"><li>Put a tray of dry sand and a tray of water side by side in the sun for 30 minutes. Use a thermometer to find out which gets hotter.</li><li>With an adult, cut a paper spiral and hang it on a thread above a heater or an old-style bulb lamp. Rising warm air makes it turn. Don’t let the paper touch anything hot.</li><li>Tie a ribbon to a stick outside and note the wind direction each morning, noon and evening for a week.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 270" role="img" aria-label="Try it: change the wind at the beach">
+        <rect id="giSk" width="600" height="270" fill="#cfe6f2"/><g id="giSt" fill="#fffaf6"></g><g id="giSm"></g>
+        <path d="M0 208 H330 C360 208 380 200 420 194 C480 186 540 184 600 184 V270 H0Z" fill="#d9c08a"/><rect id="giSea" y="206" width="322" height="64" fill="#4c94bd"/><path d="M322 206 C340 212 350 240 352 270 H300 V206Z" fill="#4c94bd"/>
+        <path d="M424 194 C480 186 540 184 600 184 V270 H436 C426 246 420 220 424 194Z" fill="#8fb077"/><rect x="536" y="150" width="6" height="36" fill="#8a5a34"/><ellipse cx="539" cy="142" rx="20" ry="18" fill="#5f9e4a"/>
+        <g id="giA"></g><text id="giTs" class="capS" x="120" y="246" text-anchor="middle"></text><text id="giTl" class="capS" x="500" y="236" text-anchor="middle"></text><rect id="giNi" width="600" height="270" fill="#101a3a" opacity="0"/></svg>
+      <div>
+        <label for="giH">Time of day: <span id="giHv" class="mono"></span></label><input type="range" id="giH" min="0" max="24" step="0.5" value="8">
+        <label for="giW">Sea temperature: <span id="giWv" class="mono"></span></label><input type="range" id="giW" min="16" max="27" step="1" value="22">
+        <small>Weather</small><div class="seg" role="group" id="giC1"><button type="button" data-o="0" aria-pressed="true">Sunny</button><button type="button" data-o="1" aria-pressed="false">Cloudy</button></div>
+        <div class="read" style="margin-top:12px"><div><small>Land</small><strong id="giRl"></strong></div><div><small>Sea</small><strong id="giRs"></strong></div><div><small>Wind</small><strong id="giRg"></strong></div></div>
+        <p class="state" id="giSt1" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Quick quiz</h2>
+    <p>No scores. If you miss, read the hint and try again.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>For parents and teachers</h2>
+    <div class="cols">
+      <div class="box"><h3>A bit deeper</h3><p>The root cause of wind is that the Sun heats the Earth unevenly. Temperature differences create pressure differences, and the push from high towards low pressure sets air moving. At beach scale this gives daytime sea breezes and night-time land breezes; at planet scale, the Earth’s rotation bends the flow into great wind belts. The activity only compares land and sea temperatures using a simple day–night curve; real sea breezes are usually strongest in the afternoon and are also affected by larger weather systems.</p><h4>Sources we checked</h4><ul class="src"><li><a href="https://www.noaa.gov/jetstream/ocean/sea-breeze" rel="noopener">NOAA JetStream: The sea breeze</a></li><li><a href="https://scijinks.gov/wind" rel="noopener">NOAA SciJinks: Why does wind blow?</a></li><li><a href="https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html" rel="noopener">NOAA Ocean Service: Global winds and the Coriolis effect</a></li></ul></div>
+      <div class="box"><h3>Questions to ask</h3><ul><li>Why does a cool wind often blow in from the sea around midday?</li><li>Does a “southerly wind” blow towards the south or from the south?</li><li>How could we work out today’s wind direction at home?</li></ul></div>
+      <div class="box"><h3>Related</h3><div class="rel"><a href="why-does-it-rain.html"><span>Why does it rain?</span><small>read now</small></a><a href="where-does-lightning-come-from.html"><span>Where does lightning come from?</span><small>read now</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Back to Wonder home</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html">Start</a><a href="../../../about.html">About</a><a href="../../../products.html">Products</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Arcade</a><a href="../index.html">Wonder</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Scene", "ok": "Correct!", "steps": [["Uneven warming", "The same sunshine falls on both, but sand and soil heat up fast while sea water warms very slowly. Walk barefoot on a beach at midday and you can feel it: the sand burns your feet but the water is still cool.", "Sunshine heats only the top few centimetres of ground, but light travels deep into water, and wind and waves mix the heat down. Water also needs more energy than soil to warm by 1 °C. So land temperature swings a lot in a day, while the sea hardly changes.", "In very clear tropical water, light can reach 150–200 metres down."], ["Warm air up, cool air in", "Hot land warms the air above it. Warm air is lighter, so it floats up. Cool air from the sea slides in to take its place. That lovely cool feeling is a sea breeze!", "Warm air expands, becomes less dense and rises, leaving slightly lower pressure near the ground. Cooler, denser sea air slides in underneath. Higher up, usually around 1,000 to 1,500 metres, air flows back out to sea and closes the loop. At night the land cools faster than the sea, and the loop runs backwards.", "Perth’s summer sea breeze is so famous that it has a nickname: the Fremantle Doctor."], ["From high to low pressure", "Air is made of countless tiny particles. Where they are more crowded, the pressure is high. Where they have more space, it is low. Air flows from the crowded place to the roomier one, and that flow is wind.", "The bigger the pressure difference over the same distance, the stronger the wind. On a weather map, lines called isobars join places with equal pressure: when they are packed closely together, expect strong wind. Our picture exaggerates; in real life the pressure in two places usually differs by only a few per cent.", "Letting go of a balloon works the same way: the squashed air inside rushes out, and you feel a little wind."], ["A spinning Earth bends wind", "There are giant winds across the whole planet too, because the equator is hotter than the poles. But they don’t travel straight: the Earth is spinning, so the wind’s path curves.", "This is the Coriolis effect: winds are turned to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. Near the equator the trade winds blow from the east. In the middle latitudes, the westerlies take over. Winds are named after where they come FROM, so a westerly comes from the west.", "The effect is far too weak to decide which way water swirls down your sink."], ["Wind at work", "Wind pushes sailing boats, lifts kites, carries seeds far away and helps plants pollinate. People also use it to turn turbine blades and make electricity.", "The power in wind grows with the cube of its speed: twice as fast means eight times the power. A turbine can’t take all of it, because the air needs enough speed left to move away behind the blades. The theoretical maximum is about 59%, known as the Betz limit.", "Sailing ships once relied on the trade winds to cross the oceans."]], "jG0": "almost calm", "jG1": "sea to land", "jG2": "land to sea", "jSea": "sea", "jLand": "land", "jS0": "Land and sea are almost equally warm, so the pressure is nearly the same on both sides. The coast makes hardly any wind of its own.", "jS1": "The land is {d} °C warmer than the sea. Warm air rises over the land and cool air blows in from the sea: a sea breeze.", "jS2": "The sea is {d} °C warmer than the land. Now air rises over the sea and wind blows out from the land: a land breeze, usually weaker than a sea breeze.", "jStr": " It’s a big difference, so the breeze is quite strong.", "jWk": " It’s a small difference, so the breeze is gentle.", "quiz": [["Which way does air flow?", ["From low pressure to high pressure", "From high pressure to low pressure", "Always from north to south"], 1, "The bigger the pressure difference, the stronger the wind.", "Hint: look at scene 3 again."], ["On a sunny beach at noon, what heats up faster?", ["The land and sand", "The sea water", "Both the same"], 0, "So the air above the land gets warmer and rises.", "Hint: remember walking barefoot on the sand."], ["On a clear night the land is cooler than the sea. Which way does the coastal breeze usually blow?", ["From sea to land", "Straight down", "From land to sea"], 2, "That’s a land breeze, the opposite of the daytime sea breeze.", "Hint: drag the time to 5 in the morning."], ["Why do the Earth’s big winds follow curved paths?", ["Because the Earth spins", "Because of mountains", "Because the Moon pulls them"], 0, "This is called the Coriolis effect.", "Hint: look at scene 4 again."]]};
+const L="en";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+const LOC=L==="vi"?"vi-VN":L==="es"?"es-ES":"en-US";
+const press=(g,b)=>{for(const x of g.children)x.setAttribute("aria-pressed",x===b)};
+
+/* lab: land temperature follows a day curve (coolest 6:00, warmest 14:00); the sea keeps one temperature. Breeze direction = sign of the difference; under 2 degrees counts as calm. */
+let giO=0;
+const giLand=(h,o)=>{const m=o?21.5:23,a=o?2.5:8;if(h<6)h+=24;const f=h<=14?-Math.cos(Math.PI*(h-6)/8):Math.cos(Math.PI*(h-14)/16);return m+a*f};
+function giDraw(){
+  const h=+$("giH").value,sea=+$("giW").value,la=giLand(h%24,giO),d=Math.round(la)-sea,ad=Math.abs(d),k=ad<2?0:d>0?1:2;
+  const hh=h%24,H=Math.floor(hh);$("giHv").textContent=String(H).padStart(2,"0")+":"+(hh%1?"30":"00");
+  $("giWv").textContent=sea+" °C";$("giRl").textContent=Math.round(la)+" °C";$("giRs").textContent=sea+" °C";$("giRg").textContent=T["jG"+k];
+  $("giTs").textContent=T.jSea+" "+sea+" °C";$("giTl").textContent=T.jLand+" "+Math.round(la)+" °C";
+  $("giSt1").textContent=T["jS"+k].replace("{d}",ad)+(k===1?(ad>=6?T.jStr:T.jWk):"");
+  const day=Math.max(0,Math.min(1,Math.sin(Math.PI*(hh-5.5)/13)*2.2)),night=hh<5.5||hh>18.5?1:1-day;
+  $("giNi").setAttribute("opacity",(night*.42).toFixed(2));$("giSt").setAttribute("opacity",giO?0:night.toFixed(2));$("giSk").setAttribute("fill",giO?"#c9cfd2":"#bfe0f0");
+  const sx=40+(hh-5.5)/13*520,sy=130-95*Math.sin(Math.PI*(hh-5.5)/13);
+  let g=hh>=5.5&&hh<=18.5?`<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="22" fill="#ffd27a" stroke="#f6a13a" stroke-width="3"/>`:"";
+  if(giO)for(const [x,y] of [[110,44],[290,34],[470,50]])g+=`<g transform="translate(${x} ${y})" fill="#f3f1ec"><ellipse rx="70" ry="20"/><circle cx="-24" cy="-10" r="22"/><circle cx="16" cy="-14" r="26"/></g>`;
+  $("giSm").innerHTML=g;
+  /* loop: bottom flow toward the warmer side, rising there, return flow aloft */
+  const w=k?3+Math.min(7,ad*(k===2?.45:.8)):0;let a="";
+  if(k){const s=k===1,cL="#28616c",cH="#c23b2e",ln=(p,c)=>`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" stroke-dasharray="26 22"/>`,hd=(x,y,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${(w/9+.35).toFixed(2)})"><polygon points="-14,-14 16,0 -14,14" fill="${c}" stroke="#fffaf6" stroke-width="2"/></g>`;
+    a=s?ln("M150 176 H420",cL)+hd(440,176,0,cL)+ln("M490 166 V104",cH)+hd(490,92,-90,cH)+ln("M460 78 H180","#c06c47")+hd(160,78,180,"#c06c47")+ln("M120 92 V150","#4c94bd")+hd(120,164,90,"#4c94bd")
+      :ln("M450 170 H180",cL)+hd(160,170,180,cL)+ln("M120 166 V104",cH)+hd(120,92,-90,cH)+ln("M150 78 H430","#c06c47")+hd(450,78,0,"#c06c47")+ln("M490 92 V142","#4c94bd")+hd(490,156,90,"#4c94bd")}
+  $("giA").innerHTML=a;
+}
+function LAB_INIT(){let st="";for(let i=0;i<30;i++){const a=Math.abs(Math.sin(i*12.9898)*43758.5453)%1,b=Math.abs(Math.sin(i*78.233)*12345.678)%1;st+=`<circle cx="${(a*600).toFixed(0)}" cy="${(b*120).toFixed(0)}" r="1.6"/>`}$("giSt").innerHTML=st;
+  for(const i of ["giH","giW"])$(i).addEventListener("input",giDraw);$("giC1").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;giO=+b.dataset.o;press($("giC1"),b);giDraw()});giDraw()}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();const w=bb.width+(+r.getAttribute("height")>34?32:24);r.setAttribute("width",w.toFixed(0));if(r.dataset.cx)r.setAttribute("x",(+r.dataset.cx-w/2).toFixed(1))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "../../vi/thien-nhien/gio-tu-dau-ra.html", "en": "where-does-wind-come-from.html", "es": "../../es/naturaleza/de-donde-viene-el-viento.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>

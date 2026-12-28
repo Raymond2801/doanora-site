@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vì sao các hành tinh đều tròn? | Thắc mắc | Raymond Doan</title>
+<meta name="description" content="Vì trọng lực kéo mọi phần của hành tinh về phía tâm, từ mọi hướng như nhau. Khi một thiên thể đủ lớn, lực kéo này mạnh hơn cả đá, san phẳng những chỗ nhô cao và nặn nó thành hình cầu.">
+<link rel="canonical" href="https://doanora.com/kids/vi/vu-tru/vi-sao-hanh-tinh-tron.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/vu-tru/vi-sao-hanh-tinh-tron.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/space/why-are-planets-round.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/espacio/por-que-los-planetas-son-redondos.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour deep space (hanh-tinh-nen.jpg); five scenes: dust gathering, gravity pulling lumps flat, Everest and Olympus Mons to scale, spin and the bulge of Saturn, Mimas Vesta Ceres to scale. LAB grow a rocky or icy body and watch gravity beat the strength of the material (potato radius about 300 km rock, 200 km ice: Lineweaver & Norman 2010). */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(19px,2.1vw,25px)}
+.lab label{font-weight:600;display:block;margin-top:8px}
+@media(max-width:520px){.lab svg{max-width:none}.lab svg .capS{font-size:20px}}
+
+.capS.lt{fill:#fffaf6;stroke:#1b2147}
+@keyframes htDu{0%{transform:translate(var(--x),var(--y));opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:none;opacity:0}}.ht-du{animation:htDu 3.2s cubic-bezier(.5,0,.9,.6) infinite both}
+@keyframes htGr{from{transform:scale(.35) rotate(-60deg)}to{transform:scale(1) rotate(0)}}.ht-gr{animation:htGr 5s ease-out both}
+@keyframes htAr{0%{transform:translateX(16px);opacity:.3}50%{opacity:1}100%{transform:translateX(-8px);opacity:.3}}.ht-ar{animation:htAr 1.3s ease-in-out infinite}
+@keyframes htPr{50%{transform:translateY(7px)}}.ht-pr{animation:htPr 1.3s ease-in-out infinite}
+@keyframes htSq{from{transform:scale(.904,1.03)}to{transform:none}}.ht-sq{animation:htSq 2.4s ease-in-out both}
+@keyframes htA2{0%,100%{opacity:.4}50%{opacity:1}}.ht-ar2{animation:htA2 1.4s ease-in-out infinite}
+@keyframes htRo{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}.ht-ro{animation:htRo 7s ease-in-out infinite;transform-origin:0 0}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Hệ thống AI · Bảo mật</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html">Trang chủ</a>
+      <a href="../../../about.html">Về tôi</a>
+      <a href="../../../products.html">Sản phẩm</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Giải trí</a>
+      <a href="../index.html" aria-current="page">Thắc mắc</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Ngôn ngữ: Tiếng Việt"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">VI</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Trang chủ</span></a>
+    <a href="../thien-nhien/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Thiên nhiên</span></a>
+    <a href="../co-the/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cơ thể</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Vũ trụ</span></a>
+    <a href="../cong-nghe/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Công nghệ</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Thắc mắc</a> › <a href="index.html">Vũ trụ</a> › <span>Vì sao các hành tinh đều tròn?</span></div>
+  <div class="top">
+    <div>
+      <h1>Vì sao các hành tinh đều tròn?</h1>
+      <div class="meta"><span class="chip">8–16 tuổi</span><span class="chip">6 phút đọc</span><span class="chip">Vũ trụ</span></div>
+      <div class="lvl"><small>Mức đọc</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Cơ bản 8–11</button><button type="button" data-lv="a" aria-pressed="false">Nâng cao 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>Trả lời một câu</b><span>Vì trọng lực kéo mọi phần của hành tinh về phía tâm, từ mọi hướng như nhau. Khi một thiên thể đủ lớn, lực kéo này mạnh hơn cả đá, san phẳng những chỗ nhô cao và nặn nó thành hình cầu.</span></p>
+  </div>
+
+  <section class="stage" aria-label="Vì sao các hành tinh đều tròn?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình động: bụi và đá gom lại, trọng lực kéo khối đá méo thành tròn, núi Everest và Olympus Mons vẽ cùng tỉ lệ, Sao Thổ phình ở giữa vì quay nhanh, Mimas, Vesta và Ceres vẽ cùng tỉ lệ">
+<image href="../../assets/img/hanh-tinh-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+<defs><radialGradient id="htR" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#d9b48c"/><stop offset=".6" stop-color="#a5764f"/><stop offset="1" stop-color="#5a3a26"/></radialGradient>
+<radialGradient id="htI" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#f4fafc"/><stop offset=".6" stop-color="#b9d3df"/><stop offset="1" stop-color="#5f8197"/></radialGradient>
+<radialGradient id="htG" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#d5d0c8"/><stop offset=".6" stop-color="#948c82"/><stop offset="1" stop-color="#4c463f"/></radialGradient>
+<linearGradient id="htS" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9b77a"/><stop offset=".25" stop-color="#f3dca6"/><stop offset=".42" stop-color="#d8ac6a"/><stop offset=".55" stop-color="#f6e3b4"/><stop offset=".75" stop-color="#cfa264"/><stop offset="1" stop-color="#a87f4c"/></linearGradient>
+<clipPath id="htF"><rect x="0" y="225" width="800" height="225"/></clipPath></defs>
+<g class="sg g1"><ellipse cx="400" cy="235" rx="300" ry="112" fill="#c06c47" opacity=".16"/><ellipse cx="400" cy="235" rx="180" ry="66" fill="#ffd27a" opacity=".12"/><g transform="translate(400 235)"><path class="ht-du" style="--x:-193px;--y:25px;animation-delay:1.08s" d="M3.5 0.0L4.1 3.0L1.4 4.3L-1.0 3.1L-2.5 1.8L-4.5 0.0L-3.5 -2.6L-1.3 -4.1L1.2 -3.6L2.7 -2.0Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-241px;--y:31px;animation-delay:2.33s" d="M4.2 0.0L3.7 2.7L1.8 5.5L-1.8 5.6L-4.8 3.5L-4.7 0.0L-4.1 -3.0L-1.5 -4.5L1.9 -5.7L5.3 -3.9Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:155px;--y:153px;animation-delay:0.50s" d="M9.9 0.0L9.9 7.2L2.6 7.9L-2.3 7.2L-7.8 5.7L-12.0 0.0L-8.2 -5.9L-2.4 -7.5L3.0 -9.2L7.4 -5.4Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:11px;--y:79px;animation-delay:2.48s" d="M6.7 0.0L5.4 3.9L1.9 5.9L-1.8 5.6L-5.3 3.8L-8.1 0.0L-4.7 -3.4L-2.0 -6.0L1.7 -5.4L6.1 -4.4Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-206px;--y:102px;animation-delay:0.66s" d="M3.8 0.0L3.1 2.3L1.2 3.7L-1.3 3.9L-2.4 1.8L-3.7 0.0L-3.0 -2.2L-1.2 -3.6L1.4 -4.4L2.1 -1.5Z" fill="#cfe6f2"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:46px;--y:156px;animation-delay:2.92s" d="M11.3 0.0L7.1 5.2L2.9 8.9L-2.6 8.0L-8.8 6.4L-7.2 0.0L-8.1 -5.9L-3.2 -9.8L2.8 -8.5L5.8 -4.2Z" fill="#cfe6f2"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-152px;--y:64px;animation-delay:2.81s" d="M3.8 0.0L2.9 2.1L1.2 3.6L-0.8 2.3L-2.5 1.8L-3.9 0.0L-2.6 -1.9L-1.2 -3.7L0.8 -2.6L2.2 -1.6Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:188px;--y:37px;animation-delay:0.76s" d="M7.2 0.0L4.1 3.0L2.6 8.0L-1.8 5.5L-4.8 3.5L-6.1 0.0L-5.8 -4.2L-2.0 -6.0L2.1 -6.5L4.4 -3.2Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-26px;--y:-164px;animation-delay:0.39s" d="M9.1 0.0L7.1 5.1L3.1 9.4L-3.7 11.5L-7.1 5.1L-8.0 0.0L-9.1 -6.6L-2.7 -8.4L3.4 -10.4L8.0 -5.8Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-271px;--y:-80px;animation-delay:2.86s" d="M5.2 0.0L2.6 1.9L1.7 5.1L-1.4 4.2L-3.0 2.2L-4.7 0.0L-4.0 -2.9L-1.2 -3.7L1.4 -4.3L3.4 -2.5Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:210px;--y:128px;animation-delay:1.72s" d="M6.4 0.0L5.0 3.7L2.0 6.3L-2.3 7.1L-4.5 3.3L-6.8 0.0L-5.4 -3.9L-1.6 -5.0L2.6 -8.0L4.6 -3.3Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:43px;--y:70px;animation-delay:2.24s" d="M4.3 0.0L2.8 2.1L1.7 5.3L-1.1 3.4L-3.4 2.4L-4.7 0.0L-4.0 -2.9L-1.0 -3.0L1.5 -4.5L3.9 -2.8Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:194px;--y:138px;animation-delay:0.17s" d="M8.9 0.0L6.0 4.4L2.2 6.9L-3.0 9.4L-5.2 3.8L-8.7 0.0L-6.7 -4.9L-2.3 -7.1L2.5 -7.8L6.3 -4.6Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-233px;--y:-46px;animation-delay:2.36s" d="M4.4 0.0L3.4 2.4L0.9 2.7L-1.5 4.5L-3.5 2.6L-4.2 0.0L-3.0 -2.2L-1.1 -3.3L1.4 -4.4L3.2 -2.3Z" fill="#cfe6f2"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-113px;--y:-32px;animation-delay:3.04s" d="M9.9 0.0L7.0 5.1L1.9 5.8L-3.4 10.5L-8.3 6.0L-9.6 0.0L-6.2 -4.5L-2.4 -7.3L3.1 -9.7L8.0 -5.8Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:21px;--y:136px;animation-delay:2.71s" d="M4.3 0.0L2.3 1.7L0.9 2.9L-1.1 3.2L-2.3 1.7L-4.2 0.0L-2.6 -1.9L-1.0 -3.0L0.8 -2.6L2.7 -2.0Z" fill="#cfe6f2"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-236px;--y:-18px;animation-delay:0.35s" d="M9.5 0.0L5.1 3.7L2.8 8.7L-1.8 5.6L-6.9 5.0L-8.5 0.0L-6.1 -4.4L-2.5 -7.8L2.0 -6.1L6.5 -4.7Z" fill="#cfe6f2"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:145px;--y:-73px;animation-delay:3.16s" d="M4.7 0.0L3.1 2.2L1.6 4.8L-1.4 4.3L-3.1 2.3L-4.8 0.0L-3.9 -2.9L-1.2 -3.8L1.4 -4.3L3.7 -2.7Z" fill="#8a7a6c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-111px;--y:-31px;animation-delay:0.00s" d="M9.2 0.0L6.6 4.8L2.3 7.0L-2.2 6.8L-9.4 6.8L-10.0 0.0L-4.8 -3.5L-2.4 -7.4L2.8 -8.7L7.9 -5.7Z" fill="#cfe6f2"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:127px;--y:59px;animation-delay:0.98s" d="M4.5 0.0L4.4 3.2L1.7 5.2L-1.3 4.1L-3.4 2.5L-5.1 0.0L-4.4 -3.2L-1.7 -5.3L1.1 -3.4L4.2 -3.1Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-50px;--y:123px;animation-delay:2.50s" d="M3.7 0.0L2.8 2.1L1.2 3.8L-0.9 2.9L-2.6 1.9L-2.9 0.0L-3.0 -2.2L-1.3 -3.9L1.0 -3.2L1.9 -1.4Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:79px;--y:-116px;animation-delay:1.81s" d="M7.8 0.0L5.5 4.0L2.2 6.8L-2.7 8.2L-6.9 5.0L-8.7 0.0L-5.6 -4.1L-2.4 -7.4L2.1 -6.3L8.6 -6.2Z" fill="#8a7a6c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:234px;--y:57px;animation-delay:1.63s" d="M3.3 0.0L3.3 2.4L0.9 2.9L-1.1 3.3L-3.2 2.4L-4.4 0.0L-2.7 -2.0L-0.8 -2.5L1.3 -4.1L3.3 -2.4Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:228px;--y:-36px;animation-delay:0.55s" d="M5.4 0.0L3.0 2.2L1.1 3.3L-1.2 3.7L-3.1 2.3L-4.1 0.0L-3.8 -2.7L-1.2 -3.8L0.8 -2.5L3.2 -2.4Z" fill="#cfe6f2"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:96px;--y:-80px;animation-delay:0.84s" d="M3.4 0.0L2.8 2.0L1.2 3.6L-0.9 2.8L-2.3 1.7L-4.0 0.0L-2.8 -2.0L-1.0 -3.0L1.0 -3.1L2.6 -1.9Z" fill="#8a7a6c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:75px;--y:69px;animation-delay:0.19s" d="M3.4 0.0L3.3 2.4L1.1 3.5L-1.6 4.8L-2.8 2.0L-3.9 0.0L-3.4 -2.4L-1.3 -4.0L1.1 -3.4L4.0 -2.9Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:52px;--y:107px;animation-delay:0.91s" d="M8.2 0.0L4.4 3.2L2.3 7.1L-2.2 6.7L-7.3 5.3L-6.0 0.0L-6.1 -4.4L-2.2 -6.9L1.9 -5.9L7.0 -5.1Z" fill="#cfe6f2"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-177px;--y:12px;animation-delay:2.23s" d="M9.4 0.0L7.2 5.2L3.5 10.9L-2.9 9.0L-7.0 5.1L-9.3 0.0L-9.2 -6.7L-2.9 -9.0L2.7 -8.4L8.5 -6.2Z" fill="#cfe6f2"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:197px;--y:47px;animation-delay:1.88s" d="M7.5 0.0L6.1 4.5L3.0 9.2L-2.8 8.6L-4.1 3.0L-7.8 0.0L-7.2 -5.2L-2.7 -8.3L2.5 -7.8L5.4 -3.9Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:84px;--y:-135px;animation-delay:1.12s" d="M5.2 0.0L2.7 1.9L1.8 5.5L-1.8 5.5L-2.9 2.1L-5.5 0.0L-4.1 -3.0L-1.5 -4.6L1.3 -4.0L4.8 -3.5Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:158px;--y:-46px;animation-delay:0.52s" d="M4.2 0.0L2.9 2.1L1.0 3.1L-1.5 4.7L-3.1 2.2L-2.9 0.0L-4.1 -3.0L-1.1 -3.4L1.1 -3.3L3.4 -2.5Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:73px;--y:-160px;animation-delay:1.46s" d="M3.7 0.0L4.2 3.0L1.4 4.3L-1.6 4.9L-3.0 2.2L-3.4 0.0L-4.3 -3.1L-1.5 -4.5L1.5 -4.6L3.0 -2.2Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-188px;--y:-40px;animation-delay:1.90s" d="M4.2 0.0L3.5 2.5L1.6 4.9L-1.2 3.5L-3.1 2.2L-3.5 0.0L-4.6 -3.3L-1.3 -4.0L1.2 -3.8L3.0 -2.2Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-10px;--y:73px;animation-delay:1.74s" d="M7.6 0.0L5.1 3.7L2.8 8.6L-2.4 7.4L-5.2 3.8L-7.2 0.0L-7.3 -5.3L-2.1 -6.3L2.3 -7.2L6.4 -4.6Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-230px;--y:-19px;animation-delay:2.81s" d="M8.2 0.0L8.9 6.5L2.5 7.6L-2.9 9.0L-8.7 6.3L-8.2 0.0L-6.7 -4.9L-3.8 -11.8L2.1 -6.4L8.7 -6.3Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-287px;--y:-79px;animation-delay:2.31s" d="M3.8 0.0L2.8 2.1L1.0 3.1L-1.1 3.3L-3.1 2.2L-3.0 0.0L-2.8 -2.0L-1.3 -3.9L0.9 -2.8L2.6 -1.9Z" fill="#8a7a6c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:213px;--y:89px;animation-delay:2.84s" d="M7.3 0.0L4.7 3.4L1.7 5.3L-2.2 6.8L-5.3 3.9L-4.9 0.0L-5.1 -3.7L-2.0 -6.2L2.2 -6.9L3.6 -2.6Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-38px;--y:-143px;animation-delay:2.81s" d="M3.0 0.0L2.9 2.1L0.8 2.4L-0.9 2.9L-3.0 2.2L-3.2 0.0L-2.7 -1.9L-0.8 -2.6L0.9 -2.8L3.1 -2.3Z" fill="#8a7a6c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:35px;--y:160px;animation-delay:2.80s" d="M8.0 0.0L5.7 4.1L2.6 8.2L-2.6 8.1L-7.7 5.6L-5.9 0.0L-6.3 -4.6L-3.0 -9.3L2.3 -7.0L7.0 -5.1Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:239px;--y:30px;animation-delay:1.30s" d="M8.4 0.0L7.2 5.2L1.9 5.7L-2.0 6.1L-6.3 4.6L-7.1 0.0L-6.8 -5.0L-2.1 -6.6L2.2 -6.8L4.7 -3.4Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:145px;--y:37px;animation-delay:0.27s" d="M6.5 0.0L7.4 5.4L1.9 5.8L-2.1 6.4L-7.1 5.2L-6.3 0.0L-6.0 -4.3L-2.0 -6.2L2.8 -8.5L5.0 -3.6Z" fill="#8a7a6c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:247px;--y:26px;animation-delay:0.08s" d="M5.0 0.0L5.8 4.2L2.6 8.1L-1.9 5.8L-4.3 3.1L-7.6 0.0L-6.6 -4.8L-1.7 -5.3L2.1 -6.4L6.6 -4.8Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:30px;--y:-103px;animation-delay:1.48s" d="M9.8 0.0L7.3 5.3L2.3 6.9L-2.3 7.1L-8.4 6.1L-7.5 0.0L-7.6 -5.5L-2.2 -6.9L2.9 -8.9L5.8 -4.2Z" fill="#b79a7c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:-143px;--y:26px;animation-delay:2.66s" d="M7.1 0.0L3.7 2.7L1.4 4.3L-2.0 6.1L-5.4 3.9L-6.0 0.0L-3.7 -2.7L-1.7 -5.2L1.8 -5.7L4.7 -3.4Z" fill="#c06c47"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:152px;--y:66px;animation-delay:0.61s" d="M4.5 0.0L3.5 2.5L1.4 4.2L-1.7 5.2L-2.9 2.1L-5.0 0.0L-4.1 -3.0L-1.3 -4.1L1.1 -3.5L4.6 -3.4Z" fill="#8a7a6c"/></g><g transform="translate(400 235)"><path class="ht-du" style="--x:26px;--y:77px;animation-delay:1.19s" d="M4.1 0.0L3.9 2.8L0.8 2.5L-1.2 3.5L-3.8 2.7L-3.5 0.0L-3.1 -2.2L-1.3 -3.9L1.1 -3.3L2.9 -2.1Z" fill="#b79a7c"/></g>
+  <g transform="translate(400 235)"><g class="ht-gr"><path d="M87.1 0.0L88.2 7.7L86.7 15.3L83.0 22.2L77.7 28.3L71.7 33.4L65.3 37.7L59.0 41.3L53.0 44.5L47.4 47.4L42.4 50.5L37.8 54.0L33.6 58.2L29.5 63.2L25.0 68.8L19.9 74.4L13.9 79.0L7.1 81.6L0.0 81.7L-6.9 79.1L-13.1 74.4L-18.4 68.6L-23.0 63.2L-27.7 59.3L-33.1 57.3L-39.8 56.8L-47.7 56.9L-56.1 56.1L-63.7 53.4L-69.0 48.3L-71.3 41.1L-70.3 32.8L-66.9 24.3L-62.7 16.8L-59.6 10.5L-58.8 5.1L-61.0 0.0L-65.5 -5.7L-70.8 -12.5L-75.1 -20.1L-77.0 -28.0L-75.8 -35.3L-71.5 -41.3L-65.2 -45.7L-58.3 -48.9L-51.7 -51.7L-46.1 -55.0L-41.5 -59.3L-37.3 -64.6L-32.8 -70.3L-27.4 -75.4L-21.2 -79.0L-14.2 -80.5L-7.0 -80.0L-0.0 -78.0L6.6 -75.3L12.8 -72.6L18.8 -70.2L24.7 -67.9L30.5 -65.3L35.7 -61.9L40.1 -57.3L43.5 -51.8L45.7 -45.7L47.5 -39.9L49.5 -34.6L52.5 -30.3L57.1 -26.6L63.2 -23.0L70.3 -18.8L77.4 -13.6L83.3 -7.3Z" fill="url(#htR)" stroke="#5a3a26" stroke-width="2"/><ellipse cx="-22" cy="-14" rx="12" ry="10.2" fill="#241208" opacity=".22"/><path d="M-34 -14 A12 10.2 0 0 0 -10 -14" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/><ellipse cx="24" cy="18" rx="16" ry="13.6" fill="#241208" opacity=".22"/><path d="M8 18 A16 13.6 0 0 0 40 18" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/><ellipse cx="14" cy="-34" rx="8" ry="6.8" fill="#241208" opacity=".22"/><path d="M6 -34 A8 6.8 0 0 0 22 -34" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/></g></g>
+<rect class="cbg" data-cx="400" x="330" y="372" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="392" text-anchor="middle">mẩu đá, bụi, băng</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Bụi và đá gom lại</text></g>
+<g class="sg g2"><g transform="translate(400 240)"><path id="htB" d="" fill="url(#htR)" stroke="#5a3a26" stroke-width="2.5"/><circle r="6" fill="#fffaf6"/>
+  <g transform="rotate(0)"><path class="ht-ar" d="M176 0 H134 M146 -10 L132 0 L146 10" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(45)"><path class="ht-ar" d="M176 0 H134 M146 -10 L132 0 L146 10" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(90)"><path class="ht-ar" d="M176 0 H134 M146 -10 L132 0 L146 10" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(135)"><path class="ht-ar" d="M176 0 H134 M146 -10 L132 0 L146 10" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(180)"><path class="ht-ar" d="M176 0 H134 M146 -10 L132 0 L146 10" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(225)"><path class="ht-ar" d="M176 0 H134 M146 -10 L132 0 L146 10" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(270)"><path class="ht-ar" d="M176 0 H134 M146 -10 L132 0 L146 10" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(315)"><path class="ht-ar" d="M176 0 H134 M146 -10 L132 0 L146 10" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<rect class="cbg" data-cx="400" x="330" y="252" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="272" text-anchor="middle">tâm</text><rect class="cbg" data-cx="236" x="166" y="398" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="236" y="418" text-anchor="middle">mọi hướng đều bị kéo vào</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Trọng lực kéo về tâm</text></g>
+<g class="sg g3"><path d="M80 420 V350 H164 C200 340 219 287 230 280 C241 287 260 340 296 350 H380 V420Z" fill="#6f9a6a" stroke="#36563a" stroke-width="3" stroke-linejoin="round"/><path d="M218 298 C222 288 226 282 230 280 C234 282 238 288 242 298 L236 294 L230 300 L224 294Z" fill="#fffaf6"/>
+  <g><path d="M400 420 V350 H416 C450 320 490 200 540 176 L548 182 L562 182 L570 176 C620 200 660 320 694 350 H710 V420Z" fill="#c0633c" stroke="#7a3518" stroke-width="3" stroke-linejoin="round"/></g>
+  <g stroke="#ffd27a" stroke-width="2.5" stroke-dasharray="6 6"><path d="M136 280 H330"/><path d="M400 176 H700"/></g>
+  <g class="ht-pr" fill="none" stroke="#fffaf6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M230 312 V340 M222 332 L230 341 L238 332"/><path d="M555 220 V320 M545 309 L555 321 L565 309"/></g>
+<rect class="cbg" data-cx="230" x="160" y="238" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="230" y="258" text-anchor="middle">Everest: 8,8 km</text><rect class="cbg" data-cx="556" x="486" y="134" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="556" y="154" text-anchor="middle">Olympus Mons: khoảng 22 km</text><rect class="cbg" data-cx="230" x="160" y="374" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="230" y="394" text-anchor="middle">Trái Đất</text><rect class="cbg" data-cx="530" x="460" y="374" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="530" y="394" text-anchor="middle">Sao Hỏa</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Núi cao cũng có giới hạn</text></g>
+<g class="sg g4"><g transform="translate(400 232)">
+  <g fill="none"><ellipse rx="222" ry="44" stroke="#d8c09a" stroke-width="22" opacity=".85"/><ellipse rx="190" ry="37" stroke="#a88f68" stroke-width="10" opacity=".85"/></g>
+  <g class="ht-sq"><ellipse rx="132.8" ry="120" fill="url(#htS)" stroke="#8a6638" stroke-width="2"/></g><circle r="120" fill="none" stroke="#fffaf6" stroke-width="3" stroke-dasharray="8 7"/>
+  <g fill="none"><path d="M-222 0 A222 44 0 0 0 222 0" stroke="#e6d2ae" stroke-width="22"/><path d="M-190 0 A190 37 0 0 0 190 0" stroke="#b89d72" stroke-width="10"/></g>
+  <g class="ht-ar2" fill="#b7410e" stroke="#fffaf6" stroke-width="1.5"><path d="M138 -60 h20 v-9 l18 15 l-18 15 v-9 h-20z"/><path d="M-138 -60 h-20 v-9 l-18 15 l18 15 v-9 h20z"/></g></g>
+<rect class="cbg" data-cx="210" x="140" y="100" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="210" y="120" text-anchor="middle">Sao Thổ</text><rect class="cbg" data-cx="390" x="320" y="378" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="390" y="398" text-anchor="middle">vòng nét đứt: hình tròn thật</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Quay nhanh thì phình ra</text></g>
+<g class="sg g5">
+  <g transform="translate(180 260)"><g class="ht-ro"><path d="M45.6 0.0L45.3 4.0L44.8 7.9L44.1 11.8L43.0 15.6L41.5 19.3L39.6 22.9L37.3 26.1L34.8 29.2L32.0 32.0L29.0 34.5L25.8 36.9L22.5 39.0L19.1 41.0L15.5 42.6L11.7 43.8L7.9 44.7L3.9 45.1L0.0 45.1L-3.9 44.8L-7.8 44.3L-11.7 43.5L-15.5 42.5L-19.3 41.3L-22.9 39.7L-26.4 37.7L-29.6 35.3L-32.5 32.5L-35.0 29.4L-37.2 26.1L-39.1 22.6L-40.8 19.0L-42.3 15.4L-43.7 11.7L-44.9 7.9L-45.8 4.0L-46.3 0.0L-46.3 -4.0L-45.7 -8.1L-44.6 -12.0L-43.1 -15.7L-41.3 -19.3L-39.2 -22.7L-37.0 -25.9L-34.5 -29.0L-31.9 -31.9L-29.0 -34.6L-26.0 -37.1L-22.7 -39.3L-19.2 -41.1L-15.5 -42.7L-11.8 -43.9L-7.9 -44.7L-4.0 -45.3L-0.0 -45.4L4.0 -45.2L7.9 -44.6L11.7 -43.6L15.4 -42.3L18.9 -40.6L22.4 -38.8L25.7 -36.7L28.9 -34.5L32.0 -32.0L35.0 -29.4L37.7 -26.4L40.2 -23.2L42.1 -19.7L43.7 -15.9L44.7 -12.0L45.3 -8.0L45.6 -4.0Z" fill="url(#htI)" stroke="#5f8197" stroke-width="2"/><ellipse cx="-14" cy="-8" rx="13" ry="11.0" fill="#241208" opacity=".22"/><path d="M-27 -8 A13 11.0 0 0 0 -1 -8" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/><ellipse cx="16" cy="16" rx="5" ry="4.2" fill="#241208" opacity=".22"/><path d="M11 16 A5 4.2 0 0 0 21 16" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/><ellipse cx="12" cy="-20" rx="4" ry="3.4" fill="#241208" opacity=".22"/><path d="M8 -20 A4 3.4 0 0 0 16 -20" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/></g></g>
+  <g transform="translate(336 260)"><g class="ht-ro"><path d="M62.1 0.0L62.2 4.5L61.7 8.9L60.6 13.3L58.6 17.5L55.8 21.3L52.4 24.8L48.5 27.8L44.3 30.5L40.2 32.9L36.1 35.2L32.1 37.6L28.1 39.9L24.1 42.3L19.9 44.7L15.3 47.0L10.5 48.9L5.4 50.4L0.0 51.4L-5.5 51.8L-11.1 51.6L-16.6 50.7L-21.9 49.3L-26.8 47.2L-31.4 44.5L-35.4 41.4L-38.8 37.9L-41.8 34.2L-44.2 30.4L-46.4 26.6L-48.4 22.9L-50.5 19.3L-52.7 15.7L-55.0 12.1L-57.4 8.3L-59.7 4.3L-61.6 0.0L-62.9 -4.5L-63.4 -9.2L-62.8 -13.8L-61.0 -18.2L-58.2 -22.2L-54.4 -25.8L-50.1 -28.8L-45.4 -31.3L-40.7 -33.4L-36.3 -35.4L-32.0 -37.5L-28.0 -39.8L-24.1 -42.4L-20.0 -45.0L-15.6 -47.6L-10.7 -49.8L-5.5 -51.3L-0.0 -52.0L5.5 -51.7L10.9 -50.5L15.9 -48.6L20.5 -46.3L24.9 -43.8L29.1 -41.3L33.1 -38.8L37.3 -36.4L41.3 -33.9L45.3 -31.2L49.0 -28.1L52.3 -24.8L55.1 -21.1L57.3 -17.1L59.1 -13.0L60.5 -8.7L61.5 -4.4Z" fill="url(#htG)" stroke="#4c463f" stroke-width="2"/><ellipse cx="-20" cy="-10" rx="9" ry="7.6" fill="#241208" opacity=".22"/><path d="M-29 -10 A9 7.6 0 0 0 -11 -10" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/><ellipse cx="14" cy="-18" rx="6" ry="5.1" fill="#241208" opacity=".22"/><path d="M8 -18 A6 5.1 0 0 0 20 -18" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/><ellipse cx="10" cy="22" rx="15" ry="12.8" fill="#241208" opacity=".22"/><path d="M-5 22 A15 12.8 0 0 0 25 22" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/></g></g>
+  <g transform="translate(560 222)"><g class="ht-ro"><circle r="108" fill="url(#htG)" stroke="#4c463f" stroke-width="2"/><ellipse cx="-40" cy="-30" rx="14" ry="11.9" fill="#241208" opacity=".22"/><path d="M-54 -30 A14 11.9 0 0 0 -26 -30" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/><ellipse cx="30" cy="40" rx="20" ry="17.0" fill="#241208" opacity=".22"/><path d="M10 40 A20 17.0 0 0 0 50 40" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/><ellipse cx="46" cy="-34" rx="9" ry="7.6" fill="#241208" opacity=".22"/><path d="M37 -34 A9 7.6 0 0 0 55 -34" fill="none" stroke="#fffaf6" stroke-width="1.5" opacity=".5"/><circle cx="14" cy="-12" r="4" fill="#fffaf6"/><circle cx="20" cy="-6" r="2.5" fill="#fffaf6"/></g></g>
+<rect class="cbg" data-cx="180" x="110" y="322" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="180" y="342" text-anchor="middle">Mimas: băng</text><rect class="cbg" data-cx="336" x="266" y="334" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="336" y="354" text-anchor="middle">Vesta: đá</text><rect class="cbg" data-cx="530" x="460" y="340" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="530" y="360" text-anchor="middle">Ceres: đá và băng</text><text class="capS lt" x="180" y="372" text-anchor="middle">397 km</text><text class="capS lt" x="336" y="384" text-anchor="middle">525 km</text><text class="capS lt" x="490" y="392" text-anchor="middle">≈ 950 km</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Nhỏ thì khó tròn</text></g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Phát lại</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>Bạn có biết?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Cảnh"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Lùi</button><button class="btn" id="next" type="button">Tiếp</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Thử tự làm: nặn một thế giới</h2>
+      <p>Chọn đá hoặc băng, rồi kéo cho thiên thể lớn dần. Mô phỏng tính trọng lực trên bề mặt và cho thấy hình dạng thường gặp ở cỡ đó. Đến cỡ nào thì củ khoai tây thành quả bóng?</p>
+      <details>
+        <summary>Thử ở nhà</summary>
+        <ol class="how"><li>Đổ một thìa dầu ăn vào ly nước pha chút cồn rửa tay cùng người lớn: dầu lơ lửng và tự co thành giọt tròn. Ở đây lực kéo là sức căng bề mặt chứ không phải trọng lực.</li><li>Đắp một ngọn núi bằng cát khô rồi thử đắp thật cao. Tới lúc nào cát trượt xuống?</li><li>Buộc dây vào một vòng giấy tròn rồi xoay nhanh. Vòng giấy phình ra ở giữa và dẹt lại, như Sao Thổ.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 300" role="img" aria-label="Thử tự làm: nặn một thế giới"><defs><radialGradient id="htLr" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#d9b48c"/><stop offset=".6" stop-color="#a5764f"/><stop offset="1" stop-color="#5a3a26"/></radialGradient><radialGradient id="htLi" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#f4fafc"/><stop offset=".6" stop-color="#b9d3df"/><stop offset="1" stop-color="#5f8197"/></radialGradient></defs>
+        <rect width="600" height="300" fill="#1b2147"/><g id="htSt" fill="#fffaf6"></g><g transform="translate(250 150)"><path id="htW" d=""/><g id="htA" stroke="#ffd27a" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></g>
+        <path d="M520 30 V270" stroke="#fffaf6" stroke-width="3"/><path d="M508 150 H532" stroke="#ffd27a" stroke-width="4"/><g id="htM"></g></svg>
+      <div>
+        <small>Vật liệu</small><div class="seg" role="group" id="htO"><button type="button" data-o="0" aria-pressed="true">Đá</button><button type="button" data-o="1" aria-pressed="false">Băng</button></div>
+        <label for="htD">Đường kính: <span id="htDv" class="mono"></span></label><input type="range" id="htD" min="0" max="100" step="1" value="25">
+        <div class="read"><div><small>Trọng lực bề mặt</small><strong id="htRg"></strong></div><div><small>Bạn nhảy cao được</small><strong id="htRj"></strong></div><div style="grid-column:1/-1"><small>Hình dạng</small><strong id="htRs"></strong></div></div>
+        <p class="state" id="htS1" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Đố vui</h2>
+    <p>Không tính điểm. Chọn sai thì đọc gợi ý rồi thử lại.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Cho bố mẹ và thầy cô</h2>
+    <div class="cols">
+      <div class="box"><h3>Nói kỹ hơn</h3><p>Hình cầu là hình mà mọi điểm trên bề mặt ở gần tâm nhất có thể. Trọng lực tỉ lệ với kích thước (nếu cùng khối lượng riêng), nên thiên thể càng lớn, trọng lực càng dễ thắng độ bền của vật liệu. Phần tương tác giả sử đá nặng 3,3 tấn và băng 1,2 tấn mỗi mét khối, và dùng ranh giới 300 km (đá), 200 km (băng) cho bán kính. Độ cao cú nhảy tính cho người nhảy được 40 cm trên Trái Đất. Ngoài đời ranh giới không sắc nét: nhiệt độ, lịch sử va chạm và tốc độ quay đều ảnh hưởng. Các vệ tinh lớn cũng thường nặng hơn mức giả sử.</p><h4>Nguồn đã kiểm</h4><ul class="src"><li><a href="https://spaceplace.nasa.gov/planets-round" rel="noopener">NASA Space Place: Why are planets round?</a></li><li><a href="https://arxiv.org/pdf/1004.1091" rel="noopener">Lineweaver &amp; Norman: The potato radius</a></li><li><a href="https://www.astronomy.com/science/how-big-are-the-smallest-spherical-objects-in-our-solar-system/" rel="noopener">Astronomy: How big are the smallest spherical objects?</a></li></ul></div>
+      <div class="box"><h3>Câu hỏi để hỏi con</h3><ul><li>Vì sao bong bóng xà phòng cũng tròn? Đó có phải do trọng lực không?</li><li>Vì sao trên Sao Hỏa có núi cao hơn Trái Đất?</li><li>Nếu Trái Đất ngừng quay, hình dạng của nó sẽ thay đổi thế nào?</li></ul></div>
+      <div class="box"><h3>Bài liên quan</h3><div class="rel"><a href="lo-den-la-gi.html"><span>Lỗ đen là gì?</span><small>đọc ngay</small></a><a href="sao-bang-la-gi.html"><span>Sao băng là gì?</span><small>đọc ngay</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Về trang chủ Thắc mắc</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html">Trang chủ</a><a href="../../../about.html">Về tôi</a><a href="../../../products.html">Sản phẩm</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Giải trí</a><a href="../index.html">Thắc mắc</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Cảnh", "ok": "Chính xác!", "steps": [["Bụi và đá gom lại", "Hơn 4,5 tỉ năm trước, quanh Mặt Trời non trẻ có một đĩa khổng lồ đầy bụi, đá và băng. Các mẩu va vào nhau, dính lại rồi lớn dần. Càng lớn, chúng càng hút thêm nhiều mẩu khác.", "Lúc còn bé, các mẩu dính nhau nhờ lực điện yếu và va chạm nhẹ. Khi đã rộng cỡ ki-lô-mét, trọng lực bắt đầu là lực chính: khối càng nặng, sức hút càng mạnh. Va chạm và phân rã phóng xạ còn làm bên trong nóng lên, có lúc nóng chảy, nên càng dễ nặn thành hình.", "Trái Đất vẫn đang “ăn” thêm: mỗi ngày có hàng chục tấn bụi vũ trụ rơi xuống."], ["Trọng lực kéo về tâm", "Trọng lực kéo mọi thứ về phía tâm. Chỗ nào nhô ra thì bị kéo xuống, chỗ nào lõm thì được lấp vào. Hình mà mọi điểm trên bề mặt cách tâm như nhau chính là hình cầu.", "Đá có vẻ cứng, nhưng dưới áp suất khổng lồ và trong thời gian dài, nó chảy ra rất chậm như một chất lỏng cực đặc. Khi trọng lực thắng độ bền của vật liệu, thiên thể đạt “cân bằng thủy tĩnh”: áp suất từ trong đẩy ra cân bằng với trọng lực kéo vào.", "Sao Thủy và Sao Kim là hai hành tinh tròn nhất: gần như hình cầu hoàn hảo."], ["Núi cao cũng có giới hạn", "Vậy sao vẫn có núi? Vì đá đủ cứng để đỡ một ngọn núi, nhưng không đỡ nổi núi cao vô hạn. Núi quá cao thì đá dưới chân núi bị ép tới mức vỡ hoặc chảy ra, và núi lún xuống.", "Áp suất dưới chân núi là khối lượng riêng × trọng lực × chiều cao. Trọng lực trên Sao Hỏa chỉ bằng khoảng 38% Trái Đất, nên đá ở đó đỡ được núi cao hơn: Olympus Mons cao gấp gần 2,5 lần Everest. Hai ngọn núi trong hình vẽ cùng tỉ lệ chiều cao, còn bề ngang thì không: Olympus Mons thật rộng khoảng 600 km và dốc rất thoai thoải.", "Nếu thu Trái Đất lại bằng quả bóng rổ, Everest chỉ nhô lên chưa tới 0,2 mi-li-mét."], ["Quay nhanh thì phình ra", "Hành tinh không tròn tuyệt đối. Khi nó quay, phần giữa bị “văng” ra một chút, giống tà váy xòe ra khi bạn xoay người. Sao Thổ quay rất nhanh nên phình rõ nhất.", "Sao Thổ rộng hơn 10,7% ở xích đạo so với từ cực này tới cực kia, Sao Mộc 6,9%, còn Trái Đất chỉ 0,3%. Một ngày trên Sao Thổ dài chưa tới 11 giờ. Vật chất ở xích đạo chuyển động nhanh nhất, nên cần thêm lực để giữ nó đi theo vòng tròn, và hành tinh dẹt lại.", "Vì chỗ phình này, bán kính Trái Đất ở xích đạo dài hơn ở cực khoảng 21 km."], ["Nhỏ thì khó tròn", "Tiểu hành tinh nhỏ có trọng lực yếu, không đủ sức nặn đá, nên chúng méo mó như củ khoai tây. Băng mềm hơn đá, nên khối băng tròn lại ở cỡ nhỏ hơn.", "Các nhà khoa học gọi ranh giới này là “bán kính khoai tây”: khoảng 200 km với băng và 300 km với đá. Mimas (rộng 397 km, chủ yếu là băng) gần tròn. Vesta (525 km, đá) to hơn mà vẫn méo, một phần do những cú va chạm khổng lồ. Ceres (khoảng 950 km) thì tròn, và được xếp là hành tinh lùn.", "Phải tự trọng lực nặn thành gần tròn là một trong những điều kiện để được gọi là hành tinh."]], "jPct": "{x}% Trái Đất", "jM": "{x} m", "jKm": "{x} km", "jEsc": "bay mất luôn!", "jS0": "khoai tây", "jS1": "đang tròn dần", "jS2": "gần tròn", "jT0": "Trọng lực còn quá yếu so với độ cứng của {m}. Chỗ lồi lõm cứ ở nguyên đó.", "jT1": "Trọng lực bắt đầu thắng {m}. Những chỗ nhô cao nhất sụt xuống, nhưng nhìn vẫn còn méo.", "jT2": "Trọng lực đã mạnh hơn độ bền của {m} và kéo mọi thứ thành gần như hình cầu. Núi vẫn có, nhưng nhỏ so với cả thiên thể.", "jm": ["đá", "băng"], "jNear": " Cỡ này gần giống {n}.", "jNm": {"V": "tiểu hành tinh Vesta", "M": "Mặt Trăng", "I": "vệ tinh Io của Sao Mộc", "m": "vệ tinh Mimas của Sao Thổ", "E": "vệ tinh Enceladus của Sao Thổ", "R": "vệ tinh Rhea của Sao Thổ", "e": "vệ tinh Europa của Sao Mộc"}, "quiz": [["Lực nào nặn hành tinh thành hình tròn?", ["Gió vũ trụ", "Trọng lực", "Từ trường"], 1, "Nó kéo từ mọi hướng về phía tâm như nhau.", "Gợi ý: xem lại cảnh 2."], ["Vì sao nhiều tiểu hành tinh có hình củ khoai tây?", ["Trọng lực của chúng quá yếu để nặn đá", "Chúng bị Mặt Trời làm chảy", "Chúng quay quá chậm"], 0, "Đá cứng thắng trọng lực khi thiên thể còn nhỏ.", "Gợi ý: kéo thanh đường kính xuống nhỏ nhất."], ["Vì sao Sao Thổ phình ra ở giữa?", ["Vì có vành đai", "Vì có nhiều vệ tinh", "Vì nó quay rất nhanh"], 2, "Nó rộng hơn 10,7% ở xích đạo.", "Gợi ý: nghĩ tới tà váy khi xoay người."], ["Khối băng và khối đá rộng 450 km, khối nào dễ tròn hơn?", ["Khối đá", "Khối băng", "Cả hai như nhau"], 1, "Băng yếu hơn đá nên trọng lực dễ nặn hơn.", "Gợi ý: đổi vật liệu ở phần tương tác."]]};
+const L="vi";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+const LOC=L==="vi"?"vi-VN":L==="es"?"es-ES":"en-US";
+const press=(g,b)=>{for(const x of g.children)x.setAttribute("aria-pressed",x===b)};
+
+/* lumpy outline: fixed random harmonics scaled by amp */
+const HK=[[2,.62,.4],[3,-.5,1.9],[4,.38,4.1],[5,-.26,.9],[6,.2,2.7],[7,.16,5.2],[9,-.13,3.3]];
+const htShape=(r,amp)=>{let d="";for(let i=0;i<120;i++){const t=i*Math.PI/60;let h=0;for(const [k,a,p] of HK)h+=a*Math.cos(k*t+p);const q=r*(1+amp*h);d+=(i?"L":"M")+(q*Math.cos(t)).toFixed(1)+" "+(q*Math.sin(t)).toFixed(1)}return d+"Z"};
+function SCENE_TICK(s,t){if(s!==2)return;const k=RM?.6:Math.min(1,(Math.max(0,t)%7)/4.6),e=k*k*(3-2*k);$("htB").setAttribute("d",htShape(112,.2*(1-e)+.004))}
+/* lab: rock 3300, ice 1200 kg/m^3. g = 4/3 pi G rho R. Jump from energy: take-off speed for 0.40 m on Earth. Limit radius 300 km (rock), 200 km (ice). */
+let htO=0;const GN=6.674e-11;
+const sg=(v,n)=>v.toLocaleString(LOC,{maximumSignificantDigits:n});
+const htBody=[[["V",525],["M",3474],["I",3643]],[["m",397],["E",504],["R",1527],["e",3122]]];
+function htDraw(){
+  let D=20*Math.pow(200,+$("htD").value/100);D=D<100?Math.round(D/2)*2:D<1000?Math.round(D/10)*10:Math.round(D/50)*50;
+  const R=D*500,rho=[3300,1200][htO],lim=[300,200][htO]*1000,g=4/3*Math.PI*GN*rho*R,v2=2*9.81*.4,ve2=2*g*R,x=R/lim;
+  $("htDv").textContent=D.toLocaleString(LOC)+" km";$("htRg").textContent=T.jPct.replace("{x}",sg(g/9.81*100,2));
+  const h=v2<ve2?R*v2/(ve2-v2):-1;$("htRj").textContent=h<0?T.jEsc:h>=1000?T.jKm.replace("{x}",sg(h/1000,2)):T.jM.replace("{x}",sg(h,2));
+  const k=x<.6?0:x<.95?1:2;$("htRs").textContent=T["jS"+k];
+  const near=htBody[htO].find(b=>Math.abs(b[1]-D)/b[1]<.06);
+  $("htS1").textContent=T["jT"+k].replace("{m}",T.jm[htO])+(near?T.jNear.replace("{n}",T.jNm[near[0]]):"");
+  /* drawn size grows with the slider, not to scale; lumpiness falls quickly past the limit */
+  const amp=.2/(1+Math.pow(x/.6,3)),r=42+.72*+$("htD").value;
+  $("htW").setAttribute("d",htShape(r,amp));$("htW").setAttribute("fill",htO?"url(#htLi)":"url(#htLr)");$("htW").setAttribute("stroke",htO?"#5f8197":"#5a3a26");$("htW").setAttribute("stroke-width",2);
+  const w=1.5+Math.min(7,3*Math.sqrt(x));let a="";for(let i=0;i<8;i++)a+=`<path transform="rotate(${i*45})" stroke-width="${w.toFixed(1)}" d="M${(r*1.12+10+w*3).toFixed(1)} 0 H${(r*1.12+4).toFixed(1)}m${(w*1.4+2).toFixed(1)} ${(-w*1.2-2).toFixed(1)} l${(-w*1.4-2).toFixed(1)} ${(w*1.2+2).toFixed(1)} l${(w*1.4+2).toFixed(1)} ${(w*1.2+2).toFixed(1)}"/>`;
+  $("htA").innerHTML=a;
+  const y=150-Math.max(-112,Math.min(112,Math.log2(x)*34));$("htM").innerHTML=`<circle cx="520" cy="${y.toFixed(1)}" r="11" fill="${htO?"#b9d3df":"#d9b48c"}" stroke="#fffaf6" stroke-width="3"/><path d="M548 ${46} a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0" fill="#d9b48c"/><path d="M546 254 c2 -14 12 -10 18 -16 c10 -4 20 6 16 16 c4 10 -10 18 -18 12 c-8 4 -18 -2 -16 -12z" fill="#a5764f"/>`;
+}
+function LAB_INIT(){let st="";for(let i=0;i<44;i++){const a=Math.abs(Math.sin(i*12.9898)*43758.5453)%1,b=Math.abs(Math.sin(i*78.233)*12345.678)%1;st+=`<circle cx="${(a*600).toFixed(0)}" cy="${(b*300).toFixed(0)}" r="${i%5?.9:1.7}" opacity=".7"/>`}$("htSt").innerHTML=st;
+  $("htO").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;htO=+b.dataset.o;press($("htO"),b);htDraw()});$("htD").addEventListener("input",htDraw);htDraw()}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();const w=bb.width+(+r.getAttribute("height")>34?32:24);r.setAttribute("width",w.toFixed(0));if(r.dataset.cx)r.setAttribute("x",(+r.dataset.cx-w/2).toFixed(1))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "vi-sao-hanh-tinh-tron.html", "en": "../../en/space/why-are-planets-round.html", "es": "../../es/espacio/por-que-los-planetas-son-redondos.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>
