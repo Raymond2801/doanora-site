@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does Wi‑Fi travel through the air? | Wonder | Raymond Doan</title>
+<meta name="description" content="Wi‑Fi uses radio waves, a kind of “light” our eyes can’t see. The router turns 0s and 1s into tiny changes in the waves, and your phone picks the waves up and reads them back into numbers.">
+<link rel="canonical" href="https://doanora.com/kids/en/tech/how-does-wifi-travel-through-the-air.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/cong-nghe/wifi-truyen-qua-khong-khi-the-nao.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/tech/how-does-wifi-travel-through-the-air.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/tecnologia/como-viaja-el-wifi-por-el-aire.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour living room (wifi-nen.jpg); five scenes: radio waves from the router, bits riding on a wave, two-way traffic, walls weakening the wave, 2.4 and 5 GHz wavelengths to scale. LAB free-space path loss plus wall loss, 0.1 W transmitter. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(19px,2.1vw,25px)}
+.lab label{font-weight:600;display:block;margin-top:8px}
+@media(max-width:520px){.lab svg{max-width:none}.lab svg .capS{font-size:20px}}
+
+@keyframes wfArc{0%{transform:scale(.06);opacity:0}12%{opacity:.95}100%{transform:scale(1);opacity:0}}.wf-arc{animation:wfArc 3.2s linear infinite both}
+@keyframes wfL{50%{opacity:.25}}.wf-l{animation:wfL .7s steps(2) infinite}
+@keyframes wfDr{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}.wf-dr{stroke-dasharray:100;animation:wfDr 3s linear both}
+@keyframes wfCa{to{stroke-dashoffset:-44}}.wf-ca{animation:wfCa .9s linear infinite}
+@keyframes wfMv{from{transform:translateX(-44px)}to{transform:none}}.wf-mv{animation:wfMv .7s linear infinite}
+@media(prefers-reduced-motion:reduce){.wf-arc{opacity:.6;transform:scale(.7)}.wf-arc:nth-child(2){transform:scale(.45)}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">AI systems · Security</span></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../index.html">Start</a>
+      <a href="../../../about.html">About</a>
+      <a href="../../../products.html">Products</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Arcade</a>
+      <a href="../index.html" aria-current="page">Wonder</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Language: English"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">EN</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Wonder">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></a>
+    <a href="../nature/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Nature</span></a>
+    <a href="../body/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Body</span></a>
+    <a href="../space/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Space</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tech</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Wonder</a> › <a href="index.html">Tech</a> › <span>How does Wi‑Fi travel through the air?</span></div>
+  <div class="top">
+    <div>
+      <h1>How does Wi‑Fi travel through the air?</h1>
+      <div class="meta"><span class="chip">Ages 8–16</span><span class="chip">6 min read</span><span class="chip">Tech</span></div>
+      <div class="lvl"><small>Reading level</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Basic 8–11</button><button type="button" data-lv="a" aria-pressed="false">Advanced 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>The one-line answer</b><span>Wi‑Fi uses radio waves, a kind of “light” our eyes can’t see. The router turns 0s and 1s into tiny changes in the waves, and your phone picks the waves up and reads them back into numbers.</span></p>
+  </div>
+
+  <section class="stage" aria-label="How does Wi‑Fi travel through the air?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animation: a Wi-Fi router sending waves to a tablet, a wave changing with 0s and 1s, questions and answers travelling both ways, a brick wall weakening the wave, wavelengths of 2.4 and 5 GHz compared">
+<image href="../../assets/img/wifi-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+<defs><clipPath id="wfBr"><rect x="372" y="96" width="60" height="272"/></clipPath><clipPath id="wfPa"><rect class="wf-re" x="140" y="150" width="520" height="190"/></clipPath>
+<path id="wfUp" d="M560 270 C480 190 330 160 236 200"/><path id="wfDn" d="M236 240 C330 330 480 340 560 300"/><clipPath id="wfL1"><rect x="150" y="90" width="222" height="290"/></clipPath><clipPath id="wfL2"><rect x="432" y="90" width="150" height="290"/></clipPath></defs>
+<g class="sg g1"><g transform="translate(180 200)"><circle class="wf-arc" style="animation-delay:0.0s" r="470" fill="none" stroke="#28616c" stroke-width="6" vector-effect="non-scaling-stroke"/><circle class="wf-arc" style="animation-delay:0.8s" r="470" fill="none" stroke="#28616c" stroke-width="6" vector-effect="non-scaling-stroke"/><circle class="wf-arc" style="animation-delay:1.6s" r="470" fill="none" stroke="#28616c" stroke-width="6" vector-effect="non-scaling-stroke"/><circle class="wf-arc" style="animation-delay:2.4s" r="470" fill="none" stroke="#28616c" stroke-width="6" vector-effect="non-scaling-stroke"/></g><g transform="translate(180 260) scale(1)"><path d="M-34 -10 L-44 -74 M34 -10 L44 -74" stroke="#6b5847" stroke-width="7" stroke-linecap="round"/><rect x="-60" y="-16" width="120" height="36" rx="10" fill="#fffaf6" stroke="#6b5847" stroke-width="2.5"/><circle class="wf-l" cx="-40" cy="3" r="4" fill="#5f9e4a"/><circle class="wf-l" style="animation-delay:.3s" cx="-26" cy="3" r="4" fill="#5f9e4a"/><circle cx="-12" cy="3" r="4" fill="#e0a83a"/><rect x="-74" y="20" width="148" height="10" rx="3" fill="#b98a55" stroke="#6b4a26" stroke-width="2"/></g><g fill="#c99a62" stroke="#6b4a26" stroke-width="2.5"><path d="M528 340 H708 V354 H528Z"/><path d="M542 354 H554 V440 H542Z M682 354 H694 V440 H682Z"/></g><g transform="translate(618 288) scale(1)"><path d="M44 50 L62 50 L30 -20Z" fill="#6b5847"/><rect x="-58" y="-44" width="116" height="92" rx="10" fill="#33302e"/><rect x="-50" y="-36" width="100" height="76" rx="4" fill="#cfe6f2"/><path d="M-50 22 L-18 -8 L6 14 L22 0 L50 26 V40 H-50Z" fill="#7fbb9e"/><circle cx="26" cy="-18" r="8" fill="#ffd27a"/></g><rect class="cbg" data-cx="186" x="116" y="304" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="186" y="324" text-anchor="middle">Wi‑Fi router</text><rect class="cbg" data-cx="388" x="318" y="330" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="388" y="350" text-anchor="middle">radio waves</text><rect class="cbg" data-cx="618" x="548" y="208" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="618" y="228" text-anchor="middle">tablet</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Invisible waves</text></g>
+<g class="sg g2"><rect x="120" y="86" width="560" height="270" rx="18" fill="#fffaf6" opacity=".94" stroke="#cbbfae" stroke-width="2"/>
+<rect x="144" y="104" width="64" height="236" fill="#f6d9a0" opacity=".5"/><text x="176" y="142" text-anchor="middle" style="font:700 32px var(--fd)" fill="#b7410e">1</text><rect x="208" y="104" width="64" height="236" fill="#cfe6f2" opacity=".5"/><text x="240" y="142" text-anchor="middle" style="font:700 32px var(--fd)" fill="#28616c">0</text><rect x="272" y="104" width="64" height="236" fill="#f6d9a0" opacity=".5"/><text x="304" y="142" text-anchor="middle" style="font:700 32px var(--fd)" fill="#b7410e">1</text><rect x="336" y="104" width="64" height="236" fill="#f6d9a0" opacity=".5"/><text x="368" y="142" text-anchor="middle" style="font:700 32px var(--fd)" fill="#b7410e">1</text><rect x="400" y="104" width="64" height="236" fill="#cfe6f2" opacity=".5"/><text x="432" y="142" text-anchor="middle" style="font:700 32px var(--fd)" fill="#28616c">0</text><rect x="464" y="104" width="64" height="236" fill="#cfe6f2" opacity=".5"/><text x="496" y="142" text-anchor="middle" style="font:700 32px var(--fd)" fill="#28616c">0</text><rect x="528" y="104" width="64" height="236" fill="#f6d9a0" opacity=".5"/><text x="560" y="142" text-anchor="middle" style="font:700 32px var(--fd)" fill="#b7410e">1</text><rect x="592" y="104" width="64" height="236" fill="#cfe6f2" opacity=".5"/><text x="624" y="142" text-anchor="middle" style="font:700 32px var(--fd)" fill="#28616c">0</text><path d="M144.0 240.0L146.1 203.6L148.3 181.0L150.4 181.0L152.5 203.6L154.7 240.0L156.8 276.4L158.9 299.0L161.1 299.0L163.2 276.4L165.3 240.0L167.5 203.6L169.6 181.0L171.7 181.0L173.9 203.6L176.0 240.0L178.1 276.4L180.3 299.0L182.4 299.0L184.5 276.4L186.7 240.0L188.8 203.6L190.9 181.0L193.1 181.0L195.2 203.6L197.3 240.0L199.5 276.4L201.6 299.0L203.7 299.0L205.9 276.4L208.0 240.0L210.1 228.2L212.3 221.0L214.4 221.0L216.5 228.2L218.7 240.0L220.8 251.8L222.9 259.0L225.1 259.0L227.2 251.8L229.3 240.0L231.5 228.2L233.6 221.0L235.7 221.0L237.9 228.2L240.0 240.0L242.1 251.8L244.3 259.0L246.4 259.0L248.5 251.8L250.7 240.0L252.8 228.2L254.9 221.0L257.1 221.0L259.2 228.2L261.3 240.0L263.5 251.8L265.6 259.0L267.7 259.0L269.9 251.8L272.0 240.0L274.1 203.6L276.3 181.0L278.4 181.0L280.5 203.6L282.7 240.0L284.8 276.4L286.9 299.0L289.1 299.0L291.2 276.4L293.3 240.0L295.5 203.6L297.6 181.0L299.7 181.0L301.9 203.6L304.0 240.0L306.1 276.4L308.3 299.0L310.4 299.0L312.5 276.4L314.7 240.0L316.8 203.6L318.9 181.0L321.1 181.0L323.2 203.6L325.3 240.0L327.5 276.4L329.6 299.0L331.7 299.0L333.9 276.4L336.0 240.0L338.1 203.6L340.3 181.0L342.4 181.0L344.5 203.6L346.7 240.0L348.8 276.4L350.9 299.0L353.1 299.0L355.2 276.4L357.3 240.0L359.5 203.6L361.6 181.0L363.7 181.0L365.9 203.6L368.0 240.0L370.1 276.4L372.3 299.0L374.4 299.0L376.5 276.4L378.7 240.0L380.8 203.6L382.9 181.0L385.1 181.0L387.2 203.6L389.3 240.0L391.5 276.4L393.6 299.0L395.7 299.0L397.9 276.4L400.0 240.0L402.1 228.2L404.3 221.0L406.4 221.0L408.5 228.2L410.7 240.0L412.8 251.8L414.9 259.0L417.1 259.0L419.2 251.8L421.3 240.0L423.5 228.2L425.6 221.0L427.7 221.0L429.9 228.2L432.0 240.0L434.1 251.8L436.3 259.0L438.4 259.0L440.5 251.8L442.7 240.0L444.8 228.2L446.9 221.0L449.1 221.0L451.2 228.2L453.3 240.0L455.5 251.8L457.6 259.0L459.7 259.0L461.9 251.8L464.0 240.0L466.1 228.2L468.3 221.0L470.4 221.0L472.5 228.2L474.7 240.0L476.8 251.8L478.9 259.0L481.1 259.0L483.2 251.8L485.3 240.0L487.5 228.2L489.6 221.0L491.7 221.0L493.9 228.2L496.0 240.0L498.1 251.8L500.3 259.0L502.4 259.0L504.5 251.8L506.7 240.0L508.8 228.2L510.9 221.0L513.1 221.0L515.2 228.2L517.3 240.0L519.5 251.8L521.6 259.0L523.7 259.0L525.9 251.8L528.0 240.0L530.1 203.6L532.3 181.0L534.4 181.0L536.5 203.6L538.7 240.0L540.8 276.4L542.9 299.0L545.1 299.0L547.2 276.4L549.3 240.0L551.5 203.6L553.6 181.0L555.7 181.0L557.9 203.6L560.0 240.0L562.1 276.4L564.3 299.0L566.4 299.0L568.5 276.4L570.7 240.0L572.8 203.6L574.9 181.0L577.1 181.0L579.2 203.6L581.3 240.0L583.5 276.4L585.6 299.0L587.7 299.0L589.9 276.4L592.0 240.0L594.1 228.2L596.3 221.0L598.4 221.0L600.5 228.2L602.7 240.0L604.8 251.8L606.9 259.0L609.1 259.0L611.2 251.8L613.3 240.0L615.5 228.2L617.6 221.0L619.7 221.0L621.9 228.2L624.0 240.0L626.1 251.8L628.3 259.0L630.4 259.0L632.5 251.8L634.7 240.0L636.8 228.2L638.9 221.0L641.1 221.0L643.2 228.2L645.3 240.0L647.5 251.8L649.6 259.0L651.7 259.0L653.9 251.8L656.0 240.0" fill="none" stroke="#28616c" stroke-width="4" stroke-linejoin="round" class="wf-dr" pathLength="100"/>
+<rect class="cbg" data-cx="330" x="260" y="372" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="330" y="392" text-anchor="middle">tall wave = 1, short wave = 0</text><rect class="cbg" data-cx="330" x="260" y="408" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="330" y="428" text-anchor="middle">a simple example</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">0s and 1s ride the wave</text></g>
+<g class="sg g3"><path d="M120 292 C104 330 130 380 96 450" fill="none" stroke="#6b5847" stroke-width="6"/><path class="wf-ca" d="M120 292 C104 330 130 380 96 450" fill="none" stroke="#ffd27a" stroke-width="3" stroke-dasharray="8 14"/>
+  <path d="M560 270 C480 190 330 160 236 200" fill="none" stroke="#b7410e" stroke-width="3" stroke-dasharray="4 8" opacity=".6"/><path d="M236 240 C330 330 480 340 560 300" fill="none" stroke="#28616c" stroke-width="3" stroke-dasharray="4 8" opacity=".6"/>
+<g transform="translate(180 260) scale(1)"><path d="M-34 -10 L-44 -74 M34 -10 L44 -74" stroke="#6b5847" stroke-width="7" stroke-linecap="round"/><rect x="-60" y="-16" width="120" height="36" rx="10" fill="#fffaf6" stroke="#6b5847" stroke-width="2.5"/><circle class="wf-l" cx="-40" cy="3" r="4" fill="#5f9e4a"/><circle class="wf-l" style="animation-delay:.3s" cx="-26" cy="3" r="4" fill="#5f9e4a"/><circle cx="-12" cy="3" r="4" fill="#e0a83a"/><rect x="-74" y="20" width="148" height="10" rx="3" fill="#b98a55" stroke="#6b4a26" stroke-width="2"/></g><g fill="#c99a62" stroke="#6b4a26" stroke-width="2.5"><path d="M528 340 H708 V354 H528Z"/><path d="M542 354 H554 V440 H542Z M682 354 H694 V440 H682Z"/></g><g transform="translate(618 288) scale(1)"><path d="M44 50 L62 50 L30 -20Z" fill="#6b5847"/><rect x="-58" y="-44" width="116" height="92" rx="10" fill="#33302e"/><rect x="-50" y="-36" width="100" height="76" rx="4" fill="#cfe6f2"/><path d="M-50 22 L-18 -8 L6 14 L22 0 L50 26 V40 H-50Z" fill="#7fbb9e"/><circle cx="26" cy="-18" r="8" fill="#ffd27a"/></g>
+  <g data-p="wfUp" data-d="2.4"><rect x="-16" y="-12" width="32" height="24" rx="6" fill="#b7410e" stroke="#fffaf6" stroke-width="2"/><text y="7" text-anchor="middle" style="font:700 18px var(--fd)" fill="#fffaf6">?</text></g>
+  <g data-p="wfDn" data-d="2.4" data-w="1.2"><rect x="-16" y="-12" width="32" height="24" rx="6" fill="#28616c" stroke="#fffaf6" stroke-width="2"/><path d="M-8 -4 H8 M-8 3 H4" stroke="#fffaf6" stroke-width="2.5"/></g><g data-p="wfDn" data-d="2.4" data-w="1.6"><rect x="-16" y="-12" width="32" height="24" rx="6" fill="#28616c" stroke="#fffaf6" stroke-width="2"/><path d="M-8 -4 H8 M-8 3 H4" stroke="#fffaf6" stroke-width="2.5"/></g><g data-p="wfDn" data-d="2.4" data-w="2.0"><rect x="-16" y="-12" width="32" height="24" rx="6" fill="#28616c" stroke="#fffaf6" stroke-width="2"/><path d="M-8 -4 H8 M-8 3 H4" stroke="#fffaf6" stroke-width="2.5"/></g>
+<rect class="cbg" data-cx="400" x="330" y="126" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="146" text-anchor="middle">tablet asks</text><rect class="cbg" data-cx="400" x="330" y="342" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="362" text-anchor="middle">router answers</text><rect class="cbg" data-cx="196" x="126" y="390" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="196" y="410" text-anchor="middle">cable to the internet</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">A two-way chat</text></g>
+<g class="sg g4"><g clip-path="url(#wfBr)"><rect x="372" y="96" width="60" height="272" fill="#e7d6c2"/><rect x="356" y="98" width="29" height="15" rx="2" fill="#a45233"/><rect x="388" y="98" width="29" height="15" rx="2" fill="#b7603f"/><rect x="420" y="98" width="29" height="15" rx="2" fill="#b7603f"/><rect x="372" y="116" width="29" height="15" rx="2" fill="#b7603f"/><rect x="404" y="116" width="29" height="15" rx="2" fill="#b7603f"/><rect x="436" y="116" width="29" height="15" rx="2" fill="#a45233"/><rect x="356" y="134" width="29" height="15" rx="2" fill="#b7603f"/><rect x="388" y="134" width="29" height="15" rx="2" fill="#a45233"/><rect x="420" y="134" width="29" height="15" rx="2" fill="#b7603f"/><rect x="372" y="152" width="29" height="15" rx="2" fill="#a45233"/><rect x="404" y="152" width="29" height="15" rx="2" fill="#b7603f"/><rect x="436" y="152" width="29" height="15" rx="2" fill="#b7603f"/><rect x="356" y="170" width="29" height="15" rx="2" fill="#b7603f"/><rect x="388" y="170" width="29" height="15" rx="2" fill="#b7603f"/><rect x="420" y="170" width="29" height="15" rx="2" fill="#a45233"/><rect x="372" y="188" width="29" height="15" rx="2" fill="#b7603f"/><rect x="404" y="188" width="29" height="15" rx="2" fill="#a45233"/><rect x="436" y="188" width="29" height="15" rx="2" fill="#b7603f"/><rect x="356" y="206" width="29" height="15" rx="2" fill="#a45233"/><rect x="388" y="206" width="29" height="15" rx="2" fill="#b7603f"/><rect x="420" y="206" width="29" height="15" rx="2" fill="#b7603f"/><rect x="372" y="224" width="29" height="15" rx="2" fill="#b7603f"/><rect x="404" y="224" width="29" height="15" rx="2" fill="#b7603f"/><rect x="436" y="224" width="29" height="15" rx="2" fill="#a45233"/><rect x="356" y="242" width="29" height="15" rx="2" fill="#b7603f"/><rect x="388" y="242" width="29" height="15" rx="2" fill="#a45233"/><rect x="420" y="242" width="29" height="15" rx="2" fill="#b7603f"/><rect x="372" y="260" width="29" height="15" rx="2" fill="#a45233"/><rect x="404" y="260" width="29" height="15" rx="2" fill="#b7603f"/><rect x="436" y="260" width="29" height="15" rx="2" fill="#b7603f"/><rect x="356" y="278" width="29" height="15" rx="2" fill="#b7603f"/><rect x="388" y="278" width="29" height="15" rx="2" fill="#b7603f"/><rect x="420" y="278" width="29" height="15" rx="2" fill="#a45233"/><rect x="372" y="296" width="29" height="15" rx="2" fill="#b7603f"/><rect x="404" y="296" width="29" height="15" rx="2" fill="#a45233"/><rect x="436" y="296" width="29" height="15" rx="2" fill="#b7603f"/><rect x="356" y="314" width="29" height="15" rx="2" fill="#a45233"/><rect x="388" y="314" width="29" height="15" rx="2" fill="#b7603f"/><rect x="420" y="314" width="29" height="15" rx="2" fill="#b7603f"/><rect x="372" y="332" width="29" height="15" rx="2" fill="#b7603f"/><rect x="404" y="332" width="29" height="15" rx="2" fill="#b7603f"/><rect x="436" y="332" width="29" height="15" rx="2" fill="#a45233"/><rect x="356" y="350" width="29" height="15" rx="2" fill="#b7603f"/><rect x="388" y="350" width="29" height="15" rx="2" fill="#a45233"/><rect x="420" y="350" width="29" height="15" rx="2" fill="#b7603f"/></g><rect x="372" y="96" width="60" height="272" fill="none" stroke="#6b3a22" stroke-width="2.5"/>
+  <g clip-path="url(#wfL1)"><path class="wf-mv" d="M180.0 210.0L182.0 198.7L184.0 188.4L186.0 179.8L188.0 173.6L190.0 170.4L192.0 170.4L194.0 173.6L196.0 179.8L198.0 188.4L200.0 198.7L202.0 210.0L204.0 221.3L206.0 231.6L208.0 240.2L210.0 246.4L212.0 249.6L214.0 249.6L216.0 246.4L218.0 240.2L220.0 231.6L222.0 221.3L224.0 210.0L226.0 198.7L228.0 188.4L230.0 179.8L232.0 173.6L234.0 170.4L236.0 170.4L238.0 173.6L240.0 179.8L242.0 188.4L244.0 198.7L246.0 210.0L248.0 221.3L250.0 231.6L252.0 240.2L254.0 246.4L256.0 249.6L258.0 249.6L260.0 246.4L262.0 240.2L264.0 231.6L266.0 221.3L268.0 210.0L270.0 198.7L272.0 188.4L274.0 179.8L276.0 173.6L278.0 170.4L280.0 170.4L282.0 173.6L284.0 179.8L286.0 188.4L288.0 198.7L290.0 210.0L292.0 221.3L294.0 231.6L296.0 240.2L298.0 246.4L300.0 249.6L302.0 249.6L304.0 246.4L306.0 240.2L308.0 231.6L310.0 221.3L312.0 210.0L314.0 198.7L316.0 188.4L318.0 179.8L320.0 173.6L322.0 170.4L324.0 170.4L326.0 173.6L328.0 179.8L330.0 188.4L332.0 198.7L334.0 210.0L336.0 221.3L338.0 231.6L340.0 240.2L342.0 246.4L344.0 249.6L346.0 249.6L348.0 246.4L350.0 240.2L352.0 231.6L354.0 221.3L356.0 210.0L358.0 198.7L360.0 188.4L362.0 179.8L364.0 173.6L366.0 170.4L368.0 170.4L370.0 173.6L372.0 179.8L374.0 188.4L376.0 198.7L378.0 210.0L380.0 221.3L382.0 231.6L384.0 240.2L386.0 246.4L388.0 249.6L390.0 249.6L392.0 246.4L394.0 240.2L396.0 231.6L398.0 221.3L400.0 210.0L402.0 198.7L404.0 188.4L406.0 179.8L408.0 173.6L410.0 170.4L412.0 170.4L414.0 173.6L416.0 179.8L418.0 188.4L420.0 198.7L422.0 210.0L424.0 221.3L426.0 231.6L428.0 240.2L430.0 246.4L432.0 249.6L434.0 249.6L436.0 246.4L438.0 240.2L440.0 231.6L442.0 221.3L444.0 210.0L446.0 198.7L448.0 188.4L450.0 179.8L452.0 173.6L454.0 170.4L456.0 170.4L458.0 173.6L460.0 179.8L462.0 188.4L464.0 198.7L466.0 210.0L468.0 221.3L470.0 231.6L472.0 240.2L474.0 246.4L476.0 249.6L478.0 249.6L480.0 246.4" fill="none" stroke="#28616c" stroke-width="6"/></g><g clip-path="url(#wfL2)"><path class="wf-mv" d="M400.0 210.0L402.0 206.3L404.0 203.0L406.0 200.2L408.0 198.2L410.0 197.1L412.0 197.1L414.0 198.2L416.0 200.2L418.0 203.0L420.0 206.3L422.0 210.0L424.0 213.7L426.0 217.0L428.0 219.8L430.0 221.8L432.0 222.9L434.0 222.9L436.0 221.8L438.0 219.8L440.0 217.0L442.0 213.7L444.0 210.0L446.0 206.3L448.0 203.0L450.0 200.2L452.0 198.2L454.0 197.1L456.0 197.1L458.0 198.2L460.0 200.2L462.0 203.0L464.0 206.3L466.0 210.0L468.0 213.7L470.0 217.0L472.0 219.8L474.0 221.8L476.0 222.9L478.0 222.9L480.0 221.8L482.0 219.8L484.0 217.0L486.0 213.7L488.0 210.0L490.0 206.3L492.0 203.0L494.0 200.2L496.0 198.2L498.0 197.1L500.0 197.1L502.0 198.2L504.0 200.2L506.0 203.0L508.0 206.3L510.0 210.0L512.0 213.7L514.0 217.0L516.0 219.8L518.0 221.8L520.0 222.9L522.0 222.9L524.0 221.8L526.0 219.8L528.0 217.0L530.0 213.7L532.0 210.0L534.0 206.3L536.0 203.0L538.0 200.2L540.0 198.2L542.0 197.1L544.0 197.1L546.0 198.2L548.0 200.2L550.0 203.0L552.0 206.3L554.0 210.0L556.0 213.7L558.0 217.0L560.0 219.8L562.0 221.8L564.0 222.9L566.0 222.9L568.0 221.8L570.0 219.8L572.0 217.0L574.0 213.7L576.0 210.0L578.0 206.3L580.0 203.0L582.0 200.2L584.0 198.2L586.0 197.1L588.0 197.1L590.0 198.2L592.0 200.2L594.0 203.0L596.0 206.3L598.0 210.0L600.0 213.7L602.0 217.0L604.0 219.8L606.0 221.8L608.0 222.9L610.0 222.9L612.0 221.8L614.0 219.8L616.0 217.0L618.0 213.7L620.0 210.0L622.0 206.3L624.0 203.0L626.0 200.2L628.0 198.2L630.0 197.1L632.0 197.1L634.0 198.2L636.0 200.2L638.0 203.0L640.0 206.3L642.0 210.0L644.0 213.7L646.0 217.0L648.0 219.8L650.0 221.8" fill="none" stroke="#28616c" stroke-width="3.5"/></g>
+<g transform="translate(168 292) scale(0.8)"><path d="M-34 -10 L-44 -74 M34 -10 L44 -74" stroke="#6b5847" stroke-width="7" stroke-linecap="round"/><rect x="-60" y="-16" width="120" height="36" rx="10" fill="#fffaf6" stroke="#6b5847" stroke-width="2.5"/><circle class="wf-l" cx="-40" cy="3" r="4" fill="#5f9e4a"/><circle class="wf-l" style="animation-delay:.3s" cx="-26" cy="3" r="4" fill="#5f9e4a"/><circle cx="-12" cy="3" r="4" fill="#e0a83a"/><rect x="-74" y="20" width="148" height="10" rx="3" fill="#b98a55" stroke="#6b4a26" stroke-width="2"/></g><g fill="#c99a62" stroke="#6b4a26" stroke-width="2.5"><path d="M528 340 H708 V354 H528Z"/><path d="M542 354 H554 V440 H542Z M682 354 H694 V440 H682Z"/></g><g transform="translate(630 294) scale(0.86)"><path d="M44 50 L62 50 L30 -20Z" fill="#6b5847"/><rect x="-58" y="-44" width="116" height="92" rx="10" fill="#33302e"/><rect x="-50" y="-36" width="100" height="76" rx="4" fill="#cfe6f2"/><path d="M-50 22 L-18 -8 L6 14 L22 0 L50 26 V40 H-50Z" fill="#7fbb9e"/><circle cx="26" cy="-18" r="8" fill="#ffd27a"/></g><rect class="cbg" data-cx="402" x="332" y="376" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="402" y="396" text-anchor="middle">brick wall</text><rect class="cbg" data-cx="290" x="220" y="142" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="290" y="162" text-anchor="middle">strong wave</text><rect class="cbg" data-cx="516" x="446" y="142" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="516" y="162" text-anchor="middle">weak wave</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Walls weaken the wave</text></g>
+<g class="sg g5"><rect x="118" y="84" width="564" height="290" rx="18" fill="#fffaf6" opacity=".94" stroke="#cbbfae" stroke-width="2"/>
+  <path d="M150.0 152.0L152.0 148.4L154.0 144.8L156.0 141.3L158.0 137.9L160.0 134.7L162.0 131.6L164.0 128.7L166.0 126.1L168.0 123.7L170.0 121.6L172.0 119.8L174.0 118.4L176.0 117.2L178.0 116.5L180.0 116.1L182.0 116.0L184.0 116.3L186.0 117.0L188.0 118.1L190.0 119.4L192.0 121.1L194.0 123.1L196.0 125.4L198.0 128.0L200.0 130.8L202.0 133.9L204.0 137.1L206.0 140.4L208.0 143.9L210.0 147.5L212.0 151.1L214.0 154.7L216.0 158.3L218.0 161.8L220.0 165.3L222.0 168.5L224.0 171.7L226.0 174.6L228.0 177.3L230.0 179.7L232.0 181.9L234.0 183.8L236.0 185.3L238.0 186.5L240.0 187.4L242.0 187.9L244.0 188.0L246.0 187.8L248.0 187.2L250.0 186.2L252.0 184.9L254.0 183.3L256.0 181.4L258.0 179.2L260.0 176.6L262.0 173.9L264.0 170.9L266.0 167.7L268.0 164.4L270.0 161.0L272.0 157.4L274.0 153.8L276.0 150.2L278.0 146.6L280.0 143.0L282.0 139.6L284.0 136.3L286.0 133.1L288.0 130.1L290.0 127.4L292.0 124.8L294.0 122.6L296.0 120.7L298.0 119.1L300.0 117.8L302.0 116.8L304.0 116.2L306.0 116.0L308.0 116.1L310.0 116.6L312.0 117.5L314.0 118.7L316.0 120.2L318.0 122.1L320.0 124.3L322.0 126.7L324.0 129.4L326.0 132.3L328.0 135.5L330.0 138.7L332.0 142.2L334.0 145.7L336.0 149.3L338.0 152.9L340.0 156.5L342.0 160.1L344.0 163.6L346.0 166.9L348.0 170.1L350.0 173.2L352.0 176.0L354.0 178.6L356.0 180.9L358.0 182.9L360.0 184.6L362.0 185.9L364.0 187.0L366.0 187.7L368.0 188.0L370.0 187.9L372.0 187.5L374.0 186.8L376.0 185.6L378.0 184.2L380.0 182.4L382.0 180.3L384.0 177.9L386.0 175.3L388.0 172.4L390.0 169.3L392.0 166.1L394.0 162.7L396.0 159.2L398.0 155.6L400.0 152.0L402.0 148.4L404.0 144.8L406.0 141.3L408.0 137.9L410.0 134.7L412.0 131.6L414.0 128.7L416.0 126.1L418.0 123.7L420.0 121.6L422.0 119.8L424.0 118.4L426.0 117.2L428.0 116.5L430.0 116.1L432.0 116.0L434.0 116.3L436.0 117.0L438.0 118.1L440.0 119.4L442.0 121.1L444.0 123.1L446.0 125.4L448.0 128.0L450.0 130.8L452.0 133.9L454.0 137.1L456.0 140.4L458.0 143.9L460.0 147.5L462.0 151.1L464.0 154.7L466.0 158.3L468.0 161.8L470.0 165.3L472.0 168.5L474.0 171.7L476.0 174.6L478.0 177.3L480.0 179.7L482.0 181.9L484.0 183.8L486.0 185.3L488.0 186.5L490.0 187.4L492.0 187.9L494.0 188.0L496.0 187.8L498.0 187.2L500.0 186.2L502.0 184.9L504.0 183.3L506.0 181.4L508.0 179.2L510.0 176.6L512.0 173.9L514.0 170.9L516.0 167.7L518.0 164.4L520.0 161.0L522.0 157.4L524.0 153.8L526.0 150.2L528.0 146.6L530.0 143.0L532.0 139.6L534.0 136.3L536.0 133.1L538.0 130.1L540.0 127.4L542.0 124.8L544.0 122.6L546.0 120.7L548.0 119.1L550.0 117.8L552.0 116.8L554.0 116.2L556.0 116.0L558.0 116.1L560.0 116.6L562.0 117.5L564.0 118.7L566.0 120.2L568.0 122.1L570.0 124.3L572.0 126.7L574.0 129.4L576.0 132.3L578.0 135.5L580.0 138.7L582.0 142.2L584.0 145.7L586.0 149.3L588.0 152.9L590.0 156.5L592.0 160.1L594.0 163.6L596.0 166.9L598.0 170.1L600.0 173.2L602.0 176.0L604.0 178.6L606.0 180.9L608.0 182.9L610.0 184.6L612.0 185.9L614.0 187.0L616.0 187.7L618.0 188.0L620.0 187.9L622.0 187.5L624.0 186.8L626.0 185.6L628.0 184.2L630.0 182.4L632.0 180.3L634.0 177.9L636.0 175.3L638.0 172.4L640.0 169.3L642.0 166.1L644.0 162.7L646.0 159.2L648.0 155.6L650.0 152.0" fill="none" stroke="#28616c" stroke-width="5"/><path d="M150.0 284.0L152.0 276.5L154.0 269.4L156.0 262.8L158.0 257.2L160.0 252.8L162.0 249.8L164.0 248.2L166.0 248.2L168.0 249.8L170.0 252.8L172.0 257.2L174.0 262.8L176.0 269.4L178.0 276.5L180.0 284.0L182.0 291.5L184.0 298.6L186.0 305.2L188.0 310.8L190.0 315.2L192.0 318.2L194.0 319.8L196.0 319.8L198.0 318.2L200.0 315.2L202.0 310.8L204.0 305.2L206.0 298.6L208.0 291.5L210.0 284.0L212.0 276.5L214.0 269.4L216.0 262.8L218.0 257.2L220.0 252.8L222.0 249.8L224.0 248.2L226.0 248.2L228.0 249.8L230.0 252.8L232.0 257.2L234.0 262.8L236.0 269.4L238.0 276.5L240.0 284.0L242.0 291.5L244.0 298.6L246.0 305.2L248.0 310.8L250.0 315.2L252.0 318.2L254.0 319.8L256.0 319.8L258.0 318.2L260.0 315.2L262.0 310.8L264.0 305.2L266.0 298.6L268.0 291.5L270.0 284.0L272.0 276.5L274.0 269.4L276.0 262.8L278.0 257.2L280.0 252.8L282.0 249.8L284.0 248.2L286.0 248.2L288.0 249.8L290.0 252.8L292.0 257.2L294.0 262.8L296.0 269.4L298.0 276.5L300.0 284.0L302.0 291.5L304.0 298.6L306.0 305.2L308.0 310.8L310.0 315.2L312.0 318.2L314.0 319.8L316.0 319.8L318.0 318.2L320.0 315.2L322.0 310.8L324.0 305.2L326.0 298.6L328.0 291.5L330.0 284.0L332.0 276.5L334.0 269.4L336.0 262.8L338.0 257.2L340.0 252.8L342.0 249.8L344.0 248.2L346.0 248.2L348.0 249.8L350.0 252.8L352.0 257.2L354.0 262.8L356.0 269.4L358.0 276.5L360.0 284.0L362.0 291.5L364.0 298.6L366.0 305.2L368.0 310.8L370.0 315.2L372.0 318.2L374.0 319.8L376.0 319.8L378.0 318.2L380.0 315.2L382.0 310.8L384.0 305.2L386.0 298.6L388.0 291.5L390.0 284.0L392.0 276.5L394.0 269.4L396.0 262.8L398.0 257.2L400.0 252.8L402.0 249.8L404.0 248.2L406.0 248.2L408.0 249.8L410.0 252.8L412.0 257.2L414.0 262.8L416.0 269.4L418.0 276.5L420.0 284.0L422.0 291.5L424.0 298.6L426.0 305.2L428.0 310.8L430.0 315.2L432.0 318.2L434.0 319.8L436.0 319.8L438.0 318.2L440.0 315.2L442.0 310.8L444.0 305.2L446.0 298.6L448.0 291.5L450.0 284.0L452.0 276.5L454.0 269.4L456.0 262.8L458.0 257.2L460.0 252.8L462.0 249.8L464.0 248.2L466.0 248.2L468.0 249.8L470.0 252.8L472.0 257.2L474.0 262.8L476.0 269.4L478.0 276.5L480.0 284.0L482.0 291.5L484.0 298.6L486.0 305.2L488.0 310.8L490.0 315.2L492.0 318.2L494.0 319.8L496.0 319.8L498.0 318.2L500.0 315.2L502.0 310.8L504.0 305.2L506.0 298.6L508.0 291.5L510.0 284.0L512.0 276.5L514.0 269.4L516.0 262.8L518.0 257.2L520.0 252.8L522.0 249.8L524.0 248.2L526.0 248.2L528.0 249.8L530.0 252.8L532.0 257.2L534.0 262.8L536.0 269.4L538.0 276.5L540.0 284.0L542.0 291.5L544.0 298.6L546.0 305.2L548.0 310.8L550.0 315.2L552.0 318.2L554.0 319.8L556.0 319.8L558.0 318.2L560.0 315.2L562.0 310.8L564.0 305.2L566.0 298.6L568.0 291.5L570.0 284.0L572.0 276.5L574.0 269.4L576.0 262.8L578.0 257.2L580.0 252.8L582.0 249.8L584.0 248.2L586.0 248.2L588.0 249.8L590.0 252.8L592.0 257.2L594.0 262.8L596.0 269.4L598.0 276.5L600.0 284.0L602.0 291.5L604.0 298.6L606.0 305.2L608.0 310.8L610.0 315.2L612.0 318.2L614.0 319.8L616.0 319.8L618.0 318.2L620.0 315.2L622.0 310.8L624.0 305.2L626.0 298.6L628.0 291.5L630.0 284.0L632.0 276.5L634.0 269.4L636.0 262.8L638.0 257.2L640.0 252.8L642.0 249.8L644.0 248.2L646.0 248.2L648.0 249.8L650.0 252.8" fill="none" stroke="#b7410e" stroke-width="5"/>
+  <circle r="8" fill="#28616c" stroke="#fffaf6" stroke-width="2.5" id="wfb1"/><circle r="8" fill="#b7410e" stroke="#fffaf6" stroke-width="2.5" id="wfb2"/>
+  <g stroke="#241208" stroke-width="2.5"><path d="M181 196 H306 M181 189 V203 M306 189 V203"/><path d="M165 328 H225 M165 321 V335 M225 321 V335"/></g>
+<rect class="cbg" data-cx="410" x="340" y="192" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="410" y="212" text-anchor="middle">2.4 GHz: about 12.5 cm</text><rect class="cbg" data-cx="590" x="520" y="192" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="590" y="212" text-anchor="middle">reaches further</text><rect class="cbg" data-cx="350" x="280" y="326" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="350" y="346" text-anchor="middle">5 GHz: about 6 cm</text><rect class="cbg" data-cx="560" x="490" y="326" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="560" y="346" text-anchor="middle">carries more</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Two bands</text></g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Replay</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>Did you know?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Scene"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Back</button><button class="btn" id="next" type="button">Next</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Try it: can your device pick up the signal?</h2>
+      <p>Choose a band and a type of wall, then drag the distance. The simulator works out how much signal arrives from a 0.1-watt router. Try to find a spot where 2.4 GHz still works well but 5 GHz doesn’t.</p>
+      <details>
+        <summary>Try it at home</summary>
+        <ol class="how"><li>Walk around your home and note the number of Wi‑Fi bars in each room to draw a signal map. Which room is weakest? Which walls are in the way?</li><li>With an adult, run an internet speed test right beside the router, then in a room far away.</li><li>Shake one end of a skipping rope: slow shakes make long waves, fast shakes make short ones. That’s frequency and wavelength.</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 260" role="img" aria-label="Try it: can your device pick up the signal?"><rect width="600" height="260" fill="#f3e8d8"/><rect y="222" width="600" height="38" fill="#d9b88a"/><g id="wfA"></g><g id="wfWa"></g>
+        <g transform="translate(66 190) scale(0.72)"><path d="M-34 -10 L-44 -74 M34 -10 L44 -74" stroke="#6b5847" stroke-width="7" stroke-linecap="round"/><rect x="-60" y="-16" width="120" height="36" rx="10" fill="#fffaf6" stroke="#6b5847" stroke-width="2.5"/><circle class="wf-l" cx="-40" cy="3" r="4" fill="#5f9e4a"/><circle class="wf-l" style="animation-delay:.3s" cx="-26" cy="3" r="4" fill="#5f9e4a"/><circle cx="-12" cy="3" r="4" fill="#e0a83a"/><rect x="-74" y="20" width="148" height="10" rx="3" fill="#b98a55" stroke="#6b4a26" stroke-width="2"/></g><g id="wfDe"></g><g id="wfBars"></g></svg>
+      <div>
+        <small>Band</small><div class="seg" role="group" id="wfB"><button type="button" data-o="0" aria-pressed="false">2.4 GHz</button><button type="button" data-o="1" aria-pressed="true">5 GHz</button></div>
+        <small style="display:block;margin-top:10px">Wall in between</small><div class="seg" role="group" id="wfW"><button type="button" data-o="0" aria-pressed="true">None</button><button type="button" data-o="1" aria-pressed="false">Plasterboard</button><button type="button" data-o="2" aria-pressed="false">Brick</button><button type="button" data-o="3" aria-pressed="false">Concrete</button><button type="button" data-o="4" aria-pressed="false">Two concrete walls</button></div>
+        <label for="wfD">Distance: <span id="wfDv" class="mono"></span></label><input type="range" id="wfD" min="1" max="30" step="1" value="5">
+        <div class="read"><div><small>Signal received</small><strong id="wfRs"></strong></div><div><small>Good enough for</small><strong id="wfRu"></strong></div><div style="grid-column:1/-1"><small>Share that reaches you</small><strong id="wfRf"></strong></div></div>
+        <p class="state" id="wfSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Quick quiz</h2>
+    <p>No scores. If you miss, read the hint and try again.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>For parents and teachers</h2>
+    <div class="cols">
+      <div class="box"><h3>A bit deeper</h3><p>Wi‑Fi is two-way communication using low-power radio waves, typically about 0.1 watt. The activity uses the free-space path loss formula (20·log₁₀ of distance and of frequency) plus a typical loss for each wall, with the same transmit power in both bands and ideal antennas. Real homes also have furniture, reflections and interference from neighbours, so results will differ. On health: according to Australia’s radiation safety agency (ARPANSA) and the WHO, there is no established scientific evidence of harm from exposure below current limits, and levels measured in schools are far below them.</p><h4>Sources we checked</h4><ul class="src"><li><a href="https://www.arpansa.gov.au/understanding-radiation/radiation-sources/more-radiation-sources/wi-fi" rel="noopener">ARPANSA (Australian Government): Wi-Fi</a></li><li><a href="https://interline.pl/Information-and-Tips/Building-Materials-and-Wi-Fi-Signal-Loss-2.4-GHz-and-5-GHz" rel="noopener">Interline: Building materials and Wi-Fi signal loss</a></li><li><a href="https://www.oscium.com/training/wifi-signal-strength-basics/" rel="noopener">Oscium: Wi-Fi signal strength basics</a></li></ul></div>
+      <div class="box"><h3>Questions to ask</h3><ul><li>Why is Wi‑Fi often slower in a faraway room?</li><li>What is the difference between Wi‑Fi and the internet?</li><li>If our eyes could see radio waves, what would this room look like?</li></ul></div>
+      <div class="box"><h3>Related</h3><div class="rel"><a href="how-does-the-internet-send-a-message.html"><span>How does the internet send a message?</span><small>read now</small></a><a href="how-do-computers-remember.html"><span>How do computers remember with 0s and 1s?</span><small>read now</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Back to Wonder home</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Footer"><a href="../../../index.html">Start</a><a href="../../../about.html">About</a><a href="../../../products.html">Products</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Arcade</a><a href="../index.html">Wonder</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Scene", "ok": "Correct!", "steps": [["Invisible waves", "A Wi‑Fi router has antennas that send out radio waves. They spread in every direction, like ripples when you drop a pebble in a pond. Phones and tablets have small antennas hidden inside to catch them.", "Radio waves are electromagnetic waves, from the same family as visible light but with a much longer wavelength. They don’t need air: they travel through empty space too, at almost 300,000 km per second. At home, a wave crosses 10 metres in about 33 billionths of a second.", "The name “Wi‑Fi” is a catchy brand name. It isn’t short for anything."], ["0s and 1s ride the wave", "Photos, songs and messages are all long strings of 0s and 1s. The router changes the wave slightly to match the string. A simple example: a tall wave means 1, a short wave means 0. Your device looks at the wave and reads the string back.", "Real Wi‑Fi changes both the height (amplitude) and the timing (phase) of the wave. Each combination is a symbol carrying several bits: with 1024 combinations, one symbol carries 10 bits. Wi‑Fi also splits data across many smaller waves side by side, and adds check bits to spot mistakes.", "A 2.4 GHz wave goes up and down 2.4 billion times every second."], ["A two-way chat", "When you open a web page, your device sends a question to the router by radio. The router passes it to the internet through a cable, then sends the answer back to you. Both sides talk and listen.", "Devices sharing one channel usually have to take turns: each listens first and sends when the channel is free. That’s why things can slow down when everyone at home is streaming. Data is split into small packets, and damaged ones are sent again. Wi‑Fi is only the last hop inside your home; most of the internet runs through cables.", "Having Wi‑Fi doesn’t always mean having internet. If the cable outside is cut, your device still gets the waves but can’t load a web page."], ["Walls weaken the wave", "Radio waves can go through walls, but each wall takes away part of them. Plasterboard takes a little, brick takes more, and concrete and metal take the most. Waves also get weaker the further you are from the router.", "The loss is measured in decibels (dB): losing 3 dB leaves half, losing 10 dB leaves one tenth. A thin brick wall costs about 8 to 10 dB at 2.4 GHz and 15 to 20 dB at 5 GHz. In open space, twice the distance leaves only a quarter of the received power.", "A router usually works better up high, out in the open and near the middle of the home than hidden in a cupboard."], ["Two bands", "Many routers have two bands: 2.4 GHz and 5 GHz. The 2.4 GHz waves are longer, reach further and go through walls better. The 5 GHz waves can carry more data each second but fade faster.", "Wavelength = speed of light ÷ frequency: about 12.5 cm at 2.4 GHz and about 6 cm at 5 GHz. The 5 GHz band has more and wider channels, so it is usually faster. The 2.4 GHz band is crowded because lots of gadgets share it, including Bluetooth. Newer Wi‑Fi also uses a 6 GHz band.", "Microwave ovens use waves of about 2.45 GHz too, but thousands of times more powerful than Wi‑Fi and locked inside a metal box."]], "jB": ["2.4 GHz", "5 GHz"], "jOne": "1 / {x}", "jU0": "films, video calls", "jU1": "web pages, messages", "jU2": "on and off", "jU3": "no connection", "jThou": "thousand", "jMil": "million", "jBil": "billion", "jTri": "trillion", "jS0": "A strong signal. Your device reads the 0s and 1s easily.", "jS1": "Just enough signal. Web pages and messages work, but films may need to pause.", "jS2": "A weak signal, almost lost in the noise. Many packets get damaged and must be sent again.", "jS3": "The signal is buried in background noise. Your device can’t read anything.", "jC5": " If you switch to 2.4 GHz, the signal gets about {x} times stronger.", "jC2": " If you switch to 5 GHz, the signal gets about {x} times weaker.", "quiz": [["What does Wi‑Fi use to send data?", ["Very high sounds", "Radio waves", "Tiny gusts of wind"], 1, "They belong to the same family as light, but we can’t see them.", "Hint: look at scene 1 again."], ["How does a router send 0s and 1s?", ["It changes the wave to match them", "It shoots little numbers through the air", "It blinks the lights in the room"], 0, "Real Wi‑Fi changes both the amplitude and the phase of the wave.", "Hint: look at scene 2 again."], ["Which wall weakens Wi‑Fi the most?", ["Plasterboard", "Thin brick", "Concrete"], 2, "Concrete, especially with steel inside, blocks waves strongly.", "Hint: try each wall in the activity."], ["In a faraway room behind two walls, which band usually works better?", ["2.4 GHz", "5 GHz", "Both the same"], 0, "2.4 GHz waves lose less over distance and through walls.", "Hint: switch bands in the activity and compare."]]};
+const L="en";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+const LOC=L==="vi"?"vi-VN":L==="es"?"es-ES":"en-US";
+const press=(g,b)=>{for(const x of g.children)x.setAttribute("aria-pressed",x===b)};
+
+/* scene 5: two dots move at the same (light) speed along each wave */
+function SCENE_TICK(s,t){if(s!==5)return;const x=150+(Math.max(0,t)*90)%500;for(const [id,lam,y] of [["wfb1",125,152],["wfb2",60,284]]){$(id).setAttribute("cx",x.toFixed(1));$(id).setAttribute("cy",(y-36*Math.sin(2*Math.PI*(x-150)/lam)).toFixed(1))}}
+/* lab: received dBm = 20 dBm (0.1 W) - free-space loss (20log10 d + 20log10 f_MHz - 27.55) - wall loss (typical values, dB) */
+let wfB=1,wfW=0;const wfF=[2400,5000],wfL=[[0,4.5,9,18,36],[0,7.5,17.5,28,56]];
+const wfRx=(b,w,d)=>20-(20*Math.log10(d)+20*Math.log10(wfF[b])-27.55)-wfL[b][w];
+const two=v=>v.toLocaleString(LOC,{maximumSignificantDigits:v<10?1:2});
+function wfDraw(){
+  const d=+$("wfD").value,p=wfRx(wfB,wfW,d),o=wfRx(1-wfB,wfW,d),k=p>=-67?0:p>=-75?1:p>=-90?2:3;
+  $("wfDv").textContent=d+" m";$("wfRs").textContent=Math.round(p).toLocaleString(LOC).replace("-","−")+" dBm";$("wfRu").textContent=T["jU"+k];
+  const n=Math.pow(10,(20-p)/10),u=[[1e12,"jTri"],[1e9,"jBil"],[1e6,"jMil"],[1e3,"jThou"]].find(q=>n>=q[0]*.995);$("wfRf").textContent=T.jOne.replace("{x}",(u?two(n/u[0])+" "+T[u[1]]:two(n)).replace(/^1 millones/,"1 millón").replace(/^1 billones/,"1 billón").replace(/^1 mil$/,"mil").replace(/^1 mil millones/,"mil millones"));
+  const r=Math.pow(10,Math.abs(p-o)/10);$("wfSt").textContent=T["jS"+k]+(wfB?T.jC5:T.jC2).replace("{x}",two(r));
+  const x=120+(d-1)/29*410,mid=(66+x)/2,col=wfB?"#b7410e":"#28616c",lam=wfB?22:46;let g="";
+  for(let R=26;66+R<x-20;R+=lam){const past=66+R>mid,f=past?Math.max(.08,1-wfL[wfB][wfW]/34):1,op=(.95-.55*R/470)*f,a=Math.min(.75,58/R);
+    g+=`<path d="M${(66+R*Math.cos(a)).toFixed(1)} ${(136-R*Math.sin(a)).toFixed(1)} A${R} ${R} 0 0 1 ${(66+R*Math.cos(a)).toFixed(1)} ${(136+R*Math.sin(a)).toFixed(1)}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="${op.toFixed(2)}"/>`}
+  $("wfA").innerHTML=g;
+  const W=["","#efe9df","#b7603f","#9a9a96","#9a9a96"][wfW],one=X=>`<rect x="${(X-8).toFixed(1)}" y="40" width="16" height="182" fill="${W}" stroke="#4c463f" stroke-width="2"/>`+(wfW===2?Array.from({length:10},(_,i)=>`<path d="M${(X-8).toFixed(1)} ${58+i*17} h16" stroke="#f3e8d8" stroke-width="2"/>`).join(""):"");
+  $("wfWa").innerHTML=!wfW?"":wfW===4?one(mid-13)+one(mid+13):one(mid);
+  $("wfDe").innerHTML=`<g transform="translate(${x.toFixed(1)} 172)"><rect x="-19" y="-36" width="38" height="68" rx="7" fill="#33302e"/><rect x="-15" y="-29" width="30" height="52" rx="2" fill="${["#7fbb9e","#ffd27a","#e8a07a","#b9b3aa"][k]}"/><path d="M-26 50 V36 H26 V50" fill="#b98a55" stroke="#6b4a26" stroke-width="2"/></g>`;
+  const bars=[4,3,p>=-82?2:1,0][k];let b="";for(let i=0;i<4;i++)b+=`<rect x="${500+i*20}" y="${52-i*9}" width="14" height="${12+i*9}" rx="3" fill="${i<bars?"#28616c":"#d5cabb"}"/>`;if(!bars)b+=`<path d="M508 22 L572 66 M572 22 L508 66" stroke="#b7410e" stroke-width="6" stroke-linecap="round"/>`;$("wfBars").innerHTML=b;
+}
+function LAB_INIT(){[...$("wfB").children].forEach((b,i)=>{b.textContent=T.jB[i]});
+  $("wfB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;wfB=+b.dataset.o;press($("wfB"),b);wfDraw()});$("wfW").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;wfW=+b.dataset.o;press($("wfW"),b);wfDraw()});$("wfD").addEventListener("input",wfDraw);wfDraw()}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();const w=bb.width+(+r.getAttribute("height")>34?32:24);r.setAttribute("width",w.toFixed(0));if(r.dataset.cx)r.setAttribute("x",(+r.dataset.cx-w/2).toFixed(1))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "../../vi/cong-nghe/wifi-truyen-qua-khong-khi-the-nao.html", "en": "how-does-wifi-travel-through-the-air.html", "es": "../../es/tecnologia/como-viaja-el-wifi-por-el-aire.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>

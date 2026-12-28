@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cómo combate tu cuerpo los gérmenes? | Asombro | Raymond Doan</title>
+<meta name="description" content="Tu cuerpo tiene un sistema inmunitario: la piel no deja entrar a los gérmenes, los glóbulos blancos se tragan a los que entran, los anticuerpos se pegan a ellos y los bloquean, y las células de memoria ayudan a ganar más rápido la próxima vez.">
+<link rel="canonical" href="https://doanora.com/kids/es/cuerpo/como-combate-tu-cuerpo-los-germenes.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/co-the/co-the-chong-vi-trung-the-nao.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/body/how-does-your-body-fight-germs.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/cuerpo/como-combate-tu-cuerpo-los-germenes.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour tissue (mien-dich-nen.jpg); five scenes: skin barrier, phagocyte eating bacteria, matching B cell, antibodies on viruses, memory cells and vaccines. LAB first meeting / same germ again / a different germ, day by day. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(19px,2.1vw,25px)}
+.lab label{font-weight:600;display:block;margin-top:8px}
+@media(max-width:520px){.lab svg{max-width:none}.lab svg .capS{font-size:20px}}
+
+.lab .seg button{white-space:normal;text-align:left;padding:8px 16px}
+@keyframes mdBn{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(130px) rotate(14deg)}}.md-bn{animation:mdBn 3s cubic-bezier(.3,0,.7,1) infinite}
+.md-bn{--h:130px}
+@keyframes mdSh{to{stroke-dashoffset:-90}}.md-sh{animation:mdSh 2.4s linear infinite}
+@keyframes mdMv{0%{transform:translate(190px,232px)}22%{transform:translate(450px,150px) rotate(30deg)}34%{transform:translate(430px,232px)}48%{transform:translate(452px,310px) rotate(-25deg)}62%{transform:translate(430px,236px)}72%,100%{transform:translate(466px,232px) rotate(0)}}.md-mv{animation:mdMv 3.4s ease-in-out both}
+@keyframes mdGl{0%,65%{opacity:0}100%{opacity:.75}}.md-gl{animation:mdGl 3.8s ease-out both}
+@keyframes mdCp{from{opacity:0;transform:translateX(-120px) scale(.3)}}.md-cp{animation:mdCp .9s ease-out both}
+@keyframes mdAb{0%{opacity:0;transform:translate(var(--fx),var(--fy))}20%{opacity:1}100%{opacity:1;transform:none}}.md-ab{animation:mdAb 1.5s ease-in-out both}.md-a5{animation:mdAb .7s ease-out both}
+@keyframes mdIn{from{transform:translate(200px,-90px)}to{transform:none}}.md-in{animation:mdIn 1.7s ease-out both}
+@keyframes mdG2{0%{opacity:0}30%{opacity:.8}100%{opacity:.45}}.md-gl2{animation:mdG2 1s 1.6s ease-out both}
+@keyframes mdId{50%{transform:translateY(-6px)}}.md-id{animation:mdId 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.md-gl,.md-gl2{opacity:.5}.md-mv{transform:translate(466px,232px)}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Sistemas IA · Seguridad</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="../../../index.html">Inicio</a>
+      <a href="../../../about.html">Sobre mí</a>
+      <a href="../../../products.html">Productos</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Arcade</a>
+      <a href="../index.html" aria-current="page">Asombro</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">ES</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Asombro">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
+    <a href="../naturaleza/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Naturaleza</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cuerpo</span></a>
+    <a href="../espacio/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Espacio</span></a>
+    <a href="../tecnologia/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tecnología</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Asombro</a> › <a href="index.html">Cuerpo</a> › <span>¿Cómo combate tu cuerpo los gérmenes?</span></div>
+  <div class="top">
+    <div>
+      <h1>¿Cómo combate tu cuerpo los gérmenes?</h1>
+      <div class="meta"><span class="chip">8–16 años</span><span class="chip">6 min de lectura</span><span class="chip">Cuerpo</span></div>
+      <div class="lvl"><small>Nivel de lectura</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Básico 8–11</button><button type="button" data-lv="a" aria-pressed="false">Avanzado 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>La respuesta en una frase</b><span>Tu cuerpo tiene un sistema inmunitario: la piel no deja entrar a los gérmenes, los glóbulos blancos se tragan a los que entran, los anticuerpos se pegan a ellos y los bloquean, y las células de memoria ayudan a ganar más rápido la próxima vez.</span></p>
+  </div>
+
+  <section class="stage" aria-label="¿Cómo combate tu cuerpo los gérmenes?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animación: la piel frena los gérmenes, un glóbulo blanco se traga bacterias, la célula B que encaja con el germen se multiplica, los anticuerpos se pegan a los virus, las células de memoria reaccionan rápido la segunda vez">
+<image href="../../assets/img/mien-dich-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+<defs><path id="mdP3" d="M150 200 H452"/></defs>
+<g class="sg g1">
+<g transform="translate(200 190)"><g class="md-bn" style="animation-delay:-0s"><rect x="-24" y="-12" width="48" height="24" rx="12" fill="#5f9e4a" stroke="#2f5a24" stroke-width="2.5"/><circle cx="-8" cy="-2" r="3" fill="#2f5a24"/><circle cx="7" cy="3" r="3" fill="#2f5a24"/></g></g><g transform="translate(300 150)"><g class="md-bn" style="animation-delay:-0.7s"><g transform="rotate(0) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(45) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(90) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(135) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(180) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(225) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(270) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(315) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><circle r="17" fill="#8a6bb8" stroke="#4d3a70" stroke-width="2.5"/><circle cx="-5" cy="-6" r="4" fill="#fff" opacity=".35"/></g></g><g transform="translate(400 200)"><g class="md-bn" style="animation-delay:-1.3s"><rect x="-24" y="-12" width="48" height="24" rx="12" fill="#5f9e4a" stroke="#2f5a24" stroke-width="2.5"/><circle cx="-8" cy="-2" r="3" fill="#2f5a24"/><circle cx="7" cy="3" r="3" fill="#2f5a24"/></g></g><g transform="translate(500 150)"><g class="md-bn" style="animation-delay:-0.4s"><g transform="rotate(0) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(45) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(90) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(135) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(180) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(225) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(270) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(315) translate(15 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><circle r="17" fill="#8a6bb8" stroke="#4d3a70" stroke-width="2.5"/><circle cx="-5" cy="-6" r="4" fill="#fff" opacity=".35"/></g></g><g transform="translate(600 200)"><g class="md-bn" style="animation-delay:-1.0s"><rect x="-24" y="-12" width="48" height="24" rx="12" fill="#5f9e4a" stroke="#2f5a24" stroke-width="2.5"/><circle cx="-8" cy="-2" r="3" fill="#2f5a24"/><circle cx="7" cy="3" r="3" fill="#2f5a24"/></g></g>
+  <path d="M0 372 C160 352 300 358 420 360 C560 362 680 352 800 356" fill="none" stroke="#b7410e" stroke-width="7" stroke-linecap="round" opacity=".75"/><path class="md-sh" d="M0 372 C160 352 300 358 420 360 C560 362 680 352 800 356" fill="none" stroke="#fffaf6" stroke-width="3" stroke-dasharray="30 60"/>
+<rect class="cbg" data-cx="400" x="330" y="392" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="412" text-anchor="middle">piel y mucosas</text><rect class="cbg" data-cx="400" x="330" y="100" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="120" text-anchor="middle">los gérmenes no pasan</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">El primer muro</text></g>
+<g class="sg g2"><g id="mdB1"><rect x="-24" y="-12" width="48" height="24" rx="12" fill="#5f9e4a" stroke="#2f5a24" stroke-width="2.5"/><circle cx="-8" cy="-2" r="3" fill="#2f5a24"/><circle cx="7" cy="3" r="3" fill="#2f5a24"/></g><g id="mdB2"><rect x="-24" y="-12" width="48" height="24" rx="12" fill="#5f9e4a" stroke="#2f5a24" stroke-width="2.5"/><circle cx="-8" cy="-2" r="3" fill="#2f5a24"/><circle cx="7" cy="3" r="3" fill="#2f5a24"/></g><g id="mdB3"><rect x="-24" y="-12" width="48" height="24" rx="12" fill="#5f9e4a" stroke="#2f5a24" stroke-width="2.5"/><circle cx="-8" cy="-2" r="3" fill="#2f5a24"/><circle cx="7" cy="3" r="3" fill="#2f5a24"/></g>
+  <g id="mdPh"><path id="mdPb" d="" fill="#f4f1fa" fill-opacity=".9" stroke="#9b8fc0" stroke-width="3.5"/><path d="M-34 -12 C-30 -34 -2 -34 0 -14 C8 -30 32 -20 22 2 C16 18 -8 8 -12 2 C-24 12 -38 2 -34 -12Z" fill="#a792cf" opacity=".85"/></g>
+<rect class="cbg" data-cx="250" x="180" y="330" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="250" y="350" text-anchor="middle">fagocito (glóbulo blanco)</text><rect class="cbg" data-cx="560" x="490" y="120" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="560" y="140" text-anchor="middle">han entrado bacterias</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">El equipo de respuesta rápida</text></g>
+<g class="sg g3">
+  <g transform="translate(566 122) scale(.82)" opacity=".75"><path d="M31 -11 H48 A11 11 0 0 0 48 11 H31Z" transform="rotate(0)" fill="#28616c"/><path d="M31 -11 H48 A11 11 0 0 0 48 11 H31Z" transform="rotate(60)" fill="#28616c"/><path d="M31 -11 H48 A11 11 0 0 0 48 11 H31Z" transform="rotate(120)" fill="#28616c"/><path d="M31 -11 H48 A11 11 0 0 0 48 11 H31Z" transform="rotate(180)" fill="#28616c"/><path d="M31 -11 H48 A11 11 0 0 0 48 11 H31Z" transform="rotate(240)" fill="#28616c"/><path d="M31 -11 H48 A11 11 0 0 0 48 11 H31Z" transform="rotate(300)" fill="#28616c"/><circle r="34" fill="#a9cfe0" stroke="#28616c" stroke-width="3"/><circle r="19" fill="#6c9cb8"/></g><g transform="translate(566 344) scale(.82)" opacity=".75"><path d="M31 -12 H50 V-6 H40 V6 H50 V12 H31Z" transform="rotate(0)" fill="#28616c"/><path d="M31 -12 H50 V-6 H40 V6 H50 V12 H31Z" transform="rotate(60)" fill="#28616c"/><path d="M31 -12 H50 V-6 H40 V6 H50 V12 H31Z" transform="rotate(120)" fill="#28616c"/><path d="M31 -12 H50 V-6 H40 V6 H50 V12 H31Z" transform="rotate(180)" fill="#28616c"/><path d="M31 -12 H50 V-6 H40 V6 H50 V12 H31Z" transform="rotate(240)" fill="#28616c"/><path d="M31 -12 H50 V-6 H40 V6 H50 V12 H31Z" transform="rotate(300)" fill="#28616c"/><circle r="34" fill="#a9cfe0" stroke="#28616c" stroke-width="3"/><circle r="19" fill="#6c9cb8"/></g>
+  <g transform="translate(560 232)"><circle class="md-gl" r="58" fill="#ffd27a" opacity="0"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(0)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(60)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(120)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(180)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(240)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(300)" fill="#28616c"/><circle r="34" fill="#bfe0b4" stroke="#28616c" stroke-width="3"/><circle r="19" fill="#6c9cb8"/></g>
+  <g transform="translate(652 196) scale(.62)"><g class="md-cp" style="animation-delay:3s"><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(0)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(60)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(120)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(180)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(240)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(300)" fill="#28616c"/><circle r="34" fill="#bfe0b4" stroke="#28616c" stroke-width="3"/><circle r="19" fill="#6c9cb8"/></g></g><g transform="translate(656 272) scale(.62)"><g class="md-cp" style="animation-delay:3.5s"><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(0)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(60)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(120)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(180)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(240)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(300)" fill="#28616c"/><circle r="34" fill="#bfe0b4" stroke="#28616c" stroke-width="3"/><circle r="19" fill="#6c9cb8"/></g></g>
+  <g class="md-mv"><g transform="rotate(0) translate(31 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(45) translate(31 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(90) translate(31 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(135) translate(31 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(180) translate(31 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(225) translate(31 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(270) translate(31 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(315) translate(31 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><circle r="34" fill="#8a6bb8" stroke="#4d3a70" stroke-width="2.5"/><circle cx="-10" cy="-12" r="8" fill="#fff" opacity=".35"/></g>
+<rect class="cbg" data-cx="392" x="322" y="296" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="392" y="316" text-anchor="middle">la marca del germen</text><rect class="cbg" data-cx="392" x="322" y="392" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="392" y="412" text-anchor="middle">¡encaja! hace muchas copias</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">La llave que encaja</text></g>
+<g class="sg g4"><g transform="translate(178 210)"><ellipse rx="58" ry="46" fill="#bfe0b4" stroke="#28616c" stroke-width="3"/><circle cx="-18" r="20" fill="#6c9cb8"/><path d="M12 -22 C26 -12 26 12 12 22 M26 -20 C38 -8 38 8 26 20" stroke="#28616c" stroke-width="2.5" fill="none"/></g>
+  <g transform="translate(430 196)"><g transform="rotate(0) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(45) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(90) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(135) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(180) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(225) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(270) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(315) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><circle r="30" fill="#8a6bb8" stroke="#4d3a70" stroke-width="2.5"/><circle cx="-9" cy="-10" r="8" fill="#fff" opacity=".35"/><g transform="rotate(180) translate(46 0)"><g class="md-ab" style="--fx:260px;--fy:0px;animation-delay:0.30s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="rotate(135) translate(46 0)"><g class="md-ab" style="--fx:184px;--fy:184px;animation-delay:0.65s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="rotate(225) translate(46 0)"><g class="md-ab" style="--fx:184px;--fy:-184px;animation-delay:1.00s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="rotate(90) translate(46 0)"><g class="md-ab" style="--fx:-0px;--fy:260px;animation-delay:1.35s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="rotate(270) translate(46 0)"><g class="md-ab" style="--fx:0px;--fy:-260px;animation-delay:1.70s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="rotate(0) translate(46 0)"><g class="md-ab" style="--fx:-260px;--fy:-0px;animation-delay:2.05s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><g transform="translate(590 256)"><g transform="rotate(0) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(45) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(90) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(135) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(180) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(225) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(270) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><g transform="rotate(315) translate(28 0)"><path d="M0 -3 H9 V-6 H15 V6 H9 V3 H0Z" fill="#8a6bb8"/></g><circle r="30" fill="#8a6bb8" stroke="#4d3a70" stroke-width="2.5"/><circle cx="-9" cy="-10" r="8" fill="#fff" opacity=".35"/><g transform="rotate(180) translate(46 0)"><g class="md-ab" style="--fx:260px;--fy:0px;animation-delay:0.80s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="rotate(135) translate(46 0)"><g class="md-ab" style="--fx:184px;--fy:184px;animation-delay:1.15s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="rotate(225) translate(46 0)"><g class="md-ab" style="--fx:184px;--fy:-184px;animation-delay:1.50s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="rotate(90) translate(46 0)"><g class="md-ab" style="--fx:-0px;--fy:260px;animation-delay:1.85s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="rotate(270) translate(46 0)"><g class="md-ab" style="--fx:0px;--fy:-260px;animation-delay:2.20s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="rotate(0) translate(46 0)"><g class="md-ab" style="--fx:-260px;--fy:-0px;animation-delay:2.55s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><rect class="cbg" data-cx="214" x="144" y="276" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="214" y="296" text-anchor="middle">célula que fabrica anticuerpos</text><rect class="cbg" data-cx="430" x="360" y="80" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="430" y="100" text-anchor="middle">anticuerpos en forma de Y</text><rect class="cbg" data-cx="560" x="490" y="344" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="560" y="364" text-anchor="middle">virus bloqueado</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Los anticuerpos bloquean virus</text></g>
+<g class="sg g5"><g transform="translate(170 170) scale(.8)"><circle class="md-gl2" r="58" fill="#ffd27a" opacity="0"/><g class="md-id"><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(0)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(60)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(120)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(180)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(240)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(300)" fill="#28616c"/><circle r="34" fill="#f6d9a0" stroke="#28616c" stroke-width="3"/><circle r="19" fill="#6c9cb8"/></g></g><g transform="translate(258 224) scale(.8)"><circle class="md-gl2" r="58" fill="#ffd27a" opacity="0"/><g class="md-id"><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(0)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(60)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(120)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(180)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(240)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(300)" fill="#28616c"/><circle r="34" fill="#f6d9a0" stroke="#28616c" stroke-width="3"/><circle r="19" fill="#6c9cb8"/></g></g><g transform="translate(160 262) scale(.8)"><circle class="md-gl2" r="58" fill="#ffd27a" opacity="0"/><g class="md-id"><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(0)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(60)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(120)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(180)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(240)" fill="#28616c"/><path d="M31 -10 H48 L36 0 L48 10 H31Z" transform="rotate(300)" fill="#28616c"/><circle r="34" fill="#f6d9a0" stroke="#28616c" stroke-width="3"/><circle r="19" fill="#6c9cb8"/></g></g>
+  <g class="md-in"><g transform="translate(530 206)"><g transform="rotate(0) translate(29 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(45) translate(29 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(90) translate(29 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(135) translate(29 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(180) translate(29 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(225) translate(29 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(270) translate(29 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><g transform="rotate(315) translate(29 0)"><path d="M0 -8 L14 0 L0 8Z" fill="#e0a83a" stroke="#8a5a24" stroke-width="1.5"/></g><circle r="32" fill="#8a6bb8" stroke="#4d3a70" stroke-width="2.5"/><circle cx="-10" cy="-11" r="8" fill="#fff" opacity=".35"/></g></g>
+  <g transform="translate(530 206) rotate(180) translate(46 0)"><g class="md-a5" style="--fx:240px;--fy:0px;animation-delay:2.1s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(157) translate(46 0)"><g class="md-a5" style="--fx:221px;--fy:94px;animation-delay:2.2s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(202) translate(46 0)"><g class="md-a5" style="--fx:223px;--fy:-90px;animation-delay:2.3s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(135) translate(46 0)"><g class="md-a5" style="--fx:170px;--fy:170px;animation-delay:2.4s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(225) translate(46 0)"><g class="md-a5" style="--fx:170px;--fy:-170px;animation-delay:2.5s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(112) translate(46 0)"><g class="md-a5" style="--fx:90px;--fy:223px;animation-delay:2.6s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(247) translate(46 0)"><g class="md-a5" style="--fx:94px;--fy:-221px;animation-delay:2.7s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(90) translate(46 0)"><g class="md-a5" style="--fx:-0px;--fy:240px;animation-delay:2.8s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(270) translate(46 0)"><g class="md-a5" style="--fx:0px;--fy:-240px;animation-delay:2.9s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(45) translate(46 0)"><g class="md-a5" style="--fx:-170px;--fy:170px;animation-delay:3.0s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(315) translate(46 0)"><g class="md-a5" style="--fx:-170px;--fy:-170px;animation-delay:3.1s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(530 206) rotate(0) translate(46 0)"><g class="md-a5" style="--fx:-240px;--fy:-0px;animation-delay:3.2s"><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#fffaf6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -9 L14 0 L0 9 M14 0 H30" fill="none" stroke="#d08a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(166 356) rotate(-24)"><rect x="-34" y="-9" width="56" height="18" rx="4" fill="#fffaf6" stroke="#28616c" stroke-width="2.5"/><rect x="-32" y="-7" width="32" height="14" fill="#8cc5de"/><path d="M22 0 H48 M-34 0 H-52 M-52 -9 V9" stroke="#28616c" stroke-width="3"/></g>
+<rect class="cbg" data-cx="220" x="150" y="98" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="220" y="118" text-anchor="middle">células de memoria</text><rect class="cbg" data-cx="530" x="460" y="306" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="530" y="326" text-anchor="middle">segunda vez: acción inmediata</text><rect class="cbg" data-cx="330" x="260" y="356" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="330" y="376" text-anchor="middle">vacuna: un ensayo previo</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Tu cuerpo recuerda</text></g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Repetir</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>¿Sabías que…?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Escena"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Atrás</button><button class="btn" id="next" type="button">Siguiente</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Pruébalo: la batalla, día a día</h2>
+      <p>Elige una situación y mueve el día. La línea de arriba muestra la cantidad de gérmenes y la de abajo los anticuerpos que encajan. Compara el primer encuentro con el segundo.</p>
+      <details>
+        <summary>Pruébalo en casa</summary>
+        <ol class="how"><li>Ponte purpurina en la mano como si fueran gérmenes y dale la mano a tu familia. ¿Hasta dónde llega?</li><li>Lávate la purpurina solo con agua y luego con jabón durante 20 segundos. ¿Qué funciona mejor?</li><li>Recorta en papel varias llaves y cerraduras de formas distintas, mézclalas y cronometra cuánto tardas en encontrar la pareja. ¿Vas más rápido la segunda vez?</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 330" role="img" aria-label="Pruébalo: la batalla, día a día"><rect width="600" height="330" fill="#efe6d8"/>
+        <g id="mdAx"></g><path id="mdGa" fill="#8a6bb8" opacity=".25"/><path id="mdGl" fill="none" stroke="#6d4fa0" stroke-width="4"/><path id="mdAa" fill="#d08a1e" opacity=".22"/><path id="mdAl" fill="none" stroke="#b7710e" stroke-width="4"/>
+        <g id="mdCu"></g></svg>
+      <div>
+        <small>Situación</small><div class="seg" role="group" id="mdS"><button type="button" data-o="0" aria-pressed="true">Primer encuentro</button><button type="button" data-o="1" aria-pressed="false">El mismo germen, o con vacuna</button><button type="button" data-o="2" aria-pressed="false">Conocía otro germen distinto</button></div>
+        <label for="mdD">Días desde que entró el germen: <span id="mdDv" class="mono"></span></label><input type="range" id="mdD" min="0" max="21" step="1" value="0">
+        <div class="read"><div><small>Gérmenes</small><strong id="mdRg"></strong></div><div><small>Te sientes</small><strong id="mdRf"></strong></div><div style="grid-column:1/-1"><small>Anticuerpos que encajan</small><strong id="mdRa"></strong></div></div>
+        <p class="state" id="mdSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Prueba rápida</h2>
+    <p>Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Para madres, padres y docentes</h2>
+    <div class="cols">
+      <div class="box"><h3>Un poco más a fondo</h3><p>El sistema inmunitario funciona por capas: barreras (piel, moco), inmunidad innata (rápida y general) e inmunidad adaptativa (más lenta la primera vez, pero específica y con memoria). Las curvas de la actividad siguen el principio real: la primera respuesta tarda muchos días y la segunda es más temprana y más fuerte. Los días y niveles exactos son ilustrativos, porque cada germen y cada persona son distintos. Esta página no es un consejo médico. Si un niño respira con dificultad, está muy adormilado, tiene el cuello rígido o convulsiones, o fiebre durante más de 2 o 3 días, busca atención médica enseguida.</p><h4>Fuentes consultadas</h4><ul class="src"><li><a href="https://www.nemours.org/kidshealth/parents/articles/immune-system.html" rel="noopener">Nemours KidsHealth: Immune system</a></li><li><a href="https://www.chop.edu/parents-pack/vaccines-on-the-go/immune-system/what-happens-during-infection" rel="noopener">Children’s Hospital of Philadelphia: What happens during infection</a></li><li><a href="https://medlineplus.gov/ency/article/003090.htm" rel="noopener">MedlinePlus (NIH): Fever</a></li></ul></div>
+      <div class="box"><h3>Preguntas para conversar</h3><ul><li>¿Por qué lavarse las manos con jabón ahorra trabajo al sistema inmunitario?</li><li>¿Por qué puedes volver a resfriarte después de un resfriado?</li><li>¿En qué se parece una vacuna a un simulacro de incendio?</li></ul></div>
+      <div class="box"><h3>Relacionados</h3><div class="rel"><a href="como-bombea-sangre-el-corazon.html"><span>¿Cómo bombea sangre el corazón?</span><small>leer ahora</small></a><a href="por-que-necesitamos-dormir.html"><span>¿Por qué necesitamos dormir?</span><small>leer ahora</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Volver al inicio de Asombro</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Pie de página"><a href="../../../index.html">Inicio</a><a href="../../../about.html">Sobre mí</a><a href="../../../products.html">Productos</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Arcade</a><a href="../index.html">Asombro</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Escena", "ok": "¡Correcto!", "steps": [["El primer muro", "Hay gérmenes por todas partes, pero la mayoría nunca entra en ti. Tu piel es un muro. Las lágrimas, los mocos y la saliva los atrapan y se los llevan. El ácido del estómago mata a muchos de los que te tragas.", "“Germen” es una palabra corriente para las bacterias, los virus y algunos hongos y parásitos que causan enfermedades. Las vías respiratorias tienen moco que los atrapa y pelitos diminutos que lo barren hacia fuera. Las defensas con las que naces se llaman inmunidad innata.", "No todas las bacterias son malas: muchísimas viven en tu intestino y en tu piel, y muchas te ayudan."], ["El equipo de respuesta rápida", "Si te raspas la piel, pueden colarse bacterias. Unos glóbulos blancos llamados fagocitos se acercan, las rodean y se las tragan enteras. La zona se pone roja, caliente e hinchada porque la sangre trae más ayuda.", "Los fagocitos reconocen señales generales de las bacterias sin saber exactamente de qué tipo son, así que actúan en minutos u horas. Encierran a la bacteria en una burbuja y la destruyen con enzimas y sustancias químicas. El pus de una herida es sobre todo glóbulos blancos que murieron en la lucha.", "La médula ósea fabrica glóbulos blancos día y noche. Los más abundantes en la sangre son los neutrófilos."], ["La llave que encaja", "Si el primer equipo no ha ganado, el cuerpo llama a especialistas: las células B y T. Cada una reconoce una sola forma, como una llave y su cerradura. La que encaja con el germen hace muchísimas copias de sí misma.", "La marca que reconocen se llama antígeno. Tu cuerpo ya tiene millones de receptores con formas distintas, así que casi cada germen tiene en algún lugar una célula que encaja. Algunas células T matan a las células infectadas por un virus y otras dirigen la lucha. La primera vez que te encuentras con un germen, buscar y copiar lleva varios días.", "Los ganglios del cuello se hinchan cuando te duele la garganta porque allí se reúnen y se multiplican células inmunitarias."], ["Los anticuerpos bloquean virus", "Las células B que encajan se convierten en fábricas de anticuerpos. Los anticuerpos tienen forma de Y. Las dos puntas de la Y agarran al virus, que así entra peor en tus células y es más fácil de tragar para los glóbulos blancos.", "Los anticuerpos neutralizan al virus tapando las partes que necesita para engancharse a las células, y además lo marcan para los fagocitos. Mientras tanto puedes tener fiebre. La mayoría de las bacterias y virus que nos infectan crecen mejor a unos 37 °C, así que la fiebre es parte de la defensa.", "El cansancio y los dolores de la gripe se deben en parte a tu propio sistema inmunitario trabajando a tope."], ["Tu cuerpo recuerda", "Después de ganar, algunas células se quedan como células de memoria. Si vuelve el mismo germen, actúan enseguida y muchas veces ni te sientes mal. Una vacuna permite al cuerpo ensayar sin tener que pasar la enfermedad.", "Una vacuna muestra al cuerpo un antígeno, o da a las células las instrucciones para fabricarlo, sin causar la enfermedad real. La memoria puede durar muchos años o incluso toda la vida, según el germen. Los virus de la gripe cambian de forma sin parar, por eso su vacuna se actualiza y se pone cada año.", "Más de 200 virus distintos pueden causar un resfriado. Por eso sigues pillando otros nuevos."]], "jG": "gérmenes", "jA": "anticuerpos que encajan", "jDay": "día", "jPk": "nivel máximo la primera vez", "jF0": "bien", "jF1": "algo cansado", "jF2": "enfermo", "jNo": "casi ninguno todavía", "jX": "{x} × el pico de la primera vez", "jS": [["El germen acaba de entrar y se está multiplicando. Los fagocitos ya trabajan, pero aún no hay anticuerpos que encajen.", "Hay más gérmenes que nunca mientras las células B y T que encajan siguen copiándose. Es cuando peor te sientes.", "Ya hay muchos anticuerpos que encajan. Los gérmenes bajan rápido y empiezas a mejorar.", "¡Ganaste! Quedan anticuerpos y células de memoria para la próxima vez."], ["El germen acaba de entrar, pero las células de memoria lo reconocen al momento.", "Las células de memoria se multiplican muy rápido. Los anticuerpos llegan antes de que haya muchos gérmenes.", "Los anticuerpos suben muchas veces más que la primera vez. Los gérmenes desaparecen y quizá nunca te sentiste mal.", "Terminó hace tiempo. Además, tu memoria ha quedado reforzada."], ["Las células de memoria del germen antiguo no reconocen esta forma nueva. El cuerpo tiene que empezar de cero.", "Es como un primer encuentro: los gérmenes aumentan mientras el cuerpo busca células que encajen.", "Ya hay muchos anticuerpos que encajan con el germen nuevo. Los gérmenes bajan rápido.", "¡Ganaste! Ahora tu cuerpo recuerda los dos gérmenes."]], "quiz": [["¿Qué hacen los fagocitos con las bacterias?", ["Se las tragan", "Las pintan", "Las ayudan a crecer"], 0, "Las encierran en una burbuja y las destruyen.", "Pista: vuelve a mirar la escena 2."], ["¿Cómo ayudan los anticuerpos?", ["Hacen la piel más gruesa", "Se pegan al germen y lo bloquean", "Hacen que la sangre vaya más rápido"], 1, "Un germen marcado también es más fácil de tragar.", "Pista: recuerda las formas de Y de la escena 4."], ["¿Por qué sueles enfermar menos al encontrarte otra vez con el mismo germen?", ["Los gérmenes se debilitan con la edad", "Comes más", "Tienes células de memoria"], 2, "Se multiplican y fabrican anticuerpos antes.", "Pista: prueba el botón “El mismo germen” en la actividad."], ["Ya conocías el germen A. ¿Qué pasa la primera vez que te encuentras con un germen B muy distinto?", ["La memoria de A no suele servir", "Ganas al instante", "El germen B no puede entrar"], 0, "Cada célula de memoria encaja con una sola forma.", "Pista: prueba el botón “Conocía otro germen distinto”."]]};
+const L="es";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+const LOC=L==="vi"?"vi-VN":L==="es"?"es-ES":"en-US";
+const press=(g,b)=>{for(const x of g.children)x.setAttribute("aria-pressed",x===b)};
+
+/* scene 2: the phagocyte crawls to each bacterium, wraps two arms around it and takes it in */
+const mdBq=[[330,190],[480,250],[590,190]];
+function SCENE_TICK(s,t){
+  if(s!==2)return;const u=RM?1.7:Math.max(0,t)%9,seg=Math.min(2,Math.floor(u/2.6)),k=Math.min(1,(u-seg*2.6)/2.6),ez=x=>x*x*(3-2*x);
+  const from=seg?mdBq[seg-1]:[110,230],to=mdBq[seg],m=ez(Math.min(1,k/.62)),x=from[0]-(seg?0:0)+(to[0]-(seg?0:0)-from[0])*m-(k<.62?62*Math.sin(Math.PI*Math.min(1,k/.62)*.5):62*(1-ez((k-.62)/.38))),y=from[1]+(to[1]-from[1])*m;
+  const arm=k<.35?0:k<.62?(k-.35)/.27:1-(k-.62)/.38;let d="";
+  for(let i=0;i<72;i++){const a=i*5*Math.PI/180,w=Math.atan2(Math.sin(a),Math.cos(a));let r=62+3*Math.sin(a*9+u*3)+2*Math.sin(a*5-u*4);
+    r+=arm*(46*Math.exp(-Math.pow((Math.abs(w)-.52)/.2,2))-12*Math.exp(-Math.pow(w/.26,2)));d+=(i?"L":"M")+(r*Math.cos(a)).toFixed(1)+" "+(r*Math.sin(a)).toFixed(1)}
+  $("mdPb").setAttribute("d",d+"Z");$("mdPh").setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+  for(let i=0;i<3;i++){const e=$("mdB"+(i+1)),q=mdBq[i],eaten=i<seg||(i===seg&&k>=.62),kk=i<seg?1:(k-.62)/.38;
+    const px=eaten?x+22:q[0]+3*Math.sin(u*2+i),py=eaten?y+20-i*16:q[1]+4*Math.cos(u*2.4+i);const sc=eaten?1-.45*kk:1;
+    e.setAttribute("transform",`translate(${(eaten&&kk<1?q[0]+(px-q[0])*kk:px).toFixed(1)} ${(eaten&&kk<1?q[1]+(py-q[1])*kk:py).toFixed(1)}) rotate(${i*40-20}) scale(${sc.toFixed(2)})`);e.setAttribute("opacity",i<seg?.45:1)}
+}
+/* lab: teaching model. Germs grow logistically and are removed in proportion to matching antibody; antibody rises after a delay, later and lower the first time, sooner and about ten times higher the second time. */
+const mdRun=o=>{const again=o===1,A=[],G=[];let g=.002;const dt=.02,ab=d=>{const v=again?10/(1+Math.exp(-(d-4.6)/.55)):1/(1+Math.exp(-(d-9.5)/.85));const p=again?8:13;return (v+(again?.08:0))*(d>p?Math.exp(-(d-p)/(again?40:22)):1)};
+  for(let i=0;i<=21/dt;i++){const d=i*dt;if(i%25===0){A.push(ab(d));G.push(g)}g=Math.max(0,g+dt*(1.55*g*(1-g)-3.1*Math.min(ab(d),2)*g));}return {A,G}};
+const mdM=[mdRun(0),mdRun(1),mdRun(2)],mdPk=Math.max(...mdM[0].G);let mdO=0;
+const mdX=d=>56+d*25,mdYg=v=>146-108*v/mdPk,mdYa=v=>304-104*(Math.log10(Math.max(v,.01))+2)/3;
+function mdDraw(){
+  const d=+$("mdD").value,m=mdM[mdO],i=d*2,g=m.G[i]/mdPk,a=m.A[i];
+  const line=(v,y)=>v.map((q,j)=>(j?"L":"M")+mdX(j/2).toFixed(1)+" "+y(q).toFixed(1)).join(""),area=(v,y,b)=>line(v,y)+`L${mdX(21)} ${b}L${mdX(0)} ${b}Z`;
+  $("mdGl").setAttribute("d",line(m.G,mdYg));$("mdGa").setAttribute("d",area(m.G,mdYg,146));$("mdAl").setAttribute("d",line(m.A,mdYa));$("mdAa").setAttribute("d",area(m.A,mdYa,304));
+  $("mdCu").innerHTML=`<path d="M${mdX(d)} 30 V304" stroke="#241208" stroke-width="2" stroke-dasharray="5 5"/><circle cx="${mdX(d)}" cy="${mdYg(m.G[i]).toFixed(1)}" r="8" fill="#6d4fa0" stroke="#fffaf6" stroke-width="2.5"/><circle cx="${mdX(d)}" cy="${mdYa(a).toFixed(1)}" r="8" fill="#b7710e" stroke="#fffaf6" stroke-width="2.5"/>`;
+  $("mdDv").textContent=d;$("mdRg").textContent=g>0&&g<.01?"< 1%":Math.round(g*100)+"%";$("mdRa").textContent=a<.05?T.jNo:T.jX.replace("{x}",a.toLocaleString(LOC,{maximumSignificantDigits:1}));
+  $("mdRf").textContent=g>.35?T.jF2:g>.08?T.jF1:T.jF0;
+  const again=mdO===1,ph=again?(d<2?0:d<5?1:d<12?2:3):(d<4?0:d<10?1:d<14?2:3);
+  $("mdSt").textContent=T.jS[mdO][ph];
+}
+function LAB_INIT(){
+  let g="";for(let d=0;d<=21;d+=7)g+=`<path d="M${mdX(d)} 30 V146 M${mdX(d)} 192 V304" stroke="#241208" opacity=".15"/><text class="capS" x="${mdX(d)}" y="324" text-anchor="middle">${d}</text>`;
+  g+=`<path d="M56 146 H581 M56 304 H581" stroke="#241208" stroke-width="1.5"/><text class="capS" x="56" y="22">${T.jG}</text><text class="capS" x="56" y="184">${T.jA}</text>`;
+  for(const [v,l] of [[.1,"0,1×"],[1,"1×"],[10,"10×"]])g+=`<path d="M56 ${mdYa(v)} H581" stroke="#241208" opacity=".15" stroke-dasharray="4 5"/><text class="capS" x="50" y="${mdYa(v)+5}" text-anchor="end">${L==="en"?l.replace(",","."):l}</text>`;
+  $("mdAx").innerHTML=g;
+  $("mdS").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mdO=+b.dataset.o;press($("mdS"),b);mdDraw()});$("mdD").addEventListener("input",mdDraw);mdDraw()}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();const w=bb.width+(+r.getAttribute("height")>34?32:24);r.setAttribute("width",w.toFixed(0));if(r.dataset.cx)r.setAttribute("x",(+r.dataset.cx-w/2).toFixed(1))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "../../vi/co-the/co-the-chong-vi-trung-the-nao.html", "en": "../../en/body/how-does-your-body-fight-germs.html", "es": "como-combate-tu-cuerpo-los-germenes.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>
