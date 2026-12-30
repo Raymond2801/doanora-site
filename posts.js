@@ -39,6 +39,116 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "news",
+    slug: "news-2026-12-30",
+    title: "AI & ICT security news: week ending 30 Dec 2026",
+    date: "2026-12-30",
+    tag: "Weekly digest",
+    summary: "PaperCut ships fixes for seven flaws after attacks on internet-facing print servers, Mailbird says some Windows downloads and updates carried malware, and Microsoft starts switching off basic sign-in for sending email in late January.",
+    body: [
+      "Three stories since the last digest. PaperCut has now released the fixes it promised and says attackers were chaining several flaws, the Windows email app Mailbird Next shipped tampered downloads for a few days in December, and Microsoft will start turning off basic password sign-in for apps and devices that send email through Microsoft 365.",
+      { "h": "PaperCut: the fixes are out, so patch and check for accounts you did not create" },
+      {
+        "fig": "img/news-2026-12-30-1-print-server-fix.webp", "size": [1280, 720],
+        "alt": "A small robot snaps a big shiny padlock and chain onto the side of an office printer while a burglar tugs at an old loose latch"
+      },
+      "In the last digest I wrote that PaperCut had warned of attacks on its NG and MF print servers and that the fix was still a few days away. PaperCut's security bulletin dated 29 December now lists fixes in versions 26.0.8 and 25.0.15, covering seven flaws. PaperCut says it has received reports of targeted attacks on servers reachable from the internet and knows of a small number of them. It says combining several of the flaws can let an attacker run code on the Application Server, and that it has not established that every flaw in the bulletin was used in an attack.",
+      "Two of the seven are rated critical, both 9.2 out of 10. CVE-2026-160619 affects MF only and lets an attacker with no login run code through a Java deserialization weakness. CVE-2026-160620 affects both NG and MF and lets someone with no privileges escalate to higher access by abusing how usernames are normalized. The other five are rated between 5.9 and 7.5. If you run 26.x up to 26.0.7, move to 26.0.8. If you run 25.x up to 25.0.14, install 25.0.15 or move to 26.0.8, and PaperCut recommends 26.0.8 on Linux and macOS because 25.0.15 lacks some Print Provider fixes from its 10 December bulletin. Version 24 and older get no fix and must move to 26.0.8. PaperCut Hive, Pocket, Mobility Print and Print Deploy are not affected.",
+      "Patching does not remove an intruder who is already in. After you update, check every server, including ones that are only reachable inside your network, for administrator accounts you did not approve, scripts you did not add and unexpected files. One reported side effect: Release Stations stop connecting after the update until they are secured, and PaperCut's upgrade checklist covers that. If you cannot patch today, keep the server blocked from inbound internet traffic, including through a reverse proxy.",
+      { "h": "Mailbird Next: a signed download is not proof that it is clean" },
+      {
+        "fig": "img/news-2026-12-30-2-tampered-download.webp", "size": [1280, 720],
+        "alt": "A burglar peeks out of a sealed parcel with a cracked golden seal while a small robot studies it through a magnifying glass"
+      },
+      "Mailbird says that between 7 and 11 December an attacker replaced some downloads and in-app updates of Mailbird Next 4.38.2 for Windows with copies carrying malware. According to Mailbird, the tampered copies kept the same version number and carried a valid Mailbird signature. Mailbird says the malware is general remote-access software, not something built to read Mailbird email, and that it cannot confirm whether an attacker actually used it on any given computer. It says Mailbird Classic, Mac, Linux, mobile, Windows arm64 and versions 4.39.0 and later are not affected, and that a copy of 4.38.2 installed before 7 December is fine unless it was reinstalled or updated on the affected days. Help Net Security reported the same incident on 15 December.",
+      "Mailbird says version 4.39.1 detects and removes the known malware, and that after revoking and replacing its signing certificate it released 4.39.2, which is the version it tells people to install. If malware is found, its advice is to change your email and other important passwords from a different device, sign out active sessions, turn on two-step sign-in and run a full antivirus scan. It also recommends reinstalling Windows from trusted media, because the update only removes malware it already knows about. If anyone on your team uses Mailbird Next on Windows, ask which version and install date they have.",
+      { "h": "Microsoft 365: find what still sends email with a basic password before late January" },
+      {
+        "fig": "img/news-2026-12-30-3-old-key-lock.webp", "size": [1280, 720],
+        "alt": "A small robot swaps an old brass keyhole lock on a door for a modern card reader while a puzzled scanner machine holds an old key"
+      },
+      "In a message dated 23 December, Microsoft says Exchange Online will turn off basic authentication for SMTP AUTH client submission by default. The rollout starts toward the end of January 2027, is gradual rather than all at once, and the message center post says it should finish by mid-March 2027. Apps, devices and workflows that still sign in with a basic username and password to send mail will stop being able to send, unless their mailbox has an exemption. Microsoft says messages blocked by this change are expected behavior and do not qualify for urgent support escalation.",
+      "Microsoft tells admins to open the SMTP AUTH Clients Submission report in the Exchange admin center to see which mailboxes still use basic authentication, and to move those apps and devices to OAuth where they can. If you need more time, its self-service diagnostic can exempt up to 50 mailboxes until 31 March 2027, and Microsoft says to request that before the rollout reaches your tenant. Do the check now, so the first sign of a problem is not a device that quietly stops sending.",
+      { "h": "What this means for my products" },
+      "The SME Vendor Risk Assessment Matrix lets you list the suppliers whose software runs on your machines and decide which ones to review first, which fits the Mailbird story. The SME Security Incident Response Runbook gives you steps and forms to contain and record an incident, which is what you want ready if you find an account nobody created. The SME Essential Eight Quick-Start Kit explains the Australian Signals Directorate's Essential Eight in plain English with a self-assessment workbook and a 90-day plan, and patching and multi-factor authentication are both on that list."
+    ],
+    sources: [
+      { "title": "PaperCut: NG/MF Security Bulletin (29 Dec 2026)", "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" },
+      { "title": "MLQ: PaperCut ships v26.0.8 patches for 7 flaws after 4-bug RCE attacks", "url": "https://mlq.ai/news/papercut-ships-v2608-patches-for-7-flaws-after-4-bug-rce-attacks/" },
+      { "title": "IT-Connect: PaperCut NG/MF seven emergency fixes as AI-powered attacks hit exposed servers", "url": "https://www.it-connect.tech/papercut-ng-mf-seven-emergency-fixes-as-ai-powered-attacks-hit-exposed-servers/" },
+      { "title": "Mailbird: Security incident response for Mailbird Next for Windows 4.38.2", "url": "https://www.getmailbird.com/security-incident-response-mailbird-next-windows-4-38-2/" },
+      { "title": "Help Net Security: Malware slipped into official Mailbird installers and updates for Windows", "url": "https://helpnetsecurity.com/2026/12/15/mailbird-next-windows-4-38-2-malware/" },
+      { "title": "Microsoft Exchange blog: Reminder, SMTP AUTH Basic authentication will be disabled by default soon", "url": "https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078" },
+      { "title": "Microsoft message center MC1603745: SMTP AUTH Basic authentication will be disabled by default starting late January 2027", "url": "https://mc.merill.net/message/MC1603745" }
+    ],
+    tr: {
+      vi: {
+        title: "Tin AI và an ninh ICT: tuần kết thúc ngày 30/12/2026",
+        tag: "Bản tin tuần",
+        summary: "PaperCut phát hành bản sửa cho bảy lỗ hổng sau các cuộc tấn công vào máy chủ in kết nối internet, Mailbird cho biết một số bản tải và bản cập nhật trên Windows chứa mã độc, và Microsoft bắt đầu tắt đăng nhập cơ bản để gửi email từ cuối tháng 1.",
+        body: [
+          "Ba tin kể từ bản tin trước. PaperCut đã phát hành các bản sửa như hứa và nói kẻ tấn công đã nối nhiều lỗ hổng với nhau, ứng dụng email Windows Mailbird Next đã phát hành các bản tải bị can thiệp trong vài ngày hồi tháng 12, và Microsoft sẽ bắt đầu tắt đăng nhập bằng mật khẩu cơ bản đối với các ứng dụng và thiết bị gửi email qua Microsoft 365.",
+          { "h": "PaperCut: bản sửa đã ra, hãy vá và kiểm tra các tài khoản bạn không tạo" },
+          {
+            "fig": "img/news-2026-12-30-1-print-server-fix.webp", "size": [1280, 720],
+            "alt": "Một chú robot nhỏ bấm một ổ khóa to sáng bóng cùng sợi xích vào bên hông chiếc máy in văn phòng trong lúc tên trộm giật chiếc chốt cũ đã lỏng"
+          },
+          "Trong bản tin trước tôi đã viết rằng PaperCut cảnh báo các cuộc tấn công vào máy chủ quản lý in NG và MF của hãng và bản sửa còn vài ngày nữa mới có. Bản tin bảo mật của PaperCut đề ngày 29/12 giờ đã liệt kê các bản sửa ở phiên bản 26.0.8 và 25.0.15, bao gồm bảy lỗ hổng. PaperCut nói hãng đã nhận được báo cáo về các cuộc tấn công có chủ đích nhằm vào máy chủ có thể truy cập từ internet và biết có một số ít vụ như vậy. Hãng nói việc kết hợp nhiều lỗ hổng có thể cho phép kẻ tấn công chạy mã trên Application Server, và hãng chưa xác định được liệu mọi lỗ hổng trong bản tin có được dùng trong các cuộc tấn công hay không.",
+          "Hai trong bảy lỗ hổng được chấm mức nghiêm trọng, cùng 9,2 trên 10. CVE-2026-160619 chỉ ảnh hưởng MF và cho phép kẻ tấn công không cần đăng nhập chạy mã thông qua một điểm yếu giải tuần tự hóa Java. CVE-2026-160620 ảnh hưởng cả NG và MF và cho phép người không có đặc quyền nâng lên quyền cao hơn bằng cách lợi dụng cách chuẩn hóa tên người dùng. Năm lỗ hổng còn lại được chấm từ 5,9 đến 7,5. Nếu bạn chạy 26.x tới 26.0.7, hãy lên 26.0.8. Nếu bạn chạy 25.x tới 25.0.14, hãy cài 25.0.15 hoặc lên 26.0.8, và PaperCut khuyên dùng 26.0.8 trên Linux và macOS vì 25.0.15 thiếu một số bản sửa Print Provider trong bản tin ngày 10/12 của hãng. Phiên bản 24 trở về trước không có bản sửa và phải chuyển lên 26.0.8. PaperCut Hive, Pocket, Mobility Print và Print Deploy không bị ảnh hưởng.",
+          "Vá lỗi không đuổi được kẻ đã vào được bên trong. Sau khi cập nhật, hãy kiểm tra mọi máy chủ, kể cả những máy chỉ truy cập được trong mạng nội bộ, để tìm tài khoản quản trị bạn chưa duyệt, tập lệnh bạn không thêm và các tệp bất thường. Một tác dụng phụ được ghi nhận: các Release Station ngừng kết nối sau khi cập nhật cho tới khi được bảo mật lại, và danh sách kiểm tra nâng cấp của PaperCut có hướng dẫn việc này. Nếu hôm nay bạn chưa vá được, hãy giữ máy chủ bị chặn khỏi lưu lượng internet đi vào, kể cả qua reverse proxy.",
+          { "h": "Mailbird Next: bản tải có chữ ký không chứng minh là sạch" },
+          {
+            "fig": "img/news-2026-12-30-2-tampered-download.webp", "size": [1280, 720],
+            "alt": "Một tên trộm ló ra từ chiếc hộp bưu kiện đã niêm phong với con dấu vàng bị nứt, trong lúc một chú robot nhỏ soi nó qua kính lúp"
+          },
+          "Mailbird cho biết từ ngày 7 đến 11/12, một kẻ tấn công đã thay một số bản tải và bản cập nhật trong ứng dụng của Mailbird Next 4.38.2 cho Windows bằng các bản chứa mã độc. Theo Mailbird, các bản bị can thiệp giữ nguyên số phiên bản và mang chữ ký hợp lệ của Mailbird. Mailbird nói mã độc là phần mềm điều khiển từ xa thông dụng, không phải thứ được viết để đọc email của Mailbird, và hãng không thể xác nhận kẻ tấn công có thực sự dùng nó trên một máy cụ thể nào hay không. Hãng nói Mailbird Classic, Mac, Linux, thiết bị di động, Windows arm64 và các phiên bản từ 4.39.0 trở lên không bị ảnh hưởng, và bản 4.38.2 cài trước ngày 7/12 vẫn ổn trừ khi bị cài lại hoặc cập nhật vào những ngày bị ảnh hưởng. Help Net Security đã đưa tin cùng sự việc này vào ngày 15/12.",
+          "Mailbird nói phiên bản 4.39.1 phát hiện và gỡ mã độc đã biết, và sau khi thu hồi rồi thay chứng chỉ ký, hãng phát hành 4.39.2, là phiên bản hãng bảo mọi người cài. Nếu phát hiện mã độc, lời khuyên của hãng là đổi mật khẩu email và các mật khẩu quan trọng khác từ một thiết bị khác, đăng xuất các phiên đang hoạt động, bật đăng nhập hai bước và chạy quét toàn bộ bằng phần mềm diệt virus. Hãng cũng khuyên cài lại Windows từ phương tiện cài đặt đáng tin cậy, vì bản cập nhật chỉ gỡ được mã độc mà hãng đã biết. Nếu ai trong nhóm của bạn dùng Mailbird Next trên Windows, hãy hỏi họ phiên bản nào và cài vào ngày nào.",
+          { "h": "Microsoft 365: tìm những gì còn gửi email bằng mật khẩu cơ bản trước cuối tháng 1" },
+          {
+            "fig": "img/news-2026-12-30-3-old-key-lock.webp", "size": [1280, 720],
+            "alt": "Một chú robot nhỏ thay ổ khóa chìa đồng cũ trên cánh cửa bằng đầu đọc thẻ hiện đại, trong lúc một chiếc máy quét bối rối cầm chiếc chìa khóa cũ"
+          },
+          "Trong một thông báo đề ngày 23/12, Microsoft nói Exchange Online sẽ tắt mặc định xác thực cơ bản cho việc gửi thư qua SMTP AUTH. Việc triển khai bắt đầu vào cuối tháng 1/2027, diễn ra dần dần chứ không đồng loạt, và bài trên trung tâm thông báo nói sẽ hoàn tất vào khoảng giữa tháng 3/2027. Các ứng dụng, thiết bị và quy trình vẫn đăng nhập bằng tên người dùng và mật khẩu cơ bản để gửi thư sẽ không gửi được nữa, trừ khi hộp thư của chúng được miễn trừ. Microsoft nói các thư bị chặn do thay đổi này là hành vi dự kiến và không đủ điều kiện để leo thang hỗ trợ khẩn cấp.",
+          "Microsoft bảo quản trị viên mở báo cáo SMTP AUTH Clients Submission trong Exchange admin center để xem hộp thư nào còn dùng xác thực cơ bản, và chuyển các ứng dụng, thiết bị đó sang OAuth nếu làm được. Nếu cần thêm thời gian, công cụ chẩn đoán tự phục vụ của hãng có thể miễn trừ tối đa 50 hộp thư tới ngày 31/3/2027, và Microsoft nói hãy yêu cầu trước khi đợt triển khai tới tenant của bạn. Hãy kiểm tra ngay bây giờ, để dấu hiệu đầu tiên của vấn đề không phải là một thiết bị lặng lẽ ngừng gửi thư.",
+          { "h": "Điều này có nghĩa gì với các sản phẩm của tôi" },
+          "SME Vendor Risk Assessment Matrix giúp bạn liệt kê các nhà cung cấp có phần mềm chạy trên máy của bạn và quyết định nên rà soát ai trước, phù hợp với tin Mailbird. SME Security Incident Response Runbook cho bạn các bước và biểu mẫu để ngăn chặn và ghi lại một sự cố, đây là thứ bạn muốn có sẵn khi phát hiện một tài khoản mà không ai tạo. SME Essential Eight Quick-Start Kit chuyển bộ Essential Eight của Cơ quan Tín hiệu Úc (Australian Signals Directorate) sang ngôn ngữ dễ hiểu, kèm bảng tự đánh giá và kế hoạch 90 ngày, và việc vá lỗi cũng như xác thực đa yếu tố đều nằm trong danh sách đó."
+        ]
+      },
+      es: {
+        title: "Noticias de IA y seguridad TIC: semana que termina el 30 de diciembre de 2026",
+        tag: "Resumen semanal",
+        summary: "PaperCut publica correcciones para siete fallas tras ataques a servidores de impresión expuestos a internet, Mailbird dice que algunas descargas y actualizaciones para Windows llevaban malware, y Microsoft empezará a apagar a fines de enero el inicio de sesión básico para enviar correo.",
+        body: [
+          "Tres noticias desde el último resumen. PaperCut ya publicó las correcciones que prometió y dice que los atacantes encadenaban varias fallas, la aplicación de correo para Windows Mailbird Next distribuyó descargas alteradas durante unos días de diciembre, y Microsoft empezará a desactivar el inicio de sesión básico con contraseña para las aplicaciones y dispositivos que envían correo a través de Microsoft 365.",
+          { "h": "PaperCut: ya están las correcciones, así que actualiza y busca cuentas que tú no creaste" },
+          {
+            "fig": "img/news-2026-12-30-1-print-server-fix.webp", "size": [1280, 720],
+            "alt": "Un robot pequeño cierra un candado grande y brillante con cadena en el costado de una impresora de oficina mientras un ladrón tira de un pestillo viejo y flojo"
+          },
+          "En el resumen anterior escribí que PaperCut había avisado de ataques a sus servidores de gestión de impresión NG y MF y que la corrección todavía tardaría unos días. El boletín de seguridad de PaperCut con fecha del 29 de diciembre ya enumera correcciones en las versiones 26.0.8 y 25.0.15, que cubren siete fallas. PaperCut dice que ha recibido reportes de ataques dirigidos a servidores accesibles desde internet y que conoce un número pequeño de ellos. Dice que combinar varias de las fallas puede permitir a un atacante ejecutar código en el Application Server, y que no ha establecido que todas las fallas del boletín se hayan usado en un ataque.",
+          "Dos de las siete se califican como críticas, ambas con 9,2 sobre 10. CVE-2026-160619 afecta solo a MF y permite a un atacante sin iniciar sesión ejecutar código mediante una debilidad de deserialización de Java. CVE-2026-160620 afecta tanto a NG como a MF y permite a alguien sin privilegios escalar a un acceso mayor aprovechando cómo se normalizan los nombres de usuario. Las otras cinco tienen puntuaciones entre 5,9 y 7,5. Si usas 26.x hasta 26.0.7, pasa a 26.0.8. Si usas 25.x hasta 25.0.14, instala 25.0.15 o pasa a 26.0.8, y PaperCut recomienda 26.0.8 en Linux y macOS porque 25.0.15 no incluye algunas correcciones de Print Provider de su boletín del 10 de diciembre. La versión 24 y las anteriores no reciben corrección y deben pasar a 26.0.8. PaperCut Hive, Pocket, Mobility Print y Print Deploy no están afectados.",
+          "Parchar no saca a un intruso que ya está dentro. Después de actualizar, revisa todos los servidores, incluso los que solo son accesibles dentro de tu red, para encontrar cuentas de administrador que no autorizaste, scripts que no agregaste y archivos inesperados. Un efecto secundario reportado: las Release Stations dejan de conectarse tras la actualización hasta que se aseguren, y la lista de verificación de actualización de PaperCut lo cubre. Si hoy no puedes parchar, mantén el servidor bloqueado al tráfico entrante de internet, incluso a través de un proxy inverso.",
+          { "h": "Mailbird Next: una descarga firmada no prueba que esté limpia" },
+          {
+            "fig": "img/news-2026-12-30-2-tampered-download.webp", "size": [1280, 720],
+            "alt": "Un ladrón se asoma desde un paquete sellado con un sello dorado roto mientras un robot pequeño lo examina con una lupa"
+          },
+          "Mailbird dice que entre el 7 y el 11 de diciembre un atacante reemplazó algunas descargas y actualizaciones dentro de la aplicación de Mailbird Next 4.38.2 para Windows por copias con malware. Según Mailbird, las copias alteradas mantuvieron el mismo número de versión y llevaban una firma válida de Mailbird. Mailbird dice que el malware es un software de acceso remoto de uso general, no algo hecho para leer el correo de Mailbird, y que no puede confirmar si un atacante lo usó realmente en un equipo determinado. Dice que Mailbird Classic, Mac, Linux, móviles, Windows arm64 y las versiones 4.39.0 y posteriores no están afectados, y que una copia de 4.38.2 instalada antes del 7 de diciembre está bien a menos que se reinstalara o actualizara en los días afectados. Help Net Security informó del mismo incidente el 15 de diciembre.",
+          "Mailbird dice que la versión 4.39.1 detecta y elimina el malware conocido, y que tras revocar y reemplazar su certificado de firma publicó la 4.39.2, que es la versión que pide instalar. Si se encuentra malware, su consejo es cambiar tu correo y otras contraseñas importantes desde otro dispositivo, cerrar las sesiones activas, activar la verificación en dos pasos y ejecutar un análisis completo con antivirus. También recomienda reinstalar Windows desde medios de confianza, porque la actualización solo elimina el malware que ya conoce. Si alguien de tu equipo usa Mailbird Next en Windows, pregunta qué versión tiene y cuándo la instaló.",
+          { "h": "Microsoft 365: encuentra qué sigue enviando correo con una contraseña básica antes de fines de enero" },
+          {
+            "fig": "img/news-2026-12-30-3-old-key-lock.webp", "size": [1280, 720],
+            "alt": "Un robot pequeño cambia una vieja cerradura de llave de latón en una puerta por un lector de tarjetas moderno mientras un escáner desconcertado sostiene una llave vieja"
+          },
+          "En un mensaje con fecha del 23 de diciembre, Microsoft dice que Exchange Online desactivará por defecto la autenticación básica para el envío de correo por SMTP AUTH. El despliegue empieza hacia fines de enero de 2027, es gradual y no de golpe, y la publicación del centro de mensajes dice que debería terminar a mediados de marzo de 2027. Las aplicaciones, dispositivos y flujos que sigan iniciando sesión con un usuario y una contraseña básicos para enviar correo dejarán de poder enviar, salvo que su buzón tenga una exención. Microsoft dice que los mensajes bloqueados por este cambio son un comportamiento esperado y no califican para escalar el soporte como urgente.",
+          "Microsoft indica a los administradores que abran el informe SMTP AUTH Clients Submission en el Exchange admin center para ver qué buzones siguen usando autenticación básica, y que pasen esas aplicaciones y dispositivos a OAuth cuando puedan. Si necesitas más tiempo, su diagnóstico de autoservicio puede eximir hasta 50 buzones hasta el 31 de marzo de 2027, y Microsoft dice que lo pidas antes de que el despliegue llegue a tu tenant. Haz la revisión ahora, para que la primera señal de un problema no sea un dispositivo que deja de enviar sin avisar.",
+          { "h": "Qué significa esto para mis productos" },
+          "El SME Vendor Risk Assessment Matrix te permite enumerar los proveedores cuyo software corre en tus equipos y decidir cuáles revisar primero, lo que encaja con la noticia de Mailbird. El SME Security Incident Response Runbook te da pasos y formularios para contener y registrar un incidente, que es lo que quieres tener a mano si encuentras una cuenta que nadie creó. El SME Essential Eight Quick-Start Kit explica en lenguaje sencillo el Essential Eight de la Australian Signals Directorate, con un libro de autoevaluación y un plan de 90 días, y tanto parchar como la autenticación multifactor forman parte de esa lista."
+        ]
+      }
+    }
+  },
+  {
     type: "blog",
     slug: "retiring-an-old-device-is-a-security-job",
     title: "The old laptop that came back to life: retiring a device is a security job",
