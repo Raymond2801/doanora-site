@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cómo perciben el mundo los robots? | Asombro | Raymond Doan</title>
+<meta name="description" content="Los robots usan sensores: piezas que convierten la luz, el sonido, los empujones o la inclinación en números. El ordenador del robot lee esos números, decide qué hacer y da órdenes a los motores.">
+<link rel="canonical" href="https://doanora.com/kids/es/tecnologia/como-perciben-el-mundo-los-robots.html">
+<link rel="alternate" hreflang="vi" href="https://doanora.com/kids/vi/cong-nghe/robot-cam-nhan-the-gioi-the-nao.html">
+<link rel="alternate" hreflang="en" href="https://doanora.com/kids/en/tech/how-do-robots-sense-the-world.html">
+<link rel="alternate" hreflang="es" href="https://doanora.com/kids/es/tecnologia/como-perciben-el-mundo-los-robots.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* PICTURE watercolour room (robot-nen.jpg); five scenes: sense think act loop, ultrasonic echo, a camera image as numbers, touch and balance, a Mars rover choosing a path. LAB an ultrasonic robot: distance = 343 m/s x time / 2, range 2 to 400 cm, soft and slanted things that fool it. */
+:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 17.6px var(--fd)}
+.bname{display:block;font:700 20.8px/1.1 var(--fd)}
+.bsub{display:block;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.links a{text-decoration:none;padding:6px 0}
+.links a[aria-current]{color:var(--acc);font-weight:600;border-bottom:2px solid var(--acc)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;min-width:160px}
+.lmenu button{width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px}
+.lmenu button[aria-current=true]{background:var(--surface);font-weight:600}
+.kbar{background:var(--teal);color:var(--on)}
+.kbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.kbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 16px var(--fb)}
+.kbar a[aria-current]{background:var(--pop);color:var(--fg)}
+.kbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;padding-block:6px 20px}
+.top h1{font-size:clamp(36px,5vw,48px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:15px;padding:4px 12px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.ans{margin:0;background:var(--surface);border-radius:20px;padding:18px 22px;font:600 clamp(20px,2.2vw,24px)/1.4 var(--fd)}
+.ans b{display:block;font:600 14px var(--fb);color:var(--acc);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding-bottom:48px;align-items:start}
+.fig{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#f3e4cf;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600}
+.card{border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .n{font:700 16px var(--fd);color:var(--acc)}
+.card h2{font-size:clamp(24px,2.4vw,30px)}
+.card .say{margin:0;font-size:18px}
+.fact{margin:0;font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.fact b{color:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:auto}
+.dots button{height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font:700 18px var(--fd)}
+.dots button[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:700 18px var(--fd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:hover{background:var(--acc2)}
+.btn.ghost:hover{background:#e6d9c5}
+section.band{padding-block:clamp(36px,5vw,64px)}
+.teal{background:var(--teal);color:var(--on)}
+.soft{background:var(--surface)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.band h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.band p{margin:0 0 14px;max-width:36em}
+.lab{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--bg);color:var(--fg);border-radius:20px;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read div{background:var(--surface);border-radius:14px;padding:10px 14px}
+.read small{display:block;font-size:14px;color:var(--muted)}
+.read strong{font:800 clamp(22px,2.4vw,30px) var(--fd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.state{font:700 20px/1.35 var(--fd);margin:8px 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details{margin-top:16px;border-top:1px solid rgba(255,250,246,.3);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.q{background:var(--bg);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:21px;line-height:1.25}
+.q button{min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-size:17px;text-align:left;padding:8px 14px}
+.q button.ok{background:#dcefe5;border-color:var(--teal)}
+.q button.no{background:#f7e1d6;border-color:var(--acc)}
+.q .fb{min-height:3em;margin:0;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em;font-size:17px;display:grid;gap:6px}
+.box p{font-size:17px}
+.rel{display:grid;gap:8px}
+.rel a,.rel>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface);text-decoration:none;font-size:17px;font-weight:600}
+.rel>span{background:none;border:1px dashed var(--line2);color:var(--muted)}
+.rel small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+.next{display:flex;gap:12px;flex-wrap:wrap;padding-block:28px}
+.next .btn{flex:0 1 auto}
+.site-footer{border-top:1px solid var(--line2);padding-block:28px;font-size:15px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.stage,.sec{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.quiz,.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;order:3;width:100%}}
+@media(max-width:520px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:200px;margin:0 auto}.bsub{display:none}body{font-size:18px}}
+
+/* page additions */
+.lvl{margin-top:12px}
+.lvl small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.lab svg{border-radius:14px}
+.read strong{font-size:clamp(20px,2vw,26px)}
+.sg{opacity:0;transition:opacity .7s;pointer-events:none}
+#scene[data-s="1"] .g1{opacity:1}
+#scene[data-s="2"] .g2{opacity:1}
+#scene[data-s="3"] .g3{opacity:1}
+#scene[data-s="4"] .g4{opacity:1}
+#scene[data-s="5"] .g5{opacity:1}
+.cap{font:700 17px var(--fd);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:6px;stroke-linejoin:round}
+.capS{font:600 14px var(--fb);fill:var(--fg);paint-order:stroke;stroke:#f6f1ea;stroke-width:5px;stroke-linejoin:round}
+.replay{top:auto;bottom:12px}
+@media(max-width:520px){.replay{min-height:34px;padding:0 10px;font-size:13px;right:8px;bottom:8px;opacity:.92}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+.src{margin:12px 0 0;padding-left:1.1em;font-size:15px;display:grid;gap:4px}
+.src a{color:var(--teal)}
+.box h4{font:700 15px var(--fd);margin:14px 0 0;color:var(--muted)}
+
+.lab{grid-template-columns:minmax(0,1fr)}
+.read strong{white-space:normal;line-height:1.15;font-size:clamp(19px,2.1vw,25px)}
+.lab label{font-weight:600;display:block;margin-top:8px}
+@media(max-width:520px){.lab svg{max-width:none}.lab svg .capS{font-size:20px}}
+
+@keyframes rbSt{0%,30%{filter:none;transform:none}8%,22%{filter:drop-shadow(0 0 9px #ffb347);transform:translateY(-5px)}100%{transform:none}}.rb-st{animation:rbSt 3s ease-in-out infinite}
+@keyframes rbWh{to{transform:rotate(360deg)}}.rb-wh{animation:rbWh 3s linear infinite}
+@keyframes rbDv{0%,100%{transform:translateX(-34px)}50%{transform:translateX(34px)}}.rb-dv{animation:rbDv 6s ease-in-out infinite}
+@keyframes rbGo{0%{transform:none;opacity:0}6%{opacity:1}40%{transform:translateX(258px);opacity:1}43%,100%{transform:translateX(262px);opacity:0}}.rb-go{animation:rbGo 3.2s linear infinite both}
+@keyframes rbB2{0%,46%{transform:none;opacity:0}50%{opacity:.9}86%{transform:translateX(-250px);opacity:.75}90%,100%{transform:translateX(-256px);opacity:0}}.rb-ba2{animation:rbB2 3.2s linear infinite both}
+@keyframes rbPx{from{opacity:0}to{opacity:1}}.rb-px{animation:rbPx .25s linear both}
+@keyframes rbGl{0%{transform:translateX(-26px)}45%,100%{transform:none}}.rb-gl{animation:rbGl 3s ease-out both}@keyframes rbGr{0%{transform:translateX(26px)}45%,100%{transform:none}}.rb-gr{animation:rbGr 3s ease-out both}
+@keyframes rbBa{0%,42%{transform:scaleX(.04)}60%,100%{transform:none}}.rb-ba{transform-box:fill-box;transform-origin:left;animation:rbBa 3s ease-out both}
+@keyframes rbTi{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}.rb-ti{transform-origin:0 332px;animation:rbTi 2.2s ease-in-out infinite}
+@keyframes rbM2{0%,100%{transform:translate(530px,0)}25%{transform:translate(526px,0)}50%{transform:translate(550px,0)}75%{transform:translate(554px,0)}}.rb-mv2{animation:rbM2 2.2s ease-in-out infinite}
+@keyframes rbOk{from{opacity:0}to{opacity:.9}}.rb-ok{animation:rbOk 1s 1s both}
+@keyframes rbSe{50%{opacity:.2}}.rb-se{animation:rbSe .8s ease-in-out infinite}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html"><span class="mark" aria-hidden="true">RD</span><span><span class="bname">Raymond Doan</span><span class="bsub">Sistemas IA · Seguridad</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="../../../index.html">Inicio</a>
+      <a href="../../../about.html">Sobre mí</a>
+      <a href="../../../products.html">Productos</a>
+      <a href="../../../blog.html">Blog</a>
+      <a href="../../../arcade.html">Arcade</a>
+      <a href="../index.html" aria-current="page">Asombro</a>
+    </nav>
+    <div class="lang">
+      <button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcode">ES</span></button>
+      <ul class="lmenu" id="lmenu" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="vi" data-lang="vi">Tiếng Việt</button></li>
+        <li><button type="button" lang="es" data-lang="es">Español</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="kbar" aria-label="Asombro">
+  <div class="wrap">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
+    <a href="../naturaleza/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Naturaleza</span></a>
+    <a href="../cuerpo/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Cuerpo</span></a>
+    <a href="../espacio/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M2 15c4-4 16-10 20-8"/></svg><span>Espacio</span></a>
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/></svg><span>Tecnología</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Asombro</a> › <a href="index.html">Tecnología</a> › <span>¿Cómo perciben el mundo los robots?</span></div>
+  <div class="top">
+    <div>
+      <h1>¿Cómo perciben el mundo los robots?</h1>
+      <div class="meta"><span class="chip">8–16 años</span><span class="chip">6 min de lectura</span><span class="chip">Tecnología</span></div>
+      <div class="lvl"><small>Nivel de lectura</small><div class="seg" role="group" id="lvl"><button type="button" data-lv="b" aria-pressed="true">Básico 8–11</button><button type="button" data-lv="a" aria-pressed="false">Avanzado 12–16</button></div></div>
+    </div>
+    <p class="ans"><b>La respuesta en una frase</b><span>Los robots usan sensores: piezas que convierten la luz, el sonido, los empujones o la inclinación en números. El ordenador del robot lee esos números, decide qué hacer y da órdenes a los motores.</span></p>
+  </div>
+
+  <section class="stage" aria-label="¿Cómo perciben el mundo los robots?">
+    <div class="fig" id="fig">
+      <svg id="scene" data-s="1" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animación: el ciclo percibir, pensar, actuar; un robot envía ultrasonidos y escucha el eco; la imagen de una cámara se convierte en una tabla de números; una mano robótica sujeta un huevo y un robot de dos ruedas se equilibra; un vehículo en Marte elige un camino sin rocas">
+<image href="../../assets/img/robot-nen.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+<defs><path id="rbP" d="M176 238C250 238 270 318 350 322C440 326 470 250 622 238"/><radialGradient id="rbB" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#ffd0a0"/><stop offset=".45" stop-color="#d9662f"/><stop offset="1" stop-color="#5e2410"/></radialGradient></defs>
+<g class="sg g1"><g class="rb-st" style="animation-delay:0s"><circle cx="200" cy="200" r="50" fill="#fffaf6" stroke="#28616c" stroke-width="5"/><g transform="translate(200 200)"><path d="M-34 0Q0 -34 34 0Q0 34 -34 0Z" fill="#dfeef2" stroke="#1f4e5a" stroke-width="4"/><circle r="12" fill="#1f2a44"/><circle cx="4" cy="-4" r="4" fill="#fffaf6"/></g></g><g class="rb-st" style="animation-delay:1s"><circle cx="400" cy="124" r="50" fill="#fffaf6" stroke="#28616c" stroke-width="5"/><g transform="translate(400 124)"><path d="M-12 -34V34M0 -34V34M12 -34V34M-34 -12H34M-34 0H34M-34 12H34" stroke="#c06c47" stroke-width="4"/><rect x="-23" y="-23" width="46" height="46" rx="6" fill="#1f4e5a"/><path d="M-10 8L-2 -8L4 4L11 -9" fill="none" stroke="#ffd27a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></g><g class="rb-st" style="animation-delay:2s"><circle cx="600" cy="200" r="50" fill="#fffaf6" stroke="#28616c" stroke-width="5"/><g transform="translate(600 200)"><g class="rb-wh"><path d="M23.2 -6.2L33.6 -5.3L33.6 5.3L23.2 6.2L20.8 12.0L27.5 20.0L20.0 27.5L12.0 20.8L6.2 23.2L5.3 33.6L-5.3 33.6L-6.2 23.2L-12.0 20.8L-20.0 27.5L-27.5 20.0L-20.8 12.0L-23.2 6.2L-33.6 5.3L-33.6 -5.3L-23.2 -6.2L-20.8 -12.0L-27.5 -20.0L-20.0 -27.5L-12.0 -20.8L-6.2 -23.2L-5.3 -33.6L5.3 -33.6L6.2 -23.2L12.0 -20.8L20.0 -27.5L27.5 -20.0L20.8 -12.0Z" fill="#c06c47" stroke="#6b3a22" stroke-width="3" stroke-linejoin="round"/><circle r="10" fill="#fffaf6" stroke="#6b3a22" stroke-width="3"/></g></g></g><path d="M250 158Q292 116 336 118M324 108L338 118L326 129M464 118Q508 116 550 158M534 154L551 159L549 141M560 246Q400 292 248 250M266 240L247 250L263 263" fill="none" stroke="#b7410e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g class="rb-dv"><g transform="translate(400 386) scale(0.62)"><path d="M0 -128V-152" stroke="#6b5847" stroke-width="5"/><circle cy="-156" r="8" fill="#b7410e"/>
+  <rect x="-62" y="-128" width="124" height="106" rx="34" fill="#4f929b" stroke="#1f4e5a" stroke-width="4"/><path d="M22 -126H30a32 32 0 0 1 32 32V-56a32 32 0 0 1 -32 32H22Z" fill="#fffaf6" stroke="#1f4e5a" stroke-width="4"/>
+  <circle cx="42" cy="-88" r="14" fill="#1f2a44"/><circle cx="47" cy="-93" r="4.5" fill="#fffaf6"/><circle cx="50" cy="-52" r="9" fill="#33302e" stroke="#c06c47" stroke-width="3"/>
+  <g transform="translate(-34 -19)"><g class="rb-wh"><circle r="19" fill="#33302e"/><circle r="9" fill="#cbbfae"/><path d="M0 -15V15M-15 0H15" stroke="#6b5847" stroke-width="3"/></g></g><g transform="translate(34 -19)"><g class="rb-wh"><circle r="19" fill="#33302e"/><circle r="9" fill="#cbbfae"/><path d="M0 -15V15M-15 0H15" stroke="#6b5847" stroke-width="3"/></g></g></g></g><rect class="cbg" data-cx="200" x="130" y="256" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="200" y="276" text-anchor="middle">1. percibir</text><rect class="cbg" data-cx="400" x="330" y="180" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="200" text-anchor="middle">2. pensar</text><rect class="cbg" data-cx="600" x="530" y="256" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="600" y="276" text-anchor="middle">3. actuar</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">El ciclo del robot</text></g>
+<g class="sg g2"><g transform="translate(590 358)"><rect x="-52" y="-150" width="104" height="150" rx="6" fill="#d39a5f" stroke="#6b4a26" stroke-width="4"/><path d="M-52 -104H52M-12 -150V-104H12V-150" fill="none" stroke="#6b4a26" stroke-width="3"/></g><g transform="translate(200 362) scale(0.95)"><path d="M0 -128V-152" stroke="#6b5847" stroke-width="5"/><circle cy="-156" r="8" fill="#b7410e"/>
+  <rect x="-62" y="-128" width="124" height="106" rx="34" fill="#4f929b" stroke="#1f4e5a" stroke-width="4"/><path d="M22 -126H30a32 32 0 0 1 32 32V-56a32 32 0 0 1 -32 32H22Z" fill="#fffaf6" stroke="#1f4e5a" stroke-width="4"/>
+  <circle cx="42" cy="-88" r="14" fill="#1f2a44"/><circle cx="47" cy="-93" r="4.5" fill="#fffaf6"/><circle cx="50" cy="-52" r="9" fill="#33302e" stroke="#c06c47" stroke-width="3"/>
+  <g transform="translate(-34 -19)"><g class=""><circle r="19" fill="#33302e"/><circle r="9" fill="#cbbfae"/><path d="M0 -15V15M-15 0H15" stroke="#6b5847" stroke-width="3"/></g></g><g transform="translate(34 -19)"><g class=""><circle r="19" fill="#33302e"/><circle r="9" fill="#cbbfae"/><path d="M0 -15V15M-15 0H15" stroke="#6b5847" stroke-width="3"/></g></g></g><g transform="translate(262 272)"><path class="rb-go" style="animation-delay:0.00s" d="M-6 -34Q18 0 -6 34" fill="none" stroke="#b7410e" stroke-width="6" stroke-linecap="round"/><path class="rb-go" style="animation-delay:0.13s" d="M-6 -34Q18 0 -6 34" fill="none" stroke="#b7410e" stroke-width="6" stroke-linecap="round"/><path class="rb-go" style="animation-delay:0.26s" d="M-6 -34Q18 0 -6 34" fill="none" stroke="#b7410e" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(524 306)"><path class="rb-ba2" style="animation-delay:0.00s" d="M6 -34Q-18 0 6 34" fill="none" stroke="#28616c" stroke-width="6" stroke-linecap="round"/><path class="rb-ba2" style="animation-delay:0.13s" d="M6 -34Q-18 0 6 34" fill="none" stroke="#28616c" stroke-width="6" stroke-linecap="round"/><path class="rb-ba2" style="animation-delay:0.26s" d="M6 -34Q-18 0 6 34" fill="none" stroke="#28616c" stroke-width="6" stroke-linecap="round"/></g><rect class="cbg" data-cx="400" x="330" y="190" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="210" text-anchor="middle">sale el ultrasonido</text><rect class="cbg" data-cx="400" x="330" y="336" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="356" text-anchor="middle">vuelve el eco</text><rect class="cbg" data-cx="400" x="330" y="100" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="120" text-anchor="middle">a 1 m: unos 5,8 milisegundos</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Escuchar el eco</text></g>
+<g class="sg g3"><rect x="124" y="104" width="222" height="220" rx="14" fill="#fffaf6" stroke="#cbbfae" stroke-width="3"/><path d="M126 262H344V310a12 12 0 0 1 -12 12H138a12 12 0 0 1 -12 -12Z" fill="#d8cbb6"/><ellipse cx="250" cy="286" rx="66" ry="12" fill="#6b5847" opacity=".5"/><circle cx="234" cy="214" r="72" fill="url(#rbB)"/>
+  <path d="M358 214H402M390 202L404 214L390 226" fill="none" stroke="#b7410e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="414" y="110" width="256" height="208" rx="10" fill="#fffaf6" stroke="#cbbfae" stroke-width="3"/><g class="rb-px" style="animation-delay:0.00s"><rect x="422" y="118" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="434.0" y="135" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.03s"><rect x="446" y="118" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="458.0" y="135" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.06s"><rect x="470" y="118" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="482.0" y="135" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.08s"><rect x="494" y="118" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="506.0" y="135" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.11s"><rect x="518" y="118" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="530.0" y="135" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.14s"><rect x="542" y="118" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="554.0" y="135" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.17s"><rect x="566" y="118" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="578.0" y="135" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.20s"><rect x="590" y="118" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="602.0" y="135" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.22s"><rect x="614" y="118" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="626.0" y="135" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.25s"><rect x="638" y="118" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="650.0" y="135" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.28s"><rect x="422" y="142" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="434.0" y="159" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.31s"><rect x="446" y="142" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="458.0" y="159" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.34s"><rect x="470" y="142" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="482.0" y="159" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.36s"><rect x="494" y="142" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="506.0" y="159" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:0.39s"><rect x="518" y="142" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="530.0" y="159" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:0.42s"><rect x="542" y="142" width="24" height="24" fill="rgb(175,175,175)" stroke="#8b8478" stroke-width=".8"/><text x="554.0" y="159" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">6</text></g><g class="rb-px" style="animation-delay:0.45s"><rect x="566" y="142" width="24" height="24" fill="rgb(100,100,100)" stroke="#8b8478" stroke-width=".8"/><text x="578.0" y="159" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">3</text></g><g class="rb-px" style="animation-delay:0.48s"><rect x="590" y="142" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="602.0" y="159" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.50s"><rect x="614" y="142" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="626.0" y="159" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.53s"><rect x="638" y="142" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="650.0" y="159" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.56s"><rect x="422" y="166" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="434.0" y="183" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.59s"><rect x="446" y="166" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="458.0" y="183" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.62s"><rect x="470" y="166" width="24" height="24" fill="rgb(175,175,175)" stroke="#8b8478" stroke-width=".8"/><text x="482.0" y="183" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">6</text></g><g class="rb-px" style="animation-delay:0.64s"><rect x="494" y="166" width="24" height="24" fill="rgb(225,225,225)" stroke="#8b8478" stroke-width=".8"/><text x="506.0" y="183" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">8</text></g><g class="rb-px" style="animation-delay:0.67s"><rect x="518" y="166" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="530.0" y="183" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:0.70s"><rect x="542" y="166" width="24" height="24" fill="rgb(175,175,175)" stroke="#8b8478" stroke-width=".8"/><text x="554.0" y="183" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">6</text></g><g class="rb-px" style="animation-delay:0.73s"><rect x="566" y="166" width="24" height="24" fill="rgb(125,125,125)" stroke="#8b8478" stroke-width=".8"/><text x="578.0" y="183" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">4</text></g><g class="rb-px" style="animation-delay:0.76s"><rect x="590" y="166" width="24" height="24" fill="rgb(50,50,50)" stroke="#8b8478" stroke-width=".8"/><text x="602.0" y="183" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">1</text></g><g class="rb-px" style="animation-delay:0.78s"><rect x="614" y="166" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="626.0" y="183" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.81s"><rect x="638" y="166" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="650.0" y="183" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.84s"><rect x="422" y="190" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="434.0" y="207" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.87s"><rect x="446" y="190" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="458.0" y="207" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:0.90s"><rect x="470" y="190" width="24" height="24" fill="rgb(175,175,175)" stroke="#8b8478" stroke-width=".8"/><text x="482.0" y="207" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">6</text></g><g class="rb-px" style="animation-delay:0.92s"><rect x="494" y="190" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="506.0" y="207" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:0.95s"><rect x="518" y="190" width="24" height="24" fill="rgb(175,175,175)" stroke="#8b8478" stroke-width=".8"/><text x="530.0" y="207" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">6</text></g><g class="rb-px" style="animation-delay:0.98s"><rect x="542" y="190" width="24" height="24" fill="rgb(150,150,150)" stroke="#8b8478" stroke-width=".8"/><text x="554.0" y="207" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">5</text></g><g class="rb-px" style="animation-delay:1.01s"><rect x="566" y="190" width="24" height="24" fill="rgb(100,100,100)" stroke="#8b8478" stroke-width=".8"/><text x="578.0" y="207" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">3</text></g><g class="rb-px" style="animation-delay:1.04s"><rect x="590" y="190" width="24" height="24" fill="rgb(50,50,50)" stroke="#8b8478" stroke-width=".8"/><text x="602.0" y="207" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">1</text></g><g class="rb-px" style="animation-delay:1.06s"><rect x="614" y="190" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="626.0" y="207" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.09s"><rect x="638" y="190" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="650.0" y="207" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.12s"><rect x="422" y="214" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="434.0" y="231" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.15s"><rect x="446" y="214" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="458.0" y="231" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.18s"><rect x="470" y="214" width="24" height="24" fill="rgb(150,150,150)" stroke="#8b8478" stroke-width=".8"/><text x="482.0" y="231" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">5</text></g><g class="rb-px" style="animation-delay:1.20s"><rect x="494" y="214" width="24" height="24" fill="rgb(150,150,150)" stroke="#8b8478" stroke-width=".8"/><text x="506.0" y="231" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">5</text></g><g class="rb-px" style="animation-delay:1.23s"><rect x="518" y="214" width="24" height="24" fill="rgb(150,150,150)" stroke="#8b8478" stroke-width=".8"/><text x="530.0" y="231" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">5</text></g><g class="rb-px" style="animation-delay:1.26s"><rect x="542" y="214" width="24" height="24" fill="rgb(125,125,125)" stroke="#8b8478" stroke-width=".8"/><text x="554.0" y="231" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">4</text></g><g class="rb-px" style="animation-delay:1.29s"><rect x="566" y="214" width="24" height="24" fill="rgb(75,75,75)" stroke="#8b8478" stroke-width=".8"/><text x="578.0" y="231" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">2</text></g><g class="rb-px" style="animation-delay:1.32s"><rect x="590" y="214" width="24" height="24" fill="rgb(50,50,50)" stroke="#8b8478" stroke-width=".8"/><text x="602.0" y="231" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">1</text></g><g class="rb-px" style="animation-delay:1.34s"><rect x="614" y="214" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="626.0" y="231" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.37s"><rect x="638" y="214" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="650.0" y="231" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.40s"><rect x="422" y="238" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="434.0" y="255" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.43s"><rect x="446" y="238" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="458.0" y="255" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.46s"><rect x="470" y="238" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="482.0" y="255" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.48s"><rect x="494" y="238" width="24" height="24" fill="rgb(100,100,100)" stroke="#8b8478" stroke-width=".8"/><text x="506.0" y="255" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">3</text></g><g class="rb-px" style="animation-delay:1.51s"><rect x="518" y="238" width="24" height="24" fill="rgb(100,100,100)" stroke="#8b8478" stroke-width=".8"/><text x="530.0" y="255" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">3</text></g><g class="rb-px" style="animation-delay:1.54s"><rect x="542" y="238" width="24" height="24" fill="rgb(75,75,75)" stroke="#8b8478" stroke-width=".8"/><text x="554.0" y="255" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">2</text></g><g class="rb-px" style="animation-delay:1.57s"><rect x="566" y="238" width="24" height="24" fill="rgb(50,50,50)" stroke="#8b8478" stroke-width=".8"/><text x="578.0" y="255" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">1</text></g><g class="rb-px" style="animation-delay:1.60s"><rect x="590" y="238" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="602.0" y="255" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.62s"><rect x="614" y="238" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="626.0" y="255" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.65s"><rect x="638" y="238" width="24" height="24" fill="rgb(250,250,250)" stroke="#8b8478" stroke-width=".8"/><text x="650.0" y="255" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">9</text></g><g class="rb-px" style="animation-delay:1.68s"><rect x="422" y="262" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="434.0" y="279" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:1.71s"><rect x="446" y="262" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="458.0" y="279" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:1.74s"><rect x="470" y="262" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="482.0" y="279" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:1.76s"><rect x="494" y="262" width="24" height="24" fill="rgb(100,100,100)" stroke="#8b8478" stroke-width=".8"/><text x="506.0" y="279" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">3</text></g><g class="rb-px" style="animation-delay:1.79s"><rect x="518" y="262" width="24" height="24" fill="rgb(50,50,50)" stroke="#8b8478" stroke-width=".8"/><text x="530.0" y="279" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">1</text></g><g class="rb-px" style="animation-delay:1.82s"><rect x="542" y="262" width="24" height="24" fill="rgb(50,50,50)" stroke="#8b8478" stroke-width=".8"/><text x="554.0" y="279" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">1</text></g><g class="rb-px" style="animation-delay:1.85s"><rect x="566" y="262" width="24" height="24" fill="rgb(100,100,100)" stroke="#8b8478" stroke-width=".8"/><text x="578.0" y="279" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">3</text></g><g class="rb-px" style="animation-delay:1.88s"><rect x="590" y="262" width="24" height="24" fill="rgb(100,100,100)" stroke="#8b8478" stroke-width=".8"/><text x="602.0" y="279" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#fff">3</text></g><g class="rb-px" style="animation-delay:1.90s"><rect x="614" y="262" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="626.0" y="279" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:1.93s"><rect x="638" y="262" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="650.0" y="279" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:1.96s"><rect x="422" y="286" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="434.0" y="303" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:1.99s"><rect x="446" y="286" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="458.0" y="303" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:2.02s"><rect x="470" y="286" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="482.0" y="303" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:2.04s"><rect x="494" y="286" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="506.0" y="303" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:2.07s"><rect x="518" y="286" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="530.0" y="303" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:2.10s"><rect x="542" y="286" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="554.0" y="303" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:2.13s"><rect x="566" y="286" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="578.0" y="303" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:2.16s"><rect x="590" y="286" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="602.0" y="303" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:2.18s"><rect x="614" y="286" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="626.0" y="303" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><g class="rb-px" style="animation-delay:2.21s"><rect x="638" y="286" width="24" height="24" fill="rgb(200,200,200)" stroke="#8b8478" stroke-width=".8"/><text x="650.0" y="303" text-anchor="middle" style="font:500 14px IBM Plex Mono,monospace" fill="#241208">7</text></g><rect class="cbg" data-cx="234" x="164" y="334" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="234" y="354" text-anchor="middle">el objeto real</text><rect class="cbg" data-cx="542" x="472" y="334" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="542" y="354" text-anchor="middle">lo que recibe el robot</text><rect class="cbg" data-cx="400" x="330" y="374" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="394" text-anchor="middle">0 es negro, 9 es blanco</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Ver con números</text></g>
+<g class="sg g4"><rect x="140" y="80" width="210" height="248" rx="18" fill="#fffaf6" opacity=".75"/><g transform="translate(245 0)"><path d="M0 84V128" stroke="#1f4e5a" stroke-width="16"/><rect x="-52" y="120" width="104" height="30" rx="10" fill="#4f929b" stroke="#1f4e5a" stroke-width="4"/><ellipse cx="0" cy="222" rx="32" ry="42" fill="#f3dcc0" stroke="#8a6638" stroke-width="3"/><ellipse cx="-9" cy="204" rx="8" ry="13" fill="#fffaf6" opacity=".7"/>
+  <g class="rb-gl"><path d="M-46 146V240Q-46 252 -36 252" fill="none" stroke="#1f4e5a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect class="rb-gp" x="-41" y="204" width="9" height="36" rx="4" fill="#c06c47"/></g>
+  <g class="rb-gr"><path d="M46 146V240Q46 252 36 252" fill="none" stroke="#1f4e5a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect class="rb-gp" x="32" y="204" width="9" height="36" rx="4" fill="#c06c47"/></g>
+  <rect x="-62" y="286" width="124" height="18" rx="9" fill="#efe6d8" stroke="#6b5847" stroke-width="2.5"/><rect class="rb-ba" x="-59" y="289" width="62" height="12" rx="6" fill="#28616c"/></g>
+  <g class="rb-mv2" transform="translate(540 0)"><circle cx="0" cy="332" r="34" fill="#33302e"/><g class="rb-ti"><rect x="-30" y="150" width="60" height="172" rx="20" fill="#4f929b" stroke="#1f4e5a" stroke-width="4"/><rect x="-22" y="164" width="44" height="44" rx="10" fill="#fffaf6"/><circle cx="-8" cy="184" r="6" fill="#1f2a44"/><circle cx="10" cy="184" r="6" fill="#1f2a44"/><path d="M-13 246h26M0 233v26" stroke="#ffd27a" stroke-width="5" stroke-linecap="round"/></g><circle cx="0" cy="332" r="14" fill="#cbbfae"/><path d="M0 142V92" stroke="#b7410e" stroke-width="3" stroke-dasharray="6 6"/><path d="M-44 104Q0 78 44 104" fill="none" stroke="#b7410e" stroke-width="4"/></g>
+<rect class="cbg" data-cx="245" x="175" y="338" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="245" y="358" text-anchor="middle">mide la fuerza</text><rect class="cbg" data-cx="546" x="476" y="52" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="546" y="72" text-anchor="middle">mide la inclinación</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Tacto y equilibrio</text></g>
+<g class="sg g5"><rect x="112" y="82" width="576" height="296" rx="20" fill="#d08a5e" stroke="#7a3518" stroke-width="4"/><g fill="#b8704a" opacity=".5"><ellipse cx="210" cy="140" rx="46" ry="16"/><ellipse cx="560" cy="334" rx="60" ry="18"/><ellipse cx="420" cy="116" rx="34" ry="10"/><ellipse cx="236" cy="340" rx="40" ry="13"/></g>
+  <g fill="none" stroke-linecap="round" stroke-width="5" stroke-dasharray="4 12"><path d="M176 238H622" stroke="#fffaf6"/><path d="M176 238C260 238 280 156 390 152C490 150 520 238 622 238" stroke="#fffaf6"/></g><path class="rb-ok" d="M176 238C250 238 270 318 350 322C440 326 470 250 622 238" fill="none" stroke="#1f6b4a" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(330 236)"><path d="M-36 11L-25 -22L-4 -32L25 -22L36 4L22 29L-18 31Z" fill="#7a4a34" stroke="#4a2818" stroke-width="3" stroke-linejoin="round"/><path d="M-22 -14L-4 -23L18 -14" fill="none" stroke="#b98268" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(452 160)"><path d="M-30 9L-21 -18L-3 -27L21 -18L30 3L18 24L-15 26Z" fill="#7a4a34" stroke="#4a2818" stroke-width="3" stroke-linejoin="round"/><path d="M-18 -12L-3 -20L15 -12" fill="none" stroke="#b98268" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(500 214)"><path d="M-20 6L-14 -12L-2 -18L14 -12L20 2L12 16L-10 17Z" fill="#7a4a34" stroke="#4a2818" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -8L-2 -13L10 -8" fill="none" stroke="#b98268" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(240 172)"><path d="M-18 5L-13 -11L-2 -16L13 -11L18 2L11 14L-9 15Z" fill="#7a4a34" stroke="#4a2818" stroke-width="3" stroke-linejoin="round"/><path d="M-11 -7L-2 -12L9 -7" fill="none" stroke="#b98268" stroke-width="3" stroke-linejoin="round"/></g><g stroke="#b7410e" stroke-width="7" stroke-linecap="round"><path d="M262 228l18 18m0 -18l-18 18M384 142l18 18m0 -18l-18 18" /></g>
+  <path d="M622 238V196L654 206L622 216" fill="#ffd27a" stroke="#4a2818" stroke-width="3" stroke-linejoin="round"/>
+  <g data-p="rbP" data-d="6" data-once><rect x="-26" y="-17" width="52" height="34" rx="7" fill="#fffaf6" stroke="#1f2a44" stroke-width="3"/><path d="M-22 -23h12M-6 -23h12M10 -23h12M-22 23h12M-6 23h12M10 23h12" stroke="#1f2a44" stroke-width="9" stroke-linecap="round"/><rect x="6" y="-8" width="14" height="16" rx="3" fill="#28616c"/><path class="rb-se" d="M30 -4L74 -30V30L30 4Z" fill="#ffd27a" opacity=".5"/></g>
+<rect class="cbg" data-cx="556" x="486" y="96" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="556" y="116" text-anchor="middle">Marte, visto desde arriba</text><rect class="cbg" data-cx="400" x="330" y="340" width="140" height="30" rx="10" fill="#fffaf6" opacity=".93"/><text class="capS" x="400" y="360" text-anchor="middle">camino sin rocas</text><rect class="cbg" x="118" y="24" width="300" height="40" rx="12" fill="#fffaf6" opacity=".92"/><text class="cap" x="134" y="51">Todo junto para elegir</text></g>
+
+      </svg>
+      <button class="replay" id="replay" type="button">Repetir</button>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="n" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p class="say" id="say"></p>
+      <p class="fact"><b>¿Sabías que…?</b> <span id="fact"></span></p>
+      <div class="dots" id="dots" role="group" aria-label="Escena"></div>
+      <div class="row"><button class="btn ghost" id="prev" type="button">Atrás</button><button class="btn" id="next" type="button">Siguiente</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="band teal" id="thu">
+
+  <div class="wrap sec">
+    <div>
+      <h2>Pruébalo: un robot que escucha el eco</h2>
+      <p>Este robot solo tiene un sensor de ultrasonidos. Acerca o aleja el objeto y mira cuánto tarda el eco. Después cambia el objeto: ¿qué cosas engañan al robot?</p>
+      <details>
+        <summary>Pruébalo en casa</summary>
+        <ol class="how"><li>Ponte a unos 50 metros de una pared grande y da una palmada. Oyes el eco unos 0,3 segundos después. Así mide distancias el robot.</li><li>Véndale los ojos a alguien mientras otra persona le da órdenes como «un paso adelante» o «gira a la izquierda». ¿Qué hay que decirle para que no choque con una silla?</li><li>Dibuja una cuadrícula de 8 × 8 y escribe números de 0 a 9 según lo claro que sea un objeto. Pide a alguien que la coloree siguiendo los números. ¿Adivina qué es?</li></ol>
+      </details>
+    </div>
+    <div class="lab">
+      <svg viewBox="0 0 600 240" role="img" aria-label="Pruébalo: un robot que escucha el eco"><rect width="600" height="240" fill="#f3e8d8"/><rect y="206" width="600" height="34" fill="#d9b88a"/><g transform="translate(62 208) scale(0.72)"><path d="M0 -128V-152" stroke="#6b5847" stroke-width="5"/><circle cy="-156" r="8" fill="#b7410e"/>
+  <rect x="-62" y="-128" width="124" height="106" rx="34" fill="#4f929b" stroke="#1f4e5a" stroke-width="4"/><path d="M22 -126H30a32 32 0 0 1 32 32V-56a32 32 0 0 1 -32 32H22Z" fill="#fffaf6" stroke="#1f4e5a" stroke-width="4"/>
+  <circle cx="42" cy="-88" r="14" fill="#1f2a44"/><circle cx="47" cy="-93" r="4.5" fill="#fffaf6"/><circle cx="50" cy="-52" r="9" fill="#33302e" stroke="#c06c47" stroke-width="3"/>
+  <g transform="translate(-34 -19)"><g class=""><circle r="19" fill="#33302e"/><circle r="9" fill="#cbbfae"/><path d="M0 -15V15M-15 0H15" stroke="#6b5847" stroke-width="3"/></g></g><g transform="translate(34 -19)"><g class=""><circle r="19" fill="#33302e"/><circle r="9" fill="#cbbfae"/><path d="M0 -15V15M-15 0H15" stroke="#6b5847" stroke-width="3"/></g></g></g><g id="rbO"></g><g id="rbW" fill="none" stroke-linecap="round"></g><path id="rbM" d="" stroke="#6b5847" stroke-width="3" fill="none"/></svg>
+      <div>
+        <label for="rbD">Distancia real: <span id="rbDv" class="mono"></span></label><input type="range" id="rbD" min="0" max="100" step="1" value="62">
+        <small>Objeto delante</small><div class="seg" role="group" id="rbK"><button type="button" data-o="0" aria-pressed="true">Pared</button><button type="button" data-o="1" aria-pressed="false">Cojín blando</button><button type="button" data-o="2" aria-pressed="false">Tabla inclinada 45°</button></div>
+        <div class="read" style="margin-top:12px"><div><small>El eco vuelve en</small><strong id="rbRe"></strong></div><div><small>El robot calcula</small><strong id="rbRc"></strong></div><div style="grid-column:1/-1"><small>El robot decide</small><strong id="rbRa"></strong></div></div>
+        <p class="state" id="rbSt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="band" id="do-vui">
+  <div class="wrap">
+    <h2>Prueba rápida</h2>
+    <p>Sin puntos. Si fallas, lee la pista y vuelve a intentarlo.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band soft" id="bo-me">
+  <div class="wrap">
+    <h2>Para madres, padres y docentes</h2>
+    <div class="cols">
+      <div class="box"><h3>Un poco más a fondo</h3><p>Un sensor convierte algo real (luz, sonido, fuerza, inclinación) en números. Los robots no entienden el mundo como nosotros: procesan esos números siguiendo un programa. La actividad calcula el tiempo como distancia × 2 ÷ 343 m/s y usa el alcance de 2 cm a 4 m de un sensor muy usado en proyectos escolares. El límite de 80 cm para el cojín es un ejemplo; en la realidad depende del material y del tamaño del objeto. Las superficies inclinadas 30–45° suelen ser difíciles de detectar, aunque no siempre desaparecen del todo.</p><h4>Fuentes consultadas</h4><ul class="src"><li><a href="https://science.nasa.gov/resource/how-perseverance-thinks-while-driving" rel="noopener">NASA Science: How Perseverance thinks while driving</a></li><li><a href="https://itp.nyu.edu/physcomp/labs/lab-ultrasonic-distance-sensor/" rel="noopener">NYU ITP Physical Computing: Ultrasonic distance sensor</a></li><li><a href="https://thinkrobotics.com/blogs/learn/how-does-an-ultrasonic-sensor-detect-distance-technical-guide" rel="noopener">ThinkRobotics: How an ultrasonic sensor detects distance</a></li></ul></div>
+      <div class="box"><h3>Preguntas para conversar</h3><ul><li>¿Qué «sensores» tienes tú? ¿Cuáles tiene un robot que tú no tengas?</li><li>¿Por qué los coches autónomos necesitan varios tipos de sensores?</li><li>¿Qué máquinas de nuestra casa tienen sensores?</li></ul></div>
+      <div class="box"><h3>Relacionados</h3><div class="rel"><a href="como-aprende-la-ia.html"><span>¿Cómo aprende la IA?</span><small>leer ahora</small></a><a href="../cuerpo/como-ven-nuestros-ojos.html"><span>¿Cómo ven nuestros ojos?</span><small>leer ahora</small></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn ghost" href="../index.html">Volver al inicio de Asombro</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Raymond Doan · Perth, Australia</p>
+    <nav aria-label="Pie de página"><a href="../../../index.html">Inicio</a><a href="../../../about.html">Sobre mí</a><a href="../../../products.html">Productos</a><a href="../../../blog.html">Blog</a><a href="../../../arcade.html">Arcade</a><a href="../index.html">Asombro</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={"step": "Escena", "ok": "¡Correcto!", "steps": [["El ciclo del robot", "Todos los robots repiten tres tareas. Percibir: los sensores miden lo que hay alrededor. Pensar: el ordenador decide qué hacer. Actuar: los motores mueven las ruedas o un brazo. Y vuelta a empezar.", "Este ciclo de «percibir, pensar, actuar» puede repetirse desde decenas hasta miles de veces por segundo. Después de cada acción, el robot vuelve a medir para ver qué ha pasado y corregirse. Eso se llama retroalimentación. Un juguete teledirigido sin sensores no puede corregirse solo.", "Un robot aspirador hace justo estas tres tareas: choca con una silla, calcula una nueva dirección y gira."], ["Escuchar el eco", "Muchos robots pequeños miden distancias con un sonido tan agudo que no lo oímos. El robot emite un pitido corto y espera el eco. Cuanto más tarda, más lejos está el objeto. ¡Los murciélagos hacen lo mismo!", "Los sensores de ultrasonidos suelen usar sonido de 40.000 Hz, y el oído humano solo llega a unos 20.000 Hz. El sonido viaja por el aire a unos 343 metros por segundo a 20 °C. Distancia = velocidad × tiempo ÷ 2; se divide entre dos porque el sonido va y vuelve. Un modelo muy común mide desde 2 cm hasta 4 m.", "Con aire más cálido el sonido va más rápido: unos 0,6 metros por segundo más por cada grado."], ["Ver con números", "La cámara del robot divide la imagen en muchos cuadraditos llamados píxeles. Cada uno es un número que dice si hay mucha o poca luz. El robot no «ve» una pelota: recibe una tabla de números y tiene que encontrar la pelota en ella.", "En una imagen en color, cada píxel tiene tres números, para rojo, verde y azul, normalmente de 0 a 255. Los programas buscan dónde cambian de golpe los números para encontrar los bordes, o usan una IA que ha aprendido con muchísimas imágenes. Con dos cámaras juntas, el robot compara las dos imágenes para calcular a qué distancia están las cosas, como hacen tus dos ojos.", "La tabla del dibujo solo tiene 80 cuadros. Una foto de móvil de 12 megapíxeles tiene 12 millones."], ["Tacto y equilibrio", "Los sensores de fuerza de los dedos le dicen al robot cuánto aprieta, y así puede sujetar un huevo sin romperlo. Los sensores de inclinación avisan cuando empieza a caerse, para que las ruedas reaccionen a tiempo.", "El giroscopio mide a qué velocidad gira algo; el acelerómetro mide la aceleración y la dirección de la gravedad. Cuando un robot de dos ruedas se inclina hacia delante, mueve las ruedas hacia delante para volver a ponerlas bajo su centro de masa. Tú haces lo mismo cuando mantienes un palo en equilibrio sobre la palma de la mano.", "Tu móvil tiene estos dos sensores. Gracias a ellos la pantalla gira cuando lo pones de lado."], ["Todo junto para elegir", "Cada sensor conoce solo una parte, así que el robot los combina. Un vehículo en Marte usa cámaras para hacer un mapa, prueba varios caminos en él y elige el más rápido que no tenga rocas.", "El vehículo Perseverance de la NASA construye un mapa en 3D con pares de cámaras, crea un conjunto de caminos posibles y elige el más rápido sin obstáculos. Tiene que conducir solo porque las señales de radio tardan entre unos 3 y 22 minutos en cada sentido entre la Tierra y Marte: si esperara a un conductor humano, ya habría chocado.", "En junio de 2021, Perseverance esquivó por sí mismo un obstáculo en Marte por primera vez."]], "jMs": "{x} milisegundos", "jCm": "{x} cm", "jNo": "no se oye", "jUn": "no lo sabe", "jA": ["parar", "ir despacio", "seguir"], "jS": ["Hay algo a menos de 30 cm y el robot se para. ¡Bien!", "Hay algo a menos de 1 metro y el robot va despacio por seguridad.", "El camino está libre y el robot sigue.", "El cojín blando se traga casi todo el sonido. El eco es demasiado débil y el robot cree que no hay nada.", "El sonido rebota en otra dirección, como una pelota contra una pared inclinada, y no vuelve. ¡El robot cree que el camino está libre!", "Demasiado cerca: el eco vuelve antes de que el sensor esté listo para escuchar. También necesita un sensor de contacto.", "A más de 4 metros el eco es demasiado débil. Todavía no hay peligro, pero el robot no sabe qué hay."], "jB": " Está a punto de chocar: por eso los robots reales llevan además cámaras o sensores de contacto.", "quiz": [["¿Qué hace un sensor?", ["Hace que el robot vaya más rápido", "Convierte luz, sonido o fuerza en números", "Guarda la energía de la batería"], 1, "Los ordenadores solo trabajan con números.", "Pista: vuelve a leer la respuesta del principio."], ["¿Qué significa que el eco tarde más en volver?", ["El objeto está más lejos", "El objeto es más grande", "El objeto está más cerca"], 0, "El sonido tiene que recorrer más camino.", "Pista: mueve la distancia."], ["¿Por qué un robot con ultrasonidos puede chocar con un cojín?", ["Los cojines son transparentes", "Los cojines hacen ruido", "Los cojines absorben el sonido y el eco es muy débil"], 2, "Por eso conviene tener también otros sensores.", "Pista: elige «Cojín blando» en la actividad."], ["¿Por qué un vehículo en Marte tiene que elegir su camino?", ["Las señales de la Tierra tardan muchos minutos en llegar", "En Marte no hay rocas", "El conductor se ha dormido"], 0, "Entre unos 3 y 22 minutos en cada sentido.", "Pista: mira la escena 5 en el nivel Avanzado."]]};
+const L="es";
+const $=id=>document.getElementById(id);
+const sc=$("scene"),dots=$("dots");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LV="b",s=1;
+try{LV=localStorage.getItem("kids-level")||"b"}catch(e){}
+if(LV!=="a")LV="b";
+const num=v=>L==="en"?String(v):String(v).replace(".",",");
+const LOC=L==="vi"?"vi-VN":L==="es"?"es-ES":"en-US";
+const press=(g,b)=>{for(const x of g.children)x.setAttribute("aria-pressed",x===b)};
+
+/* lab: echo time = 2d / 343 m/s. The sensor works from 2 to 400 cm; the pillow gives a usable echo only up to 80 cm (example value); a board at 45 degrees sends the sound away */
+let rbK=0,rbd=1,rbk=0;const rbX=d=>128+Math.sqrt(d/450)*400;
+const rbDist=()=>{const v=+$("rbD").value,d=1+Math.pow(v/100,2)*449;return d<10?Math.round(d):d<100?Math.round(d):Math.round(d/5)*5};
+function rbDraw(){
+  const d=rbd=rbDist(),k=rbk=d<2?5:rbK===2?4:d>400?6:rbK===1&&d>80?3:d<30?0:d<100?1:2,ok=k<3,ms=2*d/100/343*1000;
+  $("rbDv").textContent=d<100?d+" cm":(d/100).toLocaleString(LOC)+" m";
+  $("rbRe").textContent=ok?T.jMs.replace("{x}",ms.toLocaleString(LOC,{maximumFractionDigits:ms<10?1:0})):T.jNo;$("rbRc").textContent=ok?T.jCm.replace("{x}",d):T.jUn;
+  $("rbRa").textContent=T.jA[ok?k:2];$("rbSt").textContent=T.jS[k]+((k===3||k===4)&&d<150?T.jB:"");
+  const x=rbX(d);$("rbO").innerHTML=[`<rect x="${x}" y="52" width="26" height="154" fill="#b7603f" stroke="#6b3a22" stroke-width="3"/>`+Array.from({length:6},(_,i)=>`<path d="M${x} ${74+i*22}h26" stroke="#f3e8d8" stroke-width="2"/>`).join(""),
+    `<path d="M${x+4} 118Q${x} 100 ${x+16} 104Q${x+34} 110 ${x+52} 104Q${x+66} 100 ${x+62} 118Q${x+58} 156 ${x+62} 190Q${x+66} 208 ${x+52} 204Q${x+34} 198 ${x+16} 204Q${x} 208 ${x+4} 190Q${x+8} 156 ${x+4} 118Z" fill="#dfeef2" stroke="#28616c" stroke-width="3"/>`,
+    `<path d="M${x-38} 204L${x+56} 110L${x+66} 120L${x-18} 204Z" fill="#d39a5f" stroke="#6b4a26" stroke-width="3" stroke-linejoin="round"/>`][rbK];
+  $("rbM").setAttribute("d",`M102 224H${x}M102 218V230M${x} 218V230`);rbWave(.62)
+}
+/* the pulse: out in terracotta, back in teal; on the slanted board it leaves upwards */
+function rbWave(u){const x0=106,y=166,x=rbX(rbd)-2,L=Math.max(4,x-x0);let g="";
+  for(let i=0;i<3;i++){const p=u*2-i*.09;if(p<0||p>2)continue;const out=p<=1;let q;
+    if(out)q=[x0+L*p,y,0,"#b7410e",1];else if(rbK===2){const e=(p-1)*L;if(y-e<6)continue;q=[x,y-e,-90,"#28616c",1]}else{const w=rbk<3?.85:rbk===3?.22:.15;q=[x-L*(p-1),y,180,"#28616c",w]}
+    g+=`<path transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${q[2]})" d="M-4 -17Q9 0 -4 17" stroke="${q[3]}" stroke-width="5" opacity="${q[4]}"/>`}
+  $("rbW").innerHTML=g}
+function SCENE_TICK(s,t){if(!RM)rbWave((Math.max(0,t)/2.4)%1.12)}
+function LAB_INIT(){$("rbD").addEventListener("input",rbDraw);$("rbK").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rbK=+b.dataset.o;press($("rbK"),b);rbDraw()});rbDraw()}
+
+/* movers: an element with data-p="pathId" rides along that path (data-d seconds per trip, data-w delay, data-once stops at the end) */
+const MV=[...sc.querySelectorAll("[data-p]")].map(e=>{const p=document.getElementById(e.dataset.p);return {e,p,len:p.getTotalLength(),d:+(e.dataset.d||4),w:+(e.dataset.w||0),once:e.hasAttribute("data-once"),g:e.closest(".sg")}});
+let t0=performance.now();
+function tick(now){
+  const t=RM?30:(now-t0)/1000;
+  for(const m of MV){if(m.g&&!m.g.classList.contains("g"+s))continue;let k=(t-m.w)/m.d;if(k<0){m.e.setAttribute("opacity",0);continue}
+    k=m.once?Math.min(k,1):k%1;const q=m.p.getPointAtLength(k*m.len);m.e.setAttribute("transform",`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);m.e.setAttribute("opacity",m.once?1:Math.min(1,Math.sin(Math.PI*k)*3).toFixed(2))}
+  if(typeof SCENE_TICK==="function")SCENE_TICK(s,t);
+  if(!RM)requestAnimationFrame(tick);
+}
+function restart(){t0=performance.now();const g=sc.querySelector(".g"+s);if(g&&g.getAnimations)for(const a of g.getAnimations({subtree:true})){a.currentTime=0;a.play()}if(typeof SCENE_SHOW==="function")SCENE_SHOW(s);if(RM)requestAnimationFrame(tick)}
+/* caption backgrounds: a rect.cbg is sized to the text right after it */
+const fitCap=()=>{for(const r of sc.querySelectorAll("rect.cbg")){const t=r.nextElementSibling;if(!t||!t.getBBox)continue;try{const bb=t.getBBox();const w=bb.width+(+r.getAttribute("height")>34?32:24);r.setAttribute("width",w.toFixed(0));if(r.dataset.cx)r.setAttribute("x",(+r.dataset.cx-w/2).toFixed(1))}catch(e){}}};
+fitCap();if(document.fonts)document.fonts.ready.then(fitCap);
+dots.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" id="b${i}">${i}</button>`).join("");
+function show(n){
+  s=(n+4)%5+1;sc.dataset.s=s;
+  const st=T.steps[s-1];
+  $("num").textContent=`${T.step} ${s} / 5`;$("ttl").textContent=st[0];$("say").textContent=LV==="a"?st[2]:st[1];$("fact").textContent=st[3];
+  for(const b of dots.children){const i=+b.id.slice(1);b.setAttribute("aria-current",i===s);b.setAttribute("aria-label",`${T.step} ${i}: ${T.steps[i-1][0]}`)}
+  restart();
+}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+$("next").onclick=()=>show(s+1);
+$("prev").onclick=()=>show(s-1);
+$("replay").onclick=restart;
+let x0=null;
+$("fig").addEventListener("pointerdown",e=>{x0=e.clientX});
+$("fig").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(s+(dx<0?1:-1))});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,button,textarea,select"))return;if(e.key==="ArrowRight")show(s+1);if(e.key==="ArrowLeft")show(s-1)});
+for(const b of $("lvl").children)b.setAttribute("aria-pressed",b.dataset.lv===LV);
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;LV=b.dataset.lv;for(const x of $("lvl").children)x.setAttribute("aria-pressed",x===b);try{localStorage.setItem("kids-level",LV)}catch(e){}show(s)});
+$("quiz").innerHTML=T.quiz.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${q[1].map((a,j)=>`<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join("")}<p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join("");
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.quiz[+b.dataset.q],ok=+b.dataset.a===q[2];
+  for(const x of b.parentNode.querySelectorAll("button"))x.classList.remove("ok","no");
+  b.classList.add(ok?"ok":"no");$("fb"+b.dataset.q).textContent=ok?`${T.ok} ${q[3]}`:q[4]});
+for(const b of $("lmenu").querySelectorAll("button"))b.setAttribute("aria-current",b.dataset.lang===L);
+const closeMenu=()=>{$("lmenu").hidden=true;$("lbtn").setAttribute("aria-expanded","false")};
+$("lbtn").onclick=()=>{const m=$("lmenu"),o=m.hidden;m.hidden=!o;$("lbtn").setAttribute("aria-expanded",o)};
+$("lmenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("rd-lang",b.dataset.lang)}catch(x){}if(b.dataset.lang!==L)location.assign({"vi": "../../vi/cong-nghe/robot-cam-nhan-the-gioi-the-nao.html", "en": "../../en/tech/how-do-robots-sense-the-world.html", "es": "como-perciben-el-mundo-los-robots.html"}[b.dataset.lang]);else closeMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+show(1);
+if(!RM)requestAnimationFrame(tick);
+if(typeof LAB_INIT==="function")LAB_INIT();
+}
+</script>
+</body>
+</html>
