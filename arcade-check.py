@@ -58,7 +58,7 @@ with sync_playwright() as pw:
     check(len({src for src, ratio in pics}) == 8 and all(ratio == 1.6 for src, ratio in pics), 'eight different game pictures, and all of them load', pics if len(pics) != 8 else '')
     ctx.close()
     for lang, want in (('en', 'en'), ('vi', 'vi'), ('es', 'en')):
-        for pg, links in (('arcade.html', 1), ('index.html', 1), ('products.html', 1), ('product.html#robot-bit', 2)):
+        for pg, links in (('arcade.html', 1), ('index.html', 1), ('products.html', 2), ('product.html#robot-bit', 2)):
             ctx, p, errs = open_page(b, address(pg, lang))
             found = p.eval_on_selector_all('a[href*="/robot-bit/"]', 'all => all.map(a => a.href)')
             check(found == ['https://raymond2801.github.io/robot-bit/?lang=' + want] * links, '%s %s opens Robot Bit in %s' % (lang, pg, want), found if len(found) != links else ''); ctx.close()

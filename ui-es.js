@@ -231,5 +231,9 @@ window.I18N_UI.es = {
   "title.blog": "Blog | Raymond Doan",
   "title.products": "Productos | Raymond Doan",
   "type.blog": "Blog personal",
-  "type.news": "Noticias de IA y seguridad informática"
+  "type.news": "Noticias de IA y seguridad informática",
+  "title.lost": "Página no encontrada | Raymond Doan",
+  "lost.h": "Busqué por todas partes y esta página no aparece",
+  "lost.p": "Puede que el enlace tenga un error o que la página se haya movido.",
+  "lost.home": "Volver al inicio"
 };

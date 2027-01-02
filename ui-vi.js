@@ -230,5 +230,9 @@ window.I18N_UI.vi = {
   "title.blog": "Blog | Raymond Doan",
   "title.products": "Sản phẩm | Raymond Doan",
   "type.blog": "Blog cá nhân",
-  "type.news": "Tin tức AI & bảo mật CNTT"
+  "type.news": "Tin tức AI & bảo mật CNTT",
+  "title.lost": "Không thấy trang này | Raymond Doan",
+  "lost.h": "Tìm khắp nơi mà không thấy trang này",
+  "lost.p": "Có thể đường dẫn bị gõ sai, hoặc trang đã dời đi chỗ khác.",
+  "lost.home": "Về trang chủ"
 };

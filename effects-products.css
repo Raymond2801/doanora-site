@@ -1,0 +1,162 @@
+/* The effects of the Products page (effects-products.js). How they are switched: see effects.css. */
+
+/* ---------- 2. the product characters on a stage ---------- */
+.crew { --c: var(--accent); --word: var(--paper); --top: var(--on-accent); position: relative; isolation: isolate; display: none; padding: 0; overflow: hidden; overflow: clip; background: var(--c); transition: background-color 0.45s; }
+.fx-crew .crew { display: block; }
+.crew[data-sun="brown"] { --c: var(--surface-2); --word: var(--on-dark); --top: var(--on-dark); }
+.crew[data-sun="honey"] { --c: var(--honey); --word: var(--paper); --top: var(--fg); }
+.crew::before { content: ""; position: absolute; right: -120px; top: -190px; width: 560px; height: 560px; border-radius: 50%; background: rgba(0, 0, 0, 0.1); }
+.crew::after { content: ""; position: absolute; left: -150px; top: 210px; width: 420px; height: 420px; border-radius: 50%; background: rgba(0, 0, 0, 0.08); }
+.crew-top { position: relative; z-index: 15; padding-top: 24px; color: var(--top); }
+.crew-top .eyebrow, .crew-top .eyebrow::before { color: inherit; }
+.crew-top .eyebrow { margin-bottom: 0.25em; }
+.crew-top h1 { margin: 0; font-size: clamp(1.3rem, 2.3vw, 1.75rem); line-height: 1.2; }
+.crew-stage { position: relative; z-index: 1; height: clamp(300px, 50vh, 430px); touch-action: pan-y; }
+.crew-word { position: absolute; left: 0; right: 0; top: 0; margin: 0; max-width: none; text-align: center; white-space: nowrap; font: 700 12rem/1 var(--font-display); letter-spacing: -0.035em; color: var(--word); pointer-events: none; }
+.crew-word span { display: inline-block; }
+.crew-bot { position: absolute; left: 50%; bottom: 0; z-index: var(--z, 1); width: var(--bw); aspect-ratio: 440 / 414; margin: 0 0 0 calc(var(--bw) / -2); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transform: translate3d(var(--x, 0px), 0, 0) scale(var(--s, 0.4)); -webkit-tap-highlight-color: transparent; }
+.crew-bot > * { display: block; width: 100%; height: auto; transform: translateY(15%); pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.crew-bot.on > * { transform: translateY(2%); }
+.crew-bot.off { visibility: hidden; }
+.crew-bot:focus-visible { outline-offset: -6px; outline-color: var(--top); }
+.crew-stage.still .crew-bot, .crew-bot.jump { transition: none !important; }
+.crew-desk { position: relative; z-index: 20; background: var(--paper); border-block: 3px solid var(--fg); }
+/* about the height it will have, so that the text below does not jump when the cards arrive */
+.crew-desk:empty { min-height: 221px; }
+.crew-desk::before { content: ""; position: absolute; inset: 0 0 auto; height: 12px; background: var(--surface); border-bottom: 3px solid var(--fg); }
+.crew-info { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 36px; align-items: center; padding-block: 34px 24px; }
+.crew-nav { display: flex; align-items: center; gap: 10px; }
+.crew-nav button { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 3px solid var(--fg); border-radius: 50%; background: var(--surface); color: var(--fg); cursor: pointer; }
+.crew-nav button:hover { background: var(--accent); color: var(--on-accent); }
+.crew-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.crew-nav span { min-width: 7ch; text-align: center; font-family: var(--font-mono); font-size: 0.95rem; white-space: nowrap; }
+/* all the cards share one cell, so the tallest one sets the height and nothing jumps */
+.crew-cards { display: grid; }
+.crew-card { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 36px; align-items: center; visibility: hidden; opacity: 0; }
+.crew-card.on { visibility: visible; opacity: 1; }
+.crew-card .tag { display: inline-block; }
+.crew-card h2 { margin: 0.3em 0 0.2em; font-size: clamp(1.3rem, 2.3vw, 1.7rem); }
+.crew-card h2 a { color: inherit; text-decoration: none; }
+.crew-card h2 a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
+.crew-card p { margin: 0; color: var(--muted); }
+.crew-buy { display: flex; align-items: center; gap: 12px; }
+.crew-buy .price { margin-right: 6px; font-size: 1.35rem; white-space: nowrap; }
+.crew-buy .btn { white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .crew-bot { transition: transform 0.6s cubic-bezier(0.3, 1.15, 0.4, 1); }
+  .crew-bot > * { transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.6, 1); }
+  .crew-bot:not(.on):hover > *, .crew-bot:not(.on):focus-visible > * { transform: translateY(5%); }
+  .crew-stage.hide .crew-bot > * { transform: translateY(112%); }
+  .crew-bot .gaze { transition: transform 0.16s ease-out; }
+  /* only whoever stands in front nods and blinks, so a phone has less to draw */
+  .crew-bot.on .h { animation: nod 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  .crew-bot.on .e { animation: blink 5s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+  .crew-bot.on .w { animation: wave 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 10% 100%; }
+  .crew-bot.on .l { animation: lamp 2.6s ease-in-out infinite; }
+  .crew-card { transition: opacity 0.25s; }
+  .crew-word span { animation: word 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+}
+@keyframes wave { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes word { from { opacity: 0; transform: translateY(16%); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) {
+  .crew-info { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 28px 22px; }
+  .crew-desk:empty { min-height: 273px; }
+  .crew-nav { justify-content: space-between; }
+  .crew-card { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; gap: 14px; }
+  .crew-stage { height: clamp(250px, 40vh, 330px); }
+  .crew-top { padding-top: 18px; }
+  .crew-word { top: 8px; }
+}
+@media (max-width: 560px) {
+  .crew-desk:empty { min-height: 370px; }
+  .crew-buy { flex-wrap: wrap; }
+  .crew-buy .price { flex: 1 0 100%; margin: 0; }
+  .crew-buy .btn { flex: 1 1 auto; justify-content: center; }
+  .crew::before { right: -260px; }
+}
+
+/* ---------- 8. the patch panel ---------- */
+.jack { display: none; }
+.fx-jack .jack { display: block; }
+.jack .section-head { margin-bottom: 1.4em; }
+.jack-desk { position: relative; display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 46px; align-items: center; }
+.jack-panel { position: relative; padding: 26px 24px; border: 3px solid var(--fg); border-radius: 20px; background: linear-gradient(160deg, color-mix(in srgb, var(--surface-2) 84%, var(--paper)), var(--surface-2) 45%); box-shadow: inset 0 -9px 0 color-mix(in srgb, var(--surface-2) 72%, var(--fg)), 0 22px 36px -24px rgba(36, 18, 8, 0.6); }
+.screw { position: absolute; width: 11px; height: 11px; border: 2px solid var(--fg); border-radius: 50%; background: linear-gradient(40deg, transparent 42%, var(--fg) 42% 58%, transparent 58%), color-mix(in srgb, var(--on-dark) 70%, var(--surface-2)); }
+.screw.a { left: 8px; top: 8px; } .screw.b { right: 8px; top: 8px; } .screw.c { left: 8px; bottom: 15px; } .screw.d { right: 8px; bottom: 15px; }
+.jack-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+.port { position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 66px; padding: 4px 0; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.port-jack { position: relative; z-index: 2; display: block; width: 50px; height: 46px; border: 3px solid var(--fg); border-radius: 10px; background: color-mix(in srgb, var(--on-dark) 82%, var(--surface-2)); }
+/* the hole of the port, with its notch and the gold contacts */
+.port-jack i { position: absolute; inset: 7px 8px 6px; background: var(--fg); clip-path: polygon(0 26%, 28% 26%, 28% 0, 72% 0, 72% 26%, 100% 26%, 100% 100%, 0 100%); }
+.port-jack i::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 2px; height: 7px; background: repeating-linear-gradient(90deg, #e0b04c 0 2px, transparent 2px 4px); }
+.port-jack b { position: absolute; left: 50%; top: -11px; margin-left: -7px; width: 14px; height: 14px; border: 3px solid var(--fg); border-radius: 50%; background: color-mix(in srgb, var(--fg) 62%, var(--surface-2)); }
+/* a label from a label printer */
+.port-tape { position: relative; z-index: 2; justify-self: start; padding: 0.42em 0.7em 0.46em; border: 2px solid var(--fg); border-radius: 4px; background: var(--paper); font-weight: 600; font-size: 0.94rem; line-height: 1.3; text-wrap: balance; }
+.port:hover .port-tape, .port.near .port-tape { background: color-mix(in srgb, var(--pop) 55%, var(--paper)); }
+.port.on .port-tape { background: var(--accent); color: var(--on-accent); }
+.port.on .port-jack b { background: #b9f5cf; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 60%, transparent), 0 0 14px 4px var(--ok); }
+.port:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+
+.jack-wire { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.jack-wire .w1 { stroke: var(--fg); stroke-width: 15; }
+.jack-wire .w2 { stroke: var(--accent); stroke-width: 9; }
+.jack-wire .w3 { stroke: color-mix(in srgb, var(--paper) 55%, transparent); stroke-width: 2; transform: translate(-1px, -2px); }
+.jack-plug { position: absolute; z-index: 4; left: 0; top: 0; width: 0; height: 0; touch-action: none; cursor: grab; }
+.jack-plug.held { cursor: grabbing; }
+.jack-plug::before { content: ""; position: absolute; left: -34px; top: -34px; width: 68px; height: 78px; }
+/* the plug itself, and the boot where the cable goes in */
+.jack-plug i { position: absolute; left: -16px; top: -17px; width: 32px; height: 32px; border: 3px solid var(--fg); border-radius: 7px; background: linear-gradient(90deg, transparent 32%, color-mix(in srgb, var(--fg) 22%, transparent) 32% 68%, transparent 68%) 0 0 / 100% 9px no-repeat, var(--paper); }
+.jack-plug b { position: absolute; left: -11px; top: 9px; width: 22px; height: 20px; border: 3px solid var(--fg); border-radius: 3px 3px 9px 9px; background: repeating-linear-gradient(color-mix(in srgb, var(--accent) 70%, var(--fg)) 0 2px, var(--accent) 2px 5px); }
+
+.jack-screen { position: relative; z-index: 2; }
+.jack-glass { position: relative; display: grid; padding: 15px; overflow: hidden; border: 3px solid var(--fg); border-radius: 20px; outline: 12px solid var(--surface); outline-offset: -15px; box-shadow: inset 0 0 0 15px var(--fg), 0 22px 36px -24px rgba(36, 18, 8, 0.6); background: var(--paper); text-align: center; }
+.jack-glass.dark { background: repeating-linear-gradient(color-mix(in srgb, var(--surface-2) 26%, var(--fg)) 0 2px, var(--fg) 2px 5px); }
+.jack-show, .jack-none { grid-area: 1 / 1; }
+.jack-show { display: grid; grid-template-rows: auto 1fr; visibility: hidden; background: radial-gradient(circle at 50% 104px, color-mix(in srgb, var(--pop) 42%, var(--paper)) 0 116px, transparent 117px); }
+.jack-show.on { visibility: visible; }
+.jack-show img { display: block; width: 176px; height: auto; margin: 12px auto 0; }
+.jack-info { padding: 14px 16px 18px; border-top: 3px solid var(--fg); background: var(--paper); }
+.jack-info h3 { margin: 0 0 0.3em; font-size: 1.16rem; line-height: 1.25; }
+.jack-info p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.jack-info .jack-row { display: flex; align-items: center; justify-content: center; gap: 16px; padding-top: 12px; }
+.jack-row .price { font-size: 1.2rem; }
+.jack-none { place-self: center; margin: 0; padding: 0 20px; visibility: hidden; color: var(--on-dark); font: 400 1rem/1.5 var(--font-mono); }
+.jack-glass.dark .jack-none { visibility: visible; }
+.jack-foot { position: relative; width: 150px; height: 30px; margin: -3px auto 0; border: 3px solid var(--fg); border-top: 0; border-radius: 0 0 14px 14px; background: var(--surface); }
+/* where the cable comes out of the screen */
+.jack-hole { position: absolute; z-index: 3; left: -14px; bottom: 74px; width: 20px; height: 32px; border: 3px solid var(--fg); border-radius: 8px 0 0 8px; background: var(--accent-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .jack-screen.flash .jack-show.on { animation: tv 0.34s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  .port-jack b { transition: background-color 0.2s, box-shadow 0.2s; }
+  .jack-glass.dark .jack-none { animation: nosignal 1.6s steps(2, jump-none) infinite; }
+}
+@keyframes tv { from { opacity: 0; transform: scaleY(0.06); } to { opacity: 1; transform: none; } }
+@keyframes nosignal { from { opacity: 1; } to { opacity: 0.55; } }
+@media (max-width: 860px) {
+  .jack-desk { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  /* the screen goes on top and lies flat, so that it stays in sight above the ports; the cable comes from above */
+  .jack-screen { order: -1; width: min(100%, 560px); margin-inline: auto; }
+  .jack-foot { display: none; }
+  .jack-hole { left: 62%; bottom: -14px; width: 32px; height: 18px; border-radius: 0 0 8px 8px; }
+  .jack-show { grid-template: none / 40% minmax(0, 1fr); align-items: center; background: linear-gradient(90deg, color-mix(in srgb, var(--pop) 42%, var(--paper)) 40%, transparent 40%); text-align: left; }
+  .jack-show img { align-self: end; width: 100%; margin: 14px 0 0; }
+  .jack-info { padding: 14px 14px 14px 16px; border: 0; background: none; }
+  .jack-info h3 { font-size: 1.05rem; }
+  .jack-info .jack-row { flex-wrap: wrap; justify-content: flex-start; gap: 8px 12px; padding-top: 10px; }
+  .port-jack i, .jack-plug > * { transform: scaleY(-1); }
+  .port-jack b { top: auto; bottom: -11px; }
+  .jack-plug b { top: -29px; }
+}
+@media (max-width: 560px) {
+  .jack-panel { padding: 22px 16px 28px; }
+  .jack-list { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .port { min-height: 54px; }
+  .port-jack { height: 42px; }
+  .port-tape { font-size: 0.93rem; }
+  .jack-info p { font-size: 0.9rem; }
+  .jack-row .btn { padding: 0.6em 1em; font-size: 0.9rem; }
+}
+
+@media (max-width: 400px) {
+  .jack-show { grid-template-columns: 34% minmax(0, 1fr); background: linear-gradient(90deg, color-mix(in srgb, var(--pop) 42%, var(--paper)) 34%, transparent 34%); }
+}

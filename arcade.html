@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="fx-lens fx-ride fx-term">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="effects-arcade.css">
 <script src="i18n.js"></script>
 </head>
 <body>
@@ -53,6 +55,9 @@
       </nav>
     </div>
   </section>
+
+  <!-- the magnifying glass: effects-arcade.js fills it in -->
+  <section class="lens"></section>
 
   <section id="adults">
     <div class="wrap">
@@ -176,5 +181,10 @@
 <script src="ui-vi.js"></script>
 <script src="ui-es.js"></script>
 
+<!-- the page is complete here: show it, the effects join in when they are loaded -->
+<script>if (window.I18n && I18n.show) I18n.show();</script>
+<script src="effects-words.js"></script>
+<script src="effects.js"></script>
+<script src="effects-arcade.js"></script>
 </body>
 </html>

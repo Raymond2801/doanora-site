@@ -1,0 +1,124 @@
+/* The effects of the home page (effects-home.js). How they are switched: see effects.css. */
+
+/* ---------- 1. Winston types ---------- */
+.fx-look .demo-log p { animation-delay: 0s; }
+.demo-log .typing { display: flex; align-items: center; gap: 5px; height: 2.4em; padding-inline: 0.95em; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+@keyframes untyped { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes typing { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* the answers that stand in the page wait for him to type them; if he does not come, they show by themselves */
+  .fx-look .demo-log p[data-i18n] { animation: untyped 0.01s 3s both; }
+  .typing i { animation: typing 0.9s ease-in-out infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.14s; }
+  .typing i:nth-child(3) { animation-delay: 0.28s; }
+}
+
+/* ---------- 5. the name card on its strap ---------- */
+.hang { display: contents; }
+.hang-peg, .hang-strap, .pass-top { display: none; }
+.fx-pass #about { overflow: hidden; overflow: clip; }
+.fx-pass .hang { position: relative; isolation: isolate; display: block; padding-top: 104px; }
+.fx-pass .hang-peg { display: block; position: absolute; z-index: 2; left: 50%; top: -11px; width: 22px; height: 22px; margin-left: -11px; border: 3px solid var(--fg); border-radius: 50%; background: var(--pop); }
+.fx-pass .hang-swing { position: relative; transform-origin: 50% -104px; will-change: transform; }
+.fx-pass .hang-strap { display: grid; place-items: center; position: absolute; left: 50%; top: -104px; width: 34px; height: 92px; margin-left: -17px; border-inline: 3px solid var(--fg); background: var(--accent); color: var(--on-accent); font: 500 0.66rem/1 var(--font-mono); writing-mode: vertical-rl; user-select: none; -webkit-user-select: none; }
+.fx-pass .pass { position: relative; max-width: 430px; margin-inline: auto; border: 3px solid var(--fg); border-radius: 22px; background: var(--paper); box-shadow: 0 26px 40px -26px rgba(36, 18, 8, 0.6); cursor: grab; touch-action: pan-y; }
+.fx-pass .pass.held { cursor: grabbing; }
+/* the metal clip: a ring through the slot of the card */
+.fx-pass .pass::before { content: ""; position: absolute; z-index: 2; left: 50%; top: -20px; width: 26px; height: 44px; margin-left: -13px; border: 5px solid #a9b6bd; outline: 3px solid var(--fg); border-radius: 13px; box-shadow: inset 0 0 0 3px var(--fg); }
+.fx-pass .pass-top { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; padding: 40px 22px 16px; border-bottom: 3px solid var(--fg); border-radius: 18px 18px 0 0; background: var(--surface-2); color: var(--on-dark); user-select: none; -webkit-user-select: none; }
+.pass-pic { width: 92px; aspect-ratio: 1; border: 3px solid var(--fg); border-radius: 16px; background: var(--surface) url(img/raymond-face.webp) 50% 50% / cover no-repeat; }
+.pass-top b { display: block; font: 700 1.5rem/1.15 var(--font-display); }
+.pass-top span { font-size: 0.98rem; }
+.fx-pass .pass .glance { border: 0; background: none; padding: 4px 22px 12px; }
+.fx-pass .pass .glance > div { padding-block: 11px; }
+@media (max-width: 860px) {
+  .fx-pass .hang { margin-top: 20px; }
+}
+@media (max-width: 400px) {
+  .fx-pass .pass-top { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding-inline: 16px; }
+  .pass-pic { width: 76px; }
+  .fx-pass .pass .glance { padding-inline: 16px; }
+}
+
+/* ---------- 7. the scanner ---------- */
+.scan { --dark: color-mix(in srgb, var(--fg) 78%, #000); --g: 46vw; --w: 100vw; --r: clamp(128px, 15vw, 196px); --belt: 64px; position: relative; isolation: isolate; display: none; height: clamp(312px, 31vw, 400px); padding: 0; overflow: hidden; overflow: clip; border-block: 3px solid var(--fg); background: var(--surface); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fx-scan .scan { display: block; }
+.fx-scan .home-hero + .scan + section { border-top: 0; }
+.scan-side { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+.scan-in { position: absolute; top: 0; bottom: 0; left: 0; width: var(--w); }
+.scan-day { left: 0; width: var(--g); background: color-mix(in srgb, var(--pop) 34%, var(--paper)); }
+.scan-night { left: var(--g); right: 0; background: var(--fg); }
+.scan-night .scan-in { left: calc(var(--g) * -1); }
+.scan-wall { position: absolute; left: 0; bottom: var(--belt); display: block; max-width: none; }
+.scan-wall .p { fill: color-mix(in srgb, var(--surface-2) 34%, var(--paper)); }
+.scan-wall .t { fill: color-mix(in srgb, var(--paper) 75%, transparent); }
+.scan-wall .b1 { fill: color-mix(in srgb, var(--accent-2) 52%, var(--paper)); }
+.scan-wall .b2 { fill: color-mix(in srgb, var(--surface-2) 40%, var(--paper)); }
+.scan-wall .b3 { fill: color-mix(in srgb, var(--accent) 42%, var(--paper)); }
+.scan-wall .b4 { fill: color-mix(in srgb, var(--pop) 78%, var(--paper)); }
+.scan-night .scan-wall .p { fill: color-mix(in srgb, var(--surface-2) 48%, var(--fg)); }
+.scan-wall .u { fill: color-mix(in srgb, var(--surface-2) 30%, var(--fg)); }
+.scan-wall .v { fill: color-mix(in srgb, var(--surface-2) 62%, var(--fg)); }
+.scan-wall .d { fill: var(--ok); }
+.scan-wall .d2 { fill: var(--accent); }
+.scan-wall .d4 { fill: var(--accent-2); }
+.scan-lamp { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--ok); }
+.scan-lamp:nth-of-type(3n) { background: var(--accent); }
+/* two signs on strings: painted wood by day, neon at night */
+.scan-say { position: relative; z-index: 3; display: flex; padding-top: 30px; }
+.scan-say p { position: relative; max-width: 9.4em; margin: 0; padding: 0.5em 0.8em 0.55em; border: 3px solid var(--fg); border-radius: 12px; background: var(--paper); color: var(--fg); font: 700 clamp(1.15rem, 1.9vw, 1.55rem)/1.2 var(--font-display); letter-spacing: -0.01em; text-align: center; text-wrap: balance; }
+.scan-say p::first-letter { text-transform: uppercase; }
+.scan-say p::before { content: ""; position: absolute; inset: -140px 22% calc(100% + 3px); border-inline: 3px solid var(--fg); }
+.scan-night .scan-say p { margin-left: auto; border-color: var(--pop); background: color-mix(in srgb, var(--fg) 88%, transparent); color: var(--on-dark); box-shadow: 0 0 22px -2px color-mix(in srgb, var(--pop) 60%, transparent), inset 0 0 18px -6px var(--pop); text-shadow: 0 0 14px color-mix(in srgb, var(--pop) 80%, transparent); }
+.scan-night .scan-say p::before { border-color: var(--surface-2); }
+
+/* the counter, and the belt that carries the characters (it is part of the moving row) */
+.scan-counter { position: absolute; inset: auto 0 0; height: var(--belt); border-top: 3px solid var(--fg); background: linear-gradient(var(--fg) 0 3px, transparent 3px) 0 21px / 100% 100% no-repeat, var(--accent-2); }
+.scan-night .scan-counter { border-color: var(--surface-2); background: linear-gradient(var(--surface-2) 0 3px, transparent 3px) 0 21px / 100% 100% no-repeat, color-mix(in srgb, var(--surface-2) 42%, var(--fg)); }
+.scan-track { position: absolute; left: 0; bottom: calc(var(--belt) - 24px); display: flex; width: max-content; padding-bottom: 21px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--fg) 82%, var(--paper)) 0 26px, var(--fg) 26px 30px) 0 100% / 100% 21px no-repeat; }
+.scan-night .scan-track { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface-2) 30%, var(--fg)) 0 26px, var(--surface-2) 26px 28px, color-mix(in srgb, var(--surface-2) 30%, var(--fg)) 28px 30px) 0 100% / 100% 21px no-repeat; }
+.rider { position: relative; flex: none; width: calc(var(--r) + 4px); padding-inline: 2px; }
+.rider img { display: block; width: var(--r); height: auto; aspect-ratio: 440 / 414; pointer-events: none; }
+/* the drawing shows only where a letter of its own source stands, over a dark copy of itself that hides the racks */
+.rider.code img { filter: brightness(0.34); }
+.rider.code p { position: absolute; left: 2px; top: 0; width: var(--r); height: calc(var(--r) * 414 / 440); max-width: none; margin: 0; overflow: hidden; font: 500 8.5px/8.6px var(--font-mono); text-wrap: wrap; word-break: break-all; color: transparent; background: no-repeat 0 0 / 100% 100%; -webkit-background-clip: text; background-clip: text; filter: brightness(1.6) saturate(1.1); }
+
+.scan-back { position: absolute; left: var(--g); top: 40px; bottom: calc(var(--belt) - 10px); width: 15px; margin-left: 25px; border: 3px solid var(--fg); background: color-mix(in srgb, var(--accent) 62%, var(--fg)); }
+.scan-gate { position: absolute; z-index: 5; left: var(--g); top: 0; bottom: 0; width: 0; }
+.scan-gate > * { position: absolute; }
+.scan-beam { left: -2px; top: 64px; bottom: calc(var(--belt) - 21px); width: 4px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--paper) 65%, transparent), 0 0 20px 7px color-mix(in srgb, var(--accent) 55%, transparent); }
+.scan-post { left: -48px; top: 62px; bottom: calc(var(--belt) - 34px); width: 22px; border: 3px solid var(--fg); border-radius: 0 0 5px 5px; background: linear-gradient(90deg, var(--accent) 62%, color-mix(in srgb, var(--accent) 74%, var(--fg)) 62%); cursor: ew-resize; }
+.scan-till { left: -103px; top: 14px; display: grid; gap: 1px; align-content: center; justify-items: center; width: 206px; height: 62px; padding: 0 8px; border: 3px solid var(--fg); border-radius: 13px; outline: 7px solid var(--accent); outline-offset: -10px; background: var(--dark); color: var(--pop); font-family: var(--font-mono); line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+.scan-till b { font-weight: 500; font-size: 0.95rem; }
+.scan-till span { color: var(--on-dark); font-size: 0.85rem; }
+.scan-till:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.scan-till:focus-visible { outline: 7px solid var(--accent-2); outline-offset: -10px; border-radius: 13px; box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--accent); }
+.scan-knob { left: -23px; bottom: 3px; display: grid; place-items: center; width: 46px; height: 34px; padding: 0; border: 3px solid var(--fg); border-radius: 12px; background: var(--paper); color: var(--fg); cursor: ew-resize; touch-action: none; }
+.scan-knob::after { content: ""; position: absolute; inset: -8px; }
+.scan-knob:hover, .scan.drag .scan-knob { background: var(--pop); }
+.scan-knob:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; border-radius: 12px; }
+.scan-knob svg { width: 26px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 700px) {
+  .scan { --belt: 58px; height: 334px; }
+  .scan-say { padding-top: 92px; padding-inline: 10px; }
+  .scan-say p { max-width: 7.2em; padding: 0.4em 0.5em 0.45em; font-size: 1rem; }
+  .scan-night .scan-say p { max-width: 9.6em; }
+  .scan-till { left: -88px; width: 176px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scan-track { will-change: transform; animation: ride-belt 48s linear infinite paused; }
+  .scan.run .scan-track { animation-play-state: running; }
+  .scan.hold .scan-track { animation-play-state: paused; }
+  .scan.run .scan-beam { animation: beam 2.2s ease-in-out infinite; }
+  .scan-gate.beep .scan-till { animation: beep 0.34s ease-out; }
+  .scan.run .scan-lamp { animation: led 1.7s steps(2, jump-none) infinite; }
+  .scan.run .scan-lamp:nth-of-type(2n) { animation-duration: 2.9s; animation-delay: -1s; }
+  .scan.run .scan-lamp:nth-of-type(3n) { animation-duration: 0.9s; animation-delay: -0.4s; }
+}
+@keyframes ride-belt { from { transform: translate3d(calc(var(--one, 0px) * -1), 0, 0); } to { transform: none; } }
+@keyframes beam { 0%, 100% { opacity: 1; } 50% { opacity: 0.62; } }
+@keyframes beep { 0% { background: var(--accent); color: var(--on-accent); } 100% { background: var(--dark); } }
+@keyframes led { from { opacity: 1; } to { opacity: 0.25; } }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="fx-look fx-scan fx-pass fx-ride fx-term">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="effects-home.css">
 <script src="i18n.js"></script>
 </head>
 <body class="home">
@@ -105,6 +107,9 @@
       </div>
     </div>
   </section>
+
+  <!-- the checkout scanner: effects-home.js fills it in -->
+  <section class="scan"></section>
 
   <section id="featured" class="band">
     <div class="wrap">
@@ -268,7 +273,6 @@
 
 <script src="ui-vi.js"></script>
 <script src="ui-es.js"></script>
-<script src="posts.js"></script>
 <script src="products-data.js"></script>
 <script src="products-vi.js"></script>
 <script src="products-es.js"></script>
@@ -304,6 +308,12 @@
   var asks = Array.prototype.slice.call(document.querySelectorAll('[data-ask]'));
   asks.forEach(function (button) {
     button.addEventListener('click', function () {
+      /* with effects-home.js he types his answer */
+      if (window.FX && FX.say && FX.isOn('look')) {
+        asks.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+        FX.say(CHAT[button.getAttribute('data-ask')]);
+        return;
+      }
       /* a shorter answer keeps the height of the one before it, so the page below does not move */
       log.style.minHeight = log.offsetHeight + 'px';
       log.textContent = '';
@@ -314,6 +324,21 @@
     });
   });
   window.addEventListener('resize', function () { log.style.minHeight = ''; });
+})();
+</script>
+
+<!-- the page is complete here: show it, the effects join in when they are loaded -->
+<script>if (window.I18n && I18n.show) I18n.show();</script>
+<script src="effects-words.js"></script>
+<script src="effects.js"></script>
+<script src="effects-home.js"></script>
+
+<!-- the blog comes last: posts.js is by far the heaviest file, and the page does not wait for it -->
+<script src="posts.js"></script>
+<script>
+(function () {
+  var S = window.Site;
+  if (!S) return;
 
   /* the newest posts: one card and two short rows from the blog, four digests from the news */
   function show(type, count, make) {
@@ -325,6 +350,5 @@
   show('news', 4, S.newsRow);
 })();
 </script>
-
 </body>
 </html>

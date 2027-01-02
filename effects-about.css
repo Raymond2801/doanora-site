@@ -1,0 +1,131 @@
+/* The effects of the About page (effects-about.js). How they are switched: see effects.css. */
+
+/* ---------- 3. the walker on the path ---------- */
+.trail-box { position: relative; isolation: isolate; }
+.trail-fill, .walker { display: none; }
+.fx-path .trail-fill { display: block; position: absolute; z-index: 1; left: 8px; top: 0; width: 5px; height: 100%; border-radius: 3px; background: var(--accent); transform-origin: 50% 0; transform: scaleY(0); }
+.fx-path .walker { display: block; position: absolute; z-index: 3; left: 10.5px; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: linear-gradient(90deg, var(--surface-2) 50%, var(--accent) 50%); box-shadow: 0 0 0 3px var(--fg), 0 8px 14px -6px rgba(36, 18, 8, 0.6); will-change: transform; }
+.walker::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--surface) url(img/about-both.webp) no-repeat -101px -3px / 250px auto; }
+.fx-path .trail li::after { z-index: 2; background: var(--paper); }
+.fx-path .trail li.passed::after { background: var(--pop); }
+.fx-path .trail li.now.passed::after { background: var(--accent); }
+.fx-path .trail h3 { transition: color 0.25s; }
+.fx-path .trail li.here h3 { color: var(--accent-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-path .trail li.passed::after { animation: pop 0.4s ease-out; }
+}
+
+/* ---------- 11. the path as a git history ---------- */
+.git-only { display: none; }
+.trail { --lane: 30px; }
+.fx-git .trail li { padding-left: calc(46px + var(--lane)); }
+.fx-git .trail .place { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
+.fx-git .git-id { display: inline; color: var(--surface-2); font-weight: 500; }
+.fx-git .git-id.bad { color: var(--accent-ink); text-decoration: line-through; text-decoration-thickness: 2px; }
+.fx-git .git-id.bad::after { content: " \2260"; display: inline-block; white-space: pre; text-decoration: none; }
+.fx-git .git-cmd { display: table; margin: 0.2em 0 0.45em; padding: 0.25em 0.7em 0.3em; border-radius: 6px; background: var(--fg); color: var(--on-dark); font: 400 0.84rem/1.45 var(--font-mono); }
+.fx-git .git-cmd::before { content: "$ "; color: var(--pop); }
+.fx-git .git-cmd + h3 { margin-top: 0; }
+.fx-git .git-tags { display: inline-flex; gap: 6px; }
+.git-tags b { padding: 0.1em 0.6em 0.15em; border-radius: 5px; background: var(--surface-2); color: var(--on-dark); font-weight: 500; font-size: 0.92em; }
+.git-tags .on-sec { background: var(--accent); color: var(--on-accent); }
+
+/* main keeps the dashed line it already has; the second lane is drawn over it from the fork on */
+.fx-git .trail li.now::before { left: 9px; width: 3px; background: linear-gradient(to bottom, var(--surface-2) 0 9px, transparent 9px) 0 0 / 3px 16px no-repeat round; }
+.fx-git .trail li.now::after { background: var(--pop); }
+.fx-git.fx-path .trail li.now:not(.passed)::after { background: var(--paper); }
+.fx-git .git-lanes { display: block; position: absolute; z-index: 1; left: 0; top: 0; width: 60px; height: 10px; max-width: none; overflow: visible; fill: none; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+.git-lanes .way { stroke: var(--accent); stroke-dasharray: 7 9; }
+.git-lanes .merge { stroke: color-mix(in srgb, var(--accent) 62%, var(--surface)); stroke-dasharray: 2 9; }
+.git-lanes .done { display: none; stroke: var(--accent); stroke-width: 5; }
+.git-lanes .head { fill: var(--accent); stroke: var(--fg); }
+.fx-git.fx-path .git-lanes .done { display: block; }
+.fx-git.fx-path .trail-fill { background: var(--surface-2); }
+.fx-path .git-twin:not(.on) { visibility: hidden; }
+.fx-path .git-twin { background: var(--accent); }
+.fx-git.fx-path .walker:not(.git-twin) { background: var(--surface-2); }
+/* the two of them need a little more room than one */
+.fx-git.fx-path .walker { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+.fx-git.fx-path .walker::before { inset: 4px; background-size: 224px auto; background-position: -91px -3px; }
+
+/* a change in the past shows from that stop on */
+.git-edit { padding: 0 0.25em; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.fx-git .trail li.git-bad::before { background: linear-gradient(to bottom, var(--accent) 0 4px, transparent 4px) 0 0 / 3px 12px no-repeat round; }
+.fx-git .trail li.git-bad::after { background: var(--accent); }
+
+.fx-git .git-pr { display: block; margin-top: 14px; padding: 14px 18px 18px; border: 3px solid var(--fg); border-radius: 14px; background: var(--paper); }
+.git-pr .git-pr-top { display: flex; align-items: center; gap: 12px; margin: 0 0 0.5em; }
+.git-pr-top b { padding: 0.2em 0.8em 0.25em; border-radius: 999px; background: var(--surface-2); color: var(--on-dark); font: 600 0.88rem/1.4 var(--font-body); }
+.git-pr-top code { font: 500 0.92rem var(--font-mono); }
+.git-pr .btn { margin-top: 12px; }
+
+.fx-git .git-box { display: block; margin-top: 26px; padding: 16px 20px 20px; border: 3px solid var(--fg); border-radius: 16px; background: var(--paper); }
+.git-box p { margin: 0 0 0.8em; font-size: 0.97rem; line-height: 1.5; }
+.git-box .git-state { display: flex; align-items: center; gap: 10px; margin-bottom: 0.4em; font: 600 1.02rem/1.35 var(--font-display); }
+.git-state i { flex: none; width: 15px; height: 15px; border: 3px solid var(--fg); border-radius: 50%; background: var(--ok); }
+.git-box.bad .git-state { color: var(--accent-ink); }
+.git-box.bad .git-state i { background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .git-box.bad { animation: git-shake 0.36s ease-in-out; }
+  .git-edit { animation: pop 0.4s ease-out; display: inline-block; }
+}
+@keyframes git-shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@media (max-width: 560px) {
+  .trail { --lane: 24px; }
+  .fx-git .trail li { padding-left: calc(36px + var(--lane)); }
+  .fx-git.fx-path .walker { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+  .fx-git.fx-path .walker::before { inset: 3px; background-size: 180px auto; background-position: -73px -2px; }
+  .git-pr .btn, .git-box .btn { width: 100%; justify-content: center; }
+}
+
+/* ---------- 12. the receipt printer ---------- */
+.slip { display: none; }
+.fx-slip .slip { display: block; }
+.slip + section { padding-top: 0; }
+html:not(.fx-slip) .slip + section { padding-top: 64px; }
+.slip-act { margin: 1.5em 0 0.9em !important; }
+.slip-act .btn { min-width: 12.5em; justify-content: center; font-family: var(--font-body); }
+.slip-act .btn[disabled] { opacity: 0.6; cursor: default; }
+.slip-note { color: var(--muted); font-size: 0.95rem; }
+.slip-till { position: relative; display: grid; justify-items: center; width: min(100%, 372px); margin-inline: auto; }
+/* the paper comes out of the top of the printer: each new line pushes the machine down a little */
+/* and it lies in front of the back edge of the slot, which is part of the machine */
+.slip-out { position: relative; z-index: 3; width: 306px; max-width: 83%; height: 26px; margin-bottom: -24px; overflow: hidden; filter: drop-shadow(0 0 1px rgba(36, 18, 8, 0.55)) drop-shadow(0 10px 12px rgba(36, 18, 8, 0.14)); }
+.slip-paper { --tooth: 9px; position: relative; min-height: 60px; padding: 24px 20px 40px; background: var(--paper); color: var(--fg); font: 400 0.82rem/1.5 var(--font-mono); -webkit-mask: conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 50% 0 / calc(var(--tooth) * 2) var(--tooth) repeat-x, linear-gradient(#000, #000) 0 var(--tooth) / 100% 100% no-repeat; mask: conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 50% 0 / calc(var(--tooth) * 2) var(--tooth) repeat-x, linear-gradient(#000, #000) 0 var(--tooth) / 100% 100% no-repeat; }
+.slip-paper::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(36, 18, 8, 0.1), transparent 7% 93%, rgba(36, 18, 8, 0.1)), linear-gradient(transparent calc(100% - 46px), rgba(36, 18, 8, 0.28)); pointer-events: none; }
+.slip-paper p { max-width: none; margin: 0 0 0.3em; }
+.slip-paper .shop { margin-bottom: 0.1em; font-size: 1.18rem; font-weight: 500; letter-spacing: 0.06em; text-align: center; }
+.slip-paper .mid { text-align: center; }
+.slip-paper .cut { height: 0; margin: 0.75em 0; border-top: 2px dashed color-mix(in srgb, var(--fg) 55%, transparent); }
+.slip-paper .pair { display: flex; justify-content: space-between; gap: 14px; }
+.slip-paper .pair span:last-child { text-align: right; overflow-wrap: anywhere; }
+.slip-paper .pair span:first-child { flex: none; max-width: 72%; }
+.slip-paper .big { font-size: 1.02rem; font-weight: 500; }
+.slip-paper .small { margin: 0.9em 0; font: 400 0.82rem/1.5 var(--font-body); }
+.slip-paper .bars { display: block; width: 100%; height: 50px; margin: 2px 0 8px; fill: var(--fg); }
+.slip-paper .code { position: relative; }
+.slip-paper .stamp { position: absolute; right: -8px; top: 1px; padding: 0.25em 0.6em 0.3em; border: 3px solid var(--accent); border-radius: 8px; color: var(--accent-ink); background: color-mix(in srgb, var(--paper) 88%, transparent); font: 700 1.2rem/1.2 var(--font-display); transform: rotate(-11deg); }
+/* the machine */
+.slip-machine { position: relative; z-index: 2; width: 100%; height: 158px; border: 3px solid var(--fg); border-radius: 30px 30px 18px 18px; background: linear-gradient(color-mix(in srgb, var(--accent) 78%, var(--paper)) 0 46px, var(--fg) 46px 49px, var(--accent) 49px calc(100% - 22px), color-mix(in srgb, var(--accent) 72%, var(--fg)) 0); box-shadow: 0 24px 34px -24px rgba(36, 18, 8, 0.7); cursor: pointer; }
+.slip-machine > * { position: absolute; }
+.slip-machine .slot { left: 22px; right: 22px; top: 12px; height: 17px; border-radius: 9px; background: linear-gradient(var(--fg) 0 11px, color-mix(in srgb, var(--fg) 70%, var(--accent)) 0); }
+.slip-machine b { left: 26px; bottom: 43px; color: var(--on-accent); font: 700 1.35rem/1 var(--font-display); letter-spacing: 0.02em; }
+.slip-machine .lamp { left: 120px; bottom: 46px; width: 16px; height: 16px; border: 3px solid var(--fg); border-radius: 50%; background: var(--ok); }
+.slip-machine .feed { right: 26px; bottom: 37px; width: 76px; height: 34px; border: 3px solid var(--fg); border-radius: 10px; background: linear-gradient(var(--paper) 0 22px, var(--surface) 0); }
+@media (prefers-reduced-motion: no-preference) {
+  .slip-out { transition: height 0.07s linear; }
+  .slip.torn .slip-out { transition: height 0.34s ease-in; overflow: visible; }
+  .slip.torn .slip-paper { animation: torn 0.44s ease-in forwards; }
+  .slip.going .slip-machine { animation: hum 0.13s linear infinite; }
+  .slip.going .lamp { animation: led 0.24s steps(2, jump-none) infinite; }
+  .slip.full .stamp { animation: stamp 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .slip:not(.going, .full, .torn) .lamp { animation: led 1.8s steps(2, jump-none) infinite; }
+}
+.slip:not(.full) .stamp { visibility: hidden; }
+@keyframes hum { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(1px, -1px); } 75% { transform: translate(-1px, 1px); } }
+@keyframes torn { 0% { transform: none; opacity: 1; } 25% { transform: translate(6px, -14px) rotate(2.5deg); opacity: 1; } 100% { transform: translate(90px, -150px) rotate(13deg); opacity: 0; } }
+@keyframes stamp { from { opacity: 0; transform: rotate(-22deg) scale(2.1); } to { opacity: 1; transform: rotate(-11deg); } }
+@media (max-width: 560px) {
+  html:not(.fx-slip) .slip + section { padding-top: 44px; }
+  .slip-act .btn { width: 100%; }
+}

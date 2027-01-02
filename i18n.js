@@ -243,9 +243,26 @@
     });
   }
 
-  function ready() {
+  /* Puts the words in, once. */
+  var done = false;
+  function translate() {
+    if (done) return;
+    done = true;
     apply();
     wireSwitcher();
+  }
+
+  /* The pages call I18n.show() once their own text stands, before the effects and, on the home page, before the
+     blog (posts.js is by far the heaviest file): the translated page does not wait for those. After a change of
+     language it still waits: the page has to be complete to open at the place where the visitor was. */
+  function show() {
+    translate();
+    try { if (sessionStorage.getItem(SCROLL_KEY)) return; } catch (e) {}
+    reveal();
+  }
+
+  function ready() {
+    translate();
     if (carry) {
       var links = document.querySelectorAll('a[href]');
       for (var i = 0; i < links.length; i++) carryLink(links[i]);
@@ -260,6 +277,7 @@
     locale: info.locale,
     carry: carry,
     t: t,
-    set: set
+    set: set,
+    show: show
   };
 })();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="fx-crew fx-jack fx-ride fx-term">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="effects-products.css">
 <script src="i18n.js"></script>
 </head>
 <body>
@@ -42,10 +44,18 @@
 </header>
 
 <main>
-  <section class="page-head">
-    <div class="wrap">
+  <!-- the characters on the stage: effects-products.js fills in the stage and the desk -->
+  <section class="crew" data-sun="brown">
+    <div class="wrap crew-top">
       <p class="eyebrow" data-i18n="products.eyebrow">Products</p>
       <h1 data-i18n="products.h1">Built to run first, sold second</h1>
+    </div>
+    <div class="crew-stage"></div>
+    <div class="crew-desk"></div>
+  </section>
+
+  <section class="page-head">
+    <div class="wrap">
       <p class="lede" data-i18n="products.lede">Every product here started as something I needed myself. I run it in production, fix what breaks, then package it so other small teams can use it without the build process. Open any product to read the full description.</p>
       <nav class="chips" aria-label="Product sections" data-i18n-aria="products.chips">
         <a href="#featured" data-i18n="chip.featured">Featured</a>
@@ -81,6 +91,9 @@
       <ul class="catalog" data-catalog="personal"></ul>
     </div>
   </section>
+
+  <!-- the patch panel: effects-products.js fills it in -->
+  <section class="jack"></section>
 
   <section id="sme">
     <div class="wrap">
@@ -120,5 +133,10 @@
 <script src="site.js"></script>
 <script src="catalog.js"></script>
 
+<!-- the page is complete here: show it, the effects join in when they are loaded -->
+<script>if (window.I18n && I18n.show) I18n.show();</script>
+<script src="effects-words.js"></script>
+<script src="effects.js"></script>
+<script src="effects-products.js"></script>
 </body>
 </html>
