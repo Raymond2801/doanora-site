@@ -39,6 +39,82 @@
    A post goes live only after Raymond approves the draft. */
 window.BLOG_POSTS = [
   {
+    type: "blog",
+    slug: "my-ai-assistant-could-not-press-allow",
+    title: "I asked my AI assistant to press Allow. macOS said no.",
+    date: "2027-01-02",
+    tag: "AI Security",
+    summary: "Testing computer use with Winston: a prompt it could not click, a false alarm, and a long list of permissions I decided to keep.",
+    body: [
+      "This past week I tried computer use with Winston, the AI assistant I run on my own Mac. I asked it to open Chrome and send me a screenshot. The second screenshot showed a macOS prompt in the way, asking to let a program record my screen and audio directly. So I asked Winston to click Allow for me.",
+      {
+        "fig": "img/mac-says-no-security-trade-off.webp", "size": [1280, 720],
+        "alt": "A man turns a brass wheel to open a round vault door while a small robot waits beside him, next to a balance scale with a key on one side and a shield on the other"
+      },
+      { "h": "It could not press the button, and it said so" },
+      "Winston tried twice and the prompt stayed where it was. The system had recorded the task as completed. Winston told me that only meant the task had stopped, that macOS most likely blocks automated clicks on that kind of prompt, and that I would have to press the button myself. That is the Mac doing its job. Apple's support pages say you choose which apps can record your screen, and that an app controlling your Mac through accessibility features has to be specifically granted access, which Apple says to do only for apps you know and trust. An agent that could approve its own access would have no limit that holds.",
+      { "h": "So I taught it to stop" },
+      "I asked whether we could upgrade this. The honest answer was only partly: not by getting it past the prompt, but by having it recognise the prompt and say so. Now, when it meets a system security prompt, it does not click. It reports the task as failed instead of completed and sends me a screenshot with what I need to do, and the instruction was explicit: do not look for a way around macOS security. The change was made on a copy of the code, tests were run, and it was applied only after I approved it.",
+      { "h": "Then I opened the door myself" },
+      "That evening I ran Winston's permission setup. Within about a minute it showed 19 permissions confirmed: accessibility, screen recording, several folders and control of a long list of other apps. I am keeping them. I want the assistant to do more, and more reach is the price of that.",
+      "In November I wrote here that an AI agent should get only the access it needs. I still think that is the right question to start with, but this week showed me how long the list gets when the job is using a whole computer. NIST describes a risk response as an intentional and informed decision to accept, avoid, mitigate, share or transfer an identified risk. Keeping these permissions means I am accepting one, not removing it: whatever manages to steer the assistant gets the same reach. What still holds is that it stops at system security prompts, and that changes to its code wait for my approval.",
+      { "h": "Safe can also mean stuck" },
+      "That same evening the new rule stopped a harmless test and reported that Microsoft Edge was asking for permission. The only prompt visible in the screenshot it sent is a small request in the corner to allow notifications, so it was most likely a false alarm. It failed in the safe direction, but it still stopped the work. That is the trade-off in one example.",
+      "If you let an AI agent use a computer in your business, decide what it may reach before it asks, write the list down, have it report a blocked step as a failure, and read the list again from time to time. Saying yes takes about a minute. Knowing what you said yes to is the part that matters."
+    ],
+    sources: [
+      { "title": "Apple Support: Control access to screen and system audio recording on Mac", "url": "https://support.apple.com/guide/mac-help/mchld6aa7d23/mac" },
+      { "title": "Apple Support: Allow accessibility apps to access your Mac", "url": "https://support.apple.com/guide/mac-help/mh43185/mac" },
+      { "title": "NIST Computer Security Resource Center glossary: risk response", "url": "https://csrc.nist.gov/glossary/term/risk_response" }
+    ],
+    tr: {
+      vi: {
+        title: "Tôi bảo trợ lý AI bấm Allow. macOS không cho.",
+        tag: "Bảo mật AI",
+        summary: "Thử computer use với Winston: một hộp thoại nó không bấm được, một lần báo động nhầm, và một danh sách quyền dài mà tôi quyết định giữ.",
+        body: [
+          "Tuần vừa rồi tôi thử computer use với Winston, trợ lý AI tôi chạy trên máy Mac của mình. Tôi bảo nó mở Chrome và gửi tôi ảnh chụp màn hình. Ảnh thứ hai cho thấy một hộp thoại của macOS chắn ngang, xin cho một chương trình ghi trực tiếp màn hình và âm thanh của tôi. Thế là tôi bảo Winston bấm Allow giúp.",
+          {
+            "fig": "img/mac-says-no-security-trade-off.webp", "size": [1280, 720],
+            "alt": "Một người đàn ông tự tay xoay vô lăng đồng mở cánh cửa hầm tròn, chú robot nhỏ đứng chờ bên cạnh, kế đó là chiếc cân thăng bằng có một chìa khóa ở một đĩa và một chiếc khiên ở đĩa kia"
+          },
+          { "h": "Nó không bấm được nút đó, và nó nói thật" },
+          "Winston thử hai lần và hộp thoại vẫn nằm yên. Hệ thống đã ghi tác vụ là hoàn thành. Winston nói với tôi rằng chữ đó chỉ có nghĩa là tác vụ đã dừng, rằng nhiều khả năng macOS chặn bấm tự động với loại hộp thoại này, và tôi sẽ phải tự bấm. Đó là Mac đang làm đúng việc của nó. Các trang hỗ trợ của Apple nói bạn tự chọn ứng dụng nào được ghi màn hình, và một ứng dụng điều khiển Mac qua tính năng trợ năng (accessibility) phải được bạn chủ động cấp quyền, điều Apple khuyên chỉ làm với ứng dụng bạn biết và tin tưởng. Một tác tử tự duyệt được quyền cho chính nó thì không còn giới hạn nào đứng vững.",
+          { "h": "Nên tôi dạy nó biết dừng" },
+          "Tôi hỏi có nâng cấp được việc này không. Câu trả lời thật là chỉ được một phần: không phải giúp nó vượt qua hộp thoại, mà giúp nó nhận ra hộp thoại và nói ra. Giờ khi gặp hộp thoại bảo mật hệ thống, nó không bấm. Nó báo tác vụ thất bại thay vì hoàn thành, gửi tôi ảnh chụp kèm việc tôi cần làm, và yêu cầu đưa ra rất rõ: không tìm cách vượt qua bảo mật của macOS. Thay đổi được làm trên một bản sao của mã, có chạy test, và chỉ được áp dụng sau khi tôi duyệt.",
+          { "h": "Rồi chính tôi mở cửa" },
+          "Tối hôm đó tôi chạy bước cấp quyền của Winston. Trong khoảng một phút, nó báo 19 quyền đã được xác nhận: trợ năng, ghi màn hình, một số thư mục và quyền điều khiển cả một danh sách dài các ứng dụng khác. Tôi giữ nguyên. Tôi muốn trợ lý làm được nhiều hơn, và tầm với rộng hơn là cái giá của việc đó.",
+          "Hồi tháng 11 tôi viết ở đây rằng một tác tử AI chỉ nên có đúng quyền nó cần. Tôi vẫn nghĩ đó là câu hỏi đúng để bắt đầu, nhưng tuần này cho tôi thấy danh sách ấy dài đến đâu khi công việc là dùng cả một chiếc máy tính. NIST mô tả việc ứng phó rủi ro là một quyết định có chủ đích và có hiểu biết: chấp nhận, tránh, giảm thiểu, chia sẻ hoặc chuyển giao một rủi ro đã nhận diện. Giữ những quyền này nghĩa là tôi đang chấp nhận một rủi ro chứ không xóa được nó: bất cứ thứ gì dẫn dắt được trợ lý cũng có được tầm với đó. Những gì vẫn giữ là nó dừng ở hộp thoại bảo mật hệ thống, và mọi thay đổi mã của nó phải chờ tôi duyệt.",
+          { "h": "An toàn cũng có thể là mắc kẹt" },
+          "Cũng tối đó, quy tắc mới đã dừng một phép thử vô hại và báo rằng Microsoft Edge đang xin quyền. Trong ảnh nó gửi, lời xin quyền duy nhất nhìn thấy được là một ô nhỏ ở góc màn hình xin phép gửi thông báo, nên nhiều khả năng đó là báo động nhầm. Nó sai về phía an toàn, nhưng vẫn làm công việc dừng lại. Đó là sự đánh đổi gói trong một ví dụ.",
+          "Nếu bạn để một tác tử AI dùng máy tính trong doanh nghiệp của mình, hãy quyết định nó được chạm tới gì trước khi nó hỏi, ghi danh sách đó ra, bắt nó báo một bước bị chặn là thất bại, và thỉnh thoảng đọc lại danh sách. Nói đồng ý chỉ mất khoảng một phút. Biết mình đã đồng ý điều gì mới là phần quan trọng."
+        ]
+      },
+      es: {
+        title: "Le pedí a mi asistente de IA que pulsara Permitir. macOS dijo que no.",
+        tag: "Seguridad de IA",
+        summary: "Probando el uso de la computadora con Winston: un aviso en el que no pudo hacer clic, una falsa alarma y una larga lista de permisos que decidí mantener.",
+        body: [
+          "Esta semana probé el uso de la computadora (computer use) con Winston, el asistente de IA que ejecuto en mi propia computadora Mac. Le pedí que abriera Chrome y me enviara una captura de pantalla. La segunda captura mostraba un aviso de macOS en medio, que pedía permitir que un programa grabara directamente mi pantalla y mi audio. Así que le pedí a Winston que pulsara Permitir por mí.",
+          {
+            "fig": "img/mac-says-no-security-trade-off.webp", "size": [1280, 720],
+            "alt": "Un hombre gira un volante de latón para abrir la puerta redonda de una bóveda mientras un pequeño robot espera a su lado, junto a una balanza con una llave en un platillo y un escudo en el otro"
+          },
+          { "h": "No pudo pulsar el botón, y así lo dijo" },
+          "Winston lo intentó dos veces y el aviso siguió en su sitio. El sistema había registrado la tarea como completada. Winston me dijo que eso solo significaba que la tarea se había detenido, que lo más probable es que macOS bloquee los clics automáticos en ese tipo de aviso y que yo tendría que pulsar el botón. Es macOS haciendo su trabajo. Las páginas de soporte de Apple dicen que tú eliges qué apps pueden grabar tu pantalla, y que una app que controla tu Mac mediante las funciones de accesibilidad necesita que le concedas el acceso de forma expresa, algo que Apple recomienda hacer solo con apps que conoces y en las que confías. Un agente que pudiera aprobar su propio acceso no tendría ningún límite que se mantuviera en pie.",
+          { "h": "Así que le enseñé a detenerse" },
+          "Pregunté si podíamos mejorar esto. La respuesta sincera fue que solo en parte: no haciendo que superara el aviso, sino consiguiendo que lo reconociera y lo dijera. Ahora, cuando se encuentra con un aviso de seguridad del sistema, no hace clic. Marca la tarea como fallida en vez de completada y me envía una captura con lo que tengo que hacer, y la instrucción fue explícita: no buscar la forma de esquivar la seguridad de macOS. El cambio se hizo sobre una copia del código, se ejecutaron pruebas y solo se aplicó después de que yo lo aprobara.",
+          { "h": "Luego abrí la puerta yo mismo" },
+          "Esa noche ejecuté la configuración de permisos de Winston. En cerca de un minuto mostraba 19 permisos confirmados: accesibilidad, grabación de pantalla, varias carpetas y control de una larga lista de otras apps. Los mantengo. Quiero que el asistente haga más, y tener más alcance es el precio.",
+          "En noviembre escribí aquí que un agente de IA solo debe tener el acceso que necesita. Sigo pensando que esa es la pregunta correcta para empezar, pero esta semana me mostró lo larga que se vuelve la lista cuando el trabajo es usar una computadora entera. El NIST describe la respuesta al riesgo como una decisión intencional e informada de aceptar, evitar, mitigar, compartir o transferir un riesgo identificado. Conservar estos permisos significa que estoy aceptando un riesgo, no eliminándolo: cualquier cosa que logre dirigir al asistente obtiene el mismo alcance. Lo que sigue en pie es que se detiene ante los avisos de seguridad del sistema y que los cambios en su código esperan mi aprobación.",
+          { "h": "Ir a lo seguro también puede dejarte atascado" },
+          "Esa misma noche la nueva regla detuvo una prueba inofensiva e indicó que Microsoft Edge estaba pidiendo permiso. El único aviso visible en la captura que me envió es una pequeña solicitud en una esquina para permitir notificaciones, así que lo más probable es que fuera una falsa alarma. Falló hacia el lado seguro, pero aun así detuvo el trabajo. Ahí está la disyuntiva en un solo ejemplo.",
+          "Si dejas que un agente de IA use una computadora en tu negocio, decide a qué puede acceder antes de que lo pida, anota la lista, haz que informe como fallo cualquier paso bloqueado y vuelve a leer la lista de vez en cuando. Decir que sí lleva alrededor de un minuto. Saber a qué has dicho que sí es lo que importa."
+        ]
+      }
+    }
+  },
+  {
     type: "news",
     slug: "news-2027-01-02",
     title: "AI & ICT security news: week ending 2 Jan 2027",
