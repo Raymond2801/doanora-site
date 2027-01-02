@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* PICTURE watercolour starry night over hills (nhat-thuc-nen.jpg); five scenes: Moon shadow on Earth, solar eclipse seen from the ground, the 400x coincidence, lunar eclipse, tilted orbit and nodes. LAB: Moon latitude beta = asin(sin 5.145 deg x sin(moon - node)); at new moon: central if |beta| < 0.9, partial if < 1.5; at full moon: total if < 0.45, partial if < 0.95, penumbral if < 1.5 (degrees, approximate). */
-:root{color-scheme:light;--bg:#f6f1ea;--surface:#efe6d8;--teal:#28616c;--fg:#241208;--muted:#6b5847;--pop:#7fbb9e;--acc:#b7410e;--acc2:#c06c47;--on:#fffaf6;--line:rgba(36,18,8,.14);--line2:rgba(36,18,8,.26);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+:root{color-scheme:light;--bg:#fcf6e9;--surface:#f8e7c4;--teal:#5b4632;--fg:#261d15;--muted:#5b4632;--pop:#f4d9a0;--acc:#804d1c;--acc2:#d4965a;--on:#fbf0da;--line:rgba(91,70,50,0.24);--line2:rgba(91,70,50,0.5);--fd:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:100px}
 body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 var(--fb);overflow-x:clip}
@@ -151,6 +151,13 @@ ol.how{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
 .nt-m4{animation:ntM4 8s ease-in-out infinite}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.site-nav{background:color-mix(in srgb,#f4d9a0 88%,transparent);border-top:3px solid #5b4632}
+.mark{background:#5b4632;color:#f4d9a0}
+.btn:not(.ghost){background:#c8792c;color:#261d15}
+.btn:not(.ghost):hover{background:#d4965a}
+.btn.ghost:hover{background:#f4d9a0}
+.kbar a:focus-visible,.site-footer a:focus-visible{outline-color:#fbf0da}
+.site-footer{background:#5b4632;color:#fbf0da;border-top:0}
 </style>
 </head>
 <body>
