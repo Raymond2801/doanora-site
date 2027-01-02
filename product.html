@@ -89,6 +89,9 @@
 <script src="products-vi.js"></script>
 <script src="products-es.js"></script>
 <script src="site.js"></script>
+<script src="demos.js"></script>
+<script src="demos-vi.js"></script>
+<script src="demos-es.js"></script>
 <script>
 (function () {
   var S = window.Site;
@@ -246,13 +249,26 @@
       if (cta) buy.appendChild(cta);
     }
     head.appendChild(buy);
-    root.appendChild(head);
 
     var layout = el('div', 'product-layout');
     var body = el('div', 'product-body');
     var intro = el('div', 'intro');
     (p.intro || []).forEach(function (t) { intro.appendChild(el('p', null, t)); });
-    body.appendChild(intro);
+
+    /* The "try it" card (demos.js) sits beside the name, the price and the introduction.
+       A product without one keeps the plain page: name and price first, introduction below. */
+    var demo = null;
+    try { demo = window.Demos && window.Demos.build(p); } catch (e) { if (window.console) console.error(e); }
+    if (demo) {
+      var top = el('div', 'product-top');
+      top.appendChild(head);
+      top.appendChild(demo);
+      top.appendChild(intro);
+      root.appendChild(top);
+    } else {
+      root.appendChild(head);
+      body.appendChild(intro);
+    }
     (p.sections || []).forEach(function (sec) { if (sec && sec.h) body.appendChild(section(sec)); });
     layout.appendChild(body);
 
@@ -275,7 +291,7 @@
     }
     aside.appendChild(card);
     layout.appendChild(aside);
-    if (englishOnly) { head.setAttribute('lang', 'en'); layout.setAttribute('lang', 'en'); }
+    if (englishOnly) { head.setAttribute('lang', 'en'); intro.setAttribute('lang', 'en'); layout.setAttribute('lang', 'en'); }
     root.appendChild(layout);
 
     var rel = (p.related || []).map(bySlug).filter(Boolean).slice(0, 3);
